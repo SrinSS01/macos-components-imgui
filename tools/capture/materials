@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/../.."
+app=build/reference/MacUIReference
+out=${1:?pass a destination without existing photo or overlap captures}
+flag=""
+if test "${2:-}" = "--inactive"; then flag=--inactive; out="$out/inactive"; fi
+for theme in light dark; do
+    target="$out/optics"
+    if test "$theme" = dark; then target="$out/dark/optics"; fi
+    for sample in photo overlap photoOverlap; do
+        if test -e "$target/$sample"; then echo "Existing $target/$sample" >&2; exit 1; fi
+    done
+    "$app" $flag --scale 1 --appearance "$theme" --components glass --background photo --out "$target/photo"
+    "$app" $flag --scale 1 --appearance "$theme" --components glass --background checker --overlap --out "$target/overlap"
+    "$app" $flag --scale 1 --appearance "$theme" --components glass --background photo --overlap --out "$target/photoOverlap"
+done

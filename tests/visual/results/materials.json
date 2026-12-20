@@ -1,0 +1,1152 @@
+{
+  "dark/optics/black/glass": {
+    "before": {
+      "ssim": 0.9968953035833507,
+      "mae": 0.08458984375,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "inactive": {
+      "ssim": 0.9968953035833507,
+      "mae": 0.08458984375,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "final": {
+      "ssim": 0.9968953035833507,
+      "mae": 0.08458984375,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    }
+  },
+  "dark/optics/blue/glass": {
+    "before": {
+      "ssim": 0.9908678022329575,
+      "mae": 0.61658203125,
+      "edge_max_px": 2.0,
+      "delta_e_2000_median": 0.12746731787359555,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.9908678022329575,
+      "mae": 0.61658203125,
+      "edge_max_px": 2.0,
+      "delta_e_2000_median": 0.12746731787359555,
+      "passed": false
+    },
+    "final": {
+      "ssim": 0.9908678022329575,
+      "mae": 0.61658203125,
+      "edge_max_px": 2.0,
+      "delta_e_2000_median": 0.12746731787359555,
+      "passed": false
+    }
+  },
+  "dark/optics/checker/glass": {
+    "before": {
+      "ssim": 0.9968241533323633,
+      "mae": 0.5847135416666667,
+      "edge_max_px": 2.23606797749979,
+      "delta_e_2000_median": 0.21203692570999697,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.9968241533323633,
+      "mae": 0.5847135416666667,
+      "edge_max_px": 2.23606797749979,
+      "delta_e_2000_median": 0.21203692570999697,
+      "passed": false
+    },
+    "final": {
+      "ssim": 0.9968190551972688,
+      "mae": 0.62646484375,
+      "edge_max_px": 2.23606797749979,
+      "delta_e_2000_median": 0.21203692570999697,
+      "passed": false
+    }
+  },
+  "dark/optics/gradient/glass": {
+    "before": {
+      "ssim": 0.9963257582634558,
+      "mae": 0.36210286458333335,
+      "edge_max_px": 3.0,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.9963257582634558,
+      "mae": 0.36210286458333335,
+      "edge_max_px": 3.0,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    },
+    "final": {
+      "ssim": 0.9967981736878141,
+      "mae": 0.43701171875,
+      "edge_max_px": 3.0,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    }
+  },
+  "dark/optics/grey/glass": {
+    "before": {
+      "ssim": 0.9978368509125175,
+      "mae": 0.4229427083333333,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "inactive": {
+      "ssim": 0.9978368509125175,
+      "mae": 0.4229427083333333,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "final": {
+      "ssim": 0.9978391682408815,
+      "mae": 0.42118489583333335,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    }
+  },
+  "dark/optics/red/glass": {
+    "before": {
+      "ssim": 0.9879192751741838,
+      "mae": 0.6332096354166666,
+      "edge_max_px": 2.0,
+      "delta_e_2000_median": 0.2078520486698718,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.9879192751741838,
+      "mae": 0.6332096354166666,
+      "edge_max_px": 2.0,
+      "delta_e_2000_median": 0.2078520486698718,
+      "passed": false
+    },
+    "final": {
+      "ssim": 0.9879192751741838,
+      "mae": 0.6332096354166666,
+      "edge_max_px": 2.0,
+      "delta_e_2000_median": 0.2078520486698718,
+      "passed": false
+    }
+  },
+  "dark/optics/rg/glass": {
+    "before": {
+      "ssim": 0.9958914905767258,
+      "mae": 0.45733072916666667,
+      "edge_max_px": 15.652475842498529,
+      "delta_e_2000_median": 0.264519893200263,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.9958914905767258,
+      "mae": 0.45733072916666667,
+      "edge_max_px": 15.652475842498529,
+      "delta_e_2000_median": 0.264519893200263,
+      "passed": false
+    },
+    "final": {
+      "ssim": 0.9961001054170143,
+      "mae": 0.50048828125,
+      "edge_max_px": 16.55294535724685,
+      "delta_e_2000_median": 0.2768853073037554,
+      "passed": false
+    }
+  },
+  "dark/optics/stripes/glass": {
+    "before": {
+      "ssim": 0.993729007159953,
+      "mae": 3.8466015625,
+      "edge_max_px": 3.0,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.993729007159953,
+      "mae": 3.8466015625,
+      "edge_max_px": 3.0,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    },
+    "final": {
+      "ssim": 0.9994057334062701,
+      "mae": 0.48888671875,
+      "edge_max_px": 2.0,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    }
+  },
+  "dark/optics/text/glass": {
+    "before": {
+      "ssim": 0.8952228129257507,
+      "mae": 11.53216796875,
+      "edge_max_px": 32.0,
+      "delta_e_2000_median": 0.21374496080655372,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.8952228129257507,
+      "mae": 11.53216796875,
+      "edge_max_px": 32.0,
+      "delta_e_2000_median": 0.21374496080655372,
+      "passed": false
+    },
+    "final": {
+      "ssim": 0.8972907547823464,
+      "mae": 11.369739583333333,
+      "edge_max_px": 32.0,
+      "delta_e_2000_median": 0.21635968436398473,
+      "passed": false
+    }
+  },
+  "dark/optics/vertical/glass": {
+    "before": {
+      "ssim": 0.9964354725904611,
+      "mae": 0.39569661458333333,
+      "edge_max_px": 14.0,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.9964354725904611,
+      "mae": 0.39569661458333333,
+      "edge_max_px": 14.0,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    },
+    "final": {
+      "ssim": 0.9968037137155011,
+      "mae": 0.46146484375,
+      "edge_max_px": 16.15549442140351,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    }
+  },
+  "dark/optics/white/glass": {
+    "before": {
+      "ssim": 0.9981274178825406,
+      "mae": 0.3836848958333333,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "inactive": {
+      "ssim": 0.9981274178825406,
+      "mae": 0.3836848958333333,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "final": {
+      "ssim": 0.9981274178825406,
+      "mae": 0.3836848958333333,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    }
+  },
+  "inactive/dark/optics/black/glass": {
+    "before": {
+      "ssim": 0.9805796219518993,
+      "mae": 1.51849609375,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.9993207373150326,
+      "mae": 0.02646484375,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "final": {
+      "ssim": 0.9993207373150326,
+      "mae": 0.02646484375,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    }
+  },
+  "inactive/dark/optics/blue/glass": {
+    "before": {
+      "ssim": 0.9751540789985343,
+      "mae": 3.1816861979166666,
+      "edge_max_px": 2.0,
+      "delta_e_2000_median": 0.25495381307691917,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.99961167788328,
+      "mae": 0.021217447916666667,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "final": {
+      "ssim": 0.99961167788328,
+      "mae": 0.021217447916666667,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    }
+  },
+  "inactive/dark/optics/checker/glass": {
+    "before": {
+      "ssim": 0.9782766498637427,
+      "mae": 3.7036979166666666,
+      "edge_max_px": 3.0,
+      "delta_e_2000_median": 0.41385520993097175,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.9793271349466416,
+      "mae": 1.4660026041666667,
+      "edge_max_px": 3.0,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    },
+    "final": {
+      "ssim": 0.9937651957519226,
+      "mae": 0.4250260416666667,
+      "edge_max_px": 3.0,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    }
+  },
+  "inactive/dark/optics/gradient/glass": {
+    "before": {
+      "ssim": 0.9838447143673315,
+      "mae": 2.7831966145833333,
+      "edge_max_px": 34.539832078341085,
+      "delta_e_2000_median": 0.31674689886533897,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.9992405542024354,
+      "mae": 0.11173177083333333,
+      "edge_max_px": 1.4142135623730951,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    },
+    "final": {
+      "ssim": 0.9989313695990948,
+      "mae": 0.17341145833333332,
+      "edge_max_px": 1.4142135623730951,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    }
+  },
+  "inactive/dark/optics/grey/glass": {
+    "before": {
+      "ssim": 0.990400302993867,
+      "mae": 2.608170572916667,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.38055249673667607,
+      "passed": true
+    },
+    "inactive": {
+      "ssim": 0.9997693783350864,
+      "mae": 0.025345052083333333,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "final": {
+      "ssim": 0.9997710510369715,
+      "mae": 0.025188802083333333,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    }
+  },
+  "inactive/dark/optics/overlap/glass": {
+    "before": {
+      "ssim": 0.9666627189853539,
+      "mae": 3.992376302083333,
+      "edge_max_px": 5.0,
+      "delta_e_2000_median": 0.7413843234027581,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.9725811107846641,
+      "mae": 2.392259114583333,
+      "edge_max_px": 21.0,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    },
+    "final": {
+      "ssim": 0.985391407970593,
+      "mae": 1.6728125,
+      "edge_max_px": 7.615773105863909,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    }
+  },
+  "inactive/dark/optics/photo/glass": {
+    "before": {
+      "ssim": 0.9815319012897771,
+      "mae": 2.4553190104166664,
+      "edge_max_px": 15.132745950421556,
+      "delta_e_2000_median": 0.3302500970891944,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.9910141074057499,
+      "mae": 0.8236393229166666,
+      "edge_max_px": 15.132745950421556,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    },
+    "final": {
+      "ssim": 0.9900363746447813,
+      "mae": 0.694296875,
+      "edge_max_px": 15.132745950421556,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    }
+  },
+  "inactive/dark/optics/photoOverlap/glass": {
+    "before": {
+      "ssim": 0.9539982791708534,
+      "mae": 3.27505859375,
+      "edge_max_px": 7.615773105863909,
+      "delta_e_2000_median": 0.5203137224093117,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.9682607952502459,
+      "mae": 2.444654947916667,
+      "edge_max_px": 24.08318915758459,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    },
+    "final": {
+      "ssim": 0.9682945064240233,
+      "mae": 2.29634765625,
+      "edge_max_px": 16.492422502470642,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    }
+  },
+  "inactive/dark/optics/red/glass": {
+    "before": {
+      "ssim": 0.9640607591318665,
+      "mae": 2.8225716145833335,
+      "edge_max_px": 2.0,
+      "delta_e_2000_median": 0.4164505802428036,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.9998584424054222,
+      "mae": 0.013938802083333333,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "final": {
+      "ssim": 0.9998584424054222,
+      "mae": 0.013938802083333333,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    }
+  },
+  "inactive/dark/optics/rg/glass": {
+    "before": {
+      "ssim": 0.9871885984465577,
+      "mae": 2.16625,
+      "edge_max_px": 55.02726596879042,
+      "delta_e_2000_median": 0.47768345520482136,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.9977381133185497,
+      "mae": 0.27007161458333334,
+      "edge_max_px": 62.0966987850401,
+      "delta_e_2000_median": 0.1844318606891467,
+      "passed": false
+    },
+    "final": {
+      "ssim": 0.9975713551190654,
+      "mae": 0.3006510416666667,
+      "edge_max_px": 62.0966987850401,
+      "delta_e_2000_median": 0.21031122238603706,
+      "passed": false
+    }
+  },
+  "inactive/dark/optics/stripes/glass": {
+    "before": {
+      "ssim": 0.9953076426877814,
+      "mae": 2.7147786458333334,
+      "edge_max_px": 3.0,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.9945490483320067,
+      "mae": 3.8326041666666666,
+      "edge_max_px": 2.0,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    },
+    "final": {
+      "ssim": 0.9997430980810962,
+      "mae": 0.06415364583333333,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    }
+  },
+  "inactive/dark/optics/text/glass": {
+    "before": {
+      "ssim": 0.8948239877969903,
+      "mae": 13.033209635416666,
+      "edge_max_px": 7.0710678118654755,
+      "delta_e_2000_median": 0.8601835779818532,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.9007757999341269,
+      "mae": 11.577291666666667,
+      "edge_max_px": 7.0710678118654755,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    },
+    "final": {
+      "ssim": 0.8882222392597491,
+      "mae": 11.55267578125,
+      "edge_max_px": 7.0710678118654755,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    }
+  },
+  "inactive/dark/optics/vertical/glass": {
+    "before": {
+      "ssim": 0.9836732391668533,
+      "mae": 2.9558333333333335,
+      "edge_max_px": 3.0,
+      "delta_e_2000_median": 0.3234523212598164,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.9989849402197309,
+      "mae": 0.10901692708333334,
+      "edge_max_px": 65.0,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    },
+    "final": {
+      "ssim": 0.998713202588485,
+      "mae": 0.16013671875,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    }
+  },
+  "inactive/dark/optics/white/glass": {
+    "before": {
+      "ssim": 0.9946617100052633,
+      "mae": 4.042265625,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.3963747162089032,
+      "passed": true
+    },
+    "inactive": {
+      "ssim": 0.9996955728624765,
+      "mae": 0.05861328125,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "final": {
+      "ssim": 0.9996955728624765,
+      "mae": 0.05861328125,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    }
+  },
+  "inactive/optics/black/glass": {
+    "before": {
+      "ssim": 0.9906905050603899,
+      "mae": 1.13357421875,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "inactive": {
+      "ssim": 0.9974553456556098,
+      "mae": 0.18267578125,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "final": {
+      "ssim": 0.9974553456556098,
+      "mae": 0.18267578125,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    }
+  },
+  "inactive/optics/blue/glass": {
+    "before": {
+      "ssim": 0.9879363012286138,
+      "mae": 1.8875911458333334,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.3824021253180796,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.9983347772958463,
+      "mae": 0.11625,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "final": {
+      "ssim": 0.9983347772958463,
+      "mae": 0.11625,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    }
+  },
+  "inactive/optics/checker/glass": {
+    "before": {
+      "ssim": 0.9753445590544297,
+      "mae": 3.2983333333333333,
+      "edge_max_px": 3.0,
+      "delta_e_2000_median": 0.6201433608492813,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.9795339988017607,
+      "mae": 1.4451236979166666,
+      "edge_max_px": 3.0,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    },
+    "final": {
+      "ssim": 0.9933007994441717,
+      "mae": 0.3754752604166667,
+      "edge_max_px": 3.0,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    }
+  },
+  "inactive/optics/gradient/glass": {
+    "before": {
+      "ssim": 0.9892090550199274,
+      "mae": 2.53240234375,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.44450564628894523,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.9985514662343246,
+      "mae": 0.163046875,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "final": {
+      "ssim": 0.9987913106804088,
+      "mae": 0.13841145833333332,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    }
+  },
+  "inactive/optics/grey/glass": {
+    "before": {
+      "ssim": 0.9921797199016491,
+      "mae": 2.3940690104166666,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.7637779403691044,
+      "passed": true
+    },
+    "inactive": {
+      "ssim": 0.999391901997296,
+      "mae": 0.14422526041666667,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "final": {
+      "ssim": 0.999391901997296,
+      "mae": 0.14422526041666667,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    }
+  },
+  "inactive/optics/overlap/glass": {
+    "before": {
+      "ssim": 0.9697401251341917,
+      "mae": 3.86328125,
+      "edge_max_px": 5.0,
+      "delta_e_2000_median": 1.064449767400744,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.9731799871498155,
+      "mae": 2.0570052083333334,
+      "edge_max_px": 22.825424421026653,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    },
+    "final": {
+      "ssim": 0.989468828107208,
+      "mae": 1.2596419270833332,
+      "edge_max_px": 5.0990195135927845,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    }
+  },
+  "inactive/optics/photo/glass": {
+    "before": {
+      "ssim": 0.98460649054934,
+      "mae": 2.3035872395833334,
+      "edge_max_px": 15.132745950421556,
+      "delta_e_2000_median": 0.49141154541253923,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.9923314627370301,
+      "mae": 0.9287044270833333,
+      "edge_max_px": 15.652475842498529,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    },
+    "final": {
+      "ssim": 0.9915525177812121,
+      "mae": 0.7578515625,
+      "edge_max_px": 15.132745950421556,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    }
+  },
+  "inactive/optics/photoOverlap/glass": {
+    "before": {
+      "ssim": 0.9728395447108884,
+      "mae": 3.6503255208333334,
+      "edge_max_px": 12.165525060596439,
+      "delta_e_2000_median": 0.8861444428868002,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.9793751581357129,
+      "mae": 2.9735872395833334,
+      "edge_max_px": 8.54400374531753,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    },
+    "final": {
+      "ssim": 0.9830372581639991,
+      "mae": 2.8787955729166668,
+      "edge_max_px": 9.219544457292887,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    }
+  },
+  "inactive/optics/red/glass": {
+    "before": {
+      "ssim": 0.9889530185057516,
+      "mae": 2.0023177083333334,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.6257880298370565,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.9983763585742198,
+      "mae": 0.28454427083333333,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "final": {
+      "ssim": 0.9983763585742198,
+      "mae": 0.28454427083333333,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    }
+  },
+  "inactive/optics/rg/glass": {
+    "before": {
+      "ssim": 0.9888111206583786,
+      "mae": 2.8056901041666666,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.6897583355725463,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.99646142946709,
+      "mae": 0.3999934895833333,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.2034793001186594,
+      "passed": true
+    },
+    "final": {
+      "ssim": 0.9966403099915838,
+      "mae": 0.3610026041666667,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.18280199107300865,
+      "passed": true
+    }
+  },
+  "inactive/optics/stripes/glass": {
+    "before": {
+      "ssim": 0.994842781180796,
+      "mae": 7.130397135416667,
+      "edge_max_px": 2.0,
+      "delta_e_2000_median": 0.21119318478857543,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.9978164843431705,
+      "mae": 4.451451822916667,
+      "edge_max_px": 2.0,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    },
+    "final": {
+      "ssim": 0.9988032255046012,
+      "mae": 0.11861328125,
+      "edge_max_px": 2.0,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    }
+  },
+  "inactive/optics/text/glass": {
+    "before": {
+      "ssim": 0.8747514137272513,
+      "mae": 14.801302083333333,
+      "edge_max_px": 8.54400374531753,
+      "delta_e_2000_median": 1.4842925621590985,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.8946003371932325,
+      "mae": 11.893802083333334,
+      "edge_max_px": 13.152946437965905,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    },
+    "final": {
+      "ssim": 0.8791791658937989,
+      "mae": 11.642057291666667,
+      "edge_max_px": 13.152946437965905,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    }
+  },
+  "inactive/optics/vertical/glass": {
+    "before": {
+      "ssim": 0.9850627759887222,
+      "mae": 2.8033333333333332,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.4266313325838921,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.9986274972206869,
+      "mae": 0.1527734375,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "final": {
+      "ssim": 0.9988326697510261,
+      "mae": 0.13264322916666665,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    }
+  },
+  "inactive/optics/white/glass": {
+    "before": {
+      "ssim": 0.9637482946750424,
+      "mae": 3.81935546875,
+      "edge_max_px": null,
+      "delta_e_2000_median": 0.595674520571988,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.9999604634183015,
+      "mae": 0.0032877604166666667,
+      "edge_max_px": 0.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "final": {
+      "ssim": 0.9999604634183015,
+      "mae": 0.0032877604166666667,
+      "edge_max_px": 0.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    }
+  },
+  "optics/black/glass": {
+    "before": {
+      "ssim": 0.9978739188567939,
+      "mae": 0.19279296875,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "inactive": {
+      "ssim": 0.9978739188567939,
+      "mae": 0.19279296875,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "final": {
+      "ssim": 0.9978739188567939,
+      "mae": 0.19279296875,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    }
+  },
+  "optics/blue/glass": {
+    "before": {
+      "ssim": 0.9976329344023265,
+      "mae": 0.5619466145833333,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.1274868472701681,
+      "passed": true
+    },
+    "inactive": {
+      "ssim": 0.9976329344023265,
+      "mae": 0.5619466145833333,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.1274868472701681,
+      "passed": true
+    },
+    "final": {
+      "ssim": 0.9976329344023265,
+      "mae": 0.5619466145833333,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.1274868472701681,
+      "passed": true
+    }
+  },
+  "optics/checker/glass": {
+    "before": {
+      "ssim": 0.9975226061773702,
+      "mae": 0.6145377604166666,
+      "edge_max_px": 3.0,
+      "delta_e_2000_median": 0.3001016113541869,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.9975226061773702,
+      "mae": 0.6145377604166666,
+      "edge_max_px": 3.0,
+      "delta_e_2000_median": 0.3001016113541869,
+      "passed": false
+    },
+    "final": {
+      "ssim": 0.9975300740274912,
+      "mae": 0.6592643229166667,
+      "edge_max_px": 3.0,
+      "delta_e_2000_median": 0.2956097860232049,
+      "passed": false
+    }
+  },
+  "optics/gradient/glass": {
+    "before": {
+      "ssim": 0.9976906021321694,
+      "mae": 0.3307877604166667,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "inactive": {
+      "ssim": 0.9976906021321694,
+      "mae": 0.3307877604166667,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "final": {
+      "ssim": 0.9974373814913133,
+      "mae": 0.36833984375,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    }
+  },
+  "optics/grey/glass": {
+    "before": {
+      "ssim": 0.9980587132566366,
+      "mae": 0.27044921875,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "inactive": {
+      "ssim": 0.9980587132566366,
+      "mae": 0.27044921875,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "final": {
+      "ssim": 0.9980592858778747,
+      "mae": 0.2672265625,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    }
+  },
+  "optics/red/glass": {
+    "before": {
+      "ssim": 0.9978331312082399,
+      "mae": 0.5372526041666666,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.21004254357162705,
+      "passed": true
+    },
+    "inactive": {
+      "ssim": 0.9978331312082399,
+      "mae": 0.5372526041666666,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.21004254357162705,
+      "passed": true
+    },
+    "final": {
+      "ssim": 0.9978331312082399,
+      "mae": 0.5372526041666666,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.21004254357162705,
+      "passed": true
+    }
+  },
+  "optics/rg/glass": {
+    "before": {
+      "ssim": 0.9959746334754923,
+      "mae": 0.52974609375,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.23798854639633749,
+      "passed": true
+    },
+    "inactive": {
+      "ssim": 0.9959746334754923,
+      "mae": 0.52974609375,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.23798854639633749,
+      "passed": true
+    },
+    "final": {
+      "ssim": 0.9958761434381167,
+      "mae": 0.5522135416666667,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.2590055494296527,
+      "passed": true
+    }
+  },
+  "optics/stripes/glass": {
+    "before": {
+      "ssim": 0.9981686193026478,
+      "mae": 5.0617903645833335,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.21119318478857543,
+      "passed": true
+    },
+    "inactive": {
+      "ssim": 0.9981686193026478,
+      "mae": 5.0617903645833335,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.21119318478857543,
+      "passed": true
+    },
+    "final": {
+      "ssim": 0.9990351327372238,
+      "mae": 0.8293880208333333,
+      "edge_max_px": 1.4142135623730951,
+      "delta_e_2000_median": 0.0,
+      "passed": false
+    }
+  },
+  "optics/text/glass": {
+    "before": {
+      "ssim": 0.8866440873754678,
+      "mae": 11.850319010416667,
+      "edge_max_px": 36.0,
+      "delta_e_2000_median": 0.21548097013150347,
+      "passed": false
+    },
+    "inactive": {
+      "ssim": 0.8866440873754678,
+      "mae": 11.850319010416667,
+      "edge_max_px": 36.0,
+      "delta_e_2000_median": 0.21548097013150347,
+      "passed": false
+    },
+    "final": {
+      "ssim": 0.8902258240441453,
+      "mae": 11.5805859375,
+      "edge_max_px": 32.55764119219941,
+      "delta_e_2000_median": 0.21635968436398473,
+      "passed": false
+    }
+  },
+  "optics/vertical/glass": {
+    "before": {
+      "ssim": 0.9980179822606976,
+      "mae": 0.332578125,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "inactive": {
+      "ssim": 0.9980179822606976,
+      "mae": 0.332578125,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "final": {
+      "ssim": 0.9978358541797054,
+      "mae": 0.3618619791666667,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    }
+  },
+  "optics/white/glass": {
+    "before": {
+      "ssim": 0.9977987207254804,
+      "mae": 0.3879622395833333,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "inactive": {
+      "ssim": 0.9977987207254804,
+      "mae": 0.3879622395833333,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    },
+    "final": {
+      "ssim": 0.9977987207254804,
+      "mae": 0.3879622395833333,
+      "edge_max_px": 1.0,
+      "delta_e_2000_median": 0.0,
+      "passed": true
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "width": 320,
+  "height": 160,
+  "changed_pixels": 285,
+  "absolute_sum": 23910,
+  "mae": 0.1556640625,
+  "max_abs": 97,
+  "ssim": 0.9987942925759686,
+  "delta_e_2000_median": 0.0,
+  "delta_e_2000_mean": 0.05055065823304776,
+  "delta_e_2000_p95": 0.0,
+  "delta_e_2000_max": 37.68760104253767,
+  "edge_max_px": 1.4142135623730951,
+  "edge_p95_px": 1.0,
+  "reference": {
+    "file": "destructive.png",
+    "sha256": "18277c1c331396ad1ac13320ec76c139ce12e915ae74d41b6e47b5d8156ccb75",
+    "profile": "sRGB",
+    "metadata": {
+      "accent": "#f74f9e",
+      "active": true,
+      "appearance": "light",
+      "background": "#eeeeee",
+      "baseline": 85,
+      "capture": "ScreenCaptureKit",
+      "class": "NSButton",
+      "colorSpace": "sRGB",
+      "component": "destructive",
+      "controlSize": "regular",
+      "frame": [
+        128,
+        68,
+        64,
+        24
+      ],
+      "height": 160,
+      "increaseContrast": false,
+      "locale": "en_US@rg=inzzzz",
+      "osBuild": "25F84",
+      "osVersion": "26.5.2",
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "scale": 1,
+      "state": "normal",
+      "timestamp": "2026-12-16T08:50:56Z",
+      "width": 320
+    }
+  },
+  "candidate": {
+    "file": "destructive.png",
+    "sha256": "af82ac93a94881fc60c539d57054b50611acc5ad02e403bf172b016c0e54d9a1",
+    "profile": "sRGB",
+    "metadata": {
+      "targetBuild": "25F84",
+      "active": true,
+      "scale": 1,
+      "width": 320,
+      "height": 160,
+      "colorSpace": "sRGB",
+      "state": "normal",
+      "controlSize": "regular",
+      "appearance": "light",
+      "component": "destructive",
+      "background": "#eeeeee",
+      "frame": [
+        128,
+        68,
+        64,
+        24
+      ],
+      "accent": "#f74f9e",
+      "increaseContrast": false,
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "capture": "Vulkan",
+      "pointerInside": false,
+      "baseline": 85
+    }
+  },
+  "unrecorded_conditions": [
+    "locale"
+  ],
+  "frame_max_px": 0.0,
+  "baseline_error_px": 0,
+  "blockers": [],
+  "gates": {
+    "ssim": true,
+    "delta_e": true,
+    "frame_max_px": true,
+    "edge_max_px": false,
+    "baseline_error_px": true
+  },
+  "status": "outside tolerance"
+}

@@ -1,0 +1,1431 @@
+{
+  "target": "macOS 26.5.2 (25F84)",
+  "scope": "Static statuses apply only to the listed pairs. Provisional APIs are not proof of complete native behavior.",
+  "results": "tests/visual/current/report/summary.json",
+  "summary": {
+    "Implemented, validation pending": 33,
+    "Validated within tolerance": 5,
+    "Implemented, reference unavailable": 61,
+    "Not implemented": 15
+  },
+  "components": [
+    {
+      "component": "Push button",
+      "category": "Buttons",
+      "api": "Context::button",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "button",
+        "dark/button",
+        "dark/swiftButton",
+        "disabled/button",
+        "disabled/swiftButton",
+        "extraLarge/button",
+        "hovered/button",
+        "inactive/button",
+        "large/button",
+        "mini/button",
+        "pressed/button",
+        "small/button",
+        "swiftButton"
+      ],
+      "passed": [],
+      "limits": "Render style only. Default keyboard routing belongs to the caller."
+    },
+    {
+      "component": "Prominent button",
+      "category": "Buttons",
+      "api": "Context::button",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "accent/blue/prominent",
+        "accent/graphite/prominent",
+        "accent/green/prominent",
+        "accent/orange/prominent",
+        "accent/pink/prominent",
+        "accent/purple/prominent",
+        "accent/red/prominent",
+        "accent/yellow/prominent",
+        "dark/prominent",
+        "disabled/prominent",
+        "extraLarge/prominent",
+        "inactive/prominent",
+        "large/prominent",
+        "mini/prominent",
+        "pressed/prominent",
+        "prominent",
+        "small/prominent"
+      ],
+      "passed": [],
+      "limits": "Render style only. Default keyboard routing belongs to the caller."
+    },
+    {
+      "component": "Default action",
+      "category": "Buttons",
+      "api": "Context::button",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "accent/blue/prominent",
+        "accent/graphite/prominent",
+        "accent/green/prominent",
+        "accent/orange/prominent",
+        "accent/pink/prominent",
+        "accent/purple/prominent",
+        "accent/red/prominent",
+        "accent/yellow/prominent",
+        "dark/prominent",
+        "disabled/prominent",
+        "extraLarge/prominent",
+        "inactive/prominent",
+        "large/prominent",
+        "mini/prominent",
+        "pressed/prominent",
+        "prominent",
+        "small/prominent"
+      ],
+      "passed": [],
+      "limits": "Render style only. Default keyboard routing belongs to the caller."
+    },
+    {
+      "component": "Destructive button",
+      "category": "Buttons",
+      "api": "Context::button",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "dark/destructive",
+        "destructive",
+        "disabled/destructive",
+        "pressed/destructive"
+      ],
+      "passed": [
+        "pressed/destructive"
+      ],
+      "limits": "Render style only. Default keyboard routing belongs to the caller."
+    },
+    {
+      "component": "Borderless button",
+      "category": "Buttons",
+      "api": "Context::button",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "borderless",
+        "dark/borderless"
+      ],
+      "passed": [],
+      "limits": "Render style only. Default keyboard routing belongs to the caller."
+    },
+    {
+      "component": "Icon button",
+      "category": "Buttons",
+      "api": "Context::button",
+      "status": "Validated within tolerance",
+      "static_cases": [
+        "dark/icon",
+        "icon"
+      ],
+      "passed": [
+        "dark/icon",
+        "icon"
+      ],
+      "limits": "Render style only. Default keyboard routing belongs to the caller."
+    },
+    {
+      "component": "Circular button",
+      "category": "Buttons",
+      "api": "Context::button",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "circular",
+        "dark/circular"
+      ],
+      "passed": [],
+      "limits": "Render style only. Default keyboard routing belongs to the caller."
+    },
+    {
+      "component": "Help button",
+      "category": "Buttons",
+      "api": "Context::button",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "dark/help",
+        "help"
+      ],
+      "passed": [],
+      "limits": "Render style only. Default keyboard routing belongs to the caller."
+    },
+    {
+      "component": "Toggle button",
+      "category": "Buttons",
+      "api": "Context::button + caller state",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "dark/toggleButton",
+        "toggleButton"
+      ],
+      "passed": [],
+      "limits": ""
+    },
+    {
+      "component": "Secondary button",
+      "category": "Buttons",
+      "api": "Context::button",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Uses the standard face."
+    },
+    {
+      "component": "Checkbox",
+      "category": "Controls",
+      "api": "check",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "checkbox",
+        "dark/checkbox",
+        "disabled/checkbox",
+        "extraLarge/checkbox",
+        "inactive/checkbox",
+        "large/checkbox",
+        "mini/checkbox",
+        "off/checkbox",
+        "pressed/checkbox",
+        "small/checkbox"
+      ],
+      "passed": [],
+      "limits": ""
+    },
+    {
+      "component": "Mixed checkbox",
+      "category": "Controls",
+      "api": "check",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "dark/mixed",
+        "mixed"
+      ],
+      "passed": [],
+      "limits": ""
+    },
+    {
+      "component": "Radio button",
+      "category": "Controls",
+      "api": "check",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "dark/radio",
+        "disabled/radio",
+        "extraLarge/radio",
+        "large/radio",
+        "mini/radio",
+        "off/radio",
+        "pressed/radio",
+        "radio",
+        "small/radio"
+      ],
+      "passed": [],
+      "limits": ""
+    },
+    {
+      "component": "Switch",
+      "category": "Controls",
+      "api": "Context::toggle",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "accent/blue/toggle",
+        "accent/graphite/toggle",
+        "accent/green/toggle",
+        "accent/orange/toggle",
+        "accent/pink/toggle",
+        "accent/purple/toggle",
+        "accent/red/toggle",
+        "accent/yellow/toggle",
+        "dark/swiftToggle",
+        "dark/toggle",
+        "disabled/swiftToggle",
+        "disabled/toggle",
+        "extraLarge/toggle",
+        "hovered/toggle",
+        "inactive/toggle",
+        "large/toggle",
+        "mini/toggle",
+        "off/swiftToggle",
+        "off/toggle",
+        "small/toggle",
+        "swiftToggle",
+        "toggle"
+      ],
+      "passed": [
+        "accent/blue/toggle",
+        "accent/graphite/toggle",
+        "accent/green/toggle",
+        "accent/orange/toggle",
+        "accent/pink/toggle",
+        "accent/purple/toggle",
+        "accent/red/toggle",
+        "accent/yellow/toggle",
+        "dark/toggle",
+        "disabled/toggle",
+        "extraLarge/toggle",
+        "hovered/toggle",
+        "large/toggle",
+        "mini/toggle",
+        "off/toggle",
+        "small/toggle",
+        "toggle"
+      ],
+      "limits": "See separate motion report. Static state only."
+    },
+    {
+      "component": "Slider",
+      "category": "Controls",
+      "api": "slider",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "dark/slider",
+        "disabled/slider",
+        "extraLarge/slider",
+        "large/slider",
+        "mini/slider",
+        "slider",
+        "small/slider"
+      ],
+      "passed": [
+        "dark/slider",
+        "extraLarge/slider",
+        "large/slider"
+      ],
+      "limits": ""
+    },
+    {
+      "component": "Stepper",
+      "category": "Controls",
+      "api": "stepper",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "dark/stepper",
+        "disabled/stepper",
+        "extraLarge/stepper",
+        "large/stepper",
+        "mini/stepper",
+        "small/stepper",
+        "stepper"
+      ],
+      "passed": [
+        "disabled/stepper",
+        "extraLarge/stepper",
+        "large/stepper",
+        "mini/stepper",
+        "small/stepper",
+        "stepper"
+      ],
+      "limits": ""
+    },
+    {
+      "component": "Segmented control",
+      "category": "Controls",
+      "api": "segments",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "dark/segmented",
+        "disabled/segmented",
+        "extraLarge/segmented",
+        "large/segmented",
+        "mini/segmented",
+        "segmented",
+        "small/segmented"
+      ],
+      "passed": [],
+      "limits": ""
+    },
+    {
+      "component": "Disclosure",
+      "category": "Controls",
+      "api": "disclosure",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "dark/disclosure",
+        "disclosure",
+        "pressed/disclosure",
+        "selected/disclosure"
+      ],
+      "passed": [
+        "selected/disclosure"
+      ],
+      "limits": ""
+    },
+    {
+      "component": "Progress bar",
+      "category": "Controls",
+      "api": "progress",
+      "status": "Validated within tolerance",
+      "static_cases": [
+        "dark/progress",
+        "extraLarge/progress",
+        "large/progress",
+        "mini/progress",
+        "progress",
+        "small/progress"
+      ],
+      "passed": [
+        "dark/progress",
+        "extraLarge/progress",
+        "large/progress",
+        "mini/progress",
+        "progress",
+        "small/progress"
+      ],
+      "limits": ""
+    },
+    {
+      "component": "Activity indicator",
+      "category": "Controls",
+      "api": "spinner",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "dark/spinner",
+        "extraLarge/spinner",
+        "large/spinner",
+        "mini/spinner",
+        "small/spinner",
+        "spinner"
+      ],
+      "passed": [],
+      "limits": ""
+    },
+    {
+      "component": "Level indicator",
+      "category": "Controls",
+      "api": "level",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "dark/level",
+        "level"
+      ],
+      "passed": [],
+      "limits": ""
+    },
+    {
+      "component": "Text field",
+      "category": "Input",
+      "api": "field",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "dark/text",
+        "disabled/text",
+        "extraLarge/text",
+        "focused/text",
+        "large/text",
+        "mini/text",
+        "selected/text",
+        "small/text",
+        "text"
+      ],
+      "passed": [],
+      "limits": "Code-point editing. Complex shaping and candidate windows need platform tests."
+    },
+    {
+      "component": "Secure field",
+      "category": "Input",
+      "api": "field",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "dark/secure",
+        "disabled/secure",
+        "extraLarge/secure",
+        "focused/secure",
+        "large/secure",
+        "mini/secure",
+        "secure",
+        "selected/secure",
+        "small/secure"
+      ],
+      "passed": [
+        "disabled/secure",
+        "extraLarge/secure",
+        "large/secure",
+        "secure"
+      ],
+      "limits": "Code-point editing. Complex shaping and candidate windows need platform tests."
+    },
+    {
+      "component": "Search field",
+      "category": "Input",
+      "api": "field",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "dark/search",
+        "disabled/search",
+        "extraLarge/search",
+        "focused/search",
+        "large/search",
+        "mini/search",
+        "search",
+        "selected/search",
+        "small/search"
+      ],
+      "passed": [],
+      "limits": "Code-point editing. Complex shaping and candidate windows need platform tests."
+    },
+    {
+      "component": "Multiline editor",
+      "category": "Input",
+      "api": "field",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "dark/editor",
+        "editor"
+      ],
+      "passed": [],
+      "limits": "Code-point editing. Complex shaping and candidate windows need platform tests."
+    },
+    {
+      "component": "Numeric input",
+      "category": "Input",
+      "api": "field",
+      "status": "Validated within tolerance",
+      "static_cases": [
+        "dark/numeric",
+        "disabled/numeric",
+        "numeric"
+      ],
+      "passed": [
+        "dark/numeric",
+        "disabled/numeric",
+        "numeric"
+      ],
+      "limits": "Code-point editing. Complex shaping and candidate windows need platform tests."
+    },
+    {
+      "component": "Selection highlight",
+      "category": "Input",
+      "api": "field",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Rendered as part of field fixtures. No isolated validation."
+    },
+    {
+      "component": "Caret",
+      "category": "Input",
+      "api": "field",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Rendered as part of field fixtures. No isolated validation."
+    },
+    {
+      "component": "Placeholder",
+      "category": "Input",
+      "api": "field",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Rendered as part of field fixtures. No isolated validation."
+    },
+    {
+      "component": "Focus ring",
+      "category": "Input",
+      "api": "field",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Rendered as part of field fixtures. No isolated validation."
+    },
+    {
+      "component": "Disabled state",
+      "category": "Input",
+      "api": "field",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Rendered as part of field fixtures. No isolated validation."
+    },
+    {
+      "component": "Validation feedback",
+      "category": "Input",
+      "api": "field + Context::outline",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Application supplies the validation rule."
+    },
+    {
+      "component": "Combo box",
+      "category": "Input",
+      "api": "combo",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "combo",
+        "dark/combo",
+        "disabled/combo",
+        "extraLarge/combo",
+        "large/combo",
+        "mini/combo",
+        "small/combo"
+      ],
+      "passed": [],
+      "limits": "English labels. Test scope is closed state."
+    },
+    {
+      "component": "Date picker",
+      "category": "Input",
+      "api": "datePicker",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "dark/date",
+        "date"
+      ],
+      "passed": [],
+      "limits": "English labels. Test scope is closed state."
+    },
+    {
+      "component": "Time picker",
+      "category": "Input",
+      "api": "timePicker",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "dark/time",
+        "time"
+      ],
+      "passed": [],
+      "limits": "English labels. Test scope is closed state."
+    },
+    {
+      "component": "Color picker",
+      "category": "Input",
+      "api": "colorPicker",
+      "status": "Validated within tolerance",
+      "static_cases": [
+        "color",
+        "dark/color"
+      ],
+      "passed": [
+        "color",
+        "dark/color"
+      ],
+      "limits": "English labels. Test scope is closed state."
+    },
+    {
+      "component": "Pop-up button",
+      "category": "Menus",
+      "api": "Context::menu",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "dark/menu",
+        "disabled/menu",
+        "extraLarge/menu",
+        "hovered/menu",
+        "inactive/menu",
+        "large/menu",
+        "menu",
+        "mini/menu",
+        "small/menu"
+      ],
+      "passed": [
+        "disabled/menu"
+      ],
+      "limits": "Closed button only."
+    },
+    {
+      "component": "Pull-down menu",
+      "category": "Menus",
+      "api": "commands",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "dark/pulldown",
+        "pulldown"
+      ],
+      "passed": [],
+      "limits": "Closed button only."
+    },
+    {
+      "component": "Dropdown menu",
+      "category": "Menus",
+      "api": "commands",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Click-driven. Native open states remain unmeasured."
+    },
+    {
+      "component": "Context menu",
+      "category": "Menus",
+      "api": "commands",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Click-driven. Native open states remain unmeasured."
+    },
+    {
+      "component": "Nested submenu",
+      "category": "Menus",
+      "api": "commands",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Click-driven. Native open states remain unmeasured."
+    },
+    {
+      "component": "Menu separator",
+      "category": "Menus",
+      "api": "commands",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Click-driven. Native open states remain unmeasured."
+    },
+    {
+      "component": "Keyboard shortcut label",
+      "category": "Menus",
+      "api": "commands",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Click-driven. Native open states remain unmeasured."
+    },
+    {
+      "component": "Checked menu item",
+      "category": "Menus",
+      "api": "commands",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Click-driven. Native open states remain unmeasured."
+    },
+    {
+      "component": "Selected menu item",
+      "category": "Menus",
+      "api": "commands",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Click-driven. Native open states remain unmeasured."
+    },
+    {
+      "component": "Popover",
+      "category": "Surfaces",
+      "api": "Context::popover",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "dark/popover",
+        "popover"
+      ],
+      "passed": [],
+      "limits": "Content plate and arrow. No automatic anchor placement."
+    },
+    {
+      "component": "Tooltip",
+      "category": "Surfaces",
+      "api": "tooltip",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": ""
+    },
+    {
+      "component": "Notification",
+      "category": "Surfaces",
+      "api": "notice",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": ""
+    },
+    {
+      "component": "Alert",
+      "category": "Surfaces",
+      "api": "dialog",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "In-canvas presentations. No native focus or transition validation."
+    },
+    {
+      "component": "Modal dialog",
+      "category": "Surfaces",
+      "api": "dialog",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "In-canvas presentations. No native focus or transition validation."
+    },
+    {
+      "component": "Sheet",
+      "category": "Surfaces",
+      "api": "dialog",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "In-canvas presentations. No native focus or transition validation."
+    },
+    {
+      "component": "Confirmation",
+      "category": "Surfaces",
+      "api": "dialog",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "In-canvas presentations. No native focus or transition validation."
+    },
+    {
+      "component": "Information dialog",
+      "category": "Surfaces",
+      "api": "dialog",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "In-canvas presentations. No native focus or transition validation."
+    },
+    {
+      "component": "Floating panel",
+      "category": "Surfaces",
+      "api": "dialog",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "In-canvas presentations. No native focus or transition validation."
+    },
+    {
+      "component": "Modal backdrop",
+      "category": "Surfaces",
+      "api": "dialog",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "In-canvas presentations. No native focus or transition validation."
+    },
+    {
+      "component": "Command palette",
+      "category": "Surfaces",
+      "api": null,
+      "status": "Not implemented",
+      "static_cases": [],
+      "passed": [],
+      "limits": "No native reference identified for the selected release."
+    },
+    {
+      "component": "Window chrome",
+      "category": "Windows",
+      "api": "window.hpp",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "In-canvas window and file model. OS integration and open menu behavior unvalidated."
+    },
+    {
+      "component": "Traffic lights",
+      "category": "Windows",
+      "api": "window.hpp",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "In-canvas window and file model. OS integration and open menu behavior unvalidated."
+    },
+    {
+      "component": "Title bar",
+      "category": "Windows",
+      "api": "window.hpp",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "In-canvas window and file model. OS integration and open menu behavior unvalidated."
+    },
+    {
+      "component": "Toolbar",
+      "category": "Windows",
+      "api": "window.hpp",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "In-canvas window and file model. OS integration and open menu behavior unvalidated."
+    },
+    {
+      "component": "Toolbar button",
+      "category": "Windows",
+      "api": "window.hpp",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "In-canvas window and file model. OS integration and open menu behavior unvalidated."
+    },
+    {
+      "component": "Menu bar",
+      "category": "Windows",
+      "api": "window.hpp",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "In-canvas window and file model. OS integration and open menu behavior unvalidated."
+    },
+    {
+      "component": "Navigation controls",
+      "category": "Windows",
+      "api": "window.hpp",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "In-canvas window and file model. OS integration and open menu behavior unvalidated."
+    },
+    {
+      "component": "Resize handle",
+      "category": "Windows",
+      "api": "window.hpp",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "In-canvas window and file model. OS integration and open menu behavior unvalidated."
+    },
+    {
+      "component": "File selection",
+      "category": "Windows",
+      "api": "window.hpp",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "In-canvas window and file model. OS integration and open menu behavior unvalidated."
+    },
+    {
+      "component": "Sidebar",
+      "category": "Navigation",
+      "api": "Sidebar::layout + Sidebar::draw + sidebarItem",
+      "status": "Implemented, validation pending",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Native 25F84 endpoints and edge trajectories available. Layout replay misses tolerance. No matching full-window pixel score.",
+      "reference": "reference/measurements/sidebar/analysis.json",
+      "trajectory": "tests/animation/sidebar.json"
+    },
+    {
+      "component": "Split view",
+      "category": "Navigation",
+      "api": "divider + scroll",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Caller composes the panes. No native accessibility bridge."
+    },
+    {
+      "component": "Scroll view",
+      "category": "Navigation",
+      "api": "divider + scroll",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Caller composes the panes. No native accessibility bridge."
+    },
+    {
+      "component": "Overlay scrollbar",
+      "category": "Navigation",
+      "api": "divider + scroll",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Caller composes the panes. No native accessibility bridge."
+    },
+    {
+      "component": "Inspector panel",
+      "category": "Navigation",
+      "api": "divider + scroll",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Caller composes the panes. No native accessibility bridge."
+    },
+    {
+      "component": "Tab bar",
+      "category": "Navigation",
+      "api": "tabs",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Selection API. Caller renders selected content."
+    },
+    {
+      "component": "Tab view",
+      "category": "Navigation",
+      "api": "tabs",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Selection API. Caller renders selected content."
+    },
+    {
+      "component": "Breadcrumb",
+      "category": "Navigation",
+      "api": "tabs",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Selection API. Caller renders selected content."
+    },
+    {
+      "component": "Path control",
+      "category": "Navigation",
+      "api": "tabs",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Selection API. Caller renders selected content."
+    },
+    {
+      "component": "List",
+      "category": "Data",
+      "api": "table",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Two-column rows. Flat reorder only."
+    },
+    {
+      "component": "Table",
+      "category": "Data",
+      "api": "table",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Two-column rows. Flat reorder only."
+    },
+    {
+      "component": "Outline",
+      "category": "Data",
+      "api": "table",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Two-column rows. Flat reorder only."
+    },
+    {
+      "component": "Tree",
+      "category": "Data",
+      "api": "table",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Two-column rows. Flat reorder only."
+    },
+    {
+      "component": "Row selection",
+      "category": "Data",
+      "api": "table",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Two-column rows. Flat reorder only."
+    },
+    {
+      "component": "Drag and drop indicator",
+      "category": "Data",
+      "api": "table",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Two-column rows. Flat reorder only."
+    },
+    {
+      "component": "Empty state",
+      "category": "Data",
+      "api": "table",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Two-column rows. Flat reorder only."
+    },
+    {
+      "component": "Collection view",
+      "category": "Data",
+      "api": "collection",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": ""
+    },
+    {
+      "component": "Group box",
+      "category": "Data",
+      "api": "groupBox",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "dark/group",
+        "group"
+      ],
+      "passed": [],
+      "limits": ""
+    },
+    {
+      "component": "Label",
+      "category": "Data",
+      "api": "Context::text",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "dark/label",
+        "label"
+      ],
+      "passed": [],
+      "limits": ""
+    },
+    {
+      "component": "Separator",
+      "category": "Data",
+      "api": "separator",
+      "status": "Validated within tolerance",
+      "static_cases": [
+        "dark/separator",
+        "separator"
+      ],
+      "passed": [
+        "dark/separator",
+        "separator"
+      ],
+      "limits": ""
+    },
+    {
+      "component": "Section header",
+      "category": "Data",
+      "api": "Context::text",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": ""
+    },
+    {
+      "component": "Badge",
+      "category": "Data",
+      "api": "badge",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": ""
+    },
+    {
+      "component": "Standard background",
+      "category": "Materials",
+      "api": "Theme + Context::fill",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Flat surface tokens. Other system materials need evidence."
+    },
+    {
+      "component": "Liquid Glass",
+      "category": "Materials",
+      "api": "Context::glass",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "dark/glass",
+        "dark/optics/black/glass",
+        "dark/optics/blue/glass",
+        "dark/optics/checker/glass",
+        "dark/optics/gradient/glass",
+        "dark/optics/grey/glass",
+        "dark/optics/red/glass",
+        "dark/optics/rg/glass",
+        "dark/optics/stripes/glass",
+        "dark/optics/text/glass",
+        "dark/optics/vertical/glass",
+        "dark/optics/white/glass",
+        "dark/swiftGlass",
+        "glass",
+        "inactive/dark/optics/black/glass",
+        "inactive/dark/optics/blue/glass",
+        "inactive/dark/optics/checker/glass",
+        "inactive/dark/optics/gradient/glass",
+        "inactive/dark/optics/grey/glass",
+        "inactive/dark/optics/overlap/glass",
+        "inactive/dark/optics/photo/glass",
+        "inactive/dark/optics/photoOverlap/glass",
+        "inactive/dark/optics/red/glass",
+        "inactive/dark/optics/rg/glass",
+        "inactive/dark/optics/stripes/glass",
+        "inactive/dark/optics/text/glass",
+        "inactive/dark/optics/vertical/glass",
+        "inactive/dark/optics/white/glass",
+        "inactive/optics/black/glass",
+        "inactive/optics/blue/glass",
+        "inactive/optics/checker/glass",
+        "inactive/optics/gradient/glass",
+        "inactive/optics/grey/glass",
+        "inactive/optics/overlap/glass",
+        "inactive/optics/photo/glass",
+        "inactive/optics/photoOverlap/glass",
+        "inactive/optics/red/glass",
+        "inactive/optics/rg/glass",
+        "inactive/optics/stripes/glass",
+        "inactive/optics/text/glass",
+        "inactive/optics/vertical/glass",
+        "inactive/optics/white/glass",
+        "optics/black/glass",
+        "optics/blue/glass",
+        "optics/checker/glass",
+        "optics/gradient/glass",
+        "optics/grey/glass",
+        "optics/red/glass",
+        "optics/rg/glass",
+        "optics/stripes/glass",
+        "optics/text/glass",
+        "optics/vertical/glass",
+        "optics/white/glass",
+        "swiftGlass"
+      ],
+      "passed": [
+        "dark/optics/black/glass",
+        "dark/optics/grey/glass",
+        "dark/optics/white/glass",
+        "inactive/dark/optics/black/glass",
+        "inactive/dark/optics/blue/glass",
+        "inactive/dark/optics/grey/glass",
+        "inactive/dark/optics/red/glass",
+        "inactive/dark/optics/stripes/glass",
+        "inactive/dark/optics/vertical/glass",
+        "inactive/dark/optics/white/glass",
+        "inactive/optics/black/glass",
+        "inactive/optics/blue/glass",
+        "inactive/optics/gradient/glass",
+        "inactive/optics/grey/glass",
+        "inactive/optics/red/glass",
+        "inactive/optics/rg/glass",
+        "inactive/optics/vertical/glass",
+        "inactive/optics/white/glass",
+        "optics/black/glass",
+        "optics/blue/glass",
+        "optics/gradient/glass",
+        "optics/grey/glass",
+        "optics/red/glass",
+        "optics/rg/glass",
+        "optics/vertical/glass",
+        "optics/white/glass",
+        "swiftGlass"
+      ],
+      "limits": "Stationary plates at 1×. Overlap and photo probes use inactive windows. Several optical probes used for calibration."
+    },
+    {
+      "component": "Translucency",
+      "category": "Materials",
+      "api": "Context::glass",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Experimental parameters. Dynamic effects lack paired native trajectories."
+    },
+    {
+      "component": "Glass surface",
+      "category": "Materials",
+      "api": "Context::glass",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Experimental parameters. Dynamic effects lack paired native trajectories."
+    },
+    {
+      "component": "Tinted glass",
+      "category": "Materials",
+      "api": "Context::glass",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Experimental parameters. Dynamic effects lack paired native trajectories."
+    },
+    {
+      "component": "Interactive glass",
+      "category": "Materials",
+      "api": "Context::glass",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Experimental parameters. Dynamic effects lack paired native trajectories."
+    },
+    {
+      "component": "Floating glass container",
+      "category": "Materials",
+      "api": "Context::glass",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Experimental parameters. Dynamic effects lack paired native trajectories."
+    },
+    {
+      "component": "Glass merging and separation",
+      "category": "Materials",
+      "api": "Context::glass",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Experimental parameters. Dynamic effects lack paired native trajectories."
+    },
+    {
+      "component": "Shape morphing",
+      "category": "Materials",
+      "api": "Context::glass",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Experimental parameters. Dynamic effects lack paired native trajectories."
+    },
+    {
+      "component": "Overlapping glass",
+      "category": "Materials",
+      "api": "Context::glass",
+      "status": "Implemented, validation pending",
+      "static_cases": [
+        "inactive/dark/optics/overlap/glass",
+        "inactive/dark/optics/photoOverlap/glass",
+        "inactive/optics/overlap/glass",
+        "inactive/optics/photoOverlap/glass"
+      ],
+      "passed": [],
+      "limits": "Two stationary sibling surfaces in inactive windows."
+    },
+    {
+      "component": "Vibrancy",
+      "category": "Materials",
+      "api": null,
+      "status": "Not implemented",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Requires content-dependent native observations."
+    },
+    {
+      "component": "Scroll edge effects",
+      "category": "Materials",
+      "api": null,
+      "status": "Not implemented",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Requires content-dependent native observations."
+    },
+    {
+      "component": "Spring integration",
+      "category": "Animation",
+      "api": "Spring",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Solver correctness does not establish native equivalence."
+    },
+    {
+      "component": "Interruptible motion",
+      "category": "Animation",
+      "api": "Spring",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Solver correctness does not establish native equivalence."
+    },
+    {
+      "component": "Reduce Motion",
+      "category": "Animation",
+      "api": "Spring",
+      "status": "Implemented, reference unavailable",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Solver correctness does not establish native equivalence."
+    },
+    {
+      "component": "Elastic overscroll",
+      "category": "Animation",
+      "api": null,
+      "status": "Not implemented",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Awaiting native trajectories."
+    },
+    {
+      "component": "Sheet transition",
+      "category": "Animation",
+      "api": null,
+      "status": "Not implemented",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Awaiting native trajectories."
+    },
+    {
+      "component": "Menu expansion and dismissal",
+      "category": "Animation",
+      "api": null,
+      "status": "Not implemented",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Awaiting native trajectories."
+    },
+    {
+      "component": "Animated popover presentation",
+      "category": "Animation",
+      "api": null,
+      "status": "Not implemented",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Awaiting native trajectories."
+    },
+    {
+      "component": "Native window resizing dynamics",
+      "category": "Animation",
+      "api": null,
+      "status": "Not implemented",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Awaiting native trajectories."
+    },
+    {
+      "component": "Token field",
+      "category": "Other",
+      "api": null,
+      "status": "Not implemented",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Additional catalogue items outside the current measured set."
+    },
+    {
+      "component": "Path picker",
+      "category": "Other",
+      "api": null,
+      "status": "Not implemented",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Additional catalogue items outside the current measured set."
+    },
+    {
+      "component": "Rating indicator",
+      "category": "Other",
+      "api": null,
+      "status": "Not implemented",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Additional catalogue items outside the current measured set."
+    },
+    {
+      "component": "Color panel",
+      "category": "Other",
+      "api": null,
+      "status": "Not implemented",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Additional catalogue items outside the current measured set."
+    },
+    {
+      "component": "Font panel",
+      "category": "Other",
+      "api": null,
+      "status": "Not implemented",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Additional catalogue items outside the current measured set."
+    },
+    {
+      "component": "Touch Bar",
+      "category": "Other",
+      "api": null,
+      "status": "Not implemented",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Additional catalogue items outside the current measured set."
+    },
+    {
+      "component": "Sharing service picker",
+      "category": "Other",
+      "api": null,
+      "status": "Not implemented",
+      "static_cases": [],
+      "passed": [],
+      "limits": "Additional catalogue items outside the current measured set."
+    }
+  ]
+}

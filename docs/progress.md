@@ -1,0 +1,40 @@
+# Implementation and validation plan
+
+Target the accessible 26.5.2 (25F84) x86_64 host, SDK 26.5. Keep evidence specific to this build.
+
+1. Audit Downloads, Calculator SDL3 integration, existing ImGui commit and tools. Establish controlled Swift capture and versioned inventory.
+2. Standalone C++ library and SDL3 host, custom drawing and hit testing, deterministic physics. Build comparator in parallel.
+3. Ordered Vulkan glass passes. Compare checkerboard, then extend probes.
+4. Capture and compare button, switch, pop-up, popover, glass. Fix geometry, colors and composition before expanding.
+5. Track remaining controls and state coverage individually.
+6. Integrate interactive browser, settings, comparison and diagnostics.
+7. Collect timing queries, validation logs, objective differences and discrepancies. Never promote untested states.
+8. Document reproduction, evidence, API, dependencies and next experiments.
+
+## Checkpoint · 2026-12-20
+
+The reference is still macOS 26.5.2 build 25F84. Preserve this archive when acquiring new builds. Never mix a different build, display scale or substituted font into the same report.
+
+| Milestone | Saved result | Remaining work |
+|---|---|---|
+| 1 · Audit and native capture | [Swift probe and commands](native.md), [REA inspection and evidence](evidence.md), 244 native stills, toggle and spinner recordings | Obtain true 2× references, accessibility settings, active photo and overlap pairs, open menus and sheets. |
+| 2 · Library and tests | [C++ API](architecture.md), custom drawing, semantic records, five-size switches, [editing tests](fields.md), deterministic spring and full-raster evaluator | Improve text shaping, actual IME preedit and host accessibility. |
+| 3 · Optical reconstruction | [Measured optical response](glass.md), ordered Vulkan passes, active and inactive models, photographic and overlap trials | Resolve active and inactive edge behavior, stacked plates and moving material response. |
+| 4 · First five components | All measured. Only the regular light switch passes static tolerance. Button and pop-up miss at 2 px, popover at 1.414 px, glass at 3 px. | Repeat trigger timing and glyph placement experiments. No primary component is pixel-identical. |
+| 5 · Catalogue | [114 tracked entries](component-coverage.json), including subfeatures and provisional in-canvas implementations. Five pass every listed static case, 32 have unresolved validations, 62 have implementations without isolated paired validation and 15 are unimplemented. | Establish native samples for each missing family before assigning new metrics. Coverage includes component features and animation capabilities, so counts are not standalone widget totals. |
+| 6 · Showcase | 14 navigable pages, 38 individual samples, comparison browser, live optics and motion controls, appearance and timestamp diagnostics. | Extend sizing and disabled-state controls across more families. Real backing scale depends on the display. File selection uses a caller-supplied model. |
+| 7 · Evaluation | [75 static passes, 165 failures, four pending](visual-fidelity.md), [four failed motion gates](motion.md), [15 timed workloads](platforms.md). | Validate Windows, Linux, Apple Silicon, multiple scales and sustained presentation. |
+| 8 · Handoff | [Build and usage](../README.md), public API, limitations, evidence, dependencies and reports are stored in the project. | Repeat the audit after any renderer, font or native fixture change. |
+
+### Decisions and reproduction
+
+- Use the existing neighboring Dear ImGui checkout at e0a2f6d or its pinned CMake fallback. Keep the SDL3 and Vulkan host separate from the Swift probe. The library owns neither a platform window nor the user's data model.
+- Retain the independent GLSL path. The [Metal format probe](evidence.md) did not establish a complete material or binding contract. No translated shader is linked.
+- Preserve deterministic job isolation. Batch capture removed repeated device startup and explicit pool reset resolved a reproducible sampler allocation failure. The optional GPU CTest checks mixed input and texture lifetimes. Four CTests, eleven visual metric tests and three scheduling tests passed. Both SPIR-V modules passed spirv-val for Vulkan 1.1. The README and architecture C++ examples passed syntax checks.
+- Keep the [visual suite](../tests/visual/current/report/summary.json) and [switch frames](../tests/animation) separate from unit tests. Successful code tests do not promote a failed comparison. The complete sampled motion archive was reproduced using the final executable.
+- Field changes include modifier-aware deletion, selection precedence, vertical preferred position across ragged lines and explicit editing termination. Unverified behavior remains documented.
+- The next high-value probes are the same switch transition under repeated captures with shorter initial sampling gaps, paired ink and baseline measurements for the calendar and combo boxes, and sibling glass over single-axis gradients. The active probe must retain key status throughout. The current release and archives contain no measurements of private framework implementation details.
+
+## Sidebar follow-up · 2026-12-20
+
+The [collapsible sidebar](sidebar.md) now drives the showcase navigation. It replaces the opaque rectangle with a live Vulkan panel, a persistent toggle, adjustable width and an interruptible transition. The [native probe](../reference/measurements/sidebar/README.md) and position tests move Sidebar to validation pending. Current inventory totals are five validated within their recorded scope, 33 validation pending, 61 lacking isolated references and 15 unimplemented. The sidebar trajectory report stays separate from the 244 static pairs. Re-rendering the original set reproduced the prior summary exactly. All five CTests passed with GPU tests enabled.

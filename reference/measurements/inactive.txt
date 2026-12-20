@@ -1,0 +1,8 @@
+light base 172.0 white 247.0 chroma 166.79434529830593 checker 27.0 fine fraction 0.3800584096173231
+white exterior range below 0.0 rim and center [247. 247. 247.] [247. 247. 247.]
+grey exterior range below 0.0 rim and center [210. 210. 209.] [210. 210. 209.]
+black exterior range below 0.0 rim and center [172. 172. 172.] [172. 172. 172.]
+dark base 33.0 white 99.0 chroma 166.6270835700347 checker 25.0 fine fraction 0.3727648408260991
+white exterior range below 0.0 rim and center [99. 99. 99.] [99. 99. 99.]
+grey exterior range below 0.0 rim and center [66. 66. 66.] [66. 66. 66.]
+black exterior range below 0.0 rim and center [33. 33. 33.] [33. 33. 33.]

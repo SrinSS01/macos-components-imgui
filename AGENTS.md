@@ -1,0 +1,1 @@
+Read docs/progress.md and docs/evidence.md before changing fidelity. Preserve unmodified reference PNGs and capture conditions. Do not use them as widget textures. Keep platform APIs out of the portable library. Run CTest and recompare affected fixtures before updating coverage.

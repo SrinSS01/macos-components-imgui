@@ -1,0 +1,29 @@
+{
+  "accent" : "#f74f9e",
+  "active" : true,
+  "appearance" : "light",
+  "background" : "#eeeeee",
+  "baseline" : 85,
+  "capture" : "ScreenCaptureKit",
+  "class" : "NSButton",
+  "colorSpace" : "sRGB",
+  "component" : "radio",
+  "controlSize" : "regular",
+  "frame" : [
+    127,
+    72,
+    65,
+    16
+  ],
+  "height" : 160,
+  "increaseContrast" : false,
+  "locale" : "en_US@rg=inzzzz",
+  "osBuild" : "25F84",
+  "osVersion" : "26.5.2",
+  "reduceMotion" : false,
+  "reduceTransparency" : false,
+  "scale" : 1,
+  "state" : "disabled",
+  "timestamp" : "2026-12-16T08:51:29Z",
+  "width" : 320
+}

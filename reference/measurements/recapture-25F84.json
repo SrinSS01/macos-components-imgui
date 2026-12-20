@@ -1,0 +1,82 @@
+{
+  "button": {
+    "changedPixels": 0,
+    "maxAbsByte": 0,
+    "dimensions": [
+      320,
+      160
+    ],
+    ".png": {
+      "legacySHA256": "421ff2b41b05d93ebbf6674cfd488c56f1ea9764fcaedcaaf95d8b95f70b3e7c",
+      "primarySHA256": "421ff2b41b05d93ebbf6674cfd488c56f1ea9764fcaedcaaf95d8b95f70b3e7c"
+    },
+    ".json": {
+      "legacySHA256": "858bbfec367a9039976fc1ade551914dd3fc8a894ad2643d05fb1f6f2769022f",
+      "primarySHA256": "777fef7f27b94097a4c0995859c131a3021bf0c04087d75c3d2f8b4e4a7ab83c"
+    }
+  },
+  "toggle": {
+    "changedPixels": 0,
+    "maxAbsByte": 0,
+    "dimensions": [
+      320,
+      160
+    ],
+    ".png": {
+      "legacySHA256": "df3eb2ef97194b0445ed1aa5812532f16b87321107e00f1b1de6fef82bacb705",
+      "primarySHA256": "df3eb2ef97194b0445ed1aa5812532f16b87321107e00f1b1de6fef82bacb705"
+    },
+    ".json": {
+      "legacySHA256": "03b2f3e5b74ce7f2724c0ca349d0c063b568b232c7238eb03288a2c6576ef535",
+      "primarySHA256": "1cf738bdbe6106271a2286fb3d211dcd8dfa710f5a64dfe7b0d47068fbacfb36"
+    }
+  },
+  "menu": {
+    "changedPixels": 0,
+    "maxAbsByte": 0,
+    "dimensions": [
+      320,
+      160
+    ],
+    ".png": {
+      "legacySHA256": "85eb443af035df7d522a48f164680e5fb856f6bd34874da9ebdf4f660d848dfe",
+      "primarySHA256": "85eb443af035df7d522a48f164680e5fb856f6bd34874da9ebdf4f660d848dfe"
+    },
+    ".json": {
+      "legacySHA256": "5267558f466ef913b7fe455158c0a1dd08dc0951bc4a7f6ad4f41fcc0143ba7f",
+      "primarySHA256": "b10330a5ee4edbfa5949ac7d1ed058ed6de8a2374610b74a160e9c73159139dc"
+    }
+  },
+  "glass": {
+    "changedPixels": 0,
+    "maxAbsByte": 0,
+    "dimensions": [
+      320,
+      160
+    ],
+    ".png": {
+      "legacySHA256": "06fca9c48b95b0da089a34803ba91ba72edb59bb7800a2cf2380e08a502700a2",
+      "primarySHA256": "06fca9c48b95b0da089a34803ba91ba72edb59bb7800a2cf2380e08a502700a2"
+    },
+    ".json": {
+      "legacySHA256": "e756475d3bbb04578bebb2fda989dcc9eaf9d049e57838f3ad4d32d6c07539c9",
+      "primarySHA256": "58987c6c44aaddc416d80cf1af6fc0e5796baca5a62640af4e2230d16ba40242"
+    }
+  },
+  "popover": {
+    "changedPixels": 15,
+    "maxAbsByte": 1,
+    "dimensions": [
+      320,
+      160
+    ],
+    ".png": {
+      "legacySHA256": "7ca66b069b6d18091c85367c5532d16ff041c4864bb902df905caa22e01947ad",
+      "primarySHA256": "dd2ad0682b4bb8d780d48f30c851a27eb90811879d04c722c73432ef692f82c4"
+    },
+    ".json": {
+      "legacySHA256": "6d78b3f8759f286e3a1e77df5bb198f00ffd9b238c2f054eb0446d7b40a64788",
+      "primarySHA256": "f834b024e43364ee7e09c9fcd9a60e843c5773162b4c5d0b0c563f8a11fe3314"
+    }
+  }
+}

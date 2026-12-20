@@ -1,0 +1,5 @@
+mini [133, 68, 54, 24] track 36 16 thumb 21 14 inset 1 1
+small [133, 68, 54, 24] track 44 20 thumb 26 16 inset 2 2
+regular [133, 68, 54, 24] track 54 24 thumb 32 20 inset 2 2
+large [133, 68, 54, 24] track 64 28 thumb 38 24 inset 2 2
+extraLarge [133, 68, 54, 24] track 80 36 thumb 47 30 inset 3 3

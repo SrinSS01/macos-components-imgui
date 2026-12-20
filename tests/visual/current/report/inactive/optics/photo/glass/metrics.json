@@ -1,0 +1,107 @@
+{
+  "width": 320,
+  "height": 160,
+  "changed_pixels": 13594,
+  "absolute_sum": 116406,
+  "mae": 0.7578515625,
+  "max_abs": 62,
+  "ssim": 0.9915525177812121,
+  "delta_e_2000_median": 0.0,
+  "delta_e_2000_mean": 0.352001421016727,
+  "delta_e_2000_p95": 1.9151597724231484,
+  "delta_e_2000_max": 21.496096964045936,
+  "edge_max_px": 15.132745950421556,
+  "edge_p95_px": 1.0,
+  "reference": {
+    "file": "glass.png",
+    "sha256": "a5be49c1096f65dd2e49cfdac7259e250ffdec237470abf20d3ca34d108754b4",
+    "profile": "sRGB",
+    "metadata": {
+      "accent": "#f74f9e",
+      "active": false,
+      "appearance": "light",
+      "background": "photo",
+      "capture": "ScreenCaptureKit",
+      "class": "NSGlassEffectView",
+      "colorSpace": "kCGColorSpaceSRGB",
+      "component": "glass",
+      "controlSize": "regular",
+      "effectiveAppearance": "NSAppearanceNameAqua",
+      "frame": [
+        60,
+        44,
+        200,
+        72
+      ],
+      "height": 160,
+      "increaseContrast": false,
+      "locale": "en_US@rg=inzzzz",
+      "osBuild": "25F84",
+      "osVersion": "26.5.2",
+      "photoViewport": [
+        140,
+        120,
+        320,
+        160
+      ],
+      "pointerInside": false,
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "requestedAccent": "system",
+      "scale": 1,
+      "state": "normal",
+      "systemIncreaseContrast": false,
+      "timestamp": "2026-12-20T15:50:25Z",
+      "width": 320
+    }
+  },
+  "candidate": {
+    "file": "glass.png",
+    "sha256": "eae2ad2c0a9a61ffd38f0cbf34f0ce8ed18294e8f4f9bed52a12e0bf6302868e",
+    "profile": "sRGB",
+    "metadata": {
+      "targetBuild": "25F84",
+      "active": false,
+      "scale": 1,
+      "width": 320,
+      "height": 160,
+      "colorSpace": "sRGB",
+      "state": "normal",
+      "controlSize": "regular",
+      "appearance": "light",
+      "component": "glass",
+      "background": "photo",
+      "frame": [
+        60,
+        44,
+        200,
+        72
+      ],
+      "accent": "#f74f9e",
+      "increaseContrast": false,
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "capture": "Vulkan",
+      "pointerInside": false,
+      "photoViewport": [
+        140,
+        120,
+        320,
+        160
+      ]
+    }
+  },
+  "unrecorded_conditions": [
+    "locale"
+  ],
+  "frame_max_px": 0.0,
+  "baseline_error_px": null,
+  "blockers": [],
+  "gates": {
+    "ssim": true,
+    "delta_e": true,
+    "frame_max_px": true,
+    "edge_max_px": false
+  },
+  "status": "outside tolerance"
+}

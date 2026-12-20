@@ -1,0 +1,28 @@
+{
+  "accent" : "#f74f9e",
+  "active" : true,
+  "appearance" : "dark",
+  "background" : "#222222",
+  "baseline" : 85,
+  "capture" : "ScreenCaptureKit",
+  "class" : "NSSwitch",
+  "colorSpace" : "sRGB",
+  "component" : "toggle",
+  "controlSize" : "regular",
+  "frame" : [
+    133,
+    68,
+    54,
+    24
+  ],
+  "height" : 160,
+  "increaseContrast" : false,
+  "osBuild" : "25F84",
+  "osVersion" : "26.5.2",
+  "reduceMotion" : false,
+  "reduceTransparency" : false,
+  "scale" : 1,
+  "state" : "normal",
+  "timestamp" : "2026-12-16T08:49:29Z",
+  "width" : 320
+}

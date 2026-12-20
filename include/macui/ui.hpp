@@ -1,0 +1,69 @@
+#pragma once
+#include "glass.hpp"
+#include "animation.hpp"
+#include <imgui.h>
+#include <string>
+#include <vector>
+#include <unordered_map>
+namespace MacUI {
+using Color = ImU32;
+constexpr Color rgb(unsigned v, unsigned a = 255) {
+  return IM_COL32((v >> 16) & 255, (v >> 8) & 255, v & 255, a);
+}
+struct Rect {
+  float x, y, w, h;
+  ImVec2 min() const { return {x, y}; }
+  ImVec2 max() const { return {x + w, y + h}; }
+  Rect inset(float i) const { return {x + i, y + i, w - 2 * i, h - 2 * i}; }
+};
+struct Theme {
+  bool active = true, dark = false, contrast = false, reduceMotion = false, opaque = false;
+  float size = 1;
+  Color accent = rgb(0xf74f9e);
+  Color ink() const { return dark ? rgb(0xe0e0e0) : rgb(0x222222); }
+  Color muted() const { return dark ? rgb(0xaaaaae) : rgb(0x69696e); }
+  Color face() const { return dark ? rgb(0x333333) : rgb(0xdcdcdc); }
+};
+enum class ControlSize { Mini, Small, Regular, Large, ExtraLarge };
+enum class Style { Standard, Prominent, Destructive, Borderless, Circular };
+struct Element {
+  std::string role, name, value;
+  Rect bounds;
+  bool focused, disabled;
+};
+struct Hit {
+  bool clicked, over, down, focus;
+  ImGuiID id;
+};
+struct Context {
+  Theme theme;
+  ImDrawList *draw = nullptr;
+  ImDrawCallback glassCallback = nullptr;
+  std::vector<Element> semantics;
+  double time = 0, delta = 0;
+  float baseline = 0;
+  bool disabled = false;
+  void begin(double seconds, ImDrawCallback glass = nullptr);
+  void end();
+  Hit hit(const char *id, Rect, const char *role = "button", const char *label = nullptr);
+  float animate(ImGuiID id, float target, float omega = 14, float damping = .74f);
+  void fill(Rect, Color, float radius = 0);
+  void outline(Rect, Color, float radius = 0, float weight = 1);
+  void text(Rect, const std::string &, float size = 13, Color col = 0, bool center = false,
+            float offset = 0);
+  void glass(Glass);
+  bool button(const char *, Rect, const std::string &, Style = Style::Standard);
+  bool toggle(const char *, Rect, bool &, ControlSize = ControlSize::Regular);
+  bool menu(const char *, Rect, const std::vector<std::string> &, int &);
+  void popover(Rect, const std::string &);
+  void checker(Rect, float cell = 16);
+
+private:
+  struct Motion {
+    Spring spring;
+    int seen;
+  };
+  std::unordered_map<ImGuiID, Motion> motions;
+  int generation = 0;
+};
+} // namespace MacUI

@@ -1,0 +1,23 @@
+{
+  "active" : true,
+  "appearance" : "light",
+  "background" : "#eeeeee",
+  "baseline" : 85,
+  "capture" : "ScreenCaptureKit",
+  "class" : "NSButton",
+  "colorSpace" : "sRGB",
+  "component" : "button",
+  "controlSize" : "regular",
+  "frame" : [
+    120,
+    68,
+    79,
+    24
+  ],
+  "height" : 160,
+  "osBuild" : "25F84",
+  "osVersion" : "26.5.2",
+  "scale" : 1,
+  "state" : "normal",
+  "width" : 320
+}

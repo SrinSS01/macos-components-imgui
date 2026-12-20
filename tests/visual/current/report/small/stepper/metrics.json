@@ -1,0 +1,92 @@
+{
+  "width": 320,
+  "height": 160,
+  "changed_pixels": 146,
+  "absolute_sum": 7029,
+  "mae": 0.04576171875,
+  "max_abs": 108,
+  "ssim": 0.9995811369002532,
+  "delta_e_2000_median": 0.0,
+  "delta_e_2000_mean": 0.014781208536514318,
+  "delta_e_2000_p95": 0.0,
+  "delta_e_2000_max": 37.47199025261291,
+  "edge_max_px": 1.0,
+  "edge_p95_px": 1.0,
+  "reference": {
+    "file": "stepper.png",
+    "sha256": "e6903825d165cb36a2cad69d3d0068e25867439b73dbcbe02311452f671cc11a",
+    "profile": "sRGB",
+    "metadata": {
+      "accent": "#f74f9e",
+      "active": true,
+      "appearance": "light",
+      "background": "#eeeeee",
+      "baseline": 84,
+      "capture": "ScreenCaptureKit",
+      "class": "NSStepper",
+      "colorSpace": "sRGB",
+      "component": "stepper",
+      "controlSize": "small",
+      "frame": [
+        150,
+        67,
+        20,
+        26
+      ],
+      "height": 160,
+      "increaseContrast": false,
+      "locale": "en_US@rg=inzzzz",
+      "osBuild": "25F84",
+      "osVersion": "26.5.2",
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "scale": 1,
+      "state": "normal",
+      "timestamp": "2026-12-16T08:51:57Z",
+      "width": 320
+    }
+  },
+  "candidate": {
+    "file": "stepper.png",
+    "sha256": "202a75d3f20d1769db96a48069d97a7914ad7fce6719d508e0196944f9694200",
+    "profile": "sRGB",
+    "metadata": {
+      "targetBuild": "25F84",
+      "active": true,
+      "scale": 1,
+      "width": 320,
+      "height": 160,
+      "colorSpace": "sRGB",
+      "state": "normal",
+      "controlSize": "small",
+      "appearance": "light",
+      "component": "stepper",
+      "background": "#eeeeee",
+      "frame": [
+        150,
+        67,
+        20,
+        26
+      ],
+      "accent": "#f74f9e",
+      "increaseContrast": false,
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "capture": "Vulkan",
+      "pointerInside": false
+    }
+  },
+  "unrecorded_conditions": [
+    "locale"
+  ],
+  "frame_max_px": 0.0,
+  "baseline_error_px": null,
+  "blockers": [],
+  "gates": {
+    "ssim": true,
+    "delta_e": true,
+    "frame_max_px": true,
+    "edge_max_px": true
+  },
+  "status": "within static tolerance"
+}

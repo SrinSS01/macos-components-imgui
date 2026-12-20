@@ -1,0 +1,98 @@
+{
+  "width": 320,
+  "height": 160,
+  "changed_pixels": 1103,
+  "absolute_sum": 25274,
+  "mae": 0.16454427083333334,
+  "max_abs": 112,
+  "ssim": 0.996241294733497,
+  "delta_e_2000_median": 0.0,
+  "delta_e_2000_mean": 0.04458125451458125,
+  "delta_e_2000_p95": 0.0,
+  "delta_e_2000_max": 29.307416219038867,
+  "edge_max_px": 1.4142135623730951,
+  "edge_p95_px": 1.0,
+  "reference": {
+    "file": "popover.png",
+    "sha256": "dd2ad0682b4bb8d780d48f30c851a27eb90811879d04c722c73432ef692f82c4",
+    "profile": "sRGB",
+    "metadata": {
+      "accent": "#f74f9e",
+      "active": true,
+      "appearance": "light",
+      "background": "#eeeeee",
+      "baseline": 86,
+      "capture": "ScreenCaptureKit",
+      "class": "_TtGC7SwiftUI13NSHostingViewGVS_15ModifiedContentVS_4TextVS_12_FrameLayout__",
+      "colorSpace": "kCGColorSpaceSRGB",
+      "component": "popover",
+      "controlSize": "regular",
+      "effectiveAppearance": "NSAppearanceNameVibrantLight",
+      "frame": [
+        80,
+        49,
+        160,
+        64
+      ],
+      "height": 160,
+      "increaseContrast": false,
+      "locale": "en_US@rg=inzzzz",
+      "osBuild": "25F84",
+      "osVersion": "26.5.2",
+      "pointerInside": false,
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "requestedAccent": "system",
+      "scale": 1,
+      "state": "normal",
+      "systemIncreaseContrast": false,
+      "timestamp": "2026-12-17T13:56:23Z",
+      "width": 320
+    }
+  },
+  "candidate": {
+    "file": "popover.png",
+    "sha256": "361e0f94eaf1d646664bbe31b3095ce139374bb2eb2c643ce2affd32c4460112",
+    "profile": "sRGB",
+    "metadata": {
+      "targetBuild": "25F84",
+      "active": true,
+      "scale": 1,
+      "width": 320,
+      "height": 160,
+      "colorSpace": "sRGB",
+      "state": "normal",
+      "controlSize": "regular",
+      "appearance": "light",
+      "component": "popover",
+      "background": "#eeeeee",
+      "frame": [
+        80,
+        49,
+        160,
+        64
+      ],
+      "accent": "#f74f9e",
+      "increaseContrast": false,
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "capture": "Vulkan",
+      "pointerInside": false,
+      "baseline": 86
+    }
+  },
+  "unrecorded_conditions": [
+    "locale"
+  ],
+  "frame_max_px": 0.0,
+  "baseline_error_px": 0,
+  "blockers": [],
+  "gates": {
+    "ssim": true,
+    "delta_e": true,
+    "frame_max_px": true,
+    "edge_max_px": false,
+    "baseline_error_px": true
+  },
+  "status": "outside tolerance"
+}

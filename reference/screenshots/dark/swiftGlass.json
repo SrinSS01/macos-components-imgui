@@ -1,0 +1,33 @@
+{
+  "accent" : "#f74f9e",
+  "active" : true,
+  "appearance" : "dark",
+  "background" : "#222222",
+  "baseline" : 44,
+  "capture" : "ScreenCaptureKit",
+  "class" : "_TtGC7SwiftUI13NSHostingViewGVS_8StaticIfVS_21GlassEnabledPredicateGVS_15ModifiedContentGS3_VS_5ColorVS_12_FrameLayout_VS_P13$7ffb2a12084c19GlassEffectModifier_GS3_S4_S5____",
+  "colorSpace" : "kCGColorSpaceSRGB",
+  "component" : "swiftGlass",
+  "controlSize" : "regular",
+  "effectiveAppearance" : "NSAppearanceNameDarkAqua",
+  "frame" : [
+    60,
+    44,
+    200,
+    72
+  ],
+  "height" : 160,
+  "increaseContrast" : false,
+  "locale" : "en_US@rg=inzzzz",
+  "osBuild" : "25F84",
+  "osVersion" : "26.5.2",
+  "pointerInside" : false,
+  "reduceMotion" : false,
+  "reduceTransparency" : false,
+  "requestedAccent" : "system",
+  "scale" : 1,
+  "state" : "normal",
+  "systemIncreaseContrast" : false,
+  "timestamp" : "2026-12-16T08:57:57Z",
+  "width" : 320
+}

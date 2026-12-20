@@ -1,0 +1,35 @@
+#!/bin/sh
+# Capture to a fresh directory. Never change persistent preferences.
+set -eu
+cd "$(dirname "$0")/../.."
+root=${1:?pass a fresh output directory}
+if test -e "$root"; then echo "Directory already exists" >&2; exit 1; fi
+samples="$root/screenshots"
+tools/capture/native --out "$samples"
+app=build/reference/MacUIReference
+main=button,toggle,menu,prominent,checkbox,radio,slider,segmented,stepper,text,search,secure,combo,progress,spinner
+extras=checkbox,mixed,radio,slider,stepper,segmented,text,search,secure,prominent,destructive,progress,spinner,borderless,toggleButton,disclosure,help,circular,icon,combo,numeric,date,time,color,pulldown,level,label,swiftButton,swiftToggle,swiftGlass,editor,separator,group
+"$app" --out "$samples" --components "$extras"
+"$app" --appearance dark --out "$samples/dark"
+"$app" --appearance dark --components "$extras" --out "$samples/dark"
+"$app" --optics --out "$samples/optics"
+"$app" --optics --appearance dark --out "$samples/dark/optics"
+"$app" --optics --inactive --out "$samples/inactive/optics"
+"$app" --optics --inactive --appearance dark --out "$samples/inactive/dark/optics"
+tools/capture/materials "$samples" --inactive
+for size in mini small large extraLarge; do
+    "$app" --size "$size" --components "$main" --out "$samples/$size"
+done
+for accent in red orange yellow green blue purple pink graphite; do
+    "$app" --accent "$accent" --components toggle,prominent --out "$samples/accent/$accent"
+done
+"$app" --inactive --components button,toggle,prominent,menu,checkbox --out "$samples/inactive"
+state() { "$app" --state "$1" --components "$2" --out "$samples/$1"; }
+state disabled button,toggle,prominent,menu,checkbox,radio,slider,segmented,stepper,text,search,secure,combo,numeric,destructive,swiftButton,swiftToggle
+state pressed button,prominent,destructive,checkbox,radio,disclosure
+state off toggle,checkbox,radio,swiftToggle
+state focused text,search,secure
+state selected text,search,secure,disclosure
+state hovered button,toggle,menu
+"$app" --components toggle --state off --record --out "$root/recordings/toggle"
+"$app" --components spinner --record --out "$root/recordings/spinner"

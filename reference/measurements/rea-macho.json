@@ -1,0 +1,134 @@
+{
+  "evidence_id": "ev_d1b5ab7cf4bc933e822fdb94dad28a97eea2e457226720999343b0cf4be593b2",
+  "subject": {
+    "name": "MacUIReference",
+    "digest": {
+      "sha256": "992c15501ce6cb462ed38858fcb430e39afceb6bd6ae59c7f47f9aa1d6dcf80e"
+    },
+    "local_path": "/Users/srin/Downloads/macos-imgui/build/reference/MacUIReference",
+    "format": "mach-o",
+    "architecture": "x86_64"
+  },
+  "provider": {
+    "id": "rea-analysis-view",
+    "name": "REA analysis view projection",
+    "version": "1"
+  },
+  "analysis_profile": null,
+  "predicate_type": "rea.analysis-view",
+  "operation": "inspect_analysis_view",
+  "parameters": {
+    "parent_evidence_id": "ev_db13caaf5f53d0ff553aec80a221d5fe67b36975f073b0558f8cb7cb3babc0d6",
+    "view": {
+      "kind": "summary"
+    }
+  },
+  "raw_result": null,
+  "normalized_result": {
+    "kind": "summary",
+    "view": {
+      "kind": "summary"
+    },
+    "parent_evidence_id": "ev_db13caaf5f53d0ff553aec80a221d5fe67b36975f073b0558f8cb7cb3babc0d6",
+    "parent_operation": "inspect_macho",
+    "parent_digest": "db13caaf5f53d0ff553aec80a221d5fe67b36975f073b0558f8cb7cb3babc0d6",
+    "view_digest": "e1463d8f597dd949ffa94cd6237935b1f4fc87690014ac4c2eebfe344ecfd885",
+    "artifact": {
+      "path": "/Users/srin/Downloads/macos-imgui/build/reference/MacUIReference",
+      "sha256": "992c15501ce6cb462ed38858fcb430e39afceb6bd6ae59c7f47f9aa1d6dcf80e"
+    },
+    "coverage": {
+      "status": "complete-within-view",
+      "examined": 363,
+      "total": 363,
+      "next_offset": null,
+      "exhausted": true
+    },
+    "limitations": [
+      "Imports and exports combine dyld_info and nm; stripped or toolchain-hidden symbols may be absent.",
+      "Merged nm/dyld_info results may be incomplete for stripped binaries.",
+      "dyld_info textual imports may omit chained or toolchain-unsupported metadata.",
+      "vtool output is retained as provenance but only otool build metadata is normalized."
+    ],
+    "unknowns": [
+      "Native tools did not report exhaustive imports, exports; page exhaustion does not establish absence of unreturned rows."
+    ],
+    "summary": {
+      "format": "mach-o",
+      "selected_architecture": {
+        "name": "x86_64",
+        "container_file_offset": 0
+      },
+      "endian": "little",
+      "word_size": 64,
+      "file_type": "2",
+      "flags": [
+        "0x00200085"
+      ],
+      "uuid": "37631225-9470-34A6-963E-556F4E0B4B2B",
+      "collections": {
+        "entrypoints": {
+          "returned": 1,
+          "total": 1,
+          "exhaustive": true
+        },
+        "architectures": {
+          "returned": 1,
+          "total": 1,
+          "exhaustive": true
+        },
+        "build_metadata": {
+          "returned": 1,
+          "total": 1,
+          "exhaustive": true
+        },
+        "load_commands": {
+          "returned": 45,
+          "total": 45,
+          "exhaustive": true
+        },
+        "dependencies": {
+          "returned": 29,
+          "total": 29,
+          "exhaustive": true
+        },
+        "imports": {
+          "returned": 279,
+          "total": null,
+          "exhaustive": false
+        },
+        "exports": {
+          "returned": 2,
+          "total": null,
+          "exhaustive": false
+        },
+        "segments": {
+          "returned": 5,
+          "total": 5,
+          "exhaustive": true
+        }
+      },
+      "provenance_count": 7,
+      "limitation_count": 4
+    }
+  },
+  "confidence": "derived",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "Imports and exports combine dyld_info and nm; stripped or toolchain-hidden symbols may be absent.",
+    "Merged nm/dyld_info results may be incomplete for stripped binaries.",
+    "dyld_info textual imports may omit chained or toolchain-unsupported metadata.",
+    "vtool output is retained as provenance but only otool build metadata is normalized."
+  ],
+  "relationship_coverage": null,
+  "locations": [
+    {
+      "kind": "artifact-path",
+      "path": "/Users/srin/Downloads/macos-imgui/build/reference/MacUIReference"
+    }
+  ],
+  "evidence_links": [
+    "ev_db13caaf5f53d0ff553aec80a221d5fe67b36975f073b0558f8cb7cb3babc0d6"
+  ]
+}

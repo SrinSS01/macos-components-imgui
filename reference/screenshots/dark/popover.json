@@ -1,0 +1,28 @@
+{
+  "accent" : "#f74f9e",
+  "active" : true,
+  "appearance" : "dark",
+  "background" : "#222222",
+  "baseline" : 86,
+  "capture" : "ScreenCaptureKit",
+  "class" : "_TtGC7SwiftUI13NSHostingViewGVS_15ModifiedContentVS_4TextVS_12_FrameLayout__",
+  "colorSpace" : "sRGB",
+  "component" : "popover",
+  "controlSize" : "regular",
+  "frame" : [
+    80,
+    49,
+    160,
+    64
+  ],
+  "height" : 160,
+  "increaseContrast" : false,
+  "osBuild" : "25F84",
+  "osVersion" : "26.5.2",
+  "reduceMotion" : false,
+  "reduceTransparency" : false,
+  "scale" : 1,
+  "state" : "normal",
+  "timestamp" : "2026-12-16T08:49:31Z",
+  "width" : 320
+}

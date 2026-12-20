@@ -1,0 +1,54 @@
+Version 26.5.2 (Build 25F84)
+Menu bar thickness 22.0
+Plain key false scale 1.0 frame (140.0, 170.0, 630.0, 392.0) layout (0.0, 0.0, 630.0, 360.0)
+NSWindowButton window coordinates (9.0, 369.0, 14.0, 14.0)
+0 7 sRGB [214, 214, 214] alpha 1.0
+1 7 sRGB [224, 224, 224] alpha 1.0
+7 7 sRGB [226, 226, 226] alpha 1.0
+NSWindowButton window coordinates (32.0, 369.0, 14.0, 14.0)
+0 7 sRGB [214, 214, 214] alpha 1.0
+1 7 sRGB [224, 224, 224] alpha 1.0
+7 7 sRGB [226, 226, 226] alpha 1.0
+NSWindowButton window coordinates (55.0, 369.0, 14.0, 14.0)
+0 7 sRGB [214, 214, 214] alpha 1.0
+1 7 sRGB [224, 224, 224] alpha 1.0
+7 7 sRGB [226, 226, 226] alpha 1.0
+Unified key false scale 1.0 frame (140.0, 104.0, 630.0, 458.0) layout (0.0, 0.0, 630.0, 392.0)
+NSWindowButton window coordinates (19.0, 425.0, 14.0, 14.0)
+0 7 sRGB [214, 214, 214] alpha 1.0
+1 7 sRGB [224, 224, 224] alpha 1.0
+7 7 sRGB [226, 226, 226] alpha 1.0
+NSWindowButton window coordinates (42.0, 425.0, 14.0, 14.0)
+0 7 sRGB [214, 214, 214] alpha 1.0
+1 7 sRGB [224, 224, 224] alpha 1.0
+7 7 sRGB [226, 226, 226] alpha 1.0
+NSWindowButton window coordinates (65.0, 425.0, 14.0, 14.0)
+0 7 sRGB [214, 214, 214] alpha 1.0
+1 7 sRGB [224, 224, 224] alpha 1.0
+7 7 sRGB [226, 226, 226] alpha 1.0
+Unified key true scale 1.0 frame (140.0, 104.0, 630.0, 458.0) layout (0.0, 0.0, 630.0, 392.0)
+NSWindowButton window coordinates (19.0, 425.0, 14.0, 14.0)
+0 7 sRGB [255, 39, 32] alpha 1.0
+1 7 sRGB [255, 75, 100] alpha 1.0
+7 7 sRGB [255, 83, 108] alpha 1.0
+NSWindowButton window coordinates (42.0, 425.0, 14.0, 14.0)
+0 7 sRGB [249, 201, 0] alpha 1.0
+1 7 sRGB [251, 214, 0] alpha 1.0
+7 7 sRGB [251, 216, 0] alpha 1.0
+NSWindowButton window coordinates (65.0, 425.0, 14.0, 14.0)
+0 7 sRGB [0, 208, 21] alpha 1.0
+1 7 sRGB [0, 218, 94] alpha 1.0
+7 7 sRGB [0, 220, 102] alpha 1.0
+Unified dark key true scale 1.0 frame (140.0, 104.0, 630.0, 458.0) layout (0.0, 0.0, 630.0, 392.0)
+NSWindowButton window coordinates (19.0, 425.0, 14.0, 14.0)
+0 7 sRGB [255, 39, 32] alpha 1.0
+1 7 sRGB [255, 75, 100] alpha 1.0
+7 7 sRGB [255, 83, 108] alpha 1.0
+NSWindowButton window coordinates (42.0, 425.0, 14.0, 14.0)
+0 7 sRGB [249, 201, 0] alpha 1.0
+1 7 sRGB [251, 214, 0] alpha 1.0
+7 7 sRGB [251, 216, 0] alpha 1.0
+NSWindowButton window coordinates (65.0, 425.0, 14.0, 14.0)
+0 7 sRGB [0, 208, 21] alpha 1.0
+1 7 sRGB [0, 218, 94] alpha 1.0
+7 7 sRGB [0, 220, 102] alpha 1.0

@@ -1,0 +1,22 @@
+{
+  "active" : true,
+  "appearance" : "light",
+  "background" : "checker",
+  "capture" : "ScreenCaptureKit",
+  "class" : "NSGlassEffectView",
+  "colorSpace" : "sRGB",
+  "component" : "glass",
+  "controlSize" : "regular",
+  "frame" : [
+    60,
+    44,
+    200,
+    72
+  ],
+  "height" : 160,
+  "osBuild" : "25F84",
+  "osVersion" : "26.5.2",
+  "scale" : 1,
+  "state" : "normal",
+  "width" : 320
+}

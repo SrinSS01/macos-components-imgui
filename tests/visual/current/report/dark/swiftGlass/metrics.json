@@ -1,0 +1,96 @@
+{
+  "width": 320,
+  "height": 160,
+  "changed_pixels": 14684,
+  "absolute_sum": 51862,
+  "mae": 0.33764322916666667,
+  "max_abs": 22,
+  "ssim": 0.9964651348452058,
+  "delta_e_2000_median": 0.0,
+  "delta_e_2000_mean": 0.10717886792065259,
+  "delta_e_2000_p95": 0.3151631346403236,
+  "delta_e_2000_max": 7.034895219353729,
+  "edge_max_px": 4.123105625617661,
+  "edge_p95_px": 1.0,
+  "reference": {
+    "file": "swiftGlass.png",
+    "sha256": "86c4f083e58992e9f7f8d007d1b44d2be4b71b933f45d44f0b0f4f1eb5afa47c",
+    "profile": "sRGB",
+    "metadata": {
+      "accent": "#f74f9e",
+      "active": true,
+      "appearance": "dark",
+      "background": "#222222",
+      "baseline": 44,
+      "capture": "ScreenCaptureKit",
+      "class": "_TtGC7SwiftUI13NSHostingViewGVS_8StaticIfVS_21GlassEnabledPredicateGVS_15ModifiedContentGS3_VS_5ColorVS_12_FrameLayout_VS_P13$7ffb2a12084c19GlassEffectModifier_GS3_S4_S5____",
+      "colorSpace": "kCGColorSpaceSRGB",
+      "component": "swiftGlass",
+      "controlSize": "regular",
+      "effectiveAppearance": "NSAppearanceNameDarkAqua",
+      "frame": [
+        60,
+        44,
+        200,
+        72
+      ],
+      "height": 160,
+      "increaseContrast": false,
+      "locale": "en_US@rg=inzzzz",
+      "osBuild": "25F84",
+      "osVersion": "26.5.2",
+      "pointerInside": false,
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "requestedAccent": "system",
+      "scale": 1,
+      "state": "normal",
+      "systemIncreaseContrast": false,
+      "timestamp": "2026-12-16T08:57:57Z",
+      "width": 320
+    }
+  },
+  "candidate": {
+    "file": "swiftGlass.png",
+    "sha256": "fe6c45a902d572faca3ffa5c30639c4b035d51e334e6be375d310cd17f0d8960",
+    "profile": "sRGB",
+    "metadata": {
+      "targetBuild": "25F84",
+      "active": true,
+      "scale": 1,
+      "width": 320,
+      "height": 160,
+      "colorSpace": "sRGB",
+      "state": "normal",
+      "controlSize": "regular",
+      "appearance": "dark",
+      "component": "swiftGlass",
+      "background": "#222222",
+      "frame": [
+        60,
+        44,
+        200,
+        72
+      ],
+      "accent": "#f74f9e",
+      "increaseContrast": false,
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "capture": "Vulkan",
+      "pointerInside": false
+    }
+  },
+  "unrecorded_conditions": [
+    "locale"
+  ],
+  "frame_max_px": 0.0,
+  "baseline_error_px": null,
+  "blockers": [],
+  "gates": {
+    "ssim": true,
+    "delta_e": true,
+    "frame_max_px": true,
+    "edge_max_px": false
+  },
+  "status": "outside tolerance"
+}

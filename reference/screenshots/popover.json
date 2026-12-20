@@ -1,0 +1,33 @@
+{
+  "accent" : "#f74f9e",
+  "active" : true,
+  "appearance" : "light",
+  "background" : "#eeeeee",
+  "baseline" : 86,
+  "capture" : "ScreenCaptureKit",
+  "class" : "_TtGC7SwiftUI13NSHostingViewGVS_15ModifiedContentVS_4TextVS_12_FrameLayout__",
+  "colorSpace" : "kCGColorSpaceSRGB",
+  "component" : "popover",
+  "controlSize" : "regular",
+  "effectiveAppearance" : "NSAppearanceNameVibrantLight",
+  "frame" : [
+    80,
+    49,
+    160,
+    64
+  ],
+  "height" : 160,
+  "increaseContrast" : false,
+  "locale" : "en_US@rg=inzzzz",
+  "osBuild" : "25F84",
+  "osVersion" : "26.5.2",
+  "pointerInside" : false,
+  "reduceMotion" : false,
+  "reduceTransparency" : false,
+  "requestedAccent" : "system",
+  "scale" : 1,
+  "state" : "normal",
+  "systemIncreaseContrast" : false,
+  "timestamp" : "2026-12-17T13:56:23Z",
+  "width" : 320
+}

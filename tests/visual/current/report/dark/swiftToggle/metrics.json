@@ -1,0 +1,98 @@
+{
+  "width": 320,
+  "height": 160,
+  "changed_pixels": 1358,
+  "absolute_sum": 45518,
+  "mae": 0.2963411458333333,
+  "max_abs": 134,
+  "ssim": 0.9976168878492768,
+  "delta_e_2000_median": 0.0,
+  "delta_e_2000_mean": 0.09728020771836018,
+  "delta_e_2000_p95": 0.0,
+  "delta_e_2000_max": 44.88036377692873,
+  "edge_max_px": 2.0,
+  "edge_p95_px": 1.0,
+  "reference": {
+    "file": "swiftToggle.png",
+    "sha256": "f0e68a88c538b35ddbf2ae731e8ad0aa6a2b6d28b97a4d66fcb1cfcccba1e3be",
+    "profile": "sRGB",
+    "metadata": {
+      "accent": "#f74f9e",
+      "active": true,
+      "appearance": "dark",
+      "background": "#222222",
+      "baseline": 85,
+      "capture": "ScreenCaptureKit",
+      "class": "_TtGC7SwiftUI13NSHostingViewGVS_15ModifiedContentGS1_GS1_GVS_6ToggleVS_4Text_GVS_19ToggleStyleModifierVS_17SwitchToggleStyle__GVS_32_EnvironmentKeyTransformModifierSb__VS_16_FixedSizeLayout__",
+      "colorSpace": "kCGColorSpaceSRGB",
+      "component": "swiftToggle",
+      "controlSize": "regular",
+      "effectiveAppearance": "NSAppearanceNameDarkAqua",
+      "frame": [
+        108,
+        68,
+        103,
+        24
+      ],
+      "height": 160,
+      "increaseContrast": false,
+      "locale": "en_US@rg=inzzzz",
+      "osBuild": "25F84",
+      "osVersion": "26.5.2",
+      "pointerInside": false,
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "requestedAccent": "system",
+      "scale": 1,
+      "state": "normal",
+      "systemIncreaseContrast": false,
+      "timestamp": "2026-12-16T08:57:56Z",
+      "width": 320
+    }
+  },
+  "candidate": {
+    "file": "swiftToggle.png",
+    "sha256": "5ab71ba97a3d11062b8c44bc20dc03ae61019adf34cdf84ac54587b1bd0df58a",
+    "profile": "sRGB",
+    "metadata": {
+      "targetBuild": "25F84",
+      "active": true,
+      "scale": 1,
+      "width": 320,
+      "height": 160,
+      "colorSpace": "sRGB",
+      "state": "normal",
+      "controlSize": "regular",
+      "appearance": "dark",
+      "component": "swiftToggle",
+      "background": "#222222",
+      "frame": [
+        108,
+        68,
+        103,
+        24
+      ],
+      "accent": "#f74f9e",
+      "increaseContrast": false,
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "capture": "Vulkan",
+      "pointerInside": false,
+      "baseline": 85
+    }
+  },
+  "unrecorded_conditions": [
+    "locale"
+  ],
+  "frame_max_px": 0.0,
+  "baseline_error_px": 0,
+  "blockers": [],
+  "gates": {
+    "ssim": true,
+    "delta_e": true,
+    "frame_max_px": true,
+    "edge_max_px": false,
+    "baseline_error_px": true
+  },
+  "status": "outside tolerance"
+}

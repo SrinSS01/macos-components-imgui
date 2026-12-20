@@ -1,0 +1,96 @@
+{
+  "width": 320,
+  "height": 160,
+  "changed_pixels": 672,
+  "absolute_sum": 42615,
+  "mae": 0.27744140625,
+  "max_abs": 151,
+  "ssim": 0.9952016079722532,
+  "delta_e_2000_median": 0.0,
+  "delta_e_2000_mean": 0.09295767211148333,
+  "delta_e_2000_p95": 0.0,
+  "delta_e_2000_max": 33.863023496487614,
+  "edge_max_px": 1.0,
+  "edge_p95_px": 1.0,
+  "reference": {
+    "file": "progress.png",
+    "sha256": "63f2b4e0902e1de8c228f1aeee9cdd9bfd7c738b1a4e065942313ca4b5c2a2fc",
+    "profile": "sRGB",
+    "metadata": {
+      "accent": "#f74f9e",
+      "active": true,
+      "appearance": "dark",
+      "background": "#222222",
+      "baseline": 90,
+      "capture": "ScreenCaptureKit",
+      "class": "NSProgressIndicator",
+      "colorSpace": "kCGColorSpaceSRGB",
+      "component": "progress",
+      "controlSize": "regular",
+      "effectiveAppearance": "NSAppearanceNameDarkAqua",
+      "frame": [
+        80,
+        70,
+        160,
+        20
+      ],
+      "height": 160,
+      "increaseContrast": false,
+      "locale": "en_US@rg=inzzzz",
+      "osBuild": "25F84",
+      "osVersion": "26.5.2",
+      "pointerInside": false,
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "requestedAccent": "system",
+      "scale": 1,
+      "state": "normal",
+      "systemIncreaseContrast": false,
+      "timestamp": "2026-12-16T08:57:49Z",
+      "width": 320
+    }
+  },
+  "candidate": {
+    "file": "progress.png",
+    "sha256": "2883bbfa8334a7e7a22c9651358adf8ade75c2a1cb47467d7f2b98e1ee61097c",
+    "profile": "sRGB",
+    "metadata": {
+      "targetBuild": "25F84",
+      "active": true,
+      "scale": 1,
+      "width": 320,
+      "height": 160,
+      "colorSpace": "sRGB",
+      "state": "normal",
+      "controlSize": "regular",
+      "appearance": "dark",
+      "component": "progress",
+      "background": "#222222",
+      "frame": [
+        80,
+        70,
+        160,
+        20
+      ],
+      "accent": "#f74f9e",
+      "increaseContrast": false,
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "capture": "Vulkan",
+      "pointerInside": false
+    }
+  },
+  "unrecorded_conditions": [
+    "locale"
+  ],
+  "frame_max_px": 0.0,
+  "baseline_error_px": null,
+  "blockers": [],
+  "gates": {
+    "ssim": true,
+    "delta_e": true,
+    "frame_max_px": true,
+    "edge_max_px": true
+  },
+  "status": "within static tolerance"
+}

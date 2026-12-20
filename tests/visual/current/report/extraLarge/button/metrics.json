@@ -1,0 +1,103 @@
+{
+  "width": 320,
+  "height": 160,
+  "changed_pixels": 658,
+  "absolute_sum": 33732,
+  "mae": 0.219609375,
+  "max_abs": 80,
+  "ssim": 0.994265383566631,
+  "delta_e_2000_median": 0.0,
+  "delta_e_2000_mean": 0.062301150891095516,
+  "delta_e_2000_p95": 0.0,
+  "delta_e_2000_max": 30.510479853114116,
+  "edge_max_px": 3.605551275463989,
+  "edge_p95_px": 2.8284271247461903,
+  "reference": {
+    "file": "button.png",
+    "sha256": "b8a10feffab8c8ec3a82643ebaa0f9ab03ec204028afb3e6aea13518351a901d",
+    "profile": "sRGB",
+    "metadata": {
+      "accent": "#f74f9e",
+      "active": true,
+      "appearance": "light",
+      "background": "#eeeeee",
+      "baseline": 85,
+      "capture": "ScreenCaptureKit",
+      "class": "NSButton",
+      "colorSpace": "kCGColorSpaceSRGB",
+      "component": "button",
+      "controlSize": "extraLarge",
+      "effectiveAppearance": "NSAppearanceNameAqua",
+      "effectiveSize": "extraLarge",
+      "enabled": true,
+      "focused": false,
+      "font": ".AppleSystemUIFont",
+      "fontSize": 13,
+      "frame": [
+        114,
+        62,
+        91,
+        36
+      ],
+      "height": 160,
+      "increaseContrast": false,
+      "locale": "en_US@rg=inzzzz",
+      "osBuild": "25F84",
+      "osVersion": "26.5.2",
+      "pointerInside": false,
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "requestedAccent": "system",
+      "scale": 1,
+      "state": "normal",
+      "systemIncreaseContrast": false,
+      "timestamp": "2026-12-16T08:54:46Z",
+      "width": 320
+    }
+  },
+  "candidate": {
+    "file": "button.png",
+    "sha256": "14492b2e0dbda15b98be7d10295947d6d85db3d7c7d77d6f6ae047219f0ed428",
+    "profile": "sRGB",
+    "metadata": {
+      "targetBuild": "25F84",
+      "active": true,
+      "scale": 1,
+      "width": 320,
+      "height": 160,
+      "colorSpace": "sRGB",
+      "state": "normal",
+      "controlSize": "extraLarge",
+      "appearance": "light",
+      "component": "button",
+      "background": "#eeeeee",
+      "frame": [
+        114,
+        62,
+        91,
+        36
+      ],
+      "accent": "#f74f9e",
+      "increaseContrast": false,
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "capture": "Vulkan",
+      "pointerInside": false,
+      "baseline": 85
+    }
+  },
+  "unrecorded_conditions": [
+    "locale"
+  ],
+  "frame_max_px": 0.0,
+  "baseline_error_px": 0,
+  "blockers": [],
+  "gates": {
+    "ssim": true,
+    "delta_e": true,
+    "frame_max_px": true,
+    "edge_max_px": false,
+    "baseline_error_px": true
+  },
+  "status": "outside tolerance"
+}

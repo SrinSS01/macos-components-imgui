@@ -1,0 +1,121 @@
+{
+  "width": 320,
+  "height": 160,
+  "changed_pixels": 17389,
+  "absolute_sum": 352719,
+  "mae": 2.29634765625,
+  "max_abs": 35,
+  "ssim": 0.9682945064240233,
+  "delta_e_2000_median": 0.0,
+  "delta_e_2000_mean": 0.9045509668771592,
+  "delta_e_2000_p95": 4.350389715253112,
+  "delta_e_2000_max": 11.995943167311827,
+  "edge_max_px": 16.492422502470642,
+  "edge_p95_px": 1.0,
+  "reference": {
+    "file": "glass.png",
+    "sha256": "72bd0dc566e947c420247ba88785ccfe07cab41f9795a5cf83108de595e13b35",
+    "profile": "sRGB",
+    "metadata": {
+      "accent": "#f74f9e",
+      "active": false,
+      "appearance": "dark",
+      "background": "photo",
+      "capture": "ScreenCaptureKit",
+      "class": "NSGlassEffectView",
+      "colorSpace": "kCGColorSpaceSRGB",
+      "component": "glass",
+      "controlSize": "regular",
+      "effectiveAppearance": "NSAppearanceNameDarkAqua",
+      "frame": [
+        60,
+        44,
+        200,
+        72
+      ],
+      "frontFrame": [
+        150,
+        72,
+        136,
+        64
+      ],
+      "frontRadius": 22,
+      "height": 160,
+      "increaseContrast": false,
+      "locale": "en_US@rg=inzzzz",
+      "osBuild": "25F84",
+      "osVersion": "26.5.2",
+      "photoViewport": [
+        140,
+        120,
+        320,
+        160
+      ],
+      "pointerInside": false,
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "requestedAccent": "system",
+      "scale": 1,
+      "state": "normal",
+      "systemIncreaseContrast": false,
+      "timestamp": "2026-12-20T15:50:30Z",
+      "width": 320
+    }
+  },
+  "candidate": {
+    "file": "glass.png",
+    "sha256": "0d444415fd443379267f2edc924f5950c8dd4d37995e065b92159be7d2909294",
+    "profile": "sRGB",
+    "metadata": {
+      "targetBuild": "25F84",
+      "active": false,
+      "scale": 1,
+      "width": 320,
+      "height": 160,
+      "colorSpace": "sRGB",
+      "state": "normal",
+      "controlSize": "regular",
+      "appearance": "dark",
+      "component": "glass",
+      "background": "photo",
+      "frame": [
+        60,
+        44,
+        200,
+        72
+      ],
+      "accent": "#f74f9e",
+      "increaseContrast": false,
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "capture": "Vulkan",
+      "pointerInside": false,
+      "frontFrame": [
+        150,
+        72,
+        136,
+        64
+      ],
+      "frontRadius": 22,
+      "photoViewport": [
+        140,
+        120,
+        320,
+        160
+      ]
+    }
+  },
+  "unrecorded_conditions": [
+    "locale"
+  ],
+  "frame_max_px": 0.0,
+  "baseline_error_px": null,
+  "blockers": [],
+  "gates": {
+    "ssim": false,
+    "delta_e": true,
+    "frame_max_px": true,
+    "edge_max_px": false
+  },
+  "status": "outside tolerance"
+}

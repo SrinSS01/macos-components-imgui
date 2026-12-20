@@ -1,0 +1,367 @@
+#include <algorithm>
+#include <cctype>
+#include <macui/field.hpp>
+#include <macui/window.hpp>
+
+namespace MacUI {
+namespace {
+Color light(Context &u, unsigned normal, unsigned dark) {
+  return rgb(u.theme.dark ? dark : normal);
+}
+void line(Context &u, float x, float y, float dx, float dy, Color c, float w = 1.45f) {
+  u.draw->AddLine({x, y}, {x + dx, y + dy}, c, w);
+}
+// AppKit 25F84, 1× standardWindowButton frames converted to window coordinates.
+// NSView.cacheDisplay sRGB samples at (7,7) and (0,7) for key and inactive
+// windows.
+WindowAction traffic(Context &u, ImVec2 first, bool zoomed) {
+  static constexpr unsigned center[] = {0xff536c, 0xfbd800, 0x00dc66},
+                            rim[] = {0xff2720, 0xf9c900, 0x00d015};
+  bool hover =
+      ImGui::IsMouseHoveringRect({first.x - 8, first.y - 8}, {first.x + 54, first.y + 8}) &&
+      !u.disabled;
+  WindowAction action = WindowAction::None;
+  for (int i = 0; i < 3; ++i) {
+    float x = first.x + 23 * i, y = first.y;
+    auto h = u.hit(i == 0   ? "Close"
+                   : i == 1 ? "Minimize"
+                   : zoomed ? "Restore"
+                            : "Zoom",
+                   {x - 7, y - 7, 14, 14});
+    bool active = (u.theme.active || hover) && !u.disabled;
+    u.draw->AddCircleFilled({x, y}, 7, active ? rgb(rim[i]) : light(u, 0xd6d6d6, 0x464646), 32);
+    u.draw->AddCircleFilled({x, y}, 6, active ? rgb(center[i]) : light(u, 0xe2e2e2, 0x353535),
+                            32);
+    if (h.down)
+      u.draw->AddCircleFilled({x, y}, 7, rgb(0, 40), 32);
+    if (hover || u.theme.contrast) {
+      Color c = rgb(0, 165);
+      if (i == 0) {
+        line(u, x - 3, y - 3, 5, 5, c);
+        line(u, x - 3, y + 2, 5, -5, c);
+      } else if (i == 1)
+        line(u, x - 4, y, 7, 0, c);
+      else
+        for (float d : {-1.f, 1.f})
+          u.draw->AddTriangleFilled({x + d * 3, y + d * 3}, {x + d * 3, y - d},
+                                    {x - d, y + d * 3}, c);
+    }
+    if (h.clicked)
+      action = i == 0   ? WindowAction::Close
+               : i == 1 ? WindowAction::Minimize
+               : zoomed ? WindowAction::Restore
+                        : WindowAction::Zoom;
+  }
+  return action;
+}
+std::string fold(std::string s) {
+  for (auto &c : s)
+    c = char(std::tolower(static_cast<unsigned char>(c)));
+  return s;
+}
+void fileIcon(Context &u, ImVec2 p, bool folder, float k) {
+  if (folder) {
+    u.fill({p.x, p.y, 7 * k, 5 * k}, rgb(0x1688cc), 1.5f * k);
+    u.fill({p.x, p.y + 2 * k, 16 * k, 11 * k}, rgb(0x4db3fa), 2 * k);
+  } else {
+    Rect a{p.x + 3 * k, p.y - k, 11 * k, 15 * k};
+    u.fill(a, rgb(0xffffff), 2 * k);
+    u.outline(a, rgb(0xaab4c4), 2 * k);
+    for (int i = 1; i <= 3; i++)
+      line(u, p.x + 5 * k, p.y + i * 3 * k, 6 * k, 0, rgb(0x9ca8bb), k);
+  }
+}
+} // namespace
+WindowLayout window(Context &u, const char *id, Rect desktop, Window &state,
+                    const std::string &title, bool unified, ImVec2 minimum) {
+  WindowLayout result;
+  if (!state.visible || state.minimized || desktop.w < 160 || desktop.h < 96)
+    return result;
+  ImGui::PushID(id);
+  auto &a = state.frame;
+  if (a.w <= 0 || a.h <= 0)
+    a = {0, 0, desktop.w, desktop.h};
+  a.w = std::clamp(a.w, std::min(std::max(160.f, minimum.x), desktop.w), desktop.w);
+  a.h = std::clamp(a.h, std::min(std::max(96.f, minimum.y), desktop.h), desktop.h);
+  a.x = std::clamp(a.x, 0.f, desktop.w - a.w);
+  a.y = std::clamp(a.y, 0.f, desktop.h - a.h);
+  Rect r = state.zoomed ? desktop : Rect{desktop.x + a.x, desktop.y + a.y, a.w, a.h};
+  float h = unified ? 66 : 32, first = unified ? 26 : 16;
+  for (int i = 13; i > 0; --i) {
+    auto shadow = r.inset(-i);
+    shadow.y += 4;
+    u.fill(shadow, rgb(0, 3), 16 + i);
+  }
+  u.fill(r, light(u, 0xffffff, 0x222223), 16);
+  u.outline(r, light(u, 0xd5d5d7, 0x48484a), 16);
+  if (unified)
+    u.glass({r.x + 8, r.y + 8, r.w - 16, h - 16, 21});
+  else
+    separator(u, {r.x, r.y + h - 1, r.w, 1});
+  auto &action = result.action;
+  action = traffic(u, {r.x + first, r.y + first}, state.zoomed);
+  Rect handle{r.x + first + 62, r.y, r.w - 2 * (first + 62), h};
+  if (handle.w > 0) {
+    auto drag = u.hit("Title", handle, "titlebar", title.c_str());
+    if (drag.over && ImGui::IsMouseDoubleClicked(0))
+      action = state.zoomed ? WindowAction::Restore : WindowAction::Zoom;
+    else if (drag.down && !state.zoomed && ImGui::IsMouseDragging(0)) {
+      a.x += ImGui::GetIO().MouseDelta.x;
+      a.y += ImGui::GetIO().MouseDelta.y;
+      action = WindowAction::Move;
+    }
+    u.text(handle, title, 13, u.theme.active ? u.theme.ink() : u.theme.muted(), true);
+  }
+  if (!state.zoomed) {
+    Rect grip{r.x + r.w - 20, r.y + r.h - 20, 18, 18};
+    auto g = u.hit("Resize", grip, "grip");
+    if (g.over || g.down)
+      ImGui::SetMouseCursor(ImGuiMouseCursor_ResizeNWSE);
+    if (g.down && ImGui::IsMouseDragging(0)) {
+      a.w = std::max(1.f, std::min(desktop.w - a.x, a.w + ImGui::GetIO().MouseDelta.x));
+      a.h = std::max(1.f, std::min(desktop.h - a.y, a.h + ImGui::GetIO().MouseDelta.y));
+      action = WindowAction::Resize;
+    }
+    for (float d : {5.f, 9.f})
+      line(u, grip.x + 13 - d, grip.y + 13, d, -d, u.theme.muted(), 1);
+  }
+  if (action == WindowAction::Close)
+    state.visible = false;
+  if (action == WindowAction::Minimize)
+    state.minimized = true;
+  if (action == WindowAction::Zoom || action == WindowAction::Restore)
+    state.zoomed = !state.zoomed;
+  if (state.visible && !state.minimized) {
+    if (unified)
+      result.toolbar = {r.x + r.w - 88, r.y + 18, 72, 30};
+    result.content = {r.x + 1, r.y + h, r.w - 2, r.h - h - 1};
+  }
+  ImGui::PopID();
+  return result;
+}
+
+bool toolbarButton(Context &u, const char *id, Rect r, Tool tool, bool enabled, bool selected) {
+  auto disabled = u.disabled;
+  u.disabled |= !enabled;
+  auto h = u.hit(id, r, "button", id);
+  Color c = u.disabled ? u.theme.muted() : u.theme.ink();
+  if (!enabled)
+    c = (c & 0xffffff) | 0x66000000;
+  if (h.over || h.down || selected)
+    u.fill(r, rgb(u.theme.dark ? 0xffffff : 0, h.down ? 48 : selected ? 30 : 16), 8);
+  auto x = r.x + r.w * .5f - .5f, y = r.y + r.h * .5f - .5f;
+  if (tool == Tool::Back || tool == Tool::Forward) {
+    int s = tool == Tool::Back ? 1 : -1;
+    for (int i : {-1, 1})
+      line(u, x - 3 * s, y, 6 * s, i * 6, c, 1.8f);
+  } else if (tool == Tool::Up) {
+    line(u, x, y - 6, 0, 12, c);
+    for (int i : {-1, 1})
+      line(u, x, y - 6, 5 * i, 5, c);
+  } else if (tool == Tool::Grid) {
+    for (int i : {-1, 1})
+      for (int j : {-1, 1})
+        u.outline({x + i * 4 - 2, y + j * 4 - 2, 5, 5}, c, 1);
+  } else if (tool == Tool::List) {
+    for (int i : {-4, 0, 4}) {
+      line(u, x - 3, y + i, 10, 0, c);
+      line(u, x - 7, y + i, 1, 0, c);
+    }
+  } else {
+    u.outline({x - 7, y - 6, 15, 13}, c, 2);
+    line(u, x - 2, y - 5, 0, 11, c);
+  }
+  u.disabled = disabled;
+  return h.clicked;
+}
+
+int menuBar(Context &u, const char *id, Rect bar, std::span<const Menu> menus) {
+  ImGui::PushID(id);
+  u.fill(bar, light(u, 0xfafafa, 0x313133), 6);
+  float x = bar.x + 4;
+  int result = 0;
+  for (const auto &menu : menus) {
+    auto w = std::ceil(ImGui::GetFont()->CalcTextSizeA(13, 1e5, 0, menu.name.c_str()).x) + 24;
+    if (x + w > bar.x + bar.w)
+      break;
+    ImGui::PushID(menu.name.c_str());
+    Rect b{x, bar.y, w, bar.h};
+    auto hit = u.hit("menu", b, "menu", menu.name.c_str());
+    if (hit.clicked)
+      ImGui::OpenPopup("items");
+    if (hit.over || ImGui::IsPopupOpen("items"))
+      u.fill(b, light(u, 0xdedee2, 0x535358), 5);
+    u.text(b, menu.name, 13, 0, true);
+    float height = 12;
+    for (auto &cmd : menu.items)
+      height += cmd.label.empty() ? 9 : 26;
+    ImGui::SetNextWindowPos({x, bar.y + bar.h});
+    ImGui::SetNextWindowSize({208, height});
+    if (ImGui::BeginPopup("items", ImGuiWindowFlags_NoDecoration |
+                                       ImGuiWindowFlags_NoBackground |
+                                       ImGuiWindowFlags_NoMove)) {
+      auto prev = u.draw;
+      u.draw = ImGui::GetWindowDrawList();
+      u.draw->PushClipRectFullScreen();
+      auto pos = ImGui::GetWindowPos();
+      float y = pos.y + 6;
+      u.glass({pos.x, pos.y, 208, height, 13});
+      for (const auto &cmd : menu.items) {
+        if (cmd.label.empty()) {
+          separator(u, {pos.x + 10, y + 4, 188, 1});
+          y += 9;
+          continue;
+        }
+        auto before = u.disabled;
+        u.disabled |= cmd.disabled;
+        Rect row{pos.x + 5, y, 198, 26};
+        auto h = u.hit(cmd.label.c_str(), row, "menuitem");
+        auto hi = h.over || (h.focus && ImGui::GetIO().NavVisible);
+        if (hi)
+          u.fill(row, u.theme.accent, 6);
+        auto ink = u.disabled ? u.theme.muted() : hi ? rgb(0xffffff) : u.theme.ink();
+        if (cmd.checked)
+          u.text({row.x + 4, y, 16, 26}, "✓", 12, ink);
+        u.text({row.x + 21, y, 130, 26}, cmd.label, 13, ink);
+        u.text({row.x + 151, y, 45, 26}, cmd.shortcut, 12, ink, true);
+        if (h.clicked) {
+          result = cmd.action;
+          ImGui::CloseCurrentPopup();
+        }
+        u.disabled = before;
+        y += 26;
+      }
+      u.draw->PopClipRect();
+      u.draw = prev;
+      ImGui::EndPopup();
+    }
+    ImGui::PopID();
+    x += w;
+  }
+  ImGui::PopID();
+  return result;
+}
+void fileChooser(Context &u, const char *id, Rect r, FileSelection &s,
+                 std::span<const FileItem> items, const FileHandler &callback) {
+  if (r.w < 460 || r.h < 220)
+    return;
+  ImGui::PushID(id);
+  auto find = [&](const std::string &key) -> const FileItem * {
+    for (auto &f : items)
+      if (f.key == key)
+        return &f;
+    return nullptr;
+  };
+  auto go = [&](std::string next, bool remember = true) {
+    if (remember) {
+      s.back.push_back(s.directory);
+      s.forward.clear();
+    }
+    s.directory = next;
+    s.selected.clear();
+    s.filter.clear();
+    s.scroll = {};
+  };
+  if (!s.directory.empty() && !find(s.directory))
+    go("", false);
+  auto history = [&](auto &src, auto &dest) {
+    if (src.empty())
+      return;
+    dest.push_back(s.directory);
+    go(src.back(), false);
+    src.pop_back();
+  };
+  float x = r.x + 14, y = r.y + 6;
+  if (toolbarButton(u, "Back", {x, y, 27, 26}, Tool::Back, !s.back.empty()))
+    history(s.back, s.forward);
+  if (toolbarButton(u, "Forward", {x + 28, y, 27, 26}, Tool::Forward, !s.forward.empty()))
+    history(s.forward, s.back);
+  auto dir = find(s.directory);
+  if (toolbarButton(u, "Parent", {x + 56, y, 27, 26}, Tool::Up, dir != nullptr) && dir)
+    go(dir->parent);
+  dir = find(s.directory);
+  u.text({x + 93, y, r.w - 334, 26}, dir ? dir->name : "All folders", 13);
+  if (toolbarButton(u, "List", {r.x + r.w - 220, y, 27, 26}, Tool::List, true, !s.grid))
+    s.grid = false;
+  if (toolbarButton(u, "Grid", {r.x + r.w - 192, y, 27, 26}, Tool::Grid, true, s.grid))
+    s.grid = true;
+  if (field(u, "Files", {r.x + r.w - 158, y + 1, 140, 24}, s.filter, Field::Search, "Search")) {
+    s.scroll = {};
+    s.selected.clear();
+  }
+  const auto query = fold(s.filter);
+  std::vector<const FileItem *> entries;
+  for (auto &item : items)
+    if (item.parent == s.directory && fold(item.name).find(query) != std::string::npos)
+      entries.push_back(&item);
+  Rect list{r.x + 10, r.y + 42, r.w - 20, r.h - 97};
+  auto cols = s.grid ? std::max(1, int(list.w - 12) / 126) : 1;
+  float width = (list.w - 12) / cols, step = s.grid ? 82 : 28;
+  separator(u, {list.x, list.y - 4, list.w, 1});
+  separator(u, {list.x, list.y + list.h + 4, list.w, 1});
+  if (entries.empty())
+    u.text(list, "No items", 13, u.theme.muted(), true);
+  bool activate = false;
+  scroll(u, "contents", list, step * ((entries.size() + cols - 1) / cols), s.scroll,
+         [&](float offset) {
+           for (int i = 0; i < entries.size(); ++i) {
+             const auto &item = *entries[i];
+             Rect row{list.x + width * (i % cols), list.y - offset + step * (i / cols), width,
+                      step};
+             if (row.y + step < list.y || row.y > list.y + list.h)
+               continue;
+             ImGui::PushID(item.key.c_str());
+             auto h = u.hit("entry", row, "option", item.name.c_str());
+             ImGui::PopID();
+             bool twice = h.over && ImGui::IsMouseDoubleClicked(0);
+             if (h.clicked || twice)
+               s.selected = item.key;
+             if (twice || (h.focus && ImGui::IsKeyPressed(ImGuiKey_Enter) && !u.disabled)) {
+               s.selected = item.key;
+               activate = true;
+             }
+             bool chosen = s.selected == item.key;
+             if (chosen || h.over || (!s.grid && i % 2))
+               u.fill(row.inset(1),
+                      chosen ? u.theme.accent
+                             : rgb(u.theme.dark ? 0xffffff : 0, h.over ? 16 : 7),
+                      6);
+             auto ink = chosen ? rgb(0xffffff) : u.theme.ink();
+             if (s.grid) {
+               fileIcon(u, {row.x + width / 2 - 20, row.y + 12}, item.folder, 2.5f);
+               u.text({row.x + 4, row.y + 52, width - 8, 23}, item.name, 12, ink, true);
+             } else {
+               fileIcon(u, {row.x + 10, row.y + 8}, item.folder, 1);
+               u.text({row.x + 36, row.y, width - 195, step}, item.name, 13, ink);
+               u.text({row.x + width - 148, row.y, 144, step},
+                      item.folder ? "Folder" : item.kind, 12, chosen ? ink : u.theme.muted());
+             }
+           }
+         });
+  auto selected = find(s.selected);
+  if (selected && std::find(entries.begin(), entries.end(), selected) == entries.end())
+    selected = nullptr;
+  float bottom = r.y + r.h - 38;
+  u.text({x + 4, bottom, r.w - 235, 24},
+         selected ? selected->name : std::to_string(entries.size()) + " items", 12,
+         u.theme.muted());
+  auto cancel = u.button("cancel", {r.x + r.w - 189, bottom, 78, 24}, "Cancel");
+  auto before = u.disabled;
+  u.disabled |= !selected;
+  activate |= u.button("open", {r.x + r.w - 100, bottom, 78, 24}, "Open", Style::Prominent);
+  u.disabled = before;
+  ImGui::PopID();
+  if (cancel) {
+    s.selected.clear();
+    if (callback)
+      callback(FileAction::Cancel, {});
+  } else if (activate && selected && !before) {
+    if (selected->folder)
+      go(selected->key);
+    else if (callback) {
+      auto key = selected->key;
+      callback(FileAction::Open, key);
+    }
+  }
+}
+} // namespace MacUI

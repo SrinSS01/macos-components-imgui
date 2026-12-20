@@ -1,0 +1,94 @@
+{
+  "width": 320,
+  "height": 160,
+  "changed_pixels": 2462,
+  "absolute_sum": 34553,
+  "mae": 0.22495442708333332,
+  "max_abs": 86,
+  "ssim": 0.9977834991008127,
+  "delta_e_2000_median": 0.0,
+  "delta_e_2000_mean": 0.06966420615499432,
+  "delta_e_2000_p95": 0.0,
+  "delta_e_2000_max": 29.672137954198238,
+  "edge_max_px": 2.0,
+  "edge_p95_px": 1.0,
+  "reference": {
+    "file": "swiftToggle.png",
+    "sha256": "5fa6a31e51083baebe7fc755e8ee74ff409e6b6695a5ee189f86be3230100c04",
+    "profile": "sRGB",
+    "metadata": {
+      "accent": "#f74f9e",
+      "active": true,
+      "appearance": "light",
+      "background": "#eeeeee",
+      "baseline": 85,
+      "capture": "ScreenCaptureKit",
+      "class": "_TtGC7SwiftUI13NSHostingViewGVS_15ModifiedContentGS1_GS1_GVS_6ToggleVS_4Text_GVS_19ToggleStyleModifierVS_17SwitchToggleStyle__GVS_32_EnvironmentKeyTransformModifierSb__VS_16_FixedSizeLayout__",
+      "colorSpace": "sRGB",
+      "component": "swiftToggle",
+      "controlSize": "regular",
+      "frame": [
+        108,
+        68,
+        103,
+        24
+      ],
+      "height": 160,
+      "increaseContrast": false,
+      "locale": "en_US@rg=inzzzz",
+      "osBuild": "25F84",
+      "osVersion": "26.5.2",
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "scale": 1,
+      "state": "disabled",
+      "timestamp": "2026-12-16T08:51:34Z",
+      "width": 320
+    }
+  },
+  "candidate": {
+    "file": "swiftToggle.png",
+    "sha256": "3caabe03f6fcf9d1e5e5bccf87b2dfaa9ea6b7af129ce966be2a279c578c2c36",
+    "profile": "sRGB",
+    "metadata": {
+      "targetBuild": "25F84",
+      "active": true,
+      "scale": 1,
+      "width": 320,
+      "height": 160,
+      "colorSpace": "sRGB",
+      "state": "disabled",
+      "controlSize": "regular",
+      "appearance": "light",
+      "component": "swiftToggle",
+      "background": "#eeeeee",
+      "frame": [
+        108,
+        68,
+        103,
+        24
+      ],
+      "accent": "#f74f9e",
+      "increaseContrast": false,
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "capture": "Vulkan",
+      "pointerInside": false,
+      "baseline": 85
+    }
+  },
+  "unrecorded_conditions": [
+    "locale"
+  ],
+  "frame_max_px": 0.0,
+  "baseline_error_px": 0,
+  "blockers": [],
+  "gates": {
+    "ssim": true,
+    "delta_e": true,
+    "frame_max_px": true,
+    "edge_max_px": false,
+    "baseline_error_px": true
+  },
+  "status": "outside tolerance"
+}

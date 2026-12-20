@@ -1,0 +1,42 @@
+#pragma once
+#include <memory>
+#include <vulkan/vulkan.h>
+
+namespace MacUI {
+
+// Coordinates, radii and merge distances are physical pixels. Optical lengths
+// are in points multiplied by scale. tint is straight sRGB + strength.
+struct Glass {
+  float x{}, y{}, w{}, h{}, radius{};
+  float scale{1}, blur{4}, lens{43.96f}, rim{1}, shadow{.114f}, saturation{1.94f}, press{};
+  bool dark{}, opaque{}, inactive{};
+  float tint[4]{};
+  int debug{}; // 0 composite, 1 source, 2 coverage, 3 refraction, 4 scatter, 5
+               // rim
+  float x2{}, y2{}, w2{}, h2{}, radius2{}, merge{};
+  // Positive x mirrors content to its right into a leading glass surface.
+  // In physical pixels for raw Vulkan, points when submitted via Context.
+  float mirrorX{};
+  bool sidebar{};  // 25F84 sidebar corner and neutral transfer fit
+  VkRect2D clip{}; // Empty = whole target
+};
+
+// Single-queue recorder. Destroy after pending submissions have completed.
+// LOAD render pass, opaque sRGB bytes on UNORM attachment, TRANSFER_SRC usage.
+// Call outside a render pass with target in COLOR_ATTACHMENT_OPTIMAL.
+// Frame indices [0,8) identify fence-protected resources. Multiple ordered
+// draws in one frame can share a single snapshot through explicit barriers.
+class GlassRenderer {
+public:
+  GlassRenderer(VkPhysicalDevice, VkDevice, VkRenderPass, VkFormat);
+  ~GlassRenderer();
+  GlassRenderer(const GlassRenderer &) = delete;
+  GlassRenderer &operator=(const GlassRenderer &) = delete;
+  void draw(VkCommandBuffer, VkImage target, VkExtent2D, const Glass &, uint32_t frameIndex,
+            uint32_t passIndex, VkFramebuffer);
+
+private:
+  struct Impl;
+  std::unique_ptr<Impl> impl_;
+};
+} // namespace MacUI

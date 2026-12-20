@@ -1,0 +1,165 @@
+{
+  "source": "C++ Sidebar::layout vs 25F84 native rim",
+  "results": {
+    "active/collapse/30": {
+      "samples": 54,
+      "max_px": 4.813657427671814,
+      "rms_px": 1.1493746995681904,
+      "onset_error_ms": 1.2810570001688184,
+      "settling_error_ms": 20.27263800007001,
+      "duration_error_ms": 18.9915809999012,
+      "frame_ms": 16.99017250007273,
+      "within_tolerance": false
+    },
+    "dark/collapse/30": {
+      "samples": 53,
+      "max_px": 4.345162562952424,
+      "rms_px": 1.2659923578463208,
+      "onset_error_ms": 10.032764000216542,
+      "settling_error_ms": 23.709260999813132,
+      "duration_error_ms": 33.74202500002968,
+      "frame_ms": 17.023915999970995,
+      "within_tolerance": false
+    },
+    "active/expand/30": {
+      "samples": 51,
+      "max_px": 3.990249880304674,
+      "rms_px": 1.212760005506164,
+      "onset_error_ms": 11.22870099977312,
+      "settling_error_ms": 9.103167000129753,
+      "duration_error_ms": 20.331867999902887,
+      "frame_ms": 17.09084599997368,
+      "within_tolerance": false
+    },
+    "dark/expand/30": {
+      "samples": 51,
+      "max_px": 4.447472444310023,
+      "rms_px": 1.0212506165882789,
+      "onset_error_ms": 13.909939999912732,
+      "settling_error_ms": 2.420416000158576,
+      "duration_error_ms": 16.330356000071323,
+      "frame_ms": 17.04423899991525,
+      "within_tolerance": false
+    },
+    "active/collapse/60": {
+      "samples": 54,
+      "max_px": 3.0218810404547582,
+      "rms_px": 0.976867781287597,
+      "onset_error_ms": 15.385608999831181,
+      "settling_error_ms": 3.605971000069985,
+      "duration_error_ms": 18.99157999990117,
+      "frame_ms": 16.99017250007273,
+      "within_tolerance": false
+    },
+    "dark/collapse/60": {
+      "samples": 53,
+      "max_px": 3.9081641165026895,
+      "rms_px": 1.1081086966318683,
+      "onset_error_ms": 26.69943000021654,
+      "settling_error_ms": 7.042593999813107,
+      "duration_error_ms": 33.74202400002965,
+      "frame_ms": 17.023915999970995,
+      "within_tolerance": false
+    },
+    "active/expand/60": {
+      "samples": 51,
+      "max_px": 3.7747547846124263,
+      "rms_px": 0.9315286384901488,
+      "onset_error_ms": 5.437966000226877,
+      "settling_error_ms": 9.103167000129753,
+      "duration_error_ms": 3.6652009999028623,
+      "frame_ms": 17.09084599997368,
+      "within_tolerance": false
+    },
+    "dark/expand/60": {
+      "samples": 51,
+      "max_px": 3.150973736826785,
+      "rms_px": 0.8658301463880653,
+      "onset_error_ms": 2.756727000087264,
+      "settling_error_ms": 2.420416000158576,
+      "duration_error_ms": 0.3363109999287017,
+      "frame_ms": 17.04423899991525,
+      "within_tolerance": false
+    },
+    "active/collapse/120": {
+      "samples": 54,
+      "max_px": 2.9177695162681516,
+      "rms_px": 0.9658024406385614,
+      "onset_error_ms": 15.385608999831181,
+      "settling_error_ms": 4.727361999930013,
+      "duration_error_ms": 10.658246999901172,
+      "frame_ms": 16.99017250007273,
+      "within_tolerance": false
+    },
+    "dark/collapse/120": {
+      "samples": 53,
+      "max_px": 3.9081641165026895,
+      "rms_px": 1.1038487650993127,
+      "onset_error_ms": 26.69943000021654,
+      "settling_error_ms": 1.2907390001868912,
+      "duration_error_ms": 25.408691000029656,
+      "frame_ms": 17.023915999970995,
+      "within_tolerance": false
+    },
+    "active/expand/120": {
+      "samples": 51,
+      "max_px": 3.3437639726021047,
+      "rms_px": 0.8622521591350764,
+      "onset_error_ms": 13.771299000226882,
+      "settling_error_ms": 9.103167000129753,
+      "duration_error_ms": 4.6681320000971365,
+      "frame_ms": 17.09084599997368,
+      "within_tolerance": false
+    },
+    "dark/expand/120": {
+      "samples": 51,
+      "max_px": 3.0153059986144797,
+      "rms_px": 0.8912793379606033,
+      "onset_error_ms": 11.09006000008727,
+      "settling_error_ms": 2.420416000158576,
+      "duration_error_ms": 8.6696439999287,
+      "frame_ms": 17.04423899991525,
+      "within_tolerance": false
+    },
+    "active/collapse/variable": {
+      "samples": 54,
+      "max_px": 3.5588985955986345,
+      "rms_px": 1.0331545566577756,
+      "onset_error_ms": 1.2810570001688184,
+      "settling_error_ms": 9.171806999930004,
+      "duration_error_ms": 10.452864000098817,
+      "frame_ms": 16.99017250007273,
+      "within_tolerance": false
+    },
+    "dark/collapse/variable": {
+      "samples": 53,
+      "max_px": 4.003434550006091,
+      "rms_px": 1.139698435864059,
+      "onset_error_ms": 10.032764000216542,
+      "settling_error_ms": 5.735184000186883,
+      "duration_error_ms": 4.297580000029666,
+      "frame_ms": 17.023915999970995,
+      "within_tolerance": false
+    },
+    "active/expand/variable": {
+      "samples": 51,
+      "max_px": 3.3674045438782443,
+      "rms_px": 0.9269462536981132,
+      "onset_error_ms": 13.771299000226882,
+      "settling_error_ms": 5.896832999870205,
+      "duration_error_ms": 19.668132000097096,
+      "frame_ms": 17.09084599997368,
+      "within_tolerance": false
+    },
+    "dark/expand/variable": {
+      "samples": 51,
+      "max_px": 4.947472579310045,
+      "rms_px": 1.0836578112968287,
+      "onset_error_ms": 11.09006000008727,
+      "settling_error_ms": 12.579583999841383,
+      "duration_error_ms": 23.66964399992866,
+      "frame_ms": 17.04423899991525,
+      "within_tolerance": false
+    }
+  }
+}

@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+root=$(cd "$(dirname "$0")/../.." && pwd)
+cd "$root"
+mkdir -p build/reference
+swiftc -parse-as-library -target "$(uname -m)-apple-macosx26.0" reference/native-macos-app/*.swift -o build/reference/MacUIReference
+exec build/reference/MacUIReference "$@"

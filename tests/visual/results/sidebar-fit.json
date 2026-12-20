@@ -1,0 +1,26 @@
+{
+  "collapseDelay": 1.1593727269121295e-17,
+  "expandDelay": 0.025508320876145536,
+  "duration": 0.2487147132188487,
+  "timeHandle": 0.41514424273161515,
+  "active/collapse": {
+    "samples": 54,
+    "peak_px": 3.1087286115145716,
+    "rms_px": 1.0052928399913157
+  },
+  "active/expand": {
+    "samples": 51,
+    "peak_px": 3.5248121798129404,
+    "rms_px": 0.8637795737938614
+  },
+  "dark/collapse": {
+    "samples": 53,
+    "peak_px": 3.923376257373903,
+    "rms_px": 1.0520888628849092
+  },
+  "dark/expand": {
+    "samples": 51,
+    "peak_px": 3.187047930205267,
+    "rms_px": 0.9163783465029705
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "accent" : "#f74f9e",
+  "active" : true,
+  "appearance" : "light",
+  "background" : "#eeeeee",
+  "baseline" : 96,
+  "capture" : "ScreenCaptureKit",
+  "class" : "NSProgressIndicator",
+  "colorSpace" : "kCGColorSpaceSRGB",
+  "component" : "spinner",
+  "controlSize" : "extraLarge",
+  "effectiveAppearance" : "NSAppearanceNameAqua",
+  "frame" : [
+    144,
+    64,
+    32,
+    32
+  ],
+  "height" : 160,
+  "increaseContrast" : false,
+  "locale" : "en_US@rg=inzzzz",
+  "osBuild" : "25F84",
+  "osVersion" : "26.5.2",
+  "pointerInside" : false,
+  "reduceMotion" : false,
+  "reduceTransparency" : false,
+  "requestedAccent" : "system",
+  "scale" : 1,
+  "state" : "normal",
+  "systemIncreaseContrast" : false,
+  "timestamp" : "2026-12-16T08:54:52Z",
+  "width" : 320
+}

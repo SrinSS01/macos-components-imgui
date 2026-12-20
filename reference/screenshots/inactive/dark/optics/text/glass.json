@@ -1,0 +1,32 @@
+{
+  "accent" : "#f74f9e",
+  "active" : false,
+  "appearance" : "dark",
+  "background" : "text",
+  "capture" : "ScreenCaptureKit",
+  "class" : "NSGlassEffectView",
+  "colorSpace" : "kCGColorSpaceSRGB",
+  "component" : "glass",
+  "controlSize" : "regular",
+  "effectiveAppearance" : "NSAppearanceNameDarkAqua",
+  "frame" : [
+    60,
+    44,
+    200,
+    72
+  ],
+  "height" : 160,
+  "increaseContrast" : false,
+  "locale" : "en_US@rg=inzzzz",
+  "osBuild" : "25F84",
+  "osVersion" : "26.5.2",
+  "pointerInside" : false,
+  "reduceMotion" : false,
+  "reduceTransparency" : false,
+  "requestedAccent" : "system",
+  "scale" : 1,
+  "state" : "normal",
+  "systemIncreaseContrast" : false,
+  "timestamp" : "2026-12-20T15:52:24Z",
+  "width" : 320
+}

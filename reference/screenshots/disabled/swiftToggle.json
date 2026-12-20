@@ -1,0 +1,29 @@
+{
+  "accent" : "#f74f9e",
+  "active" : true,
+  "appearance" : "light",
+  "background" : "#eeeeee",
+  "baseline" : 85,
+  "capture" : "ScreenCaptureKit",
+  "class" : "_TtGC7SwiftUI13NSHostingViewGVS_15ModifiedContentGS1_GS1_GVS_6ToggleVS_4Text_GVS_19ToggleStyleModifierVS_17SwitchToggleStyle__GVS_32_EnvironmentKeyTransformModifierSb__VS_16_FixedSizeLayout__",
+  "colorSpace" : "sRGB",
+  "component" : "swiftToggle",
+  "controlSize" : "regular",
+  "frame" : [
+    108,
+    68,
+    103,
+    24
+  ],
+  "height" : 160,
+  "increaseContrast" : false,
+  "locale" : "en_US@rg=inzzzz",
+  "osBuild" : "25F84",
+  "osVersion" : "26.5.2",
+  "reduceMotion" : false,
+  "reduceTransparency" : false,
+  "scale" : 1,
+  "state" : "disabled",
+  "timestamp" : "2026-12-16T08:51:34Z",
+  "width" : 320
+}

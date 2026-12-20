@@ -1,0 +1,7223 @@
+{
+  "reference_count": 244,
+  "selected_count": 244,
+  "passed_count": 75,
+  "cases": {
+    "accent/blue/prominent": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 433,
+      "absolute_sum": 29870,
+      "mae": 0.19446614583333333,
+      "max_abs": 164,
+      "ssim": 0.9976302349560844,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.07002180686763314,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 31.520920734824095,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "accent/blue/toggle": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 2206,
+      "absolute_sum": 24077,
+      "mae": 0.15675130208333332,
+      "max_abs": 81,
+      "ssim": 0.9974659557586834,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.05371439968234771,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 15.835495296617308,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "accent/graphite/prominent": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 429,
+      "absolute_sum": 23769,
+      "mae": 0.15474609375,
+      "max_abs": 66,
+      "ssim": 0.998195760220347,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.03857773879270894,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 16.358212140048497,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "accent/graphite/toggle": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 2204,
+      "absolute_sum": 24606,
+      "mae": 0.1601953125,
+      "max_abs": 40,
+      "ssim": 0.9990604842450095,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.0452897876838108,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 11.650871855607816,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "accent/green/prominent": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 433,
+      "absolute_sum": 31207,
+      "mae": 0.20317057291666665,
+      "max_abs": 119,
+      "ssim": 0.9981005012939423,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.06048618565880786,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 26.97081538081859,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "accent/green/toggle": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 2206,
+      "absolute_sum": 23874,
+      "mae": 0.1554296875,
+      "max_abs": 62,
+      "ssim": 0.9990373848453352,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.05349413185360662,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 14.388698651730618,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "accent/orange/prominent": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 433,
+      "absolute_sum": 27701,
+      "mae": 0.18034505208333335,
+      "max_abs": 146,
+      "ssim": 0.9978761363582843,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.0621297929326866,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 27.666284895103715,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "accent/orange/toggle": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 2206,
+      "absolute_sum": 24214,
+      "mae": 0.15764322916666668,
+      "max_abs": 74,
+      "ssim": 0.9974785091155801,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.05360341854106482,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 14.499108020173175,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "accent/pink/prominent": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 433,
+      "absolute_sum": 21879,
+      "mae": 0.14244140625,
+      "max_abs": 113,
+      "ssim": 0.9979878489395749,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.0691429019861653,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 30.78911098592709,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "accent/pink/toggle": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 2131,
+      "absolute_sum": 16677,
+      "mae": 0.10857421875,
+      "max_abs": 59,
+      "ssim": 0.9984898883466375,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.03893468591815744,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 16.703997349520172,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "accent/purple/prominent": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 433,
+      "absolute_sum": 30725,
+      "mae": 0.20003255208333334,
+      "max_abs": 124,
+      "ssim": 0.998111798021838,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.08467093450951937,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 34.51325547562492,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "accent/purple/toggle": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 2206,
+      "absolute_sum": 22666,
+      "mae": 0.14756510416666666,
+      "max_abs": 64,
+      "ssim": 0.9991283683548206,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.04914169937774473,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 17.91281300046466,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "accent/red/prominent": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 433,
+      "absolute_sum": 32122,
+      "mae": 0.20912760416666668,
+      "max_abs": 128,
+      "ssim": 0.9979647326229444,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.07864462107505915,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 33.66783555074746,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "accent/red/toggle": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 2206,
+      "absolute_sum": 24221,
+      "mae": 0.15768880208333333,
+      "max_abs": 66,
+      "ssim": 0.9983622164350462,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.057604794870922585,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 17.78062642832164,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "accent/yellow/prominent": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 1884,
+      "absolute_sum": 117561,
+      "mae": 0.76537109375,
+      "max_abs": 255,
+      "ssim": 0.9789340425754506,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.28861406218841323,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 100.00000017602524,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "accent/yellow/toggle": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 2206,
+      "absolute_sum": 25803,
+      "mae": 0.16798828125,
+      "max_abs": 70,
+      "ssim": 0.9972072041556969,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.052885139301615286,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 13.396401068675788,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "borderless": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 333,
+      "absolute_sum": 14868,
+      "mae": 0.096796875,
+      "max_abs": 51,
+      "ssim": 0.9991035353714549,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.0281139800889982,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 16.691964871447357,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "button": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 371,
+      "absolute_sum": 22503,
+      "mae": 0.14650390625,
+      "max_abs": 80,
+      "ssim": 0.9990696346850266,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.046277371059992446,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 30.510479853114116,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "checkbox": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 371,
+      "absolute_sum": 21756,
+      "mae": 0.141640625,
+      "max_abs": 86,
+      "ssim": 0.9991720412147328,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.04679148566601299,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 29.672137954198238,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "circular": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 202,
+      "absolute_sum": 9423,
+      "mae": 0.06134765625,
+      "max_abs": 72,
+      "ssim": 0.9971467155005979,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.015243733261067876,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 27.371527156470794,
+      "edge_max_px": 4.0,
+      "edge_p95_px": 3.1622776601683795,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "color": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 256,
+      "absolute_sum": 3637,
+      "mae": 0.023678385416666666,
+      "max_abs": 47,
+      "ssim": 0.9997453619176458,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.007982347931755682,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 10.52021827185357,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "combo": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 336,
+      "absolute_sum": 20634,
+      "mae": 0.1343359375,
+      "max_abs": 180,
+      "ssim": 0.9976568358288516,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.04065273521592286,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 63.59889187943335,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 4,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/borderless": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 363,
+      "absolute_sum": 38370,
+      "mae": 0.2498046875,
+      "max_abs": 91,
+      "ssim": 0.9959564397319411,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.09110417566023461,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 35.221595950341566,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/button": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 400,
+      "absolute_sum": 35433,
+      "mae": 0.23068359375,
+      "max_abs": 111,
+      "ssim": 0.998115747536597,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.07350410358405365,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 41.203285457901735,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/checkbox": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 553,
+      "absolute_sum": 38694,
+      "mae": 0.2519140625,
+      "max_abs": 134,
+      "ssim": 0.9979277711274528,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.08177479548390282,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 44.88036377692873,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/circular": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 204,
+      "absolute_sum": 9456,
+      "mae": 0.0615625,
+      "max_abs": 95,
+      "ssim": 0.9972177424725408,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.01946466208648062,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 28.75789048566261,
+      "edge_max_px": 5.0,
+      "edge_p95_px": 3.8816653826391923,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/color": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 270,
+      "absolute_sum": 3047,
+      "mae": 0.019837239583333333,
+      "max_abs": 40,
+      "ssim": 0.999827467725677,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.00788531214641862,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 8.666633454274105,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "dark/combo": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 361,
+      "absolute_sum": 25570,
+      "mae": 0.16647135416666667,
+      "max_abs": 158,
+      "ssim": 0.9971672045614226,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.055602727942017996,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 61.88144866979181,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 4,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/date": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 717,
+      "absolute_sum": 123054,
+      "mae": 0.8011328125,
+      "max_abs": 177,
+      "ssim": 0.9832691824758076,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.2878906249823449,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 67.83404226864785,
+      "edge_max_px": 3.605551275463989,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 5,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/destructive": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 324,
+      "absolute_sum": 32253,
+      "mae": 0.20998046875,
+      "max_abs": 135,
+      "ssim": 0.9979943800894049,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.0672643395679796,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 53.96897817454599,
+      "edge_max_px": 1.4142135623730951,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/disclosure": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 32,
+      "absolute_sum": 5156,
+      "mae": 0.033567708333333335,
+      "max_abs": 122,
+      "ssim": 0.9985719353846434,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.011829759098291617,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 46.02235891525889,
+      "edge_max_px": 1.4142135623730951,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/editor": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 813,
+      "absolute_sum": 138601,
+      "mae": 0.9023502604166667,
+      "max_abs": 191,
+      "ssim": 0.990822278936933,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.27868581523410463,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 76.82704646923136,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [
+        "text baseline unavailable"
+      ],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "validation pending",
+      "passed": false
+    },
+    "dark/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 30538,
+      "absolute_sum": 96225,
+      "mae": 0.62646484375,
+      "max_abs": 55,
+      "ssim": 0.9968190551972688,
+      "delta_e_2000_median": 0.21203692570999697,
+      "delta_e_2000_mean": 0.33186587665887113,
+      "delta_e_2000_p95": 0.9207333563100285,
+      "delta_e_2000_max": 12.29290373974923,
+      "edge_max_px": 2.23606797749979,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/group": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 366,
+      "absolute_sum": 28059,
+      "mae": 0.18267578125,
+      "max_abs": 99,
+      "ssim": 0.9985895421516265,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.059115463129861295,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 36.8886849518448,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [
+        "text baseline unavailable"
+      ],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "validation pending",
+      "passed": false
+    },
+    "dark/help": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 143,
+      "absolute_sum": 9954,
+      "mae": 0.0648046875,
+      "max_abs": 170,
+      "ssim": 0.997451026488435,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.023062607046053275,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 62.660415573003995,
+      "edge_max_px": 2.23606797749979,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0.5,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/icon": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 70,
+      "absolute_sum": 3303,
+      "mae": 0.02150390625,
+      "max_abs": 95,
+      "ssim": 0.9996398583591667,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.006751552405517784,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 28.75789048566261,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true,
+        "baseline_error_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "dark/label": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 230,
+      "absolute_sum": 22701,
+      "mae": 0.14779296875,
+      "max_abs": 111,
+      "ssim": 0.9986976406940257,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.046147818229818595,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 38.369737064104655,
+      "edge_max_px": 1.4142135623730951,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/level": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 2560,
+      "absolute_sum": 145639,
+      "mae": 0.9481705729166666,
+      "max_abs": 143,
+      "ssim": 0.9724416460111449,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.3743519273482944,
+      "delta_e_2000_p95": 0.01551875588569005,
+      "delta_e_2000_max": 57.19552127546109,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/menu": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 419,
+      "absolute_sum": 39231,
+      "mae": 0.25541015625,
+      "max_abs": 148,
+      "ssim": 0.9972668343849648,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.08236502379548835,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 58.88801602811259,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0.5,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/mixed": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 554,
+      "absolute_sum": 38831,
+      "mae": 0.25280598958333333,
+      "max_abs": 134,
+      "ssim": 0.9978976782559297,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.08147165596327759,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 44.88036377692873,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/numeric": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 206,
+      "absolute_sum": 13041,
+      "mae": 0.08490234375,
+      "max_abs": 108,
+      "ssim": 0.9991378492962179,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.028015501455761108,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 40.861868658748776,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true,
+        "baseline_error_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "dark/optics/black/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 713,
+      "absolute_sum": 12993,
+      "mae": 0.08458984375,
+      "max_abs": 25,
+      "ssim": 0.9968953035833507,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.02593730486433338,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 7.573789923893796,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "dark/optics/blue/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 30936,
+      "absolute_sum": 94707,
+      "mae": 0.61658203125,
+      "max_abs": 76,
+      "ssim": 0.9908678022329575,
+      "delta_e_2000_median": 0.12746731787359555,
+      "delta_e_2000_mean": 0.1839044147765204,
+      "delta_e_2000_p95": 0.25488202817534994,
+      "delta_e_2000_max": 9.869740406213442,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/optics/checker/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 30538,
+      "absolute_sum": 96225,
+      "mae": 0.62646484375,
+      "max_abs": 55,
+      "ssim": 0.9968190551972688,
+      "delta_e_2000_median": 0.21203692570999697,
+      "delta_e_2000_mean": 0.33186587665887113,
+      "delta_e_2000_p95": 0.9207333563100285,
+      "delta_e_2000_max": 12.29290373974923,
+      "edge_max_px": 2.23606797749979,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/optics/gradient/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 18605,
+      "absolute_sum": 67125,
+      "mae": 0.43701171875,
+      "max_abs": 32,
+      "ssim": 0.9967981736878141,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.148991268804099,
+      "delta_e_2000_p95": 0.35233090429564873,
+      "delta_e_2000_max": 12.050524277483381,
+      "edge_max_px": 3.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/optics/grey/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 18035,
+      "absolute_sum": 64694,
+      "mae": 0.42118489583333335,
+      "max_abs": 25,
+      "ssim": 0.9978391682408815,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.14875117041162256,
+      "delta_e_2000_p95": 0.38320570287245526,
+      "delta_e_2000_max": 9.146402174505255,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "dark/optics/red/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 29992,
+      "absolute_sum": 97261,
+      "mae": 0.6332096354166666,
+      "max_abs": 89,
+      "ssim": 0.9879192751741838,
+      "delta_e_2000_median": 0.2078520486698718,
+      "delta_e_2000_mean": 0.2775165037729266,
+      "delta_e_2000_p95": 0.42476026518031673,
+      "delta_e_2000_max": 18.53878872421615,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/optics/rg/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 41813,
+      "absolute_sum": 76875,
+      "mae": 0.50048828125,
+      "max_abs": 42,
+      "ssim": 0.9961001054170143,
+      "delta_e_2000_median": 0.2768853073037554,
+      "delta_e_2000_mean": 0.3279991386226891,
+      "delta_e_2000_p95": 0.6697275329269718,
+      "delta_e_2000_max": 15.251453797011596,
+      "edge_max_px": 16.55294535724685,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/optics/stripes/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 13710,
+      "absolute_sum": 75093,
+      "mae": 0.48888671875,
+      "max_abs": 40,
+      "ssim": 0.9994057334062701,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.1172538486674657,
+      "delta_e_2000_p95": 0.4318394937094058,
+      "delta_e_2000_max": 15.762724375180438,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/optics/text/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 32608,
+      "absolute_sum": 1746392,
+      "mae": 11.369739583333333,
+      "max_abs": 233,
+      "ssim": 0.8972907547823464,
+      "delta_e_2000_median": 0.21635968436398473,
+      "delta_e_2000_mean": 3.562114784578189,
+      "delta_e_2000_p95": 23.678172609416265,
+      "delta_e_2000_max": 91.3243484389863,
+      "edge_max_px": 32.0,
+      "edge_p95_px": 1.4142135623730951,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/optics/vertical/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 19096,
+      "absolute_sum": 70881,
+      "mae": 0.46146484375,
+      "max_abs": 36,
+      "ssim": 0.9968037137155011,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.15312899805182525,
+      "delta_e_2000_p95": 0.34902183129535624,
+      "delta_e_2000_max": 13.5444522285506,
+      "edge_max_px": 16.15549442140351,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/optics/white/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 22812,
+      "absolute_sum": 58934,
+      "mae": 0.3836848958333333,
+      "max_abs": 41,
+      "ssim": 0.9981274178825406,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.2397500607627031,
+      "delta_e_2000_p95": 0.6501367091924912,
+      "delta_e_2000_max": 12.6429853531649,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 0.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "dark/popover": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 699,
+      "absolute_sum": 43530,
+      "mae": 0.2833984375,
+      "max_abs": 153,
+      "ssim": 0.9939415543064657,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.0905456763812886,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 59.74564821247726,
+      "edge_max_px": 7.280109889280518,
+      "edge_p95_px": 2.23606797749979,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/progress": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 672,
+      "absolute_sum": 42615,
+      "mae": 0.27744140625,
+      "max_abs": 151,
+      "ssim": 0.9952016079722532,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.09295767211148333,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 33.863023496487614,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "dark/prominent": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 433,
+      "absolute_sum": 22952,
+      "mae": 0.14942708333333332,
+      "max_abs": 113,
+      "ssim": 0.9979195224437645,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.07120829975183121,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 30.78911098592709,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/pulldown": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 389,
+      "absolute_sum": 35367,
+      "mae": 0.23025390625,
+      "max_abs": 173,
+      "ssim": 0.997570400848593,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.07391031712684322,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 64.12581756512105,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0.5,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/radio": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 503,
+      "absolute_sum": 38050,
+      "mae": 0.24772135416666666,
+      "max_abs": 129,
+      "ssim": 0.9978487195889378,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.08244756440269363,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 42.42308687502542,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/search": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 577,
+      "absolute_sum": 35344,
+      "mae": 0.23010416666666667,
+      "max_abs": 137,
+      "ssim": 0.9957207361886079,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.08306585329771331,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 48.356648041229015,
+      "edge_max_px": 1.4142135623730951,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/secure": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 223,
+      "absolute_sum": 17431,
+      "mae": 0.11348307291666666,
+      "max_abs": 137,
+      "ssim": 0.9985168910926605,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.03705089206569756,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 44.37700650822973,
+      "edge_max_px": 1.4142135623730951,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/segmented": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 1526,
+      "absolute_sum": 122247,
+      "mae": 0.79587890625,
+      "max_abs": 197,
+      "ssim": 0.9861345608223421,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.28415555599133413,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 64.12581756512105,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/separator": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 400,
+      "absolute_sum": 14400,
+      "mae": 0.09375,
+      "max_abs": 23,
+      "ssim": 0.9917160528566088,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.02989044089096553,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 7.327172450873826,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "dark/slider": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 1401,
+      "absolute_sum": 77164,
+      "mae": 0.5023697916666666,
+      "max_abs": 87,
+      "ssim": 0.9949227998157418,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.14497536956178772,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 22.966934278951882,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "dark/spinner": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 353,
+      "absolute_sum": 56241,
+      "mae": 0.36615234375,
+      "max_abs": 99,
+      "ssim": 0.9908407413748811,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.13282106666834992,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 37.527162889350116,
+      "edge_max_px": 8.48528137423857,
+      "edge_p95_px": 3.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/stepper": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 151,
+      "absolute_sum": 7824,
+      "mae": 0.0509375,
+      "max_abs": 100,
+      "ssim": 0.9994030591456199,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.016917332597699765,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 39.84437562188534,
+      "edge_max_px": 3.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/swiftButton": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 400,
+      "absolute_sum": 35433,
+      "mae": 0.23068359375,
+      "max_abs": 111,
+      "ssim": 0.998115747536597,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.07350410358405365,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 41.203285457901735,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/swiftGlass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 14684,
+      "absolute_sum": 51862,
+      "mae": 0.33764322916666667,
+      "max_abs": 22,
+      "ssim": 0.9964651348452058,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.10717886792065259,
+      "delta_e_2000_p95": 0.3151631346403236,
+      "delta_e_2000_max": 7.034895219353729,
+      "edge_max_px": 4.123105625617661,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/swiftToggle": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 1358,
+      "absolute_sum": 45518,
+      "mae": 0.2963411458333333,
+      "max_abs": 134,
+      "ssim": 0.9976168878492768,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.09728020771836018,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 44.88036377692873,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/text": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 328,
+      "absolute_sum": 24227,
+      "mae": 0.15772786458333332,
+      "max_abs": 115,
+      "ssim": 0.9985181530843803,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.0496878002660395,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 39.286595688608394,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/time": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 868,
+      "absolute_sum": 160224,
+      "mae": 1.043125,
+      "max_abs": 177,
+      "ssim": 0.9787069663580341,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.3709064123568111,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 67.83404226864785,
+      "edge_max_px": 3.605551275463989,
+      "edge_p95_px": 1.4142135623730951,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 5,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "dark/toggle": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 1048,
+      "absolute_sum": 12515,
+      "mae": 0.08147786458333334,
+      "max_abs": 49,
+      "ssim": 0.9995179894988615,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.0301226950270678,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 10.887370158961563,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "dark/toggleButton": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 1881,
+      "absolute_sum": 35724,
+      "mae": 0.232578125,
+      "max_abs": 113,
+      "ssim": 0.9978603498439278,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.09814834014106816,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 30.78911098592709,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "date": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 696,
+      "absolute_sum": 128958,
+      "mae": 0.8395703125,
+      "max_abs": 208,
+      "ssim": 0.9839847428667399,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.26449327130309797,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 76.19888958069136,
+      "edge_max_px": 3.605551275463989,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 5,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "destructive": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 285,
+      "absolute_sum": 23910,
+      "mae": 0.1556640625,
+      "max_abs": 97,
+      "ssim": 0.9987942925759686,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.05055065823304776,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 37.68760104253767,
+      "edge_max_px": 1.4142135623730951,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "disabled/button": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 367,
+      "absolute_sum": 8226,
+      "mae": 0.0535546875,
+      "max_abs": 27,
+      "ssim": 0.9990551706576932,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.01359321765323553,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 7.7075714611889,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "disabled/checkbox": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 502,
+      "absolute_sum": 10246,
+      "mae": 0.06670572916666667,
+      "max_abs": 42,
+      "ssim": 0.9988461865660331,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.02763761980717545,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 17.153392516103526,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "disabled/combo": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 1059,
+      "absolute_sum": 22788,
+      "mae": 0.148359375,
+      "max_abs": 182,
+      "ssim": 0.996189314327241,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.03687615366783362,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 68.06826450781996,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 4,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "disabled/destructive": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 278,
+      "absolute_sum": 7500,
+      "mae": 0.048828125,
+      "max_abs": 39,
+      "ssim": 0.9990180037304238,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.012283915209542149,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 9.406028706615286,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "disabled/menu": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 2361,
+      "absolute_sum": 110595,
+      "mae": 0.72001953125,
+      "max_abs": 148,
+      "ssim": 0.9900381132618299,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.20778869691332033,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 56.415329151497964,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0.5,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true,
+        "baseline_error_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "disabled/numeric": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 206,
+      "absolute_sum": 2637,
+      "mae": 0.01716796875,
+      "max_abs": 19,
+      "ssim": 0.9997363067030276,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.0038990900909600034,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 4.844186365135821,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 0.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true,
+        "baseline_error_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "disabled/prominent": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 367,
+      "absolute_sum": 8226,
+      "mae": 0.0535546875,
+      "max_abs": 27,
+      "ssim": 0.9990551706576932,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.01359321765323553,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 7.7075714611889,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "disabled/radio": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 467,
+      "absolute_sum": 8142,
+      "mae": 0.0530078125,
+      "max_abs": 35,
+      "ssim": 0.9991413947180953,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.019529453123001715,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 15.99485065686286,
+      "edge_max_px": 3.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "disabled/search": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 566,
+      "absolute_sum": 30189,
+      "mae": 0.19654296875,
+      "max_abs": 135,
+      "ssim": 0.9953297472769085,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.05289700639463976,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 37.64640297502512,
+      "edge_max_px": 1.4142135623730951,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "disabled/secure": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 223,
+      "absolute_sum": 5853,
+      "mae": 0.03810546875,
+      "max_abs": 41,
+      "ssim": 0.9990931982061837,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.008761564226642699,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 9.799956164454503,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 0.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true,
+        "baseline_error_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "disabled/segmented": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 1497,
+      "absolute_sum": 40326,
+      "mae": 0.2625390625,
+      "max_abs": 78,
+      "ssim": 0.9892169823506766,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.08886727232639492,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 24.581360323364972,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "disabled/slider": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 3057,
+      "absolute_sum": 20212,
+      "mae": 0.13158854166666667,
+      "max_abs": 14,
+      "ssim": 0.9991407833892603,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.02861770315391808,
+      "delta_e_2000_p95": 0.21119318478857543,
+      "delta_e_2000_max": 3.0605416297364925,
+      "edge_max_px": 1.4142135623730951,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "disabled/stepper": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 146,
+      "absolute_sum": 7029,
+      "mae": 0.04576171875,
+      "max_abs": 108,
+      "ssim": 0.9995811369002532,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.014781208536514318,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 37.47199025261291,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "disabled/swiftButton": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 367,
+      "absolute_sum": 8226,
+      "mae": 0.0535546875,
+      "max_abs": 27,
+      "ssim": 0.9990551706576932,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.01359321765323553,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 7.7075714611889,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "disabled/swiftToggle": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 2462,
+      "absolute_sum": 34553,
+      "mae": 0.22495442708333332,
+      "max_abs": 86,
+      "ssim": 0.9977834991008127,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.06966420615499432,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 29.672137954198238,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "disabled/text": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 297,
+      "absolute_sum": 5583,
+      "mae": 0.03634765625,
+      "max_abs": 49,
+      "ssim": 0.9993654716099305,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.008316830773505163,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 11.06695498375645,
+      "edge_max_px": 1.4142135623730951,
+      "edge_p95_px": 0.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "disabled/toggle": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 2172,
+      "absolute_sum": 14920,
+      "mae": 0.09713541666666667,
+      "max_abs": 34,
+      "ssim": 0.9985091004478196,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.030621584610940788,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 10.358359694392936,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "disclosure": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 32,
+      "absolute_sum": 6166,
+      "mae": 0.04014322916666667,
+      "max_abs": 124,
+      "ssim": 0.9981289630827174,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.011645167431846279,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 36.98077136123545,
+      "edge_max_px": 1.4142135623730951,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "editor": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 736,
+      "absolute_sum": 99372,
+      "mae": 0.646953125,
+      "max_abs": 182,
+      "ssim": 0.9950452422125988,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.20176932462201336,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 63.67778435424119,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [
+        "text baseline unavailable"
+      ],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "validation pending",
+      "passed": false
+    },
+    "extraLarge/button": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 658,
+      "absolute_sum": 33732,
+      "mae": 0.219609375,
+      "max_abs": 80,
+      "ssim": 0.994265383566631,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.062301150891095516,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 30.510479853114116,
+      "edge_max_px": 3.605551275463989,
+      "edge_p95_px": 2.8284271247461903,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "extraLarge/checkbox": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 444,
+      "absolute_sum": 81103,
+      "mae": 0.5280143229166666,
+      "max_abs": 202,
+      "ssim": 0.9905142428409467,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.1822452075195553,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 76.65694575183241,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "extraLarge/combo": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 766,
+      "absolute_sum": 54972,
+      "mae": 0.357890625,
+      "max_abs": 201,
+      "ssim": 0.9890591210393859,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.10114156032899863,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 77.71896816705708,
+      "edge_max_px": 9.0,
+      "edge_p95_px": 4.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 10,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "extraLarge/menu": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 835,
+      "absolute_sum": 148521,
+      "mae": 0.96693359375,
+      "max_abs": 186,
+      "ssim": 0.9723340385749376,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.3235972213067311,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 74.47229111117328,
+      "edge_max_px": 6.082762530298219,
+      "edge_p95_px": 3.605551275463989,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "extraLarge/progress": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 52,
+      "absolute_sum": 2413,
+      "mae": 0.015709635416666666,
+      "max_abs": 112,
+      "ssim": 0.999595471206693,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.007223683618063041,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 28.83484964547556,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 0.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "extraLarge/prominent": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 717,
+      "absolute_sum": 67363,
+      "mae": 0.43856119791666665,
+      "max_abs": 159,
+      "ssim": 0.9891205806742729,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.20279663724342886,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 36.83059109352505,
+      "edge_max_px": 3.605551275463989,
+      "edge_p95_px": 2.8284271247461903,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "extraLarge/radio": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 396,
+      "absolute_sum": 77101,
+      "mae": 0.5019596354166667,
+      "max_abs": 202,
+      "ssim": 0.990850119389698,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.16814693489280516,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 76.65694575183241,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "extraLarge/search": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 765,
+      "absolute_sum": 81195,
+      "mae": 0.52861328125,
+      "max_abs": 150,
+      "ssim": 0.9826255589180867,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.1310803478835199,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 41.86089666953342,
+      "edge_max_px": 7.0,
+      "edge_p95_px": 3.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "extraLarge/secure": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 311,
+      "absolute_sum": 21471,
+      "mae": 0.13978515625,
+      "max_abs": 145,
+      "ssim": 0.9973478537858963,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.04131211177257372,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 58.000165330072235,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true,
+        "baseline_error_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "extraLarge/segmented": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 1186,
+      "absolute_sum": 145533,
+      "mae": 0.94748046875,
+      "max_abs": 186,
+      "ssim": 0.9748589142391061,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.3558882443201356,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 74.47229111117328,
+      "edge_max_px": 3.605551275463989,
+      "edge_p95_px": 2.8284271247461903,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "extraLarge/slider": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 4849,
+      "absolute_sum": 36822,
+      "mae": 0.2397265625,
+      "max_abs": 94,
+      "ssim": 0.9980521008846768,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.05454843352889917,
+      "delta_e_2000_p95": 0.42322902012530716,
+      "delta_e_2000_max": 22.364130201118922,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "extraLarge/spinner": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 359,
+      "absolute_sum": 54492,
+      "mae": 0.354765625,
+      "max_abs": 97,
+      "ssim": 0.9934005322100067,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.10532303364338688,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 32.86013701880109,
+      "edge_max_px": 1.4142135623730951,
+      "edge_p95_px": 0.5,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "extraLarge/stepper": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 146,
+      "absolute_sum": 7029,
+      "mae": 0.04576171875,
+      "max_abs": 108,
+      "ssim": 0.9995811369002532,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.014781208536514318,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 37.47199025261291,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "extraLarge/text": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 386,
+      "absolute_sum": 19575,
+      "mae": 0.12744140625,
+      "max_abs": 98,
+      "ssim": 0.9980199941409925,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.03527658831109611,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 34.58775192811371,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "extraLarge/toggle": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 5933,
+      "absolute_sum": 38128,
+      "mae": 0.24822916666666667,
+      "max_abs": 74,
+      "ssim": 0.9974755842595683,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.07947722817251583,
+      "delta_e_2000_p95": 0.21724565827629505,
+      "delta_e_2000_max": 24.00169745242676,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "focused/search": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 1928,
+      "absolute_sum": 115509,
+      "mae": 0.75201171875,
+      "max_abs": 176,
+      "ssim": 0.9804367219907677,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.33385229431957164,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 39.12899147208445,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "focused/secure": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 1733,
+      "absolute_sum": 105105,
+      "mae": 0.68427734375,
+      "max_abs": 181,
+      "ssim": 0.9838773934927925,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.31048585727535327,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 55.96408792419965,
+      "edge_max_px": 1.4142135623730951,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "focused/text": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 3275,
+      "absolute_sum": 231781,
+      "mae": 1.5089908854166667,
+      "max_abs": 135,
+      "ssim": 0.9578012810947426,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.9666043513810191,
+      "delta_e_2000_p95": 15.545029984700756,
+      "delta_e_2000_max": 38.21634968262292,
+      "edge_max_px": 4.242640687119285,
+      "edge_p95_px": 4.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 35281,
+      "absolute_sum": 101263,
+      "mae": 0.6592643229166667,
+      "max_abs": 42,
+      "ssim": 0.9975300740274912,
+      "delta_e_2000_median": 0.2956097860232049,
+      "delta_e_2000_mean": 0.34985840125486933,
+      "delta_e_2000_p95": 0.9831758856391664,
+      "delta_e_2000_max": 8.153818822483341,
+      "edge_max_px": 3.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "group": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 321,
+      "absolute_sum": 16791,
+      "mae": 0.10931640625,
+      "max_abs": 80,
+      "ssim": 0.9992832496137833,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.03508773217900091,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 30.17381819704648,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [
+        "text baseline unavailable"
+      ],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "validation pending",
+      "passed": false
+    },
+    "help": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 120,
+      "absolute_sum": 10632,
+      "mae": 0.06921875,
+      "max_abs": 183,
+      "ssim": 0.9974150667817326,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.02342454893895986,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 73.30128713257457,
+      "edge_max_px": 2.23606797749979,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0.5,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "hovered/button": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 371,
+      "absolute_sum": 22503,
+      "mae": 0.14650390625,
+      "max_abs": 80,
+      "ssim": 0.9990696346850266,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.046277371059992446,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 30.510479853114116,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "hovered/menu": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 392,
+      "absolute_sum": 28512,
+      "mae": 0.185625,
+      "max_abs": 160,
+      "ssim": 0.9982167182462587,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.059446268406165854,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 57.767325804176,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0.5,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "hovered/toggle": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 2131,
+      "absolute_sum": 16677,
+      "mae": 0.10857421875,
+      "max_abs": 59,
+      "ssim": 0.9984898883466375,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.03893468591815744,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 16.703997349520172,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "icon": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 64,
+      "absolute_sum": 2934,
+      "mae": 0.0191015625,
+      "max_abs": 72,
+      "ssim": 0.999667154366903,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.0059960501266172386,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 27.371527156470794,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 0.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true,
+        "baseline_error_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "inactive/button": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 371,
+      "absolute_sum": 22503,
+      "mae": 0.14650390625,
+      "max_abs": 80,
+      "ssim": 0.9990696346850266,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.046277371059992446,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 30.510479853114116,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "inactive/checkbox": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 513,
+      "absolute_sum": 81851,
+      "mae": 0.5328841145833333,
+      "max_abs": 224,
+      "ssim": 0.9912147542721895,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.21664413483414066,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 82.45495735268157,
+      "edge_max_px": 4.123105625617661,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "inactive/dark/optics/black/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 276,
+      "absolute_sum": 4065,
+      "mae": 0.02646484375,
+      "max_abs": 10,
+      "ssim": 0.9993207373150326,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.00727758092233098,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 2.6945282852442505,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "inactive/dark/optics/blue/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 284,
+      "absolute_sum": 3259,
+      "mae": 0.021217447916666667,
+      "max_abs": 11,
+      "ssim": 0.99961167788328,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.0033388107611671144,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 1.308001333182989,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 0.849999999999909,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "inactive/dark/optics/checker/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 12355,
+      "absolute_sum": 65284,
+      "mae": 0.4250260416666667,
+      "max_abs": 39,
+      "ssim": 0.9937651957519226,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.2588261420912943,
+      "delta_e_2000_p95": 0.8842143107644564,
+      "delta_e_2000_max": 11.41410770299644,
+      "edge_max_px": 3.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "inactive/dark/optics/gradient/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 7745,
+      "absolute_sum": 26636,
+      "mae": 0.17341145833333332,
+      "max_abs": 19,
+      "ssim": 0.9989313695990948,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.06875386677146277,
+      "delta_e_2000_p95": 0.34643216587062475,
+      "delta_e_2000_max": 6.790386326933971,
+      "edge_max_px": 1.4142135623730951,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "inactive/dark/optics/grey/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 266,
+      "absolute_sum": 3869,
+      "mae": 0.025188802083333333,
+      "max_abs": 10,
+      "ssim": 0.9997710510369715,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.008790030400099116,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 3.4366583182222876,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 0.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "inactive/dark/optics/overlap/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 16633,
+      "absolute_sum": 256944,
+      "mae": 1.6728125,
+      "max_abs": 41,
+      "ssim": 0.985391407970593,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.7102807178874909,
+      "delta_e_2000_p95": 3.8546046928208866,
+      "delta_e_2000_max": 12.407087876177396,
+      "edge_max_px": 7.615773105863909,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "inactive/dark/optics/photo/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 13650,
+      "absolute_sum": 106644,
+      "mae": 0.694296875,
+      "max_abs": 35,
+      "ssim": 0.9900363746447813,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.385316155858654,
+      "delta_e_2000_p95": 2.2308778525832884,
+      "delta_e_2000_max": 11.995943167311827,
+      "edge_max_px": 15.132745950421556,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "inactive/dark/optics/photoOverlap/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 17389,
+      "absolute_sum": 352719,
+      "mae": 2.29634765625,
+      "max_abs": 35,
+      "ssim": 0.9682945064240233,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.9045509668771592,
+      "delta_e_2000_p95": 4.350389715253112,
+      "delta_e_2000_max": 11.995943167311827,
+      "edge_max_px": 16.492422502470642,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "inactive/dark/optics/red/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 275,
+      "absolute_sum": 2141,
+      "mae": 0.013938802083333333,
+      "max_abs": 13,
+      "ssim": 0.9998584424054222,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.006470295233046355,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 2.6434126292276736,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 0.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "inactive/dark/optics/rg/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 33529,
+      "absolute_sum": 46180,
+      "mae": 0.3006510416666667,
+      "max_abs": 20,
+      "ssim": 0.9975713551190654,
+      "delta_e_2000_median": 0.21031122238603706,
+      "delta_e_2000_mean": 0.23077621496813813,
+      "delta_e_2000_p95": 0.6502979676930895,
+      "delta_e_2000_max": 6.3306023248634204,
+      "edge_max_px": 62.0966987850401,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "inactive/dark/optics/stripes/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 282,
+      "absolute_sum": 9854,
+      "mae": 0.06415364583333333,
+      "max_abs": 26,
+      "ssim": 0.9997430980810962,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.0201816669245264,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 9.11098804819308,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 0.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "inactive/dark/optics/text/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 24236,
+      "absolute_sum": 1774491,
+      "mae": 11.55267578125,
+      "max_abs": 233,
+      "ssim": 0.8882222392597491,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 3.647137622496684,
+      "delta_e_2000_p95": 23.68971782672662,
+      "delta_e_2000_max": 91.3243484389863,
+      "edge_max_px": 7.0710678118654755,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "inactive/dark/optics/vertical/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 7291,
+      "absolute_sum": 24597,
+      "mae": 0.16013671875,
+      "max_abs": 16,
+      "ssim": 0.998713202588485,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.06325760037432301,
+      "delta_e_2000_p95": 0.3370690374913848,
+      "delta_e_2000_max": 5.628732247293736,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "inactive/dark/optics/white/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 276,
+      "absolute_sum": 9003,
+      "mae": 0.05861328125,
+      "max_abs": 25,
+      "ssim": 0.9996955728624765,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.019938169780203754,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 9.936496755239938,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 0.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "inactive/menu": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 392,
+      "absolute_sum": 28512,
+      "mae": 0.185625,
+      "max_abs": 160,
+      "ssim": 0.9982167182462587,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.059446268406165854,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 57.767325804176,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0.5,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "inactive/optics/black/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 284,
+      "absolute_sum": 28059,
+      "mae": 0.18267578125,
+      "max_abs": 60,
+      "ssim": 0.9974553456556098,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.06296025470029122,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 22.90039897317326,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "inactive/optics/blue/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 284,
+      "absolute_sum": 17856,
+      "mae": 0.11625,
+      "max_abs": 58,
+      "ssim": 0.9983347772958463,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.048773887803912376,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 17.762986628376186,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "inactive/optics/checker/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 11897,
+      "absolute_sum": 57673,
+      "mae": 0.3754752604166667,
+      "max_abs": 39,
+      "ssim": 0.9933007994441717,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.1979527105109762,
+      "delta_e_2000_p95": 0.7473088277613065,
+      "delta_e_2000_max": 7.518004537762793,
+      "edge_max_px": 3.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "inactive/optics/gradient/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 3912,
+      "absolute_sum": 21260,
+      "mae": 0.13841145833333332,
+      "max_abs": 40,
+      "ssim": 0.9987913106804088,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.044929086744514624,
+      "delta_e_2000_p95": 0.2431675989197261,
+      "delta_e_2000_max": 14.986498076540773,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "inactive/optics/grey/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 13960,
+      "absolute_sum": 22153,
+      "mae": 0.14422526041666667,
+      "max_abs": 18,
+      "ssim": 0.999391901997296,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.1636350978290517,
+      "delta_e_2000_p95": 0.5568243905053797,
+      "delta_e_2000_max": 5.067609086619482,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "inactive/optics/overlap/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 16370,
+      "absolute_sum": 193481,
+      "mae": 1.2596419270833332,
+      "max_abs": 41,
+      "ssim": 0.989468828107208,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.8666723192058285,
+      "delta_e_2000_p95": 4.691354068165355,
+      "delta_e_2000_max": 9.059682471383201,
+      "edge_max_px": 5.0990195135927845,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "inactive/optics/photo/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 13594,
+      "absolute_sum": 116406,
+      "mae": 0.7578515625,
+      "max_abs": 62,
+      "ssim": 0.9915525177812121,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.352001421016727,
+      "delta_e_2000_p95": 1.9151597724231484,
+      "delta_e_2000_max": 21.496096964045936,
+      "edge_max_px": 15.132745950421556,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "inactive/optics/photoOverlap/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 17333,
+      "absolute_sum": 442183,
+      "mae": 2.8787955729166668,
+      "max_abs": 68,
+      "ssim": 0.9830372581639991,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 1.0638258433988421,
+      "delta_e_2000_p95": 6.159942691353773,
+      "delta_e_2000_max": 24.12911003282535,
+      "edge_max_px": 9.219544457292887,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "inactive/optics/red/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 13972,
+      "absolute_sum": 43706,
+      "mae": 0.28454427083333333,
+      "max_abs": 53,
+      "ssim": 0.9983763585742198,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.09526876428388131,
+      "delta_e_2000_p95": 0.2374981976777264,
+      "delta_e_2000_max": 10.38581339734918,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "inactive/optics/rg/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 31178,
+      "absolute_sum": 55450,
+      "mae": 0.3610026041666667,
+      "max_abs": 48,
+      "ssim": 0.9966403099915838,
+      "delta_e_2000_median": 0.18280199107300865,
+      "delta_e_2000_mean": 0.20526789314379998,
+      "delta_e_2000_p95": 0.6013890730206408,
+      "delta_e_2000_max": 12.801448938582286,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "inactive/optics/stripes/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 268,
+      "absolute_sum": 18219,
+      "mae": 0.11861328125,
+      "max_abs": 73,
+      "ssim": 0.9988032255046012,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.03789106613759031,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 29.054529682739844,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "inactive/optics/text/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 24120,
+      "absolute_sum": 1788220,
+      "mae": 11.642057291666667,
+      "max_abs": 233,
+      "ssim": 0.8791791658937989,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 3.530120627689163,
+      "delta_e_2000_p95": 23.750866525924728,
+      "delta_e_2000_max": 91.3243484389863,
+      "edge_max_px": 13.152946437965905,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "inactive/optics/vertical/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 3803,
+      "absolute_sum": 20374,
+      "mae": 0.13264322916666665,
+      "max_abs": 33,
+      "ssim": 0.9988326697510261,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.03711405518880819,
+      "delta_e_2000_p95": 0.2442905388748405,
+      "delta_e_2000_max": 11.534648820640065,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "inactive/optics/white/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 171,
+      "absolute_sum": 505,
+      "mae": 0.0032877604166666667,
+      "max_abs": 2,
+      "ssim": 0.9999604634183015,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.0008006740617578201,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 0.5612624844148175,
+      "edge_max_px": 0.0,
+      "edge_p95_px": 0.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "inactive/prominent": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 1884,
+      "absolute_sum": 458429,
+      "mae": 2.984563802083333,
+      "max_abs": 221,
+      "ssim": 0.9545324716509916,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 1.3130399691382444,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 80.18230361087494,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "inactive/toggle": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 2204,
+      "absolute_sum": 135614,
+      "mae": 0.8829036458333334,
+      "max_abs": 133,
+      "ssim": 0.9872011833833092,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.41461152829307424,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 33.6867368642835,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "label": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 194,
+      "absolute_sum": 14349,
+      "mae": 0.09341796875,
+      "max_abs": 90,
+      "ssim": 0.9994461014689655,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.027819321667893294,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 31.15855242066285,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "large/button": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 554,
+      "absolute_sum": 29277,
+      "mae": 0.19060546875,
+      "max_abs": 80,
+      "ssim": 0.9959767605498799,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.05595263299583349,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 30.510479853114116,
+      "edge_max_px": 2.8284271247461903,
+      "edge_p95_px": 2.23606797749979,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "large/checkbox": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 444,
+      "absolute_sum": 81103,
+      "mae": 0.5280143229166666,
+      "max_abs": 202,
+      "ssim": 0.9905142428409467,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.1822452075195553,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 76.65694575183241,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "large/combo": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 574,
+      "absolute_sum": 40317,
+      "mae": 0.26248046875,
+      "max_abs": 201,
+      "ssim": 0.99258503295902,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.0759085088460057,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 77.71896816705708,
+      "edge_max_px": 6.0,
+      "edge_p95_px": 2.23606797749979,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 6,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "large/menu": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 692,
+      "absolute_sum": 138621,
+      "mae": 0.90248046875,
+      "max_abs": 186,
+      "ssim": 0.9766320648616855,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.3063562932672766,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 74.47229111117328,
+      "edge_max_px": 3.1622776601683795,
+      "edge_p95_px": 2.23606797749979,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "large/progress": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 52,
+      "absolute_sum": 2413,
+      "mae": 0.015709635416666666,
+      "max_abs": 112,
+      "ssim": 0.999595471206693,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.007223683618063041,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 28.83484964547556,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 0.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "large/prominent": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 601,
+      "absolute_sum": 47728,
+      "mae": 0.31072916666666667,
+      "max_abs": 159,
+      "ssim": 0.9924007174715541,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.1448348978224375,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 36.83059109352505,
+      "edge_max_px": 2.8284271247461903,
+      "edge_p95_px": 2.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "large/radio": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 396,
+      "absolute_sum": 77101,
+      "mae": 0.5019596354166667,
+      "max_abs": 202,
+      "ssim": 0.990850119389698,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.16814693489280516,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 76.65694575183241,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "large/search": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 667,
+      "absolute_sum": 78301,
+      "mae": 0.5097721354166667,
+      "max_abs": 150,
+      "ssim": 0.9833072649966721,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.12756554465272074,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 41.86089666953342,
+      "edge_max_px": 4.0,
+      "edge_p95_px": 1.4142135623730951,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "large/secure": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 228,
+      "absolute_sum": 18633,
+      "mae": 0.12130859375,
+      "max_abs": 145,
+      "ssim": 0.9986941843762247,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.03745950097244648,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 58.000165330072235,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 0.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true,
+        "baseline_error_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "large/segmented": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 976,
+      "absolute_sum": 124280,
+      "mae": 0.8091145833333333,
+      "max_abs": 186,
+      "ssim": 0.9799312452867669,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.29884524391937317,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 74.47229111117328,
+      "edge_max_px": 2.8284271247461903,
+      "edge_p95_px": 2.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "large/slider": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 4849,
+      "absolute_sum": 36822,
+      "mae": 0.2397265625,
+      "max_abs": 94,
+      "ssim": 0.9980521008846768,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.05454843352889917,
+      "delta_e_2000_p95": 0.42322902012530716,
+      "delta_e_2000_max": 22.364130201118922,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "large/spinner": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 359,
+      "absolute_sum": 59004,
+      "mae": 0.384140625,
+      "max_abs": 91,
+      "ssim": 0.9926083657533977,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.11444661009172932,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 30.084304699796707,
+      "edge_max_px": 1.4142135623730951,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "large/stepper": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 146,
+      "absolute_sum": 7029,
+      "mae": 0.04576171875,
+      "max_abs": 108,
+      "ssim": 0.9995811369002532,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.014781208536514318,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 37.47199025261291,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "large/text": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 303,
+      "absolute_sum": 16737,
+      "mae": 0.10896484375,
+      "max_abs": 98,
+      "ssim": 0.9993416533354366,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.03142397751096887,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 34.58775192811371,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 0.6499999999999773,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "large/toggle": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 2723,
+      "absolute_sum": 20556,
+      "mae": 0.133828125,
+      "max_abs": 75,
+      "ssim": 0.9981975733858938,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.048021078851260925,
+      "delta_e_2000_p95": 0.21119318478857543,
+      "delta_e_2000_max": 20.434879185009653,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "level": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 55,
+      "absolute_sum": 1798,
+      "mae": 0.011705729166666666,
+      "max_abs": 81,
+      "ssim": 0.9997463533975948,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.004138807932781258,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 18.05905802609375,
+      "edge_max_px": 3.0,
+      "edge_p95_px": 3.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "menu": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 392,
+      "absolute_sum": 28512,
+      "mae": 0.185625,
+      "max_abs": 160,
+      "ssim": 0.9982167182462587,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.059446268406165854,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 57.767325804176,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0.5,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "mini/button": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 244,
+      "absolute_sum": 38079,
+      "mae": 0.24791015625,
+      "max_abs": 166,
+      "ssim": 0.9931379823627179,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.08081871306971078,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 65.6520165135767,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 1,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "mini/checkbox": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 248,
+      "absolute_sum": 36933,
+      "mae": 0.24044921875,
+      "max_abs": 180,
+      "ssim": 0.9947160772656916,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.07599205786590771,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 70.37053007058226,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0.5,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "mini/combo": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 368,
+      "absolute_sum": 63693,
+      "mae": 0.41466796875,
+      "max_abs": 217,
+      "ssim": 0.9901727838363618,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.1230755849692834,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 77.27333488868534,
+      "edge_max_px": 7.0,
+      "edge_p95_px": 2.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 1,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "mini/menu": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 416,
+      "absolute_sum": 100467,
+      "mae": 0.65408203125,
+      "max_abs": 186,
+      "ssim": 0.9829826667390118,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.221767411937852,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 74.47229111117328,
+      "edge_max_px": 7.0,
+      "edge_p95_px": 3.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0.5,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "mini/progress": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 32,
+      "absolute_sum": 1783,
+      "mae": 0.011608072916666667,
+      "max_abs": 90,
+      "ssim": 0.999709619429561,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.005262337996769395,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 23.151000214930416,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 0.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "mini/prominent": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 278,
+      "absolute_sum": 23018,
+      "mae": 0.14985677083333335,
+      "max_abs": 171,
+      "ssim": 0.9958501826063358,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.06177606591058751,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 38.290906460332224,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 1,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "mini/radio": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 234,
+      "absolute_sum": 38376,
+      "mae": 0.24984375,
+      "max_abs": 173,
+      "ssim": 0.994080878932619,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.07845000046548839,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 58.28285973306438,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0.5,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "mini/search": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 482,
+      "absolute_sum": 66812,
+      "mae": 0.43497395833333335,
+      "max_abs": 150,
+      "ssim": 0.9856487294711068,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.10735775823122441,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 41.86089666953342,
+      "edge_max_px": 7.0,
+      "edge_p95_px": 2.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "mini/secure": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 277,
+      "absolute_sum": 77217,
+      "mae": 0.50271484375,
+      "max_abs": 217,
+      "ssim": 0.9903501865946134,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.16618079456539944,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 77.27333488868534,
+      "edge_max_px": 11.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 1.538499999999999,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "mini/segmented": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 616,
+      "absolute_sum": 99105,
+      "mae": 0.64521484375,
+      "max_abs": 186,
+      "ssim": 0.9880754293388763,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.23262984190653488,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 74.47229111117328,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 1,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "mini/slider": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 1872,
+      "absolute_sum": 11595,
+      "mae": 0.07548828125,
+      "max_abs": 74,
+      "ssim": 0.9993353486350774,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.017486263477783485,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 21.202167941548385,
+      "edge_max_px": 1.4142135623730951,
+      "edge_p95_px": 0.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "mini/spinner": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 55,
+      "absolute_sum": 6168,
+      "mae": 0.04015625,
+      "max_abs": 78,
+      "ssim": 0.9986062038865354,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.01061884503393244,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 23.071897440231588,
+      "edge_max_px": 1.4142135623730951,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "mini/stepper": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 146,
+      "absolute_sum": 7029,
+      "mae": 0.04576171875,
+      "max_abs": 108,
+      "ssim": 0.9995811369002532,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.014781208536514318,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 37.47199025261291,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "mini/text": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 298,
+      "absolute_sum": 68484,
+      "mae": 0.445859375,
+      "max_abs": 217,
+      "ssim": 0.9890075585178765,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.1341912069812647,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 77.27333488868534,
+      "edge_max_px": 10.0,
+      "edge_p95_px": 2.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 2,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "mini/toggle": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 2139,
+      "absolute_sum": 11773,
+      "mae": 0.07664713541666666,
+      "max_abs": 41,
+      "ssim": 0.999187876365479,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.02551476209476862,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 13.274002958171474,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "mixed": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 340,
+      "absolute_sum": 21306,
+      "mae": 0.1387109375,
+      "max_abs": 86,
+      "ssim": 0.9991538313792794,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.045228147579804735,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 29.672137954198238,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "numeric": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 200,
+      "absolute_sum": 7335,
+      "mae": 0.04775390625,
+      "max_abs": 67,
+      "ssim": 0.9996801574886198,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.013907450186863903,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 24.64905598216617,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 0.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true,
+        "baseline_error_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "off/checkbox": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 311,
+      "absolute_sum": 20268,
+      "mae": 0.131953125,
+      "max_abs": 86,
+      "ssim": 0.9991312714964337,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.039934090379327346,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 29.672137954198238,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "off/radio": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 302,
+      "absolute_sum": 17250,
+      "mae": 0.1123046875,
+      "max_abs": 95,
+      "ssim": 0.999375039350982,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.03587597097330742,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 33.14522474942785,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "off/swiftToggle": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 2351,
+      "absolute_sum": 34433,
+      "mae": 0.22417317708333334,
+      "max_abs": 86,
+      "ssim": 0.997806746922529,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.06081646717990407,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 29.672137954198238,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "off/toggle": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 2096,
+      "absolute_sum": 14873,
+      "mae": 0.09682942708333334,
+      "max_abs": 24,
+      "ssim": 0.998512716077601,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.021833813170305878,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 5.569352926080927,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "optics/black/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 748,
+      "absolute_sum": 29613,
+      "mae": 0.19279296875,
+      "max_abs": 84,
+      "ssim": 0.9978739188567939,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.05886408221623849,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 33.148809506469775,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "optics/blue/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 37085,
+      "absolute_sum": 86315,
+      "mae": 0.5619466145833333,
+      "max_abs": 79,
+      "ssim": 0.9976329344023265,
+      "delta_e_2000_median": 0.1274868472701681,
+      "delta_e_2000_mean": 0.22962523350229114,
+      "delta_e_2000_p95": 0.5094382013263021,
+      "delta_e_2000_max": 24.211388859897067,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 0.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "optics/checker/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 35281,
+      "absolute_sum": 101263,
+      "mae": 0.6592643229166667,
+      "max_abs": 42,
+      "ssim": 0.9975300740274912,
+      "delta_e_2000_median": 0.2956097860232049,
+      "delta_e_2000_mean": 0.34985840125486933,
+      "delta_e_2000_p95": 0.9831758856391664,
+      "delta_e_2000_max": 8.153818822483341,
+      "edge_max_px": 3.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "optics/gradient/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 15013,
+      "absolute_sum": 56577,
+      "mae": 0.36833984375,
+      "max_abs": 60,
+      "ssim": 0.9974373814913133,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.10469062138532753,
+      "delta_e_2000_p95": 0.3696682720615925,
+      "delta_e_2000_max": 20.403721104199658,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "optics/grey/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 10397,
+      "absolute_sum": 41046,
+      "mae": 0.2672265625,
+      "max_abs": 33,
+      "ssim": 0.9980592858778747,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.09152793164419169,
+      "delta_e_2000_p95": 0.39429395514592536,
+      "delta_e_2000_max": 8.891312630672447,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "optics/red/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 36679,
+      "absolute_sum": 82522,
+      "mae": 0.5372526041666666,
+      "max_abs": 69,
+      "ssim": 0.9978331312082399,
+      "delta_e_2000_median": 0.21004254357162705,
+      "delta_e_2000_mean": 0.2554935704424251,
+      "delta_e_2000_p95": 0.6455921307328784,
+      "delta_e_2000_max": 14.22218746504937,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 0.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "optics/rg/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 40431,
+      "absolute_sum": 84820,
+      "mae": 0.5522135416666667,
+      "max_abs": 56,
+      "ssim": 0.9958761434381167,
+      "delta_e_2000_median": 0.2590055494296527,
+      "delta_e_2000_mean": 0.3051275603111829,
+      "delta_e_2000_p95": 0.6329079485726081,
+      "delta_e_2000_max": 16.0114689091691,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "optics/stripes/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 19636,
+      "absolute_sum": 127394,
+      "mae": 0.8293880208333333,
+      "max_abs": 86,
+      "ssim": 0.9990351327372238,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.1815075663191398,
+      "delta_e_2000_p95": 0.8743604005790098,
+      "delta_e_2000_max": 32.272097595381815,
+      "edge_max_px": 1.4142135623730951,
+      "edge_p95_px": 0.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "optics/text/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 37100,
+      "absolute_sum": 1778778,
+      "mae": 11.5805859375,
+      "max_abs": 232,
+      "ssim": 0.8902258240441453,
+      "delta_e_2000_median": 0.21635968436398473,
+      "delta_e_2000_mean": 3.5068466684115016,
+      "delta_e_2000_p95": 23.561018456221664,
+      "delta_e_2000_max": 90.7853830030216,
+      "edge_max_px": 32.55764119219941,
+      "edge_p95_px": 8.209420550647833,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "optics/vertical/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 14628,
+      "absolute_sum": 55582,
+      "mae": 0.3618619791666667,
+      "max_abs": 50,
+      "ssim": 0.9978358541797054,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.096878194551008,
+      "delta_e_2000_p95": 0.34643216587062475,
+      "delta_e_2000_max": 15.26706540568459,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "optics/white/glass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 17875,
+      "absolute_sum": 59591,
+      "mae": 0.3879622395833333,
+      "max_abs": 5,
+      "ssim": 0.9977987207254804,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.07850992552420948,
+      "delta_e_2000_p95": 0.20788481132931758,
+      "delta_e_2000_max": 1.2027704060910136,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 0.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "popover": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 1103,
+      "absolute_sum": 25274,
+      "mae": 0.16454427083333334,
+      "max_abs": 112,
+      "ssim": 0.996241294733497,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.04458125451458125,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 29.307416219038867,
+      "edge_max_px": 1.4142135623730951,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "pressed/button": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 406,
+      "absolute_sum": 21444,
+      "mae": 0.139609375,
+      "max_abs": 73,
+      "ssim": 0.999014199818851,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.04528974185580767,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 26.74225126630385,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "pressed/checkbox": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 504,
+      "absolute_sum": 22734,
+      "mae": 0.1480078125,
+      "max_abs": 86,
+      "ssim": 0.9991232234027146,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.04858801490735182,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 29.672137954198238,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "pressed/destructive": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 318,
+      "absolute_sum": 22170,
+      "mae": 0.1443359375,
+      "max_abs": 89,
+      "ssim": 0.9987758410480643,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.04779778413560263,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 33.101739278654875,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true,
+        "baseline_error_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "pressed/disclosure": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 32,
+      "absolute_sum": 4784,
+      "mae": 0.031145833333333334,
+      "max_abs": 112,
+      "ssim": 0.998729631707972,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.009210269588035547,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 34.51196693668132,
+      "edge_max_px": 1.4142135623730951,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "pressed/prominent": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 1881,
+      "absolute_sum": 28075,
+      "mae": 0.18277994791666666,
+      "max_abs": 118,
+      "ssim": 0.9981322745547015,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.07959692036100993,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 31.96935365945693,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "pressed/radio": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 469,
+      "absolute_sum": 20666,
+      "mae": 0.13454427083333334,
+      "max_abs": 95,
+      "ssim": 0.9991661718699185,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.04703466294963628,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 33.14522474942785,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "progress": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 52,
+      "absolute_sum": 2413,
+      "mae": 0.015709635416666666,
+      "max_abs": 112,
+      "ssim": 0.999595471206693,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.007223683618063041,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 28.83484964547556,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 0.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "prominent": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 433,
+      "absolute_sum": 21879,
+      "mae": 0.14244140625,
+      "max_abs": 113,
+      "ssim": 0.9979878489395749,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.0691429019861653,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 30.78911098592709,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "pulldown": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 365,
+      "absolute_sum": 24354,
+      "mae": 0.1585546875,
+      "max_abs": 186,
+      "ssim": 0.9985186418619476,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.05119118090786182,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 74.47229111117328,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0.5,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "radio": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 337,
+      "absolute_sum": 20268,
+      "mae": 0.131953125,
+      "max_abs": 95,
+      "ssim": 0.9991458872260623,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.04610857186050757,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 33.14522474942785,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "search": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 557,
+      "absolute_sum": 30302,
+      "mae": 0.19727864583333332,
+      "max_abs": 142,
+      "ssim": 0.9959485157659913,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.05184907555805119,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 38.71234714409165,
+      "edge_max_px": 1.4142135623730951,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "secure": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 217,
+      "absolute_sum": 18690,
+      "mae": 0.1216796875,
+      "max_abs": 145,
+      "ssim": 0.9986450031393617,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.03756529016113208,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 58.000165330072235,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 0.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true,
+        "baseline_error_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "segmented": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 662,
+      "absolute_sum": 101892,
+      "mae": 0.663359375,
+      "max_abs": 186,
+      "ssim": 0.9865596443166615,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.2418264300661815,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 74.47229111117328,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "selected/disclosure": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 30,
+      "absolute_sum": 5318,
+      "mae": 0.03462239583333333,
+      "max_abs": 104,
+      "ssim": 0.9985592368266422,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.010369000279504043,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 32.78052687065756,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "selected/search": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 1981,
+      "absolute_sum": 131917,
+      "mae": 0.8588346354166667,
+      "max_abs": 142,
+      "ssim": 0.9819048344679472,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.3697929934804202,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 38.71234714409165,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "selected/secure": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 1733,
+      "absolute_sum": 105105,
+      "mae": 0.68427734375,
+      "max_abs": 181,
+      "ssim": 0.9838773934927925,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.31048585727535327,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 55.96408792419965,
+      "edge_max_px": 1.4142135623730951,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "selected/text": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 1723,
+      "absolute_sum": 101043,
+      "mae": 0.65783203125,
+      "max_abs": 135,
+      "ssim": 0.9845313750575764,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.2995160402281046,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 38.21634968262292,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "separator": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 400,
+      "absolute_sum": 15000,
+      "mae": 0.09765625,
+      "max_abs": 24,
+      "ssim": 0.9915520054373117,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.021663594346152847,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 5.313391287587444,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "slider": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 3066,
+      "absolute_sum": 19906,
+      "mae": 0.12959635416666668,
+      "max_abs": 43,
+      "ssim": 0.9991938988795198,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.029346287811421404,
+      "delta_e_2000_p95": 0.21119318478857543,
+      "delta_e_2000_max": 13.900999598688381,
+      "edge_max_px": 1.4142135623730951,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "small/button": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 299,
+      "absolute_sum": 24423,
+      "mae": 0.15900390625,
+      "max_abs": 88,
+      "ssim": 0.9986423547276828,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.049542809780977734,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 32.04038296673885,
+      "edge_max_px": 1.4142135623730951,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "small/checkbox": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 340,
+      "absolute_sum": 65145,
+      "mae": 0.42412109375,
+      "max_abs": 200,
+      "ssim": 0.9915135709327084,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.146859733855532,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 76.38377163946191,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "small/combo": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 384,
+      "absolute_sum": 60240,
+      "mae": 0.3921875,
+      "max_abs": 217,
+      "ssim": 0.9911299092409013,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.1194152535421576,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 77.27333488868534,
+      "edge_max_px": 5.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 2,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "small/menu": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 420,
+      "absolute_sum": 90456,
+      "mae": 0.58890625,
+      "max_abs": 186,
+      "ssim": 0.9854569756972679,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.19921295361035532,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 74.47229111117328,
+      "edge_max_px": 4.123105625617661,
+      "edge_p95_px": 1.4142135623730951,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0.5,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "small/progress": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 32,
+      "absolute_sum": 1783,
+      "mae": 0.011608072916666667,
+      "max_abs": 90,
+      "ssim": 0.999709619429561,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.005262337996769395,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 23.151000214930416,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 0.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "small/prominent": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 350,
+      "absolute_sum": 18042,
+      "mae": 0.1174609375,
+      "max_abs": 110,
+      "ssim": 0.9983416889604056,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.055466970408995946,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 30.77629489093534,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "small/radio": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 312,
+      "absolute_sum": 61063,
+      "mae": 0.39754557291666665,
+      "max_abs": 185,
+      "ssim": 0.9920909534924529,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.1312843880057037,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 73.21569209760557,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "small/search": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 545,
+      "absolute_sum": 62104,
+      "mae": 0.40432291666666664,
+      "max_abs": 150,
+      "ssim": 0.9875998603415667,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.10127109462526608,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 41.86089666953342,
+      "edge_max_px": 3.1622776601683795,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "small/secure": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 290,
+      "absolute_sum": 76518,
+      "mae": 0.4981640625,
+      "max_abs": 217,
+      "ssim": 0.9912196232117781,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.16658753261954096,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 77.27333488868534,
+      "edge_max_px": 7.0710678118654755,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0.7691999999999979,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "small/segmented": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 631,
+      "absolute_sum": 100300,
+      "mae": 0.6529947916666666,
+      "max_abs": 186,
+      "ssim": 0.9872204915833749,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.2359784175208434,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 74.47229111117328,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 1,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "small/slider": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 2352,
+      "absolute_sum": 14801,
+      "mae": 0.09636067708333333,
+      "max_abs": 32,
+      "ssim": 0.9993491475251487,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.021806111630168656,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 11.602449986129873,
+      "edge_max_px": 1.4142135623730951,
+      "edge_p95_px": 0.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "small/spinner": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 108,
+      "absolute_sum": 13491,
+      "mae": 0.08783203125,
+      "max_abs": 113,
+      "ssim": 0.9975825708188522,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.025565715097655026,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 37.471826416958855,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "small/stepper": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 146,
+      "absolute_sum": 7029,
+      "mae": 0.04576171875,
+      "max_abs": 108,
+      "ssim": 0.9995811369002532,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.014781208536514318,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 37.47199025261291,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "small/text": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 320,
+      "absolute_sum": 69708,
+      "mae": 0.453828125,
+      "max_abs": 217,
+      "ssim": 0.9892270711717908,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.14031257421827703,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 77.27333488868534,
+      "edge_max_px": 5.0990195135927845,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 1,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "small/toggle": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 2129,
+      "absolute_sum": 13463,
+      "mae": 0.08764973958333333,
+      "max_abs": 62,
+      "ssim": 0.9988738421448715,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.0298566599742051,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 17.936048644210153,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "spinner": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 359,
+      "absolute_sum": 54492,
+      "mae": 0.354765625,
+      "max_abs": 97,
+      "ssim": 0.9934005322100067,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.10532303364338688,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 32.86013701880109,
+      "edge_max_px": 1.4142135623730951,
+      "edge_p95_px": 0.5,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "stepper": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 146,
+      "absolute_sum": 7029,
+      "mae": 0.04576171875,
+      "max_abs": 108,
+      "ssim": 0.9995811369002532,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.014781208536514318,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 37.47199025261291,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "swiftButton": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 371,
+      "absolute_sum": 22503,
+      "mae": 0.14650390625,
+      "max_abs": 80,
+      "ssim": 0.9990696346850266,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.046277371059992446,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 30.510479853114116,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "swiftGlass": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 20034,
+      "absolute_sum": 67746,
+      "mae": 0.4410546875,
+      "max_abs": 7,
+      "ssim": 0.9976048847404553,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.0946765956403363,
+      "delta_e_2000_p95": 0.22178769813023816,
+      "delta_e_2000_max": 1.5333158693176854,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 0.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "swiftToggle": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 2419,
+      "absolute_sum": 36251,
+      "mae": 0.23600911458333335,
+      "max_abs": 86,
+      "ssim": 0.9977743056442075,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.07785538703967539,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 29.672137954198238,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "text": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 290,
+      "absolute_sum": 16782,
+      "mae": 0.1092578125,
+      "max_abs": 98,
+      "ssim": 0.9992912043077113,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.03151475962585578,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 34.58775192811371,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 0.6499999999999773,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "time": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 841,
+      "absolute_sum": 168945,
+      "mae": 1.09990234375,
+      "max_abs": 207,
+      "ssim": 0.9786533533519897,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.35756837641281125,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 76.07602004108365,
+      "edge_max_px": 3.605551275463989,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 5,
+      "blockers": [],
+      "gates": {
+        "ssim": false,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": false
+      },
+      "status": "outside tolerance",
+      "passed": false
+    },
+    "toggle": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 2131,
+      "absolute_sum": 16677,
+      "mae": 0.10857421875,
+      "max_abs": 59,
+      "ssim": 0.9984898883466375,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.03893468591815744,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 16.703997349520172,
+      "edge_max_px": 1.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": null,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": true
+      },
+      "status": "within static tolerance",
+      "passed": true
+    },
+    "toggleButton": {
+      "width": 320,
+      "height": 160,
+      "changed_pixels": 1881,
+      "absolute_sum": 40076,
+      "mae": 0.26091145833333335,
+      "max_abs": 113,
+      "ssim": 0.9970381794532734,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.10683711642879279,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 30.78911098592709,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0,
+      "unrecorded_conditions": [
+        "locale"
+      ],
+      "frame_max_px": 0.0,
+      "baseline_error_px": 0,
+      "blockers": [],
+      "gates": {
+        "ssim": true,
+        "delta_e": true,
+        "frame_max_px": true,
+        "edge_max_px": false,
+        "baseline_error_px": true
+      },
+      "status": "outside tolerance",
+      "passed": false
+    }
+  }
+}

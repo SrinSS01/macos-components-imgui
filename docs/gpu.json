@@ -1,0 +1,142 @@
+{
+  "binary_sha256": "6eaa8bccca8e684d1dddc5015f96bbd951b147024abd00168f7f5b579b26b3c8",
+  "requested_layers": "VK_LAYER_KHRONOS_validation",
+  "frames_per_run": 100,
+  "results": [
+    {
+      "scene": "Liquid Glass",
+      "device": "AMD Radeon RX Renoir Graphics",
+      "width": 1140,
+      "height": 764,
+      "samples": 80,
+      "median_ms": 1.8202,
+      "p95_ms": 2.0675
+    },
+    {
+      "scene": "Buttons",
+      "device": "AMD Radeon RX Renoir Graphics",
+      "width": 1140,
+      "height": 764,
+      "samples": 80,
+      "median_ms": 1.4073,
+      "p95_ms": 1.7562
+    },
+    {
+      "scene": "Controls",
+      "device": "AMD Radeon RX Renoir Graphics",
+      "width": 1140,
+      "height": 764,
+      "samples": 80,
+      "median_ms": 1.4195,
+      "p95_ms": 1.7562
+    },
+    {
+      "scene": "Text & Pickers",
+      "device": "AMD Radeon RX Renoir Graphics",
+      "width": 1140,
+      "height": 764,
+      "samples": 80,
+      "median_ms": 1.4876,
+      "p95_ms": 1.7509
+    },
+    {
+      "scene": "Menus & Popovers",
+      "device": "AMD Radeon RX Renoir Graphics",
+      "width": 1140,
+      "height": 764,
+      "samples": 80,
+      "median_ms": 1.7418,
+      "p95_ms": 2.0746
+    },
+    {
+      "scene": "Dialogs",
+      "device": "AMD Radeon RX Renoir Graphics",
+      "width": 1140,
+      "height": 764,
+      "samples": 80,
+      "median_ms": 1.4653,
+      "p95_ms": 1.6792
+    },
+    {
+      "scene": "Lists & Tables",
+      "device": "AMD Radeon RX Renoir Graphics",
+      "width": 1140,
+      "height": 764,
+      "samples": 80,
+      "median_ms": 1.4854,
+      "p95_ms": 1.7562
+    },
+    {
+      "scene": "Type & Color",
+      "device": "AMD Radeon RX Renoir Graphics",
+      "width": 1140,
+      "height": 764,
+      "samples": 80,
+      "median_ms": 1.4005,
+      "p95_ms": 1.7728
+    },
+    {
+      "scene": "Motion",
+      "device": "AMD Radeon RX Renoir Graphics",
+      "width": 1140,
+      "height": 764,
+      "samples": 80,
+      "median_ms": 1.4428,
+      "p95_ms": 1.7616
+    },
+    {
+      "scene": "Comparison",
+      "device": "AMD Radeon RX Renoir Graphics",
+      "width": 1140,
+      "height": 764,
+      "samples": 80,
+      "median_ms": 1.5448,
+      "p95_ms": 1.7991
+    },
+    {
+      "scene": "Diagnostics",
+      "device": "AMD Radeon RX Renoir Graphics",
+      "width": 1140,
+      "height": 764,
+      "samples": 80,
+      "median_ms": 1.4445,
+      "p95_ms": 1.7712
+    },
+    {
+      "scene": "Appearance",
+      "device": "AMD Radeon RX Renoir Graphics",
+      "width": 1140,
+      "height": 764,
+      "samples": 80,
+      "median_ms": 1.537,
+      "p95_ms": 1.7687
+    },
+    {
+      "scene": "Windows",
+      "device": "AMD Radeon RX Renoir Graphics",
+      "width": 1140,
+      "height": 764,
+      "samples": 80,
+      "median_ms": 2.4856,
+      "p95_ms": 2.7314
+    },
+    {
+      "scene": "Catalogue",
+      "device": "AMD Radeon RX Renoir Graphics",
+      "width": 1140,
+      "height": 764,
+      "samples": 80,
+      "median_ms": 1.1423,
+      "p95_ms": 1.6873
+    },
+    {
+      "scene": "Glass fixture",
+      "device": "AMD Radeon RX Renoir Graphics",
+      "width": 320,
+      "height": 160,
+      "samples": 80,
+      "median_ms": 0.3701,
+      "p95_ms": 0.3741
+    }
+  ]
+}

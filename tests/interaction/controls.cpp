@@ -1,0 +1,233 @@
+// Feed ordinary ImGui IO events through public MacUI widgets. These tests
+// check dispatch, focus, state and semantic output, not raster equivalence.
+#include <algorithm>
+#include <cstdio>
+#include <limits>
+#include <macui/selection.hpp>
+#include <macui/views.hpp>
+#include <string_view>
+
+using namespace MacUI;
+#define VERIFY(expr)                                                                           \
+  do {                                                                                         \
+    if (!(expr)) {                                                                             \
+      std::fprintf(stderr, "Line %d: %s failed\n", __LINE__, #expr);                           \
+      return 1;                                                                                \
+    }                                                                                          \
+  } while (false)
+
+namespace {
+void discardGlass(const ImDrawList *, const ImDrawCmd *) {}
+struct Harness {
+  Context ui;
+  ImGuiIO &io = ImGui::GetIO();
+  double now = 0;
+  int clicks = 0, state = 2, radio = 0, steps = 0, segment = 0, menu = 0, tab = 0, selected = 0,
+      folder = -1;
+  int command = 0, dialogResponse = 0;
+  float volume = .5f, width = 80;
+  int row = 0;
+  ScrollState listScroll;
+  std::vector<Row> list{{"A", ""}, {"B", ""}, {"C", ""}, {"D", ""}, {"E", ""}, {"F", ""}};
+  bool on = false, open = false;
+  ScrollState scroll;
+  std::vector<Row> rows{
+      {"Group", "", 0, false}, {"Child", "File", 1, false}, {"Other", "", 0, false}};
+  std::vector<Command> actions{{"More", "", 0, false, false, {{"Export", "", 17}}},
+                               {"Locked", "", 21, false, true}};
+
+  Harness() {
+    io.IniFilename = nullptr;
+    io.DisplaySize = {840, 540};
+    io.DeltaTime = 1.f / 60;
+    io.Fonts->AddFontDefault();
+    io.Fonts->Build();
+    io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
+  }
+  void frame() {
+    ImGui::NewFrame();
+    ui.begin(now += io.DeltaTime, discardGlass);
+    if (ui.button("continue", {30, 30, 90, 24}, "Continue"))
+      ++clicks;
+    ui.toggle("switch", {30, 70, 54, 24}, on);
+    check(ui, "check", {30, 110, 100, 16}, "Enable", state);
+    check(ui, "radio", {30, 150, 100, 16}, "Choice", radio, true);
+    slider(ui, "volume", {30, 190, 160, 16}, volume);
+    stepper(ui, "steps", {30, 230, 20, 26}, steps);
+    segments(ui, "segments", {30, 270, 160, 24}, {"One", "Two", "Three"}, segment);
+    ui.menu("format", {30, 330, 126, 24}, {"Original", "PDF", "Text"}, menu);
+    tabs(ui, "tabs", {300, 30, 300, 26}, {"General", "Display", "Sound"}, tab);
+    table(ui, "outline", {300, 80, 300, 125}, rows, selected, scroll);
+    collection(ui, "folders", {300, 220, 300, 100}, {"Desktop", "Documents", "Pictures"},
+               folder);
+    divider(ui, "resize", {560 + width, 30, 8, 120}, width, 40, 120);
+    table(ui, "plain", {620, 220, 204, 110}, list, row, listScroll, true);
+    if (auto action = commands(ui, "Actions", {300, 360, 132, 26}, actions))
+      command = action;
+    if (auto response = dialog(ui, "confirm", open, Presentation::Confirmation, "Keep changes?",
+                               "Confirm changes.", "Save"))
+      dialogResponse = response;
+    ui.end();
+    ImGui::Render();
+  }
+  void move(float x, float y) {
+    io.AddMousePosEvent(x, y);
+    frame();
+  }
+  void mouse(bool down) {
+    io.AddMouseButtonEvent(0, down);
+    frame();
+  }
+  void click(float x, float y) {
+    move(x, y);
+    mouse(true);
+    mouse(false);
+    frame();
+  }
+  void key(ImGuiKey k) {
+    io.AddKeyEvent(k, true);
+    frame();
+    io.AddKeyEvent(k, false);
+    frame();
+  }
+  const Element *find(std::string_view role, std::string_view name) {
+    auto it = std::find_if(ui.semantics.begin(), ui.semantics.end(),
+                           [&](auto &e) { return e.role == role && e.name == name; });
+    return it == ui.semantics.end() ? nullptr : &*it;
+  }
+  bool activate(std::string_view role, std::string_view name) {
+    auto e = find(role, name);
+    if (!e)
+      return false;
+    auto r = e->bounds;
+    click(r.x + r.w / 2, r.y + r.h / 2);
+    return true;
+  }
+};
+int test() {
+  Harness h;
+  h.frame();
+  VERIFY(h.find("checkbox", "Enable") && h.find("checkbox", "Enable")->value == "mixed");
+  h.move(55, 40);
+  h.mouse(true);
+  VERIFY(h.clicks == 0);
+  h.move(230, 40);
+  h.mouse(false);
+  VERIFY(h.clicks == 0); // pointer-up outside cancels
+  h.click(55, 40);
+  VERIFY(h.clicks == 1);
+  h.ui.disabled = true;
+  h.frame();
+  VERIFY(h.find("button", "Continue") && h.find("button", "Continue")->disabled);
+  h.click(55, 40);
+  h.click(55, 82);
+  h.click(145, 198);
+  h.click(40, 235);
+  VERIFY(h.clicks == 1 && !h.on && h.volume == .5f && h.steps == 0);
+  h.ui.disabled = false;
+  h.click(55, 82);
+  VERIFY(h.on && h.find("switch", "switch") && h.find("switch", "switch")->value == "on");
+  h.click(55, 82);
+  VERIFY(!h.on);
+  h.click(79, 118);
+  VERIFY(h.state == 1);
+  h.click(38, 118);
+  VERIFY(h.state == 0);
+  h.click(38, 158);
+  h.click(38, 158);
+  VERIFY(h.radio == 1);
+  h.move(110, 198);
+  h.mouse(true);
+  h.move(230, 198);
+  VERIFY(h.volume == 1);
+  h.move(10, 198);
+  h.mouse(false);
+  VERIFY(h.volume == 0);
+  h.click(110, 198);
+  VERIFY(std::abs(h.volume - .5) < 1e-6);
+  h.key(ImGuiKey_End);
+  VERIFY(h.volume == 1);
+  h.key(ImGuiKey_Home);
+  VERIFY(h.volume == 0);
+  h.click(40, 236);
+  VERIFY(h.steps == 1);
+  h.click(40, 250);
+  VERIFY(h.steps == 0);
+  h.steps = std::numeric_limits<int>::max();
+  h.click(40, 236);
+  VERIFY(h.steps == std::numeric_limits<int>::max());
+  h.click(170, 280);
+  VERIFY(h.segment == 2);
+  VERIFY(h.find("radio", "Three") && h.find("radio", "Three")->value == "selected");
+  h.click(70, 340);
+  VERIFY(h.activate("menuitem", "PDF"));
+  VERIFY(h.menu == 1 && !h.find("menuitem", "PDF"));
+  h.click(70, 340);
+  VERIFY(h.find("menuitem", "Text"));
+  h.key(ImGuiKey_Escape);
+  VERIFY(h.menu == 1 && !h.find("menuitem", "Text"));
+  h.click(550, 42);
+  VERIFY(h.tab == 2);
+  VERIFY(!h.find("row", "Child"));
+  h.click(309, 95);
+  VERIFY(h.rows[0].expanded);
+  VERIFY(h.activate("row", "Child"));
+  VERIFY(h.selected == 1);
+  h.click(309, 95);
+  VERIFY(!h.find("row", "Child"));
+  h.click(450, 260);
+  VERIFY(h.folder == 1);
+  h.move(564 + h.width, 64);
+  h.mouse(true);
+  h.move(742, 64);
+  VERIFY(h.width == 120);
+  h.move(560, 64);
+  h.mouse(false);
+  VERIFY(h.width == 40);
+  // Move the third row before the first row. ImGui drag targets need
+  // an update while held before the delivery frame.
+  h.move(710, 300);
+  h.mouse(true);
+  h.move(710, 235);
+  h.frame();
+  h.mouse(false);
+  h.frame();
+  VERIFY(h.list[0].title == "C" && h.list[1].title == "A" && h.row == 0);
+  h.io.AddMouseWheelEvent(0, -1);
+  h.frame();
+  VERIFY(h.listScroll.y > 0 && h.listScroll.velocity > 0);
+  h.ui.theme.reduceMotion = true;
+  h.io.AddMouseWheelEvent(0, -10);
+  h.frame();
+  VERIFY(h.listScroll.y == 82 && h.listScroll.velocity == 0);
+  VERIFY(h.find("row", "F") && !h.find("row", "C"));
+  h.io.AddMouseWheelEvent(0, 10);
+  h.frame();
+  VERIFY(h.listScroll.y == 0);
+  h.ui.theme.reduceMotion = false;
+  h.click(360, 374);
+  VERIFY(h.activate("menuitem", "Locked"));
+  VERIFY(h.command == 0);
+  VERIFY(h.activate("menuitem", "More"));
+  VERIFY(h.activate("menuitem", "Export"));
+  VERIFY(h.command == 17);
+  VERIFY(!h.find("menuitem", "More") && !h.find("menuitem", "Export"));
+  h.open = true;
+  h.frame();
+  h.frame();
+  VERIFY(h.activate("button", "Cancel"));
+  VERIFY(!h.open && h.dialogResponse == -1);
+  h.open = true;
+  h.frame();
+  h.frame();
+  h.key(ImGuiKey_Enter);
+  VERIFY(!h.open && h.dialogResponse == 1);
+  return 0;
+}
+} // namespace
+int main() {
+  ImGui::CreateContext();
+  int code = test();
+  ImGui::DestroyContext();
+  return code;
+}

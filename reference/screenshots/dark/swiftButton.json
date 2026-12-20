@@ -1,0 +1,33 @@
+{
+  "accent" : "#f74f9e",
+  "active" : true,
+  "appearance" : "dark",
+  "background" : "#222222",
+  "baseline" : 85,
+  "capture" : "ScreenCaptureKit",
+  "class" : "_TtGC7SwiftUI13NSHostingViewGVS_15ModifiedContentGS1_GVS_6ButtonVS_4Text_GVS_32_EnvironmentKeyTransformModifierSb__VS_16_FixedSizeLayout__",
+  "colorSpace" : "kCGColorSpaceSRGB",
+  "component" : "swiftButton",
+  "controlSize" : "regular",
+  "effectiveAppearance" : "NSAppearanceNameDarkAqua",
+  "frame" : [
+    120,
+    68,
+    79,
+    24
+  ],
+  "height" : 160,
+  "increaseContrast" : false,
+  "locale" : "en_US@rg=inzzzz",
+  "osBuild" : "25F84",
+  "osVersion" : "26.5.2",
+  "pointerInside" : false,
+  "reduceMotion" : false,
+  "reduceTransparency" : false,
+  "requestedAccent" : "system",
+  "scale" : 1,
+  "state" : "normal",
+  "systemIncreaseContrast" : false,
+  "timestamp" : "2026-12-16T08:57:56Z",
+  "width" : 320
+}

@@ -1,0 +1,634 @@
+{
+  "metadata": {
+    "accent": "#f74f9e",
+    "active": true,
+    "appearance": "light",
+    "background": "#eeeeee",
+    "baseline": 85,
+    "capture": "ScreenCaptureKit",
+    "class": "NSSwitch",
+    "colorSpace": "sRGB",
+    "component": "toggle",
+    "controlSize": "regular",
+    "frame": [
+      133,
+      68,
+      54,
+      24
+    ],
+    "height": 160,
+    "increaseContrast": false,
+    "osBuild": "25F84",
+    "osVersion": "26.5.2",
+    "reduceMotion": false,
+    "reduceTransparency": false,
+    "scale": 1,
+    "state": "off-to-on",
+    "timebase": "seconds (sample PTS, trigger from CMClockGetHostTimeClock)",
+    "timestamp": "2026-12-16T08:49:00Z",
+    "timestamps": [
+      889.417750553,
+      889.753913067,
+      889.762914463,
+      889.780242222,
+      889.798767963,
+      889.813434702,
+      889.829838793,
+      889.846252782,
+      889.862583605,
+      889.879968141,
+      889.89743492,
+      889.913020388,
+      889.930142192,
+      889.94652342,
+      889.963311449,
+      889.979372968,
+      889.995651894,
+      890.011981616,
+      890.029297362,
+      890.313003332,
+      890.329542486,
+      890.346571105,
+      890.362363491,
+      890.379765168,
+      890.396107483,
+      890.41293197,
+      890.429153109,
+      890.463164251
+    ],
+    "trigger": "NSSwitch.animator().state = .on",
+    "triggerTime": 889.682279173,
+    "width": 320
+  },
+  "samples": [
+    {
+      "seconds": -0.2645286199999646,
+      "x_px": 151.0,
+      "y_px": 80.0,
+      "white_area_px": 516,
+      "file": "0000.png",
+      "sha256": "1f4dfbaff832090b6ab0b66624bb93b078f04ce6f4778b064d67f9cc6b736ac4"
+    },
+    {
+      "seconds": 0.07163389400000142,
+      "x_px": 152.4015748031496,
+      "y_px": 80.0,
+      "white_area_px": 508,
+      "file": "0001.png",
+      "sha256": "4061004036e827126e4aee53b3fc62f1b988fe8182e6d866d15bf1387e1e80a3"
+    },
+    {
+      "seconds": 0.080635290000032,
+      "x_px": 152.4015748031496,
+      "y_px": 80.0,
+      "white_area_px": 508,
+      "file": "0002.png",
+      "sha256": "4061004036e827126e4aee53b3fc62f1b988fe8182e6d866d15bf1387e1e80a3"
+    },
+    {
+      "seconds": 0.09796304899998631,
+      "x_px": 153.7795275590551,
+      "y_px": 80.0,
+      "white_area_px": 508,
+      "file": "0003.png",
+      "sha256": "ebbae4ec11cb0a42cc15ecda9ecce3a3b2bafe114b2e7add57ec5dfc26c14aef"
+    },
+    {
+      "seconds": 0.11648879000006218,
+      "x_px": 157.40079365079364,
+      "y_px": 80.0,
+      "white_area_px": 504,
+      "file": "0004.png",
+      "sha256": "2063e04d8dbae4fb6a7ef8b41f0c9e3f28a029ca0665d2c6c3f0eb79b9e31cea"
+    },
+    {
+      "seconds": 0.13115552900001148,
+      "x_px": 157.40079365079364,
+      "y_px": 80.0,
+      "white_area_px": 504,
+      "file": "0005.png",
+      "sha256": "2063e04d8dbae4fb6a7ef8b41f0c9e3f28a029ca0665d2c6c3f0eb79b9e31cea"
+    },
+    {
+      "seconds": 0.1475596200000382,
+      "x_px": 159.22222222222223,
+      "y_px": 80.0,
+      "white_area_px": 504,
+      "file": "0006.png",
+      "sha256": "6818f5e4c3666185fdc827c2b924fbaf58ab2d3138f3ca4783babffe30998b98"
+    },
+    {
+      "seconds": 0.16397360899998148,
+      "x_px": 160.93873517786562,
+      "y_px": 80.0,
+      "white_area_px": 506,
+      "file": "0007.png",
+      "sha256": "9e5bdbe9d0b6ecb4771e74afac4359ac527797e19fe2d811f1654b9f941a8719"
+    },
+    {
+      "seconds": 0.18030443200007085,
+      "x_px": 162.54191616766468,
+      "y_px": 79.99500998003992,
+      "white_area_px": 501,
+      "file": "0008.png",
+      "sha256": "2f1d025947cb0689a19c74e2f303b0e9a7c3e522a70b8a8eed28edffa2d05a5c"
+    },
+    {
+      "seconds": 0.19768896799996583,
+      "x_px": 164.06633663366335,
+      "y_px": 80.01881188118811,
+      "white_area_px": 505,
+      "file": "0009.png",
+      "sha256": "b0ea6e7c4802e64eff672f6c0128a5854bc3b34a6cd0b01cd32c8517fd9a07be"
+    },
+    {
+      "seconds": 0.2151557470000398,
+      "x_px": 166.4,
+      "y_px": 80.0,
+      "white_area_px": 500,
+      "file": "0010.png",
+      "sha256": "52142e9a8fc92ca326fc33c036e53a633df5748a7f49d046918f7fa676b57d15"
+    },
+    {
+      "seconds": 0.23074121499996636,
+      "x_px": 166.4,
+      "y_px": 80.0,
+      "white_area_px": 500,
+      "file": "0011.png",
+      "sha256": "52142e9a8fc92ca326fc33c036e53a633df5748a7f49d046918f7fa676b57d15"
+    },
+    {
+      "seconds": 0.24786301899996488,
+      "x_px": 167.37174348697394,
+      "y_px": 79.99098196392785,
+      "white_area_px": 499,
+      "file": "0012.png",
+      "sha256": "1d2e464f09c2637b79f731002d261c80b9318547aa59def594ff6504927d9949"
+    },
+    {
+      "seconds": 0.26424424699996507,
+      "x_px": 168.04075546719682,
+      "y_px": 79.99900596421472,
+      "white_area_px": 503,
+      "file": "0013.png",
+      "sha256": "351f59933b9d67a4da67315b9f412ef76d47f71759e785a35645cfd68503eb9d"
+    },
+    {
+      "seconds": 0.281032276000019,
+      "x_px": 168.56024096385542,
+      "y_px": 80.0,
+      "white_area_px": 498,
+      "file": "0014.png",
+      "sha256": "37a96dccca8cc1d721eb98e93363b7a09d91696ef2754dd68de6a96a61e25415"
+    },
+    {
+      "seconds": 0.2970937950000234,
+      "x_px": 169.03069306930692,
+      "y_px": 79.9990099009901,
+      "white_area_px": 505,
+      "file": "0015.png",
+      "sha256": "c4028e1b02b9c3a0886a15c255f56dd3e8c42513240040202cb4ba497ef67d75"
+    },
+    {
+      "seconds": 0.3133727210000643,
+      "x_px": 169.4,
+      "y_px": 80.0,
+      "white_area_px": 500,
+      "file": "0016.png",
+      "sha256": "5e0b43235051719de78964f78027ab13e773272b889b56de95c8a4ab36a43c57"
+    },
+    {
+      "seconds": 0.32970244299997375,
+      "x_px": 169.5,
+      "y_px": 80.0,
+      "white_area_px": 500,
+      "file": "0017.png",
+      "sha256": "1bc9498a791ec614f62be5d7928517d6d79dd1c1c673e8bbf252095094134007"
+    },
+    {
+      "seconds": 0.34701818899998216,
+      "x_px": 169.0,
+      "y_px": 80.0,
+      "white_area_px": 504,
+      "file": "0018.png",
+      "sha256": "df3eb2ef97194b0445ed1aa5812532f16b87321107e00f1b1de6fef82bacb705"
+    },
+    {
+      "seconds": 0.6307241590000103,
+      "x_px": 169.0,
+      "y_px": 80.0,
+      "white_area_px": 504,
+      "file": "0019.png",
+      "sha256": "df3eb2ef97194b0445ed1aa5812532f16b87321107e00f1b1de6fef82bacb705"
+    },
+    {
+      "seconds": 0.6472633130000531,
+      "x_px": 169.0,
+      "y_px": 80.0,
+      "white_area_px": 504,
+      "file": "0020.png",
+      "sha256": "df3eb2ef97194b0445ed1aa5812532f16b87321107e00f1b1de6fef82bacb705"
+    },
+    {
+      "seconds": 0.6642919319999692,
+      "x_px": 169.0,
+      "y_px": 80.0,
+      "white_area_px": 504,
+      "file": "0021.png",
+      "sha256": "df3eb2ef97194b0445ed1aa5812532f16b87321107e00f1b1de6fef82bacb705"
+    },
+    {
+      "seconds": 0.6800843180000129,
+      "x_px": 169.0,
+      "y_px": 80.0,
+      "white_area_px": 504,
+      "file": "0022.png",
+      "sha256": "df3eb2ef97194b0445ed1aa5812532f16b87321107e00f1b1de6fef82bacb705"
+    },
+    {
+      "seconds": 0.6974859949999654,
+      "x_px": 169.0,
+      "y_px": 80.0,
+      "white_area_px": 504,
+      "file": "0023.png",
+      "sha256": "df3eb2ef97194b0445ed1aa5812532f16b87321107e00f1b1de6fef82bacb705"
+    },
+    {
+      "seconds": 0.7138283100000535,
+      "x_px": 169.0,
+      "y_px": 80.0,
+      "white_area_px": 504,
+      "file": "0024.png",
+      "sha256": "df3eb2ef97194b0445ed1aa5812532f16b87321107e00f1b1de6fef82bacb705"
+    },
+    {
+      "seconds": 0.7306527970000616,
+      "x_px": 169.0,
+      "y_px": 80.0,
+      "white_area_px": 504,
+      "file": "0025.png",
+      "sha256": "df3eb2ef97194b0445ed1aa5812532f16b87321107e00f1b1de6fef82bacb705"
+    },
+    {
+      "seconds": 0.7468739360000427,
+      "x_px": 169.0,
+      "y_px": 80.0,
+      "white_area_px": 504,
+      "file": "0026.png",
+      "sha256": "df3eb2ef97194b0445ed1aa5812532f16b87321107e00f1b1de6fef82bacb705"
+    },
+    {
+      "seconds": 0.780885077999983,
+      "x_px": 169.0,
+      "y_px": 80.0,
+      "white_area_px": 504,
+      "file": "0027.png",
+      "sha256": "df3eb2ef97194b0445ed1aa5812532f16b87321107e00f1b1de6fef82bacb705"
+    }
+  ],
+  "timing": {
+    "onset_s": 0.07163389400000142,
+    "settled_s": 0.26424424699996507,
+    "duration_s": 0.19261035299996365,
+    "settled_sample_count": 15,
+    "overshoot_px": 0.5
+  },
+  "fit": {
+    "omega_rad_s": 13.578924667587748,
+    "damping_ratio": 0.7244689612825317,
+    "delay_s": 0.04509977040815282,
+    "rms_px": 0.35622360043285534,
+    "peak_px": 1.2082185379682073,
+    "fitted_x_px": [
+      151.0,
+      151.97877622340968,
+      152.65106222315893,
+      154.24191409226822,
+      156.19257511282544,
+      157.80067029980253,
+      159.57483519112827,
+      161.2586245230327,
+      162.79757019470983,
+      164.25620605562946,
+      165.5206266206825,
+      166.4773970089366,
+      167.349331719059,
+      168.02048305037158,
+      168.55939834639855,
+      168.9510088612755,
+      169.24175755736297,
+      169.4432605935849,
+      169.57650296951556,
+      169.00338363920343,
+      168.9920795510038,
+      168.98406976971188,
+      168.9793374143331,
+      168.97651048960014,
+      168.97561842055396,
+      168.97602063866918,
+      168.97730949780737,
+      168.98163522903826
+    ]
+  },
+  "candidate_metadata": {
+    "targetBuild": "25F84",
+    "active": true,
+    "scale": 1,
+    "width": 320,
+    "height": 160,
+    "colorSpace": "sRGB",
+    "state": "off-to-on",
+    "controlSize": "regular",
+    "appearance": "light",
+    "component": "toggle",
+    "background": "#eeeeee",
+    "frame": [
+      133,
+      68,
+      54,
+      24
+    ],
+    "accent": "#f74f9e",
+    "increaseContrast": false,
+    "reduceMotion": false,
+    "reduceTransparency": false,
+    "capture": "Vulkan",
+    "pointerInside": false,
+    "timestamps": [
+      -0.03333333333333333,
+      0,
+      0.03333333333333333,
+      0.06666666666666667,
+      0.1,
+      0.13333333333333333,
+      0.16666666666666666,
+      0.19999999999999998,
+      0.2333333333333333,
+      0.26666666666666666,
+      0.3,
+      0.3333333333333333,
+      0.36666666666666664,
+      0.39999999999999997,
+      0.4333333333333333,
+      0.4666666666666666,
+      0.49999999999999994,
+      0.5333333333333333,
+      0.5666666666666667,
+      0.6,
+      0.6333333333333333,
+      0.6666666666666666,
+      0.7,
+      0.7333333333333333,
+      0.7666666666666666,
+      0.7999999999999999,
+      0.8333333333333333
+    ],
+    "triggerTime": 0,
+    "cadence": "30",
+    "timebase": "seconds on deterministic simulation clock",
+    "trigger": "MacUI toggle value set true on second frame"
+  },
+  "candidate_samples": [
+    {
+      "seconds": -0.03333333333333333,
+      "x_px": 151.0,
+      "y_px": 80.0,
+      "white_area_px": 548,
+      "file": "0000.png",
+      "sha256": "4a573f6bb46ce555cc7e56aff2b0d55dc04f8e5c1bf9189950aea22b46996f2d"
+    },
+    {
+      "seconds": 0.0,
+      "x_px": 151.0,
+      "y_px": 80.0,
+      "white_area_px": 532,
+      "file": "0001.png",
+      "sha256": "bb10f4adb016d6dbf8b760a6703881a1b2a452d49f7ac2e7be2087248e3233e6"
+    },
+    {
+      "seconds": 0.03333333333333333,
+      "x_px": 152.5,
+      "y_px": 80.0,
+      "white_area_px": 540,
+      "file": "0002.png",
+      "sha256": "47c9c847a8e15bc2710bce79a5c754d5bf9a78cdfa1cbace33cc2d40e7e704a6"
+    },
+    {
+      "seconds": 0.06666666666666667,
+      "x_px": 155.67537313432837,
+      "y_px": 80.0,
+      "white_area_px": 536,
+      "file": "0003.png",
+      "sha256": "5f8405474611bddd1167eb349e900ea11275cceb16291494a401919fda96ea8c"
+    },
+    {
+      "seconds": 0.1,
+      "x_px": 159.32462686567163,
+      "y_px": 80.0,
+      "white_area_px": 536,
+      "file": "0004.png",
+      "sha256": "9dc43d813adeb8288b60df3d80c709121a010fba4546269438e23aed9ca78548"
+    },
+    {
+      "seconds": 0.13333333333333333,
+      "x_px": 162.6082089552239,
+      "y_px": 80.0,
+      "white_area_px": 536,
+      "file": "0005.png",
+      "sha256": "0a23dbeb0414e14bb91868f0eb28f402664a6eb40e1033f628cbd164c02d1f57"
+    },
+    {
+      "seconds": 0.16666666666666666,
+      "x_px": 165.32462686567163,
+      "y_px": 80.0,
+      "white_area_px": 536,
+      "file": "0006.png",
+      "sha256": "9ef7d6e39e9385f7de4f0ca7e91c9662eef22686a0208f833995c27027757888"
+    },
+    {
+      "seconds": 0.19999999999999998,
+      "x_px": 167.21268656716418,
+      "y_px": 80.0,
+      "white_area_px": 536,
+      "file": "0007.png",
+      "sha256": "e44e9cc00ebbb6f1bd477765c638774bb5fe762c670e2b7b9912672e73de20ad"
+    },
+    {
+      "seconds": 0.2333333333333333,
+      "x_px": 168.5,
+      "y_px": 80.0,
+      "white_area_px": 540,
+      "file": "0008.png",
+      "sha256": "355a889b4cfc5524199579e21a79bf70fe2799091db08fe4a2d551217966d0b4"
+    },
+    {
+      "seconds": 0.26666666666666666,
+      "x_px": 169.21268656716418,
+      "y_px": 80.0,
+      "white_area_px": 536,
+      "file": "0009.png",
+      "sha256": "84c411ca2f382e907ac6101cec2257247c4ea35598f4f31c706804b32aed6dd5"
+    },
+    {
+      "seconds": 0.3,
+      "x_px": 169.6082089552239,
+      "y_px": 80.0,
+      "white_area_px": 536,
+      "file": "0010.png",
+      "sha256": "33617e58528da3f3c13a7b96fd154550f39011612c7010b3948bba9747f244ab"
+    },
+    {
+      "seconds": 0.3333333333333333,
+      "x_px": 169.63483146067415,
+      "y_px": 80.0,
+      "white_area_px": 534,
+      "file": "0011.png",
+      "sha256": "b2e29c59e910fa38bcfecff43bb30949ba4d155d508b750d397e14463bed71fb"
+    },
+    {
+      "seconds": 0.36666666666666664,
+      "x_px": 169.6082089552239,
+      "y_px": 80.0,
+      "white_area_px": 536,
+      "file": "0012.png",
+      "sha256": "0abf874028b707aa71ba667413f74481b8727b0c4353089d03455d6244c0b592"
+    },
+    {
+      "seconds": 0.39999999999999997,
+      "x_px": 169.5,
+      "y_px": 80.0,
+      "white_area_px": 540,
+      "file": "0013.png",
+      "sha256": "30c58af76861ae42da552d809fbe122f33392c9ba82eff519a79ab4d71e9fe15"
+    },
+    {
+      "seconds": 0.4333333333333333,
+      "x_px": 169.3917910447761,
+      "y_px": 80.0,
+      "white_area_px": 536,
+      "file": "0014.png",
+      "sha256": "4e68942f0f5d3a25636ab1b0248c70104cf20a34f005e6301a719a1141730619"
+    },
+    {
+      "seconds": 0.4666666666666666,
+      "x_px": 169.2677902621723,
+      "y_px": 80.0,
+      "white_area_px": 534,
+      "file": "0015.png",
+      "sha256": "2cee2bc41673e767bb32b980d203e49540ff1bf4e22863ec3389630c02621abe"
+    },
+    {
+      "seconds": 0.49999999999999994,
+      "x_px": 169.16666666666666,
+      "y_px": 80.0,
+      "white_area_px": 534,
+      "file": "0016.png",
+      "sha256": "d95ac1eeb4dbc1131c5ecd0772a31c5584d0ea055eaecc5ff64ed62e5e0b699c"
+    },
+    {
+      "seconds": 0.5333333333333333,
+      "x_px": 169.05849056603773,
+      "y_px": 80.0,
+      "white_area_px": 530,
+      "file": "0017.png",
+      "sha256": "925946852299e0943842419cea2401edb4113321beb85b67145f419e984b2434"
+    },
+    {
+      "seconds": 0.5666666666666667,
+      "x_px": 169.0,
+      "y_px": 80.0,
+      "white_area_px": 532,
+      "file": "0018.png",
+      "sha256": "951ed458f53302945a794becee67017aba23a9aaeb19e40c5e382202d6bd2c26"
+    },
+    {
+      "seconds": 0.6,
+      "x_px": 169.0,
+      "y_px": 80.0,
+      "white_area_px": 532,
+      "file": "0019.png",
+      "sha256": "825c4c39adc887a81447eff32b3847fc3568015c76069970327dbafae8e8b009"
+    },
+    {
+      "seconds": 0.6333333333333333,
+      "x_px": 169.0,
+      "y_px": 80.0,
+      "white_area_px": 532,
+      "file": "0020.png",
+      "sha256": "6dd9ec785a144b37ae9d9b1ed556e35fa82de5360121520a65908a46c922109b"
+    },
+    {
+      "seconds": 0.6666666666666666,
+      "x_px": 169.0,
+      "y_px": 80.0,
+      "white_area_px": 532,
+      "file": "0021.png",
+      "sha256": "44651495cce508aa3c7f489424ccea013572cc0a3f28cf0b9c8eeea555019b55"
+    },
+    {
+      "seconds": 0.7,
+      "x_px": 169.0,
+      "y_px": 80.0,
+      "white_area_px": 532,
+      "file": "0022.png",
+      "sha256": "85f147867b7b06e12998ef4abd0d23a60046595b9ccd4cb301f38175910f7cad"
+    },
+    {
+      "seconds": 0.7333333333333333,
+      "x_px": 169.0,
+      "y_px": 80.0,
+      "white_area_px": 532,
+      "file": "0023.png",
+      "sha256": "ea51b74de37ddac7357bfc197d5d7bc01886c5d189cdf3a369178f7f12d2e765"
+    },
+    {
+      "seconds": 0.7666666666666666,
+      "x_px": 169.0,
+      "y_px": 80.0,
+      "white_area_px": 532,
+      "file": "0024.png",
+      "sha256": "f47492a834a893f717344519b7244e0eb74c541697200f8a166eeaafb419fb4e"
+    },
+    {
+      "seconds": 0.7999999999999999,
+      "x_px": 169.0,
+      "y_px": 80.0,
+      "white_area_px": 532,
+      "file": "0025.png",
+      "sha256": "4a7890b49015917c40e5ce32fd41bc6dd2ce7dd352ecb6e1bcc36caa7a5fad4a"
+    },
+    {
+      "seconds": 0.8333333333333333,
+      "x_px": 169.0,
+      "y_px": 80.0,
+      "white_area_px": 532,
+      "file": "0026.png",
+      "sha256": "ce230b0004406e568e2fe4ad4f0d2c569493094bb633152ddb2311747664c081"
+    }
+  ],
+  "comparison": {
+    "reference_frame_s": 0.016476571499993042,
+    "reference": {
+      "onset_s": 0.07163389400000142,
+      "settled_s": 0.26424424699996507,
+      "duration_s": 0.19261035299996365,
+      "settled_sample_count": 15,
+      "overshoot_px": 0.5
+    },
+    "candidate": {
+      "onset_s": 0.03333333333333333,
+      "settled_s": 0.2333333333333333,
+      "duration_s": 0.19999999999999998,
+      "settled_sample_count": 19,
+      "overshoot_px": 0.6348314606741496
+    },
+    "error": {
+      "onset_s": 0.038300560666668086,
+      "settled_s": 0.030910913666631762,
+      "duration_s": 0.007389647000036331
+    },
+    "peak_px": 5.322098775495618,
+    "rms_px": 2.5381790986463613,
+    "within_tolerance": false
+  }
+}

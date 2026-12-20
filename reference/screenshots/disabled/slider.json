@@ -1,0 +1,29 @@
+{
+  "accent" : "#f74f9e",
+  "active" : true,
+  "appearance" : "light",
+  "background" : "#eeeeee",
+  "baseline" : 86,
+  "capture" : "ScreenCaptureKit",
+  "class" : "NSSlider",
+  "colorSpace" : "sRGB",
+  "component" : "slider",
+  "controlSize" : "regular",
+  "frame" : [
+    80,
+    72,
+    160,
+    16
+  ],
+  "height" : 160,
+  "increaseContrast" : false,
+  "locale" : "en_US@rg=inzzzz",
+  "osBuild" : "25F84",
+  "osVersion" : "26.5.2",
+  "reduceMotion" : false,
+  "reduceTransparency" : false,
+  "scale" : 1,
+  "state" : "disabled",
+  "timestamp" : "2026-12-16T08:51:30Z",
+  "width" : 320
+}

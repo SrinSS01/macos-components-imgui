@@ -1,0 +1,13 @@
+build*/
+.venv/
+__pycache__/
+.DS_Store
+*.py[cod]
+.pytest_cache/
+compile_commands.json
+CMakeUserPresets.json
+.vscode/
+.idea/
+*.swp
+*.swo
+
