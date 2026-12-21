@@ -114,9 +114,10 @@ void menus(Context &u, Rect r) {
   Rect tip = a(3, "Tooltip", 102);
   u.button("hover", tip, "Hover here");
   tooltip(u, tip, "This is a tooltip");
-  u.toggle("details", a(4, "Popover", 54), pop);
+  auto anchor = a(4, "Popover", 54);
+  u.toggle("details", anchor, pop);
   if (pop)
-    u.popover({r.x + r.w * .45f, r.y + a.h * 4 + 14, 160, 64}, "Details");
+    u.popover(anchor, {160, 64}, "Details");
   if (noticeOn)
     notice(u, {r.x + 30, r.y + a.h * 6 + 4, r.w - 60, 66}, "Preview",
            action ? "Selected command " + std::to_string(action)

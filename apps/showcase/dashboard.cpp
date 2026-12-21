@@ -1,8 +1,10 @@
 #include "studio.hpp"
 #include <macui/sidebar.hpp>
+#include <algorithm>
 #include <cctype>
 #include <fstream>
 #include <filesystem>
+#include <stdexcept>
 void windowPage(Context &, Rect);
 void catalogue(Context &, Rect);
 void componentPage(Context &, Rect, int, int, float);
@@ -327,5 +329,23 @@ void App::draw() {
   // comparison browser remains an isolated inspector for native images.
   b.nav.extendBackground = b.page != 9;
   b.nav.draw(u, "navigation", layout, [&](Rect pane) { navigation(u, b, pane); }, 28);
+  // Hidden dashboard captures send ordinary pointer input to the actual
+  // widget. Resolve its position once, before the track starts responding.
+  const size_t step = (frame - 1) / clickFrames;
+  bool click = step < clicks.size() && (frame - 1) % clickFrames == 0;
+  if (click || (frame == 1 && !hold.empty())) {
+    const auto &name = click ? clicks[step] : hold;
+    const auto item =
+        std::find_if(u.semantics.rbegin(), u.semantics.rend(), [&](const auto &e) {
+          return e.name == name && !e.disabled &&
+                 (click || e.role == "switch" || e.role == "slider");
+        });
+    if (item == u.semantics.rend())
+      throw std::runtime_error("No matching enabled control named " + name);
+    auto r = item->bounds;
+    float fraction = item->role == "slider" ? std::stof(item->value) / 100 : .5f;
+    const float pad = std::min(r.h * .625f, r.w * .5f);
+    holdPoint = {r.x + pad + fraction * (r.w - 2 * pad), r.y + r.h / 2};
+  }
   u.end();
 }

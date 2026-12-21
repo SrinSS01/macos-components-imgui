@@ -21,6 +21,8 @@ CMake fetches Dear ImGui at the pinned revision. For the existing checkout on th
 
 Click the sidebar icon next to **MacUI** or press **Control–Command–S** on macOS (**Ctrl–Alt–S** elsewhere). Drag the pane’s right edge to resize. After collapse the button stays beside the page title. See the [sidebar API and motion measurements](docs/sidebar.md).
 
+Press or drag a slider or switch to reveal its glass thumb. See the [native observations and Vulkan comparisons](docs/thumbs.md).
+
 Search the sidebar for a control family or open Catalogue to filter 38 live samples. In Liquid Glass, change the backdrop, pause playback, press the material, switch between single, merged and overlapping shapes, and select a render stage. Appearance changes the presentation and accessibility flags. The size menu applies to the button and switch demonstrations. Preview zoom is independent of the detected display scale. Motion plots the native switch samples against a spring. Comparison shows the last archived run. Reload after regenerating the reports.
 
 ![Native and Vulkan comparison view](docs/comparison.png)

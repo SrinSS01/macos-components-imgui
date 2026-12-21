@@ -46,7 +46,8 @@ struct Context {
   void begin(double seconds, ImDrawCallback glass = nullptr);
   void end();
   Hit hit(const char *id, Rect, const char *role = "button", const char *label = nullptr);
-  float animate(ImGuiID id, float target, float omega = 14, float damping = .74f);
+  float animate(ImGuiID id, float target, float omega = 14, float damping = .74f,
+                bool stopAtTarget = false);
   void fill(Rect, Color, float radius = 0);
   void outline(Rect, Color, float radius = 0, float weight = 1);
   void text(Rect, const std::string &, float size = 13, Color col = 0, bool center = false,
@@ -55,7 +56,9 @@ struct Context {
   bool button(const char *, Rect, const std::string &, Style = Style::Standard);
   bool toggle(const char *, Rect, bool &, ControlSize = ControlSize::Regular);
   bool menu(const char *, Rect, const std::vector<std::string> &, int &);
+  // Legacy preferred body rectangle, or a control to point at and desired body size.
   void popover(Rect, const std::string &);
+  void popover(Rect anchor, ImVec2 size, const std::string &title);
   void checker(Rect, float cell = 16);
 
 private:

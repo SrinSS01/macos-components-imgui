@@ -405,6 +405,10 @@ int main(int argc, char **argv) {
         app.output = argv[++i];
       else if (opt == "--page")
         app.page = argv[++i];
+      else if (opt == "--click")
+        app.clicks.emplace_back(argv[++i]);
+      else if (opt == "--hold")
+        app.hold = argv[++i];
       else if (opt == "--sidebar") {
         app.sidebarMode = argv[++i];
         if (app.sidebarMode != "open" && app.sidebarMode != "closed" &&
@@ -423,6 +427,11 @@ int main(int argc, char **argv) {
     return 2;
   if (!app.output.empty() && !app.limit)
     app.limit = 6;
+  if (!app.hold.empty() && (!app.sample.empty() || app.limit < 3))
+    return 2;
+  if (!app.clicks.empty() && (!app.sample.empty() || !app.hold.empty() ||
+                              app.limit < int(app.clicks.size()) * App::clickFrames))
+    return 2;
   if (jobs.empty())
     jobs.push_back(app);
   bool fixture = !app.sample.empty();
@@ -584,6 +593,21 @@ int main(int argc, char **argv) {
       ImGui_ImplSDL3_NewFrame();
       bool sampleHover =
           app.sample.starts_with("hovered/") || app.sample.starts_with("pressed/");
+      ImVec2 pointer{-FLT_MAX, -FLT_MAX};
+      if (!app.clicks.empty() && app.frame >= 1 &&
+          app.frame <= int(app.clicks.size()) * App::clickFrames) {
+        io.AddMousePosEvent(app.holdPoint.x, app.holdPoint.y);
+        const int step = app.frame % App::clickFrames;
+        if (step == 2 || step == 3)
+          io.AddMouseButtonEvent(0, step == 2);
+      }
+      if (!app.hold.empty() && app.frame >= 1) {
+        io.AddMousePosEvent(app.holdPoint.x, app.holdPoint.y);
+        if (app.frame == 2)
+          io.AddMouseButtonEvent(0, true);
+      }
+      if (app.tracking())
+        pointer = app.trackingInput(io);
       if (sampleHover) {
         io.AddMousePosEvent(160, 80);
         if (app.frame == 2 && app.sample.starts_with("pressed/"))
@@ -594,7 +618,7 @@ int main(int argc, char **argv) {
       if (wd->ImageCount > 8)
         throw std::runtime_error("Glass supports eight images");
       if (fixture) {
-        io.MousePos = {-FLT_MAX, -FLT_MAX};
+        io.MousePos = pointer;
         if (sampleHover)
           io.MousePos = {160, 80};
       }

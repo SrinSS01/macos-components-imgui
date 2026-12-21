@@ -4,6 +4,8 @@
 
 namespace MacUI {
 
+enum class Thumb { None, Slider, Switch };
+
 // Coordinates, radii and merge distances are physical pixels. Optical lengths
 // are in points multiplied by scale. tint is straight sRGB + strength.
 struct Glass {
@@ -19,6 +21,10 @@ struct Glass {
   float mirrorX{};
   bool sidebar{};  // 25F84 sidebar corner and neutral transfer fit
   VkRect2D clip{}; // Empty = whole target
+  // Single-capsule tracking material. press is the lift fraction, tint.rgb
+  // is the opaque resting color, trackCenter is the switch rail midpoint.
+  Thumb thumb{};
+  float trackCenter{};
 };
 
 // Single-queue recorder. Destroy after pending submissions have completed.

@@ -1,0 +1,51 @@
+#pragma once
+#include <macui/ui.hpp>
+#include <algorithm>
+
+namespace MacUI::detail {
+// Lift has its own ID. The switch can change direction while the lens stays up.
+inline float lift(Context &ui, const char *id, Hit h, Thumb kind) {
+  ImGui::PushID(id);
+  auto key = ImGui::GetID("##thumb-lift");
+  ImGui::PopID();
+  const bool slider = kind == Thumb::Slider;
+  // Dark 25F84 contour and transmission fits (tools/parameter-fitting/thumb.py).
+  // Latency to first native presentation is not added to the input path.
+  float a = ui.animate(key, !ui.disabled && h.down, slider ? 38.47662f : 12.61233f,
+                       slider ? .999f : .44506f, true);
+  return ui.disabled || a < 1.f / 255 ? 0.f : std::min(1.f, a);
+}
+
+inline Color mixColor(Color a, Color b, float t) {
+  if (t <= 0)
+    return a;
+  if (t >= 1)
+    return b;
+  auto c = ImGui::ColorConvertU32ToFloat4(a), d = ImGui::ColorConvertU32ToFloat4(b);
+  return ImGui::ColorConvertFloat4ToU32({std::lerp(c.x, d.x, t), std::lerp(c.y, d.y, t),
+                                         std::lerp(c.z, d.z, t), std::lerp(c.w, d.w, t)});
+}
+
+// Transmit the live track through the expanded capsule. The switch projection
+// moves between the rail center and the thumb center as the thumb moves.
+inline void drawThumb(Context &ui, Thumb kind, Rect r, Color rest, float a, float axis) {
+  if (a && ui.glassCallback && !ui.theme.opaque) {
+    Glass g{r.x, r.y, r.w, r.h, r.h / 2};
+    g.thumb = kind;
+    g.trackCenter = axis;
+    g.press = a;
+    g.blur = 0;
+    g.shadow = a; // displaced halo outside the raised thumb
+    g.lens = kind == Thumb::Switch ? r.h / 3 : r.h / 8;
+    auto c = ImGui::ColorConvertU32ToFloat4(rest);
+    g.tint[0] = c.x;
+    g.tint[1] = c.y;
+    g.tint[2] = c.z;
+    ui.glass(g);
+  } else {
+    ui.fill(r, rest, r.h / 2);
+  }
+  if (ui.theme.contrast && (kind == Thumb::Slider || a))
+    ui.outline(r, ui.theme.ink(), r.h / 2);
+}
+} // namespace MacUI::detail

@@ -1,3 +1,4 @@
+#include "popup.hpp"
 #include <macui/geometry.hpp>
 #include <macui/views.hpp>
 #include <algorithm>
@@ -24,10 +25,10 @@ void notice(Context &u, Rect r, const std::string &title, const std::string &bod
   u.text({r.x + 16, r.y + 30, r.w - 32, 20}, body, 12, u.theme.muted());
 }
 void tooltip(Context &u, Rect target, const std::string &label) {
-  if (!ImGui::IsMouseHoveringRect(target.min(), target.max()))
+  if (!ImGui::IsWindowHovered() || !ImGui::IsMouseHoveringRect(target.min(), target.max()))
     return;
-  Rect r{target.x, target.y + target.h + 6,
-         ImGui::GetFont()->CalcTextSizeA(13, 1e4, 0, label.c_str()).x + 22, 24};
+  float width = ImGui::GetFont()->CalcTextSizeA(13, 1e4, 0, label.c_str()).x + 22;
+  Rect r = detail::dropdown(detail::popupArea(), target, {width, 24}, 6);
   auto prev = u.draw;
   u.draw = ImGui::GetForegroundDrawList();
   u.fill(r, paper(u), 6);
@@ -224,30 +225,36 @@ bool collection(Context &u, const char *id, Rect r, const std::vector<std::strin
   ImGui::PopID();
   return changed;
 }
-static int popup(Context &u, const char *id, const std::vector<Command> &items, ImVec2 at) {
+enum class Attachment { Button, Pointer, Submenu };
+static int popup(Context &u, const char *id, const std::vector<Command> &items, Rect anchor,
+                 Attachment where, bool opening, bool preferLeft = false) {
+  if (!ImGui::IsPopupOpen(id))
+    return 0;
   int result = 0;
   float height = 10;
   for (auto &i : items)
     height += i.label.empty() ? 9 : 27;
-  ImGui::SetNextWindowPos(at);
-  ImGui::SetNextWindowSize({218, height});
-  if (ImGui::BeginPopup(id, ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_NoDecoration |
-                                ImGuiWindowFlags_NoMove)) {
-    auto old = u.draw;
-    u.draw = ImGui::GetWindowDrawList();
-    u.draw->PushClipRectFullScreen();
-    auto p = ImGui::GetWindowPos();
-    u.glass({p.x, p.y, 218, height, 14});
-    float y = p.y + 5;
+  auto area = detail::popupArea();
+  ImVec2 size{218, height};
+  auto panel = where == Attachment::Button    ? detail::dropdown(area, anchor, size)
+               : where == Attachment::Pointer ? detail::atPointer(area, anchor.min(), size)
+                                              : detail::beside(area, anchor, size, preferLeft);
+  if (detail::Popup menu{u, id, panel, height, opening, true, 14}) {
+    auto p = menu.bounds;
+    const float width = std::max(1.f, p.w - 10);
+    const bool preferLeftChild = where == Attachment::Submenu && p.x < anchor.x;
+    const Rect attachment{p.x + 3, p.y, p.w - 6, 27};
+    const bool opensLeft = detail::beside(area, attachment, size, preferLeftChild).x < p.x;
+    float y = menu.top + 5;
     int n = 0;
     for (auto &i : items) {
       if (i.label.empty()) {
-        separator(u, {p.x + 12, y + 4, 194, 1});
+        separator(u, {p.x + 12, y + 4, p.w - 24, 1});
         y += 9;
         continue;
       }
       ImGui::PushID(n++);
-      auto b = Rect{p.x + 5, y, 208, 27};
+      auto b = Rect{p.x + 5, y, width, 27};
       bool save = u.disabled;
       u.disabled |= i.disabled;
       auto h = u.hit("action", b, "menuitem", i.label.c_str());
@@ -257,10 +264,11 @@ static int popup(Context &u, const char *id, const std::vector<Command> &items, 
       Color col = i.disabled            ? u.theme.muted()
                   : (h.over || h.focus) ? rgb(0xffffff)
                                         : u.theme.ink();
-      u.text({p.x + 26, y, 139, 27}, i.label, 13, col);
+      u.text({p.x + 26, y, std::max(1.f, p.w - 79), 27}, i.label, 13, col);
       if (i.checked)
         u.text({p.x + 11, y, 16, 27}, "✓", 12, col);
-      u.text({p.x + 167, y, 45, 27}, i.children.empty() ? i.shortcut : "  ›", 12, col, true);
+      u.text({p.max().x - 51, y, 45, 27},
+             i.children.empty() ? i.shortcut : (opensLeft ? "  ‹" : "  ›"), 12, col, true);
       if (h.clicked) {
         if (i.children.empty()) {
           result = i.action;
@@ -269,16 +277,14 @@ static int popup(Context &u, const char *id, const std::vector<Command> &items, 
           ImGui::OpenPopup("sub");
       }
       if (!i.children.empty())
-        if (auto a = popup(u, "sub", i.children, {p.x + 215, y - 5})) {
+        if (auto a = popup(u, "sub", i.children, {attachment.x, y - 5, attachment.w, 27},
+                           Attachment::Submenu, h.clicked, preferLeftChild)) {
           result = a;
           ImGui::CloseCurrentPopup();
         }
       ImGui::PopID();
       y += 27;
     }
-    u.draw->PopClipRect();
-    u.draw = old;
-    ImGui::EndPopup();
   }
   return result;
 }
@@ -301,16 +307,20 @@ int commands(Context &u, const char *id, Rect r, const std::vector<Command> &ite
     for (int d : {-1, 1})
       u.draw->AddLine({x + d * 3, y - 1}, {x, y + 1.5f}, u.theme.ink(), 1.4f);
   }
-  if (show) {
-    ImGui::GetStateStorage()->SetFloat(ImGui::GetID("x"),
-                                       contextMenu ? ImGui::GetIO().MousePos.x : r.x);
-    ImGui::GetStateStorage()->SetFloat(ImGui::GetID("y"),
-                                       contextMenu ? ImGui::GetIO().MousePos.y : r.y + r.h + 4);
-    ImGui::OpenPopup("popup");
+  if (contextMenu) {
+    // Keep the original click point as the pointer travels through the menu.
+    auto *storage = ImGui::GetStateStorage();
+    auto x = ImGui::GetID("x"), y = ImGui::GetID("y");
+    if (show) {
+      storage->SetFloat(x, ImGui::GetMousePos().x);
+      storage->SetFloat(y, ImGui::GetMousePos().y);
+    }
+    r = {storage->GetFloat(x), storage->GetFloat(y), 0, 0};
   }
-  auto s = ImGui::GetStateStorage();
-  int result = popup(u, "popup", items,
-                     {s->GetFloat(ImGui::GetID("x")), s->GetFloat(ImGui::GetID("y"))});
+  if (show)
+    ImGui::OpenPopup("popup");
+  int result =
+      popup(u, "popup", items, r, contextMenu ? Attachment::Pointer : Attachment::Button, show);
   ImGui::PopID();
   return result;
 }

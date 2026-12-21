@@ -1,0 +1,98 @@
+{
+  "slider-dark-held": {
+    "ssim": 0.9982136991105771,
+    "edge_max_px": 2.23606797749979,
+    "mae": 0.07990234375,
+    "max_abs": 135,
+    "status": "outside tolerance",
+    "blockers": []
+  },
+  "slider-dark-mid": {
+    "ssim": 0.9981690069938797,
+    "edge_max_px": 2.23606797749979,
+    "mae": 0.08408203125,
+    "max_abs": 135,
+    "status": "outside tolerance",
+    "blockers": []
+  },
+  "slider-dark-drag": {
+    "ssim": 0.9981828169733702,
+    "edge_max_px": 2.23606797749979,
+    "mae": 0.08342447916666666,
+    "max_abs": 135,
+    "status": "outside tolerance",
+    "blockers": []
+  },
+  "slider-light-held": {
+    "ssim": 0.9982170402905022,
+    "edge_max_px": 6.708203932499369,
+    "mae": 0.078984375,
+    "max_abs": 125,
+    "status": "outside tolerance",
+    "blockers": []
+  },
+  "slider-light-mid": {
+    "ssim": 0.9981771414621979,
+    "edge_max_px": 6.708203932499369,
+    "mae": 0.08236979166666666,
+    "max_abs": 125,
+    "status": "outside tolerance",
+    "blockers": []
+  },
+  "slider-light-drag": {
+    "ssim": 0.9982094701781046,
+    "edge_max_px": 6.708203932499369,
+    "mae": 0.08020182291666667,
+    "max_abs": 126,
+    "status": "outside tolerance",
+    "blockers": []
+  },
+  "toggle-dark-held": {
+    "ssim": 0.9976818092689673,
+    "edge_max_px": 3.1622776601683795,
+    "mae": 0.11825520833333333,
+    "max_abs": 47,
+    "status": "outside tolerance",
+    "blockers": []
+  },
+  "toggle-dark-mid": {
+    "ssim": 0.9944355911175217,
+    "edge_max_px": 2.23606797749979,
+    "mae": 0.28083984375,
+    "max_abs": 180,
+    "status": "outside tolerance",
+    "blockers": []
+  },
+  "toggle-dark-drag": {
+    "ssim": 0.9955317201869055,
+    "edge_max_px": 2.23606797749979,
+    "mae": 0.26511067708333336,
+    "max_abs": 180,
+    "status": "outside tolerance",
+    "blockers": []
+  },
+  "toggle-light-held": {
+    "ssim": 0.9949840851312711,
+    "edge_max_px": 7.0,
+    "mae": 0.18659505208333332,
+    "max_abs": 49,
+    "status": "outside tolerance",
+    "blockers": []
+  },
+  "toggle-light-mid": {
+    "ssim": 0.9934358982683457,
+    "edge_max_px": 3.0,
+    "mae": 0.25935546875,
+    "max_abs": 149,
+    "status": "outside tolerance",
+    "blockers": []
+  },
+  "toggle-light-drag": {
+    "ssim": 0.9937098844196889,
+    "edge_max_px": 2.8284271247461903,
+    "mae": 0.25518229166666667,
+    "max_abs": 149,
+    "status": "outside tolerance",
+    "blockers": []
+  }
+}

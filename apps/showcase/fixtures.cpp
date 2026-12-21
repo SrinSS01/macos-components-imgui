@@ -51,6 +51,19 @@ static void backdrop(Context &ui, std::string &bg) {
     ui.fill(panel, rgb(std::stoul(bg.substr(1), nullptr, 16)));
   }
 }
+// Replay the event locations and schedule from reference/measurements/held.
+// frame counts completed frames before ImGui::NewFrame.
+ImVec2 App::trackingInput(ImGuiIO &io) {
+  bool slider = sample.ends_with("/slider"), click = sample.starts_with("click/");
+  int steps = click ? 0 : int(frame >= 42) + int(frame >= 69);
+  ImVec2 pos{slider ? 160.f + 16 * steps : 151.f + 9 * steps, 80};
+  io.AddMousePosEvent(pos.x, pos.y);
+  if (frame == 6)
+    io.AddMouseButtonEvent(0, true);
+  if (frame == (click ? 11 : 99))
+    io.AddMouseButtonEvent(0, false);
+  return pos;
+}
 void fixture(Context &ui, App &app) {
   auto path = std::filesystem::path(app.sample);
   auto id = path.filename().string(), group = path.parent_path().generic_string();
@@ -71,6 +84,11 @@ void fixture(Context &ui, App &app) {
       ui.time += step(i);
     id = "toggle";
   }
+  if (app.tracking()) {
+    if (id != "toggle" && id != "slider")
+      throw std::runtime_error("Expected a slider or toggle tracking fixture");
+    group = group.substr(group.find('/') + 1);
+  }
   const bool inactive = group == "inactive" || group.starts_with("inactive/");
   if (group.starts_with("inactive/"))
     group.erase(0, 9);
@@ -85,6 +103,13 @@ void fixture(Context &ui, App &app) {
                           : "normal";
   if (motion)
     state = "off-to-on";
+  if (app.tracking()) {
+    const bool click = app.sample.starts_with("click/");
+    state = app.frame <= 6                  ? "normal"
+            : app.frame > (click ? 11 : 99) ? "released"
+            : app.frame <= 42               ? "pressed"
+                                            : "dragging";
+  }
   auto acc = accents[2];
   for (auto a : accents)
     if (group == "accent/" + std::string(a.name))
@@ -111,6 +136,8 @@ void fixture(Context &ui, App &app) {
                                        : "checker"
                    : dark        ? "#222222"
                                  : "#eeeeee";
+  if (app.tracking() && dark)
+    bg = "#2c2c2e";
   // A solitary date or time editor otherwise receives default keyboard
   // navigation focus and paints a segment selection before any interaction.
   if (id == "date" || id == "time")
@@ -178,7 +205,8 @@ void fixture(Context &ui, App &app) {
   else if (id == "label")
     ui.text(r = {142, 72, 35, 16}, "Hello", 13, 0, true);
   else if (id == "toggle")
-    ui.toggle("switch", r = centered(54, 24), yes, static_cast<ControlSize>(k));
+    ui.toggle("switch", r = centered(54, 24), app.tracking() ? app.switchValue : yes,
+              static_cast<ControlSize>(k));
   else if (id == "menu")
     ui.menu("m", r = centered(menuWidths[k], size.height), {"Options", "Settings", "About"},
             choice);
@@ -189,7 +217,8 @@ void fixture(Context &ui, App &app) {
   else if (id == "radio")
     check(ui, "c", r = centered(radioWidths[k], markHeights[k]), "Choice", n, true);
   else if (id == "slider")
-    slider(ui, "s", r = centered(160, sliderHeights[k]), val);
+    slider(ui, "s", r = centered(160, sliderHeights[k]),
+           app.tracking() ? app.sliderValue : val);
   else if (id == "stepper")
     stepper(ui, "s", r = {150, 67, 20, 26}, choice);
   else if (id == "segmented")
@@ -233,7 +262,7 @@ void fixture(Context &ui, App &app) {
   } else
     throw std::runtime_error("Unknown sample");
   if (app.frame == app.limit && !app.output.empty()) {
-    if (state == "pressed" && !ImGui::IsItemActive())
+    if ((state == "pressed" || state == "dragging") && !ImGui::IsItemActive())
       throw std::runtime_error("Press not established");
     if (state == "hovered" && !ImGui::IsItemHovered())
       throw std::runtime_error("Hover not established");
@@ -250,7 +279,10 @@ void fixture(Context &ui, App &app) {
         << R"(","increaseContrast":false,"reduceMotion":false,"reduceTransparency":false)";
     }
     f << R"(,"capture":"Vulkan","pointerInside":)"
-      << (state == "pressed" || state == "hovered" ? "true" : "false");
+      << (app.tracking() || state == "pressed" || state == "hovered" ? "true" : "false");
+    if (app.tracking())
+      f << R"(,"frameIndex":)" << app.frame << R"(,"value":)"
+        << (id == "slider" ? app.sliderValue : float(app.switchValue));
     if (motion)
       f << R"(,"seconds":)" << std::setprecision(17) << ui.time;
     if (overlap)

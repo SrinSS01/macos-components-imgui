@@ -319,13 +319,14 @@ void GlassRenderer::draw(VkCommandBuffer cmd, VkImage target, VkExtent2D extent,
   vkCmdSetScissor(cmd, 0, 1, &clip);
   const float push[8][4]{
       {g.x, g.y, g.w, g.h},
-      {g.x2, g.y2, pair ? g.w2 : 0.f, g.h2},
+      {g.thumb == Thumb::None ? g.x2 : g.trackCenter, g.y2, pair ? g.w2 : 0.f, g.h2},
       {g.tint[0], g.tint[1], g.tint[2], std::clamp(g.tint[3], 0.f, 1.f)},
       {g.radius, g.radius2, g.merge, g.scale},
       {g.blur, g.lens, g.rim, g.shadow},
       {g.saturation, press, float(g.dark), float(g.opaque)},
       {float(left), float(upper), float(w), float(h)},
-      {float(g.debug), float(top), mirror, float(g.inactive) + 2.f * float(g.sidebar)}};
+      {float(g.debug), float(top), mirror,
+       float(g.inactive) + 2.f * float(g.sidebar) + 4.f * float(g.thumb)}};
   vkCmdPushConstants(cmd, impl_->layout, VK_SHADER_STAGE_FRAGMENT_BIT, 0, sizeof(push), push);
   vkCmdDraw(cmd, 3, 1, 0, 0);
   vkCmdEndRenderPass(cmd);

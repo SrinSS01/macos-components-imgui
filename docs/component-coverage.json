@@ -273,7 +273,10 @@
         "small/toggle",
         "toggle"
       ],
-      "limits": "See separate motion report. Static state only."
+      "limits": "See the separate motion and tracking reports.",
+      "tracking_report": "tests/visual/thumb/summary.json",
+      "tracking_status": "Implemented, validation pending",
+      "tracking_limits": "Regular 1x pink in light and dark. Maximum edge distance exceeds 1 px."
     },
     {
       "component": "Slider",
@@ -294,7 +297,10 @@
         "extraLarge/slider",
         "large/slider"
       ],
-      "limits": ""
+      "limits": "",
+      "tracking_report": "tests/visual/thumb/summary.json",
+      "tracking_status": "Implemented, validation pending",
+      "tracking_limits": "Regular 1x pink in light and dark. Maximum edge distance exceeds 1 px."
     },
     {
       "component": "Stepper",

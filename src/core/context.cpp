@@ -35,12 +35,17 @@ Hit Context::hit(const char *id, Rect r, const char *role, const char *label) {
     outline(r.inset(-3), theme.accent, 9, 2);
   return h;
 }
-float Context::animate(ImGuiID id, float target, float omega, float damping) {
+float Context::animate(ImGuiID id, float target, float omega, float damping,
+                       bool stopAtTarget) {
   auto [i, fresh] = motions.try_emplace(id, Motion{{target, 0}, generation});
   auto &m = i->second;
   bool stale = m.seen < generation - 1;
   m.seen = generation;
-  return m.spring.advance(target, delta, omega, damping, theme.reduceMotion || stale);
+  const double before = m.spring.x;
+  m.spring.advance(target, delta, omega, damping, theme.reduceMotion || stale);
+  if (stopAtTarget && (before - target) * (m.spring.x - target) <= 0)
+    m.spring = {target, 0};
+  return m.spring.x;
 }
 void Context::fill(Rect r, Color c, float radius) {
   if (r.w > 0 && r.h > 0)
@@ -69,7 +74,7 @@ void Context::glass(Glass g) {
   if (s.x != s.y)
     throw std::runtime_error("Nonuniform framebuffer scale");
   for (auto p : {&g.x, &g.y, &g.w, &g.h, &g.radius, &g.x2, &g.y2, &g.w2, &g.h2, &g.radius2,
-                 &g.merge, &g.scale, &g.mirrorX})
+                 &g.merge, &g.scale, &g.mirrorX, &g.trackCenter})
     *p *= s.x;
   g.dark = theme.dark;
   g.inactive |= !theme.active;

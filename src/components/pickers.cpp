@@ -1,3 +1,4 @@
+#include "popup.hpp"
 #include <algorithm>
 #include <array>
 #include <chrono>
@@ -160,43 +161,6 @@ bool calendar(Context &ui, const char *id, Rect r, bool clock, int &a, int &b, i
   return initial != std::array{a, b, c};
 }
 
-// A transparent ImGui popup supplies stacking and dismissal. Draw every
-// visible element using our own draw list, including the background.
-struct Panel {
-  Context &ui;
-  ImDrawList *saved = nullptr;
-  Rect bounds{};
-  Panel(Context &ctx, Rect anchor, float w, float h) : ui(ctx) {
-    ImVec2 d = ImGui::GetIO().DisplaySize;
-    float x = std::max(0.f, std::min(anchor.x, d.x - w));
-    float y = anchor.y + anchor.h + 4;
-    if (y + h > d.y)
-      y = std::max(0.f, anchor.y - h - 4);
-    ImGui::SetNextWindowPos({x, y});
-    ImGui::SetNextWindowSize({w, h});
-    if (!ImGui::BeginPopup("panel",
-                           ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_NoDecoration |
-                               ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoScrollWithMouse))
-      return;
-    saved = ui.draw;
-    ui.draw = ImGui::GetWindowDrawList();
-    auto p = ImGui::GetWindowPos();
-    bounds = {p.x, p.y, w, h};
-    ui.draw->PushClipRectFullScreen();
-    for (int i = 10; i > 0; --i)
-      ui.fill(bounds.inset(-i), rgb(0, 3), 13 + i);
-    ui.fill(bounds, rgb(ui.theme.dark ? 0x333335 : 0xf7f7f7), 13);
-    ui.draw->PushClipRect(bounds.min(), bounds.max(), true);
-  }
-  ~Panel() {
-    if (!saved)
-      return;
-    ui.draw->PopClipRect();
-    ui.draw->PopClipRect();
-    ui.draw = saved;
-    ImGui::EndPopup();
-  }
-};
 } // namespace
 bool datePicker(Context &ui, const char *id, Rect r, int &year, int &month, int &day) {
   return calendar(ui, id, r, false, year, month, day);
@@ -216,19 +180,20 @@ bool colorPicker(Context &ui, const char *id, Rect r, Color &color) {
   if (h.clicked)
     ImGui::OpenPopup("panel");
   {
-    Panel panel(ui, r, 232, 136);
-    if (panel.saved) {
-      const auto p = panel.bounds;
+    auto rect = detail::dropdown(detail::popupArea(), r, {232, 136});
+    if (detail::Popup panel{ui, "panel", rect, 136, h.clicked, false, 13}) {
+      auto p = panel.bounds;
+      p.y = panel.top;
       char hex[16];
       std::snprintf(hex, sizeof(hex), "#%02X%02X%02X", color & 255, (color >> 8) & 255,
                     (color >> 16) & 255);
       ui.fill({p.x + 12, p.y + 12, 28, 20}, color, 6);
       ui.text({p.x + 50, p.y + 10, 100, 24}, hex);
-      if (ui.button("done", {p.x + 159, p.y + 9, 60, 24}, "Done", Style::Prominent))
+      if (ui.button("done", {p.max().x - 73, p.y + 9, 60, 24}, "Done", Style::Prominent))
         ImGui::CloseCurrentPopup();
       for (int i = 0; i < 3; i++) {
         const char *channel = i == 0 ? "R" : i == 1 ? "G" : "B";
-        Rect line{p.x + 35, p.y + 41 + i * 29, 145, 24};
+        Rect line{p.x + 35, p.y + 41 + i * 29, std::max(1.f, p.w - 87), 24};
         auto slider = ui.hit(channel, line, "slider");
         int v = (color >> (8 * i)) & 255;
         if (slider.down)
@@ -243,7 +208,7 @@ bool colorPicker(Context &ui, const char *id, Rect r, Color &color) {
         color = base | (Color(v) << (8 * i));
         ui.semantics.back().value = std::to_string(v);
         ui.text({p.x + 12, line.y, 20, 24}, channel);
-        ui.text({p.x + 190, line.y, 34, 24}, std::to_string(v));
+        ui.text({p.max().x - 42, line.y, 34, 24}, std::to_string(v));
         auto high = base | (255u << (8 * i));
         ui.draw->AddRectFilledMultiColor({line.x, line.y + 9}, {line.x + line.w, line.y + 15},
                                          base, high, high, base);
@@ -276,16 +241,12 @@ bool combo(Context &ui, const char *id, Rect r, std::string &value,
     ImGui::OpenPopup("panel");
   {
     const int count = int(choices.size()), visible = std::min(8, count);
-    Panel panel(ui, r, r.w, visible * 25 + 10);
-    if (panel.saved) {
-      auto store = ImGui::GetStateStorage();
-      auto first = ImGui::GetID("first");
-      int start =
-          std::clamp(store->GetInt(first) - int(ImGui::GetIO().MouseWheel), 0, count - visible);
-      store->SetInt(first, start);
-      for (int i = start; i < start + visible; i++) {
+    auto rect = detail::dropdown(detail::popupArea(), r, {r.w, visible * 25.f + 10});
+    if (detail::Popup panel{ui, "panel", rect, count * 25.f + 10, h.clicked, false, 13}) {
+      for (int i = 0; i < count; i++) {
         ImGui::PushID(i);
-        Rect row{panel.bounds.x + 5, panel.bounds.y + 5 + (i - start) * 25, r.w - 10, 25};
+        Rect row{panel.bounds.x + 5, panel.top + 5 + i * 25, std::max(1.f, panel.bounds.w - 10),
+                 25};
         auto item = ui.hit("choice", row, "option", choices[i].c_str());
         bool over = item.over || (item.focus && ImGui::GetIO().NavVisible);
         if (over)

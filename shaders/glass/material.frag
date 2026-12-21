@@ -7,7 +7,7 @@ layout(push_constant) uniform Material {
     vec4 optics;   // scatter, displacement, rim width, shadow
     vec4 state;    // saturation, press, dark, opaque
     vec4 region;   // source origin, snapshot extent
-    vec4 extra;    // debug, max mip, leading reflection axis, flags (inactive=1, sidebar=2)
+    vec4 extra;    // debug, max mip, leading reflection axis, flags (inactive=1, sidebar=2, slider=4, switch=8)
 } m;
 vec3 linearize(vec3 c) {
     return mix(c/12.92, pow((c+0.055)/1.055, vec3(2.4)), greaterThan(c,vec3(.04045)));
@@ -63,8 +63,77 @@ vec2 warp(vec4 bounds,float radius,vec2 p) {
     vec2 v=mix(dir/max(length(dir),.0001),local,vec2(.46311,1.));
     return -v/max(length(v),.0001);
 }
+// NSSwitch transmits an inset image of the whole 54 x 24 track (about
+// 40.5 x 18). The 6 pt slider stripe retains its height. Both reveal the
+// unmodified backdrop past the ends of the track. See the 25F84 hold probes.
+vec3 thumbLens(vec2 p, bool toggle) {
+    float lift=m.state.y, s=m.geometry.w;
+    bool dark=m.state.z>.5;
+    vec2 center=m.primary.xy+.5*m.primary.zw;
+    vec2 q=p-center;
+    float radius=.5*min(m.primary.z,m.primary.w);
+    vec2 v=q-clamp(q,radius-.5*m.primary.zw,.5*m.primary.zw-radius);
+    float d=length(v)-radius;
+    float coverage=clamp(.5-d,0.,1.);
+    vec3 base=tap(p,0.);
+    // Raised halo from the exterior RGB fits in tools/parameter-fitting/thumb.py.
+    // The control fades out its contact shadow as this one appears.
+    float offset=toggle?(dark?8.2684:8.1996):(dark?7.1703:7.1194);
+    float width=toggle?(dark?3.1107:3.1560):(dark?3.1814:3.2274);
+    vec2 shadowPt=q-vec2(0.,offset*s);
+    vec2 halfSize=.5*m.primary.zw;
+    float dist=length(shadowPt-clamp(shadowPt,radius-halfSize,halfSize-radius))-radius;
+    float falloff=m.optics.w/(1.+exp(dist/(width*s)));
+    vec3 halo=toggle ? (dark?vec3(15.90,6.93,10.87):vec3(-19.83,-28.94,-24.71))
+                     : (dark?vec3(16.45,7.13,11.18):vec3(-20.50,-29.87,-25.50));
+    vec3 behind=linearize(clamp(encode(base)+halo*(falloff/255.),0.,1.));
+    if(d>1.5*s+.5) return behind;
+    vec2 normal=v/max(length(v),.001);
+    vec2 axis=vec2(m.secondary.x,center.y);
+    // The inset rail center lies halfway from the rail to the thumb.
+    // Undo that translation and the 3/4 projection to find the source.
+    vec2 source=p;
+    if(toggle) source+=((p-axis)+2.*(axis-center))*(lift/3.);
+    vec3 sampleRGB=encode(tap(source,0.));
+    float lum=Y(sampleRGB);
+    float chroma=max(max(sampleRGB.r,sampleRGB.g),sampleRGB.b)-min(min(sampleRGB.r,sampleRGB.g),sampleRGB.b);
+    vec3 transmitted=dark ? sampleRGB+mix(.082,.031,smoothstep(.16,.55,lum))
+                          : sampleRGB+mix(-.009,.040,smoothstep(0.,.45,chroma));
+    // At the rim the rail reappears in a narrow reflected band. Sample
+    // inward along the capsule normal, separately from the transmitted ray.
+    vec3 reflection=encode(tap(source-normal*m.optics.y,0.));
+    float colorful=smoothstep(.05,.45,length(reflection-Y(reflection)));
+    float light=.5+.5*dot(normal,vec2(.707107,.707107));
+    vec3 edge=mix(vec3(.35,.18,.24),vec3(.54,.58,.60),light);
+    if(!dark) edge=mix(vec3(.66,.5,.60),vec3(1.),light);
+    edge=mix(edge,reflection+(light-.5)*vec3(.03,.30,.18),colorful);
+    float rim=clamp(d+s+.5,0.,1.);
+    if(!dark && !toggle)
+        edge=mix(vec3(.74,.62,.69),vec3(.95),light);
+    if(toggle) {
+        // 1x 25F84: a two-row glint on the upper arc and a fine
+        // lower glint one row below the main transmitted body.
+        float down=max(0.,normal.y);
+        float lower=down*down;
+        float shift=s*lower*lift;
+        coverage=clamp(.5-d+shift,0.,1.);
+        float upper=max(0.,-normal.y);
+        rim=clamp(d+s*(1.+upper*upper)-shift+.5,0.,1.);
+        if(d < -s) edge=mix(dark?vec3(.35,.37,.39):vec3(.84,.82,.82),reflection,.81*colorful);
+    }
+    vec3 layer=mix(transmitted,edge,rim*.9);
+    if(m.state.w>.5) layer=m.tint.rgb;
+    // The measured transition curve is fitted in display bytes.
+    layer=mix(m.tint.rgb,layer,lift);
+    return mix(behind,linearize(clamp(layer,0.,1.)),coverage);
+}
 void main() {
     vec2 p=gl_FragCoord.xy;
+    int profile=int(m.extra.w);
+    if((profile&12)!=0) {
+        color=vec4(encode(thumbLens(p,(profile&8)!=0)),1.);
+        return;
+    }
     float s=m.geometry.w, press=m.state.y;
     float d=sd(p)-s*press;
     float coverage=clamp(.5-d,0.,1.);

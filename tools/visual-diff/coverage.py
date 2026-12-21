@@ -42,9 +42,14 @@ add('Buttons','Context::button',{'Push button':'button swiftButton','Prominent b
 add('Buttons','Context::button + caller state',{'Toggle button':'toggleButton'})
 group('Buttons','Context::button','Secondary button','Uses the standard face.')
 add('Controls','check',{'Checkbox':'checkbox','Mixed checkbox':'mixed','Radio button':'radio'})
-add('Controls','Context::toggle',{'Switch':'toggle swiftToggle'},'See separate motion report. Static state only.')
+add('Controls','Context::toggle',{'Switch':'toggle swiftToggle'},'See the separate motion and tracking reports.')
 for api,sample,name in [('slider','slider','Slider'),('stepper','stepper','Stepper'),('segments','segmented','Segmented control'),('disclosure','disclosure','Disclosure'),('progress','progress','Progress bar'),('spinner','spinner','Activity indicator'),('level','level','Level indicator')]:
     add('Controls',api,{name:sample})
+for item in items:
+    if item['component'] in ('Slider','Switch'):
+        item.update(tracking_report='tests/visual/thumb/summary.json',
+                    tracking_status='Implemented, validation pending',
+                    tracking_limits='Regular 1x pink in light and dark. Maximum edge distance exceeds 1 px.')
 add('Input','field',{'Text field':'text','Secure field':'secure','Search field':'search','Multiline editor':'editor','Numeric input':'numeric'},'Code-point editing. Complex shaping and candidate windows need platform tests.')
 group('Input','field','Selection highlight|Caret|Placeholder|Focus ring|Disabled state','Rendered as part of field fixtures. No isolated validation.')
 group('Input','field + Context::outline','Validation feedback','Application supplies the validation rule.')

@@ -1,3 +1,4 @@
+#include "popup.hpp"
 #include <algorithm>
 #include <cctype>
 #include <macui/field.hpp>
@@ -195,26 +196,19 @@ int menuBar(Context &u, const char *id, Rect bar, std::span<const Menu> menus) {
     float height = 12;
     for (auto &cmd : menu.items)
       height += cmd.label.empty() ? 9 : 26;
-    ImGui::SetNextWindowPos({x, bar.y + bar.h});
-    ImGui::SetNextWindowSize({208, height});
-    if (ImGui::BeginPopup("items", ImGuiWindowFlags_NoDecoration |
-                                       ImGuiWindowFlags_NoBackground |
-                                       ImGuiWindowFlags_NoMove)) {
-      auto prev = u.draw;
-      u.draw = ImGui::GetWindowDrawList();
-      u.draw->PushClipRectFullScreen();
-      auto pos = ImGui::GetWindowPos();
-      float y = pos.y + 6;
-      u.glass({pos.x, pos.y, 208, height, 13});
+    auto panel = detail::dropdown(detail::popupArea(), b, {208, height}, 0);
+    if (detail::Popup dropdown{u, "items", panel, height, hit.clicked, true, 13}) {
+      auto pos = dropdown.bounds;
+      float y = dropdown.top + 6;
       for (const auto &cmd : menu.items) {
         if (cmd.label.empty()) {
-          separator(u, {pos.x + 10, y + 4, 188, 1});
+          separator(u, {pos.x + 10, y + 4, pos.w - 20, 1});
           y += 9;
           continue;
         }
         auto before = u.disabled;
         u.disabled |= cmd.disabled;
-        Rect row{pos.x + 5, y, 198, 26};
+        Rect row{pos.x + 5, y, std::max(1.f, pos.w - 10), 26};
         auto h = u.hit(cmd.label.c_str(), row, "menuitem");
         auto hi = h.over || (h.focus && ImGui::GetIO().NavVisible);
         if (hi)
@@ -222,8 +216,8 @@ int menuBar(Context &u, const char *id, Rect bar, std::span<const Menu> menus) {
         auto ink = u.disabled ? u.theme.muted() : hi ? rgb(0xffffff) : u.theme.ink();
         if (cmd.checked)
           u.text({row.x + 4, y, 16, 26}, "✓", 12, ink);
-        u.text({row.x + 21, y, 130, 26}, cmd.label, 13, ink);
-        u.text({row.x + 151, y, 45, 26}, cmd.shortcut, 12, ink, true);
+        u.text({row.x + 21, y, std::max(1.f, pos.w - 78), 26}, cmd.label, 13, ink);
+        u.text({pos.max().x - 52, y, 45, 26}, cmd.shortcut, 12, ink, true);
         if (h.clicked) {
           result = cmd.action;
           ImGui::CloseCurrentPopup();
@@ -231,9 +225,6 @@ int menuBar(Context &u, const char *id, Rect bar, std::span<const Menu> menus) {
         u.disabled = before;
         y += 26;
       }
-      u.draw->PopClipRect();
-      u.draw = prev;
-      ImGui::EndPopup();
     }
     ImGui::PopID();
     x += w;

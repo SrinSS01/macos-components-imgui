@@ -1,0 +1,90 @@
+{
+  "width": 320,
+  "height": 160,
+  "changed_pixels": 2715,
+  "absolute_sum": 28661,
+  "mae": 0.18659505208333332,
+  "max_abs": 49,
+  "ssim": 0.9949840851312711,
+  "delta_e_2000_median": 0.0,
+  "delta_e_2000_mean": 0.06776038231496095,
+  "delta_e_2000_p95": 0.26062068567464935,
+  "delta_e_2000_max": 16.072817771009028,
+  "edge_max_px": 7.0,
+  "edge_p95_px": 2.23606797749979,
+  "reference": {
+    "file": "toggle-light-held.png",
+    "sha256": "25192293413590987df02069516a4cbc5c5602c06ec1e76f105284e72ebe12a5",
+    "profile": "sRGB",
+    "metadata": {
+      "appearance": "light",
+      "controlSize": "regular",
+      "background": "#eeeeee",
+      "scale": 1,
+      "frame": [
+        133,
+        68,
+        54,
+        24
+      ],
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "increaseContrast": false,
+      "osBuild": "25F84",
+      "component": "toggle",
+      "state": "pressed",
+      "active": true,
+      "width": 320,
+      "height": 160,
+      "colorSpace": "sRGB",
+      "accent": "#f74f9e",
+      "source": "reference/measurements/held/toggle-light/0014.png",
+      "value": 0
+    }
+  },
+  "candidate": {
+    "file": "toggle-light-held.png",
+    "sha256": "04a3ef8765201bdfa498b929c5f6bd117cb6f2d32419055f99c294488b661abd",
+    "profile": "sRGB",
+    "metadata": {
+      "targetBuild": "25F84",
+      "active": true,
+      "scale": 1,
+      "width": 320,
+      "height": 160,
+      "colorSpace": "sRGB",
+      "state": "pressed",
+      "controlSize": "regular",
+      "appearance": "light",
+      "component": "toggle",
+      "background": "#eeeeee",
+      "frame": [
+        133,
+        68,
+        54,
+        24
+      ],
+      "accent": "#f74f9e",
+      "increaseContrast": false,
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "capture": "Vulkan",
+      "pointerInside": true,
+      "frameIndex": 36,
+      "value": 0
+    }
+  },
+  "unrecorded_conditions": [
+    "locale"
+  ],
+  "frame_max_px": 0.0,
+  "baseline_error_px": null,
+  "blockers": [],
+  "gates": {
+    "ssim": true,
+    "delta_e": true,
+    "frame_max_px": true,
+    "edge_max_px": false
+  },
+  "status": "outside tolerance"
+}

@@ -60,7 +60,7 @@ struct Preferences {
 - `begin` takes **absolute seconds**, opens a single undecorated, background-free root at the origin and clears the semantics vector. Pair it with `end` once per frame. Its root ID is fixed. The current host assumes one viewport, one submission thread and a single active ImGui context.
 - Rectangles use logical coordinates measured from the top left. The caller supplies positive dimensions and layout. `sizes` in [tokens.hpp](../include/macui/tokens.hpp) records the measured **Continue** button. Other labels and controls need their own dimensions. `theme.size` is a scaling factor used by selected drawing paths, not a layout manager.
 - Keep IDs constant when text changes. Use `ImGui::PushID` and `PopID` around repeated rows with distinct application keys. `Context::hit` registers an invisible navigation target and emits role, name, bounds, focus and disabled state. Custom code paints the entire control. Enable `ImGuiConfigFlags_NavEnableKeyboard` for keyboard traversal.
-- Most editable controls update the argument passed by reference and return a change flag. Buttons and switches return activation. `menu` reports a chosen item, which can include reselecting the current entry. `ui.disabled` persists until restored. A control can normalize its input index even when untouched.
+- Most editable controls update the argument passed by reference and return a change flag. Buttons return activation. Switches return a committed value change. `menu` reports a chosen item, which can include reselecting the current entry. `ui.disabled` persists until restored. A control can normalize its input index even when untouched.
 - The public `semantics` vector is a per-frame observation surface. Read it after submitting the widgets. Its storage can move as widgets append records. It lacks platform accessibility tree registration, assistive actions and announcements. The host must supply system preference values. Contrast, opacity and motion flags affect some paths, with incomplete state coverage.
 
 ## Widget contracts
@@ -143,3 +143,25 @@ The host accepts `--batch jobs.tsv` for controlled samples. Each row contains a 
 [Photo submission](../apps/showcase/photo.cpp) uses the pinned backend's experimental RegisterUserTexture and UnregisterUserTexture functions for the independent CC0 backdrop. Backend shutdown retires the GPU image before CPU pixels are released. This is an additional Dear ImGui upgrade checkpoint.
 
 [Sidebar layout and compositing](sidebar.md) cover the two-phase API. Content is drawn before the sidebar callback. The snapshot includes the reflected source span when background extension is enabled. The existing 128-byte push block carries the axis and material flags.
+
+## Pressed controls
+
+[Slider and switch tracking](thumbs.md) uses a separate spring for thumb lift. The single-capsule shader reuses the secondary rectangle’s x slot for the track center, with the profile in the material flags. The main geometry and clip are still in physical pixels after Context submission.
+
+## Popup placement
+
+Use `ui.popover(trigger, {160, 64}, "Details")` to attach a popover to the current control rectangle. Its arrow points to the trigger and switches to the bottom edge when the body opens above. The original two-argument call still takes a preferred body rectangle and uses the implied tip as its anchor. The caller owns visibility.
+
+The [placement helpers](../src/components/popup.hpp) use the main viewport work area in logical points each frame. They reserve up to 12 pt for the selection menu shadow. Pull-downs, menu bars, tooltips and pickers prefer space below the trigger. Context menus keep their click location. Nested menus try the other side when there is more space there. Selection menus preserve the checked row's alignment where possible. The final pass fits the body in the work area. If there is insufficient room on either side, an overlay can overlap its anchor or parent. Very narrow hosts can clip long labels within a bounded row.
+
+Oversized lists use Dear ImGui window scrolling with a custom indicator. Row coordinates, the hit clip and drawing all use the same panel and scroll offset. The host uses one ImGui viewport. A separate multi-window desktop placement policy has not been tested.
+
+[Bottom menu](menu-bottom.png) · [Left-opening submenu](menu-nested.png) · [Anchored popover](popover-site.png)
+
+Reproduce the first two captures with the hidden showcase. Each `--click` resolves an enabled element by semantic name and queues a pointer move, press and release over five frames.
+
+```sh
+./build/showcase --click Composite --frames 12 --output build/menu-bottom.png
+./build/showcase --page 4 --click Actions --click Export --frames 16 --output build/menu-nested.png
+ctest --test-dir build -R popup --output-on-failure
+```

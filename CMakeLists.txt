@@ -50,3 +50,7 @@ endif()
 add_executable(sidebar_test tests/interaction/sidebar.cpp)
 target_link_libraries(sidebar_test PRIVATE macui)
 add_test(NAME sidebar COMMAND sidebar_test)
+
+add_executable(popup_test tests/interaction/popup.cpp)
+target_link_libraries(popup_test PRIVATE macui)
+add_test(NAME popup COMMAND popup_test)

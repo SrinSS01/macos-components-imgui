@@ -38,3 +38,11 @@ The reference is still macOS 26.5.2 build 25F84. Preserve this archive when acqu
 ## Sidebar follow-up · 2026-12-20
 
 The [collapsible sidebar](sidebar.md) now drives the showcase navigation. It replaces the opaque rectangle with a live Vulkan panel, a persistent toggle, adjustable width and an interruptible transition. The [native probe](../reference/measurements/sidebar/README.md) and position tests move Sidebar to validation pending. Current inventory totals are five validated within their recorded scope, 33 validation pending, 61 lacking isolated references and 15 unimplemented. The sidebar trajectory report stays separate from the 244 static pairs. Re-rendering the original set reproduced the prior summary exactly. All five CTests passed with GPU tests enabled.
+
+## Pressed slider and switch · 2026-12-21
+
+Implemented [interactive glass thumbs](thumbs.md) on the shared slider and switch. The showcase uses these on all pages. The native archive contains 595 frames from 11 AppKit runs. All 12 phase comparisons pass the SSIM gate and miss the maximum edge-distance gate. The 244 original results are unchanged. All five CTests passed with the GPU test enabled, both shader modules passed spirv-val for Vulkan 1.1, and 15 workloads were remeasured. No Vulkan validation errors appeared. The next comparisons should resolve light halo edges and measure intermediate release frames at multiple scales.
+
+## Popup containment · 2026-12-21
+
+[Shared placement](architecture.md#popup-placement) now keeps menus, nested commands, popovers, tooltips and picker panels in the viewport work area. Six CTests passed, including pointer selection, scrolling, live resize and GPU readback. Inspected showcase captures of the Render stage menu, Actions → Export and Details. Reran all 15 workloads and the 244-case regression. The static summary matched byte for byte. These tests cover MacUI behavior and preserve earlier static comparisons. Native popup placement remains unvalidated.

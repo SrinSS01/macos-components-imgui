@@ -20,6 +20,12 @@ namespace {
 void discardGlass(const ImDrawList *, const ImDrawCmd *) {}
 struct Harness {
   Context ui;
+  Glass thumb;
+  int changes = 0;
+  void settle() {
+    for (int i = 0; i < 48; ++i)
+      frame();
+  }
   ImGuiIO &io = ImGui::GetIO();
   double now = 0;
   int clicks = 0, state = 2, radio = 0, steps = 0, segment = 0, menu = 0, tab = 0, selected = 0,
@@ -49,7 +55,8 @@ struct Harness {
     ui.begin(now += io.DeltaTime, discardGlass);
     if (ui.button("continue", {30, 30, 90, 24}, "Continue"))
       ++clicks;
-    ui.toggle("switch", {30, 70, 54, 24}, on);
+    if (ui.toggle("switch", {30, 70, 54, 24}, on))
+      ++changes;
     check(ui, "check", {30, 110, 100, 16}, "Enable", state);
     check(ui, "radio", {30, 150, 100, 16}, "Choice", radio, true);
     slider(ui, "volume", {30, 190, 160, 16}, volume);
@@ -69,6 +76,14 @@ struct Harness {
       dialogResponse = response;
     ui.end();
     ImGui::Render();
+    thumb = {};
+    for (auto *list : ImGui::GetDrawData()->CmdLists)
+      for (const auto &cmd : list->CmdBuffer)
+        if (cmd.UserCallback == discardGlass) {
+          auto &g = *static_cast<const Glass *>(cmd.UserCallbackData);
+          if (g.thumb != Thumb::None)
+            thumb = g;
+        }
   }
   void move(float x, float y) {
     io.AddMousePosEvent(x, y);
@@ -129,6 +144,61 @@ int test() {
   VERIFY(h.on && h.find("switch", "switch") && h.find("switch", "switch")->value == "on");
   h.click(55, 82);
   VERIFY(!h.on);
+  VERIFY(h.changes == 2);
+  h.settle();
+  VERIFY(h.thumb.thumb == Thumb::None);
+  h.move(48, 82);
+  h.mouse(true);
+  VERIFY(h.thumb.thumb == Thumb::Switch && h.thumb.press > 0 && h.thumb.press < 1);
+  h.settle();
+  VERIFY(h.thumb.w == 50 && h.thumb.h == 30 && h.thumb.x == 23);
+  h.move(56, 82);
+  h.settle();
+  VERIFY(h.thumb.x == 23);
+  h.move(57, 82);
+  h.settle();
+  VERIFY(!h.on && h.changes == 2 && std::abs(h.thumb.x - 41) < .01);
+  h.move(48, 82);
+  h.mouse(false);
+  VERIFY(!h.on && h.changes == 2 && h.thumb.press > 0);
+  h.settle();
+  VERIFY(h.thumb.thumb == Thumb::None);
+  h.mouse(true);
+  h.move(56, 82); // x=159 equivalent. No preview change, still a click.
+  h.mouse(false);
+  VERIFY(h.on && h.changes == 3);
+  h.ui.theme.reduceMotion = true;
+  h.move(66, 82);
+  h.mouse(true);
+  h.move(57, 82);
+  VERIFY(h.thumb.x == 41);
+  h.move(15, 82);
+  VERIFY(h.thumb.x == 23 && h.on);
+  h.mouse(false);
+  VERIFY(!h.on && h.changes == 4 && h.thumb.thumb == Thumb::None);
+  h.io.DisplayFramebufferScale = {2, 2};
+  h.move(110, 198);
+  h.mouse(true);
+  VERIFY(h.thumb.thumb == Thumb::Slider && h.thumb.w == 50 && h.thumb.h == 40);
+  h.move(126, 198);
+  VERIFY(std::abs(h.volume - (.5 + 16. / 135)) < 1e-6);
+  h.move(142, 198);
+  VERIFY(std::abs(h.volume - (.5 + 32. / 135)) < 1e-6);
+  h.move(110, 198);
+  h.mouse(false);
+  VERIFY(h.thumb.thumb == Thumb::None && h.volume == .5f);
+  h.io.DisplayFramebufferScale = {1, 1};
+  h.ui.theme.opaque = true;
+  h.mouse(true);
+  VERIFY(h.thumb.thumb == Thumb::None);
+  h.mouse(false);
+  h.ui.theme.opaque = false;
+  h.ui.theme.reduceMotion = false;
+  h.mouse(true);
+  h.mouse(false);
+  VERIFY(h.thumb.thumb == Thumb::Slider && h.thumb.press > 0 && h.thumb.press < 1);
+  h.settle();
+  VERIFY(h.thumb.thumb == Thumb::None);
   h.click(79, 118);
   VERIFY(h.state == 1);
   h.click(38, 118);

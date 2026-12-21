@@ -1,3 +1,4 @@
+#include "thumb.hpp"
 #include <imgui_internal.h> // Consume keys before keyboard focus moves.
 #include <algorithm>
 #include <cmath>
@@ -27,9 +28,9 @@ void roundedStroke(ImDrawList *draw, ImVec2 a, ImVec2 b, Color color, float widt
   }
 }
 
-void shadow(Context &ui, ImVec2 p, float unit) {
+void shadow(Context &ui, ImVec2 p, float unit, float lift) {
   // Provisional reuse of the measured switch thumb shadow profile.
-  for (int i = 0; i < 15; ++i) {
+  for (int i = 0; i < std::lround(15 * (1 - lift)); ++i) {
     const float level = std::sqrt(-2 * std::log((i + .5f) / 15)) * unit;
     ui.draw->AddEllipseFilled({p.x, p.y + 2.854f * unit}, {13.785f * level, 11.977f * level},
                               rgb(0, 1));
@@ -89,14 +90,19 @@ bool slider(Context &ui, const char *id, Rect r, float &value) {
   auto hit = ui.hit(id, r, "slider");
   float old = value, v = normalized(value);
   const float hw = std::min(r.w * .5f, r.h * .625f);
-  const float range = r.w - 2 * hw, y = r.y + r.h * .5f, start = r.x + hw;
+  float lift = detail::lift(ui, id, hit, Thumb::Slider);
+  const float heldWidth = r.w > 2.5f * hw ? 2.5f * hw : 2 * hw;
+  const float range = r.w - heldWidth, y = r.y + r.h * .5f, start = r.x + heldWidth * .5f;
   if (!ui.disabled) {
-    if (hit.down && ImGui::IsMouseDown(0) && range > 0) {
+    if (((hit.down && ImGui::IsMouseDown(0)) ||
+         (ImGui::IsItemDeactivated() && ImGui::IsMouseReleased(0))) &&
+        range > 0) {
       const float x = ImGui::GetMousePos().x;
       auto *store = ImGui::GetStateStorage();
       if (ImGui::IsItemActivated()) {
+        const float rest = r.x + hw + v * (r.w - 2 * hw);
         float offset = x - (start + v * range);
-        store->SetFloat(hit.id, std::abs(offset) <= hw ? offset : 0);
+        store->SetFloat(hit.id, std::abs(x - rest) <= hw ? offset : 0);
       }
       v = normalized((x - start - store->GetFloat(hit.id)) / range);
     }
@@ -117,17 +123,26 @@ bool slider(Context &ui, const char *id, Rect r, float &value) {
     value = v = normalized(v);
   }
   ui.semantics.back().value = std::to_string(std::lround(v * 100)) + "%";
-  const float x = start + v * range, thickness = r.h >= 16 ? 6 : 4;
+  const float x = r.x + hw + v * (r.w - 2 * hw), thickness = r.h >= 16 ? 6 : 4;
   Rect track{r.x, y - thickness / 2, r.w, thickness};
-  ui.fill(track, rgb(ui.theme.dark ? 0x555555 : 0xd7d7d7), thickness / 2);
+  auto rail = rgb(ui.theme.dark ? 0x555555 : 0xd7d7d7);
+  auto active = selectionColor(ui);
+  if (lift) {
+    rail = detail::mixColor(rail, rgb(ui.theme.dark ? 0x414142 : 0xd7d7d7), lift);
+    auto color = ui.theme.dark && ui.theme.accent == rgb(0xf74f9e) ? rgb(0xf7549f) : active;
+    active = detail::mixColor(
+        active, detail::mixColor(color, rgb(ui.theme.dark ? 0xffffff : 0), .1f), lift);
+  }
+  ui.fill(track, rail, thickness / 2);
   ui.fill({r.x, track.y, x - r.x, thickness},
-          ui.disabled ? rgb(ui.theme.dark ? 0x666666 : 0xd2d2d2) : selectionColor(ui),
-          thickness / 2);
-  Rect thumb{x - hw, r.y, hw * 2, r.h};
-  shadow(ui, {x, y}, r.h / 16);
-  ui.fill(thumb, hit.down ? rgb(0xf4f4f4) : rgb(0xffffff), r.h / 2);
-  if (ui.theme.contrast)
-    ui.outline(thumb, ui.theme.ink(), r.h / 2);
+          ui.disabled ? rgb(ui.theme.dark ? 0x666666 : 0xd2d2d2) : active, thickness / 2);
+  float w = std::lerp(hw * 2, heldWidth, lift), height = r.h * (1 + .25f * lift);
+  // The odd 25 px held width places its center at a half pixel at 1x.
+  float scale = ImGui::GetIO().DisplayFramebufferScale.x;
+  float left = std::round((x - heldWidth / 2) * scale) / scale;
+  Rect thumb{std::lerp(x - hw, left, lift), y - height / 2, w, height};
+  shadow(ui, {x, y}, r.h / 16, lift);
+  detail::drawThumb(ui, Thumb::Slider, thumb, rgb(0xffffff), lift, x);
   return old != value;
 }
 

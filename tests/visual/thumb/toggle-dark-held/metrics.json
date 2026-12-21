@@ -1,0 +1,90 @@
+{
+  "width": 320,
+  "height": 160,
+  "changed_pixels": 2210,
+  "absolute_sum": 18164,
+  "mae": 0.11825520833333333,
+  "max_abs": 47,
+  "ssim": 0.9976818092689673,
+  "delta_e_2000_median": 0.0,
+  "delta_e_2000_mean": 0.07301239253691649,
+  "delta_e_2000_p95": 0.0,
+  "delta_e_2000_max": 22.212282726503826,
+  "edge_max_px": 3.1622776601683795,
+  "edge_p95_px": 1.0,
+  "reference": {
+    "file": "toggle-dark-held.png",
+    "sha256": "3c13bd7216e793398cffbbc381cec8daa2e98f104e2db781caf510570c35ef81",
+    "profile": "sRGB",
+    "metadata": {
+      "appearance": "dark",
+      "controlSize": "regular",
+      "background": "#2c2c2e",
+      "scale": 1,
+      "frame": [
+        133,
+        68,
+        54,
+        24
+      ],
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "increaseContrast": false,
+      "osBuild": "25F84",
+      "component": "toggle",
+      "state": "pressed",
+      "active": true,
+      "width": 320,
+      "height": 160,
+      "colorSpace": "sRGB",
+      "accent": "#f74f9e",
+      "source": "reference/measurements/held/toggle-dark/0014.png",
+      "value": 0
+    }
+  },
+  "candidate": {
+    "file": "toggle-dark-held.png",
+    "sha256": "7a1c244965fcae81fbe742406a8dc4e0b4ac30b8e35b03c5f3646e97b95145de",
+    "profile": "sRGB",
+    "metadata": {
+      "targetBuild": "25F84",
+      "active": true,
+      "scale": 1,
+      "width": 320,
+      "height": 160,
+      "colorSpace": "sRGB",
+      "state": "pressed",
+      "controlSize": "regular",
+      "appearance": "dark",
+      "component": "toggle",
+      "background": "#2c2c2e",
+      "frame": [
+        133,
+        68,
+        54,
+        24
+      ],
+      "accent": "#f74f9e",
+      "increaseContrast": false,
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "capture": "Vulkan",
+      "pointerInside": true,
+      "frameIndex": 36,
+      "value": 0
+    }
+  },
+  "unrecorded_conditions": [
+    "locale"
+  ],
+  "frame_max_px": 0.0,
+  "baseline_error_px": null,
+  "blockers": [],
+  "gates": {
+    "ssim": true,
+    "delta_e": true,
+    "frame_max_px": true,
+    "edge_max_px": false
+  },
+  "status": "outside tolerance"
+}
