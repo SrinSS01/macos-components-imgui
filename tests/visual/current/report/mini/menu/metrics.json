@@ -1,13 +1,13 @@
 {
   "width": 320,
   "height": 160,
-  "changed_pixels": 416,
-  "absolute_sum": 100467,
-  "mae": 0.65408203125,
+  "changed_pixels": 430,
+  "absolute_sum": 103920,
+  "mae": 0.6765625,
   "max_abs": 186,
-  "ssim": 0.9829826667390118,
+  "ssim": 0.9830295525977868,
   "delta_e_2000_median": 0.0,
-  "delta_e_2000_mean": 0.221767411937852,
+  "delta_e_2000_mean": 0.22951600096513572,
   "delta_e_2000_p95": 0.0,
   "delta_e_2000_max": 74.47229111117328,
   "edge_max_px": 7.0,
@@ -48,7 +48,7 @@
   },
   "candidate": {
     "file": "menu.png",
-    "sha256": "5fe5487fc8856336c99729734e9e129339a56875604813d70048984fa090392d",
+    "sha256": "98c6bef11bc63d94a3010ac9c773f2b35d860ce36d9af9f5f155ee8de43335a9",
     "profile": "sRGB",
     "metadata": {
       "targetBuild": "25F84",

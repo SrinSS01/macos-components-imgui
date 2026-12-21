@@ -2,6 +2,10 @@
 #include <algorithm>
 #include <stdexcept>
 namespace MacUI {
+#ifdef MACUI_CORETEXT
+bool drawSystemText(const Context &, ImFont *, float, float, ImU32, const char *,
+                    const ImVec4 &);
+#endif
 void Context::begin(double seconds, ImDrawCallback glass) {
   delta = generation ? std::max(0., seconds - time) : 0;
   time = seconds;
@@ -62,10 +66,14 @@ void Context::text(Rect r, const std::string &s, float size, Color c, bool cente
   auto font = ImGui::GetFont();
   float width = font->CalcTextSizeA(size, 1e6, 0, s.c_str()).x;
   baseline = std::round(r.y + r.h * .5f + size * .384615f + offset);
-  float x = std::round(r.x + (center ? (r.w - width) * .5f : 0));
+  const float x = r.x + (center ? (r.w - width) * .5f : 0);
   ImVec4 clip(r.x, r.y, r.x + r.w, r.y + r.h);
-  draw->AddText(font, size, {x, baseline - font->GetFontBaked(size)->Ascent}, c, s.c_str(),
-                nullptr, 0, &clip);
+#ifdef MACUI_CORETEXT
+  if (drawSystemText(*this, font, size, x, c, s.c_str(), clip))
+    return;
+#endif
+  draw->AddText(font, size, {std::round(x), baseline - font->GetFontBaked(size)->Ascent}, c,
+                s.c_str(), nullptr, 0, &clip);
 }
 void Context::glass(Glass g) {
   if (!glassCallback)

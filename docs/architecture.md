@@ -79,9 +79,23 @@ struct Preferences {
 
 [Bezel generation](../include/macui/geometry.hpp) tessellates a fitted superellipse for the regular button and related controls. Other primitives include circles, polylines and ordinary rounded rectangles. A shared corner formula has not been established for all controls. [The measurement ledger](evidence.md) distinguishes fits from direct observations.
 
-Call `MacUI::useOpticalSizes(ImGui::GetIO().Fonts)` before adding font sources. The [FreeType adapter](../src/typography/optical.cpp) initializes the backend face, reads the variation axes, sets `opsz` to the configured source size clamped to its range and preserves other axis defaults. This sets a source-wide optical size. Requesting multiple draw sizes from that source does not select a separate optical size per draw.
+For the macOS default, use the [system font adapter](../src/platform/system_macos.cpp) after creating the ImGui context and before the first frame.
 
-For the local SFNS face (PostScript name `.SFNS-Regular` or prefix `SFNS_`), the adapter also corrects glyph advances in the measured 9–17 range using the mean residual for the probe string. At size 13, the [Core Text measurement](../reference/measurements/font/coretext.txt) was 54.4946 points and the [optically adjusted FreeType measurement](../reference/measurements/font/freetype.txt) was 55.0938. The difference over eight letters is about −0.0749 points per glyph. This is a tracking estimate. Pair kerning, script shaping, ligatures and raster coverage can still differ. Other faces need independent validation. The showcase's bold source uses synthetic emboldening.
+```cpp
+#ifdef MACUI_CORETEXT
+MacUI::addSystemFonts(ImGui::GetIO().Fonts);
+#endif
+```
+
+The adapter requires an empty atlas and an ImGui backend that supports dynamic textures. Keep its sources together until teardown. Index 0 is the regular face and index 1 is the emphasized face. Use `ImGui::PushFont(io.Fonts->Fonts[1], size)` and `ImGui::PopFont()` around `Context::text` for emphasis. The remaining sources cache alternate glyph masks. Only requested glyphs are rasterized. For each baked point size Core Text resolves the system face, its metrics and individual advances. The field caret and text width queries share these advances. The canvas still uses the control's baseline and clip.
+
+The [phase probe](../reference/measurements/font/phase.swift) sweeps one physical pixel at 1/64 px increments. The [observations](../reference/measurements/font/phase.txt) determine how many distinct horizontal placements to cache. Core Graphics draws each glyph within its measured interval in a temporary RGB buffer. The loader keeps separate alpha masks for dark and light ink because smoothing depends on polarity. Foreground brightness selects the mask, with disabled text following the appearance of its backing. That choice is provisional on colored or translucent backgrounds. Vulkan tints each mask and draws it at a physical pixel boundary. Fractional advances accumulate before quantization. The backend retains its ordinary sampler for graphics and uploads the atlas using its usual texture updates. The library never writes system glyphs to disk as a font asset.
+
+This is a code-point renderer. Core Text line shaping, fallback runs, emoji and complex scripts remain open. Measurements cover integer sizes 8–64 pt. Smaller sizes use the 8 pt phase count. A 2× bitmap probe and [density test](../tests/unit/system_fonts.cpp) exercise the math. Actual Retina screenshots are still required.
+
+For a portable font file, call `MacUI::useOpticalSizes(ImGui::GetIO().Fonts)` before adding font sources. The [FreeType adapter](../src/typography/optical.cpp) initializes the backend face, reads the variation axes, sets `opsz` to the configured source size clamped to its range and preserves other axis defaults. This sets a source-wide optical size. Requesting multiple draw sizes from that source does not select a separate optical size per draw.
+
+For the local SFNS face (PostScript name `.SFNS-Regular` or prefix `SFNS_`), the adapter also corrects glyph advances in the measured 9–17 range using the mean residual for the probe string. At size 13, the [Core Text measurement](../reference/measurements/font/coretext.txt) was 54.4946 points and the [optically adjusted FreeType measurement](../reference/measurements/font/freetype.txt) was 55.0938. The difference over eight letters is about −0.0749 points per glyph. This is a tracking estimate. Pair kerning, script shaping, ligatures and raster coverage can still differ. Other faces need independent validation. Only the FreeType path uses synthetic emboldening. Configure macOS with `-DMACUI_CORETEXT=OFF` to omit the system adapter entirely.
 
 The context computes an aligned baseline and positions the current baked font using its ascent. It clips text to the declared rectangle. Hosts should provide truncation policy for constrained labels. The field implementation uses committed ImGui input characters and supplies the IME insertion location to the platform backend. The editor does not implement full grapheme segmentation, bidirectional layout or a preedit renderer.
 
@@ -129,7 +143,8 @@ Timestamp queries are enabled if the queue family exposes valid timestamp bits. 
 
 The library uses Dear ImGui for registration, input and draw submission without changing upstream files. Keep the pinned revision until the following dependencies are checked.
 
-- The typography adapter compiles the upstream FreeType implementation once inside its own translation unit to access private source data and callbacks. Compiling another copy would duplicate definitions.
+- The Core Text path uses the pinned internal ImFontLoader callbacks, atlas rectangle packing, UTF-8 decoding, baked font density and RenderChar clipping. Check mask alignment and source destruction when upgrading.
+- The FreeType adapter compiles the upstream FreeType implementation once inside its own translation unit to access private source data and callbacks. Compiling another copy would duplicate definitions.
 - Fields, pickers and selection controls use `imgui_internal.h` for text conversion, focus state, IME data and cancellation of navigation when a control consumes an arrow key. The fixture runner uses internal activation for focus tests.
 - [swapchain.hpp](../apps/showcase/swapchain.hpp) declares two backend functions absent from the public header. It calls creation and command buffer setup separately to avoid the combined helper's pre-acquisition image transitions. The showcase procedural background uses the draw list's current vertex index.
 - Recheck the reset-render-state callback, pool sizes, draw callback payloads and dynamic font atlas behavior. Run CTest, the Vulkan validation layer and full-frame visual comparison after upgrading.

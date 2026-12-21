@@ -10,7 +10,7 @@ The showcase asks for Vulkan 1.1, a graphics queue with presentation support, th
 | Linux | Native Vulkan, SDL3, libpng and FreeType build path. Provide a working X11 or Wayland session and an installed TTF. No Linux build or presentation measurements on this host. |
 | Windows | Native Vulkan path. Use the Vulkan SDK, CMake packages for SDL3, libpng and FreeType and a C++20 compiler. Use the chosen configuration's executable directory for Python `--build`. Windows runtime, font selection, DPI and IME remain unverified. |
 
-The showcase needs its source-tree comparison files at runtime. The library and embedded shaders do not depend on the Swift app, the macOS frameworks it uses, or metal2vulkan. The machine-specific font is loaded locally. See [dependencies](dependencies.md). A different font changes both glyph shapes and metrics.
+The showcase needs its source-tree comparison files at runtime. The library and embedded shaders do not depend on the Swift app or metal2vulkan. The optional macOS font adapter uses Core Text, Core Graphics and Core Foundation. The portable path uses FreeType. See [dependencies](dependencies.md). A different font changes both glyph shapes and metrics.
 
 ## Measurement procedure
 
@@ -25,21 +25,21 @@ Install the Khronos layer or set `VK_LAYER_PATH` to its manifest directory befor
 
 | Page | Median GPU ms | p95 GPU ms |
 |---|---:|---:|
-| Liquid Glass | 1.8323 | 2.0899 |
-| Buttons | 1.4826 | 1.7650 |
-| Controls | 1.3658 | 1.6056 |
-| Text & Pickers | 1.4989 | 1.7903 |
-| Menus & Popovers | 1.6906 | 2.0294 |
-| Dialogs | 1.4393 | 1.7582 |
-| Lists & Tables | 1.4519 | 1.7332 |
-| Type & Color | 1.4439 | 1.7259 |
-| Motion | 1.4895 | 1.7405 |
-| Comparison | 1.4980 | 1.8296 |
-| Diagnostics | 1.4618 | 1.7741 |
-| Appearance | 1.4824 | 1.8030 |
-| Windows | 2.5317 | 2.7798 |
-| Catalogue | 1.4635 | 1.7669 |
-| Glass fixture | 0.3779 | 0.3798 |
+| Liquid Glass | 1.8770 | 2.0804 |
+| Buttons | 1.5120 | 1.7493 |
+| Controls | 1.5253 | 1.7404 |
+| Text & Pickers | 1.4789 | 1.7503 |
+| Menus & Popovers | 1.6930 | 2.0630 |
+| Dialogs | 1.4274 | 1.7271 |
+| Lists & Tables | 1.4245 | 1.7069 |
+| Type & Color | 1.3720 | 1.6273 |
+| Motion | 1.4588 | 1.7813 |
+| Comparison | 1.6333 | 1.8022 |
+| Diagnostics | 1.4813 | 1.7617 |
+| Appearance | 1.4302 | 1.7630 |
+| Windows | 2.5283 | 2.7842 |
+| Catalogue | 1.4253 | 1.7373 |
+| Glass fixture | 0.3784 | 0.3805 |
 
 ## Development failures
 

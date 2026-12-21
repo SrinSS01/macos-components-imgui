@@ -1,16 +1,16 @@
 {
   "width": 320,
   "height": 160,
-  "changed_pixels": 2462,
-  "absolute_sum": 34553,
-  "mae": 0.22495442708333332,
-  "max_abs": 86,
-  "ssim": 0.9977834991008127,
+  "changed_pixels": 2376,
+  "absolute_sum": 15764,
+  "mae": 0.10263020833333333,
+  "max_abs": 34,
+  "ssim": 0.9984988182841187,
   "delta_e_2000_median": 0.0,
-  "delta_e_2000_mean": 0.06966420615499432,
+  "delta_e_2000_mean": 0.03234287843193805,
   "delta_e_2000_p95": 0.0,
-  "delta_e_2000_max": 29.672137954198238,
-  "edge_max_px": 2.0,
+  "delta_e_2000_max": 10.358359694392936,
+  "edge_max_px": 1.0,
   "edge_p95_px": 1.0,
   "reference": {
     "file": "swiftToggle.png",
@@ -48,7 +48,7 @@
   },
   "candidate": {
     "file": "swiftToggle.png",
-    "sha256": "3caabe03f6fcf9d1e5e5bccf87b2dfaa9ea6b7af129ce966be2a279c578c2c36",
+    "sha256": "5687750799c3b5d2e8bb4ff69f9c71b2d1934b6544d9bd18f1b5b5b0563ee3c8",
     "profile": "sRGB",
     "metadata": {
       "targetBuild": "25F84",
@@ -87,8 +87,8 @@
     "ssim": true,
     "delta_e": true,
     "frame_max_px": true,
-    "edge_max_px": false,
+    "edge_max_px": true,
     "baseline_error_px": true
   },
-  "status": "outside tolerance"
+  "status": "within static tolerance"
 }

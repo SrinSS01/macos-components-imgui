@@ -3,8 +3,8 @@
   "scope": "Static statuses apply only to the listed pairs. Provisional APIs are not proof of complete native behavior.",
   "results": "tests/visual/current/report/summary.json",
   "summary": {
-    "Implemented, validation pending": 33,
-    "Validated within tolerance": 5,
+    "Implemented, validation pending": 29,
+    "Validated within tolerance": 9,
     "Implemented, reference unavailable": 61,
     "Not implemented": 15
   },
@@ -29,7 +29,14 @@
         "small/button",
         "swiftButton"
       ],
-      "passed": [],
+      "passed": [
+        "dark/button",
+        "dark/swiftButton",
+        "disabled/button",
+        "disabled/swiftButton",
+        "pressed/button",
+        "small/button"
+      ],
       "limits": "Render style only. Default keyboard routing belongs to the caller."
     },
     {
@@ -56,7 +63,21 @@
         "prominent",
         "small/prominent"
       ],
-      "passed": [],
+      "passed": [
+        "accent/blue/prominent",
+        "accent/graphite/prominent",
+        "accent/green/prominent",
+        "accent/orange/prominent",
+        "accent/pink/prominent",
+        "accent/purple/prominent",
+        "accent/red/prominent",
+        "accent/yellow/prominent",
+        "dark/prominent",
+        "disabled/prominent",
+        "mini/prominent",
+        "prominent",
+        "small/prominent"
+      ],
       "limits": "Render style only. Default keyboard routing belongs to the caller."
     },
     {
@@ -83,7 +104,21 @@
         "prominent",
         "small/prominent"
       ],
-      "passed": [],
+      "passed": [
+        "accent/blue/prominent",
+        "accent/graphite/prominent",
+        "accent/green/prominent",
+        "accent/orange/prominent",
+        "accent/pink/prominent",
+        "accent/purple/prominent",
+        "accent/red/prominent",
+        "accent/yellow/prominent",
+        "dark/prominent",
+        "disabled/prominent",
+        "mini/prominent",
+        "prominent",
+        "small/prominent"
+      ],
       "limits": "Render style only. Default keyboard routing belongs to the caller."
     },
     {
@@ -98,6 +133,8 @@
         "pressed/destructive"
       ],
       "passed": [
+        "destructive",
+        "disabled/destructive",
         "pressed/destructive"
       ],
       "limits": "Render style only. Default keyboard routing belongs to the caller."
@@ -111,7 +148,9 @@
         "borderless",
         "dark/borderless"
       ],
-      "passed": [],
+      "passed": [
+        "borderless"
+      ],
       "limits": "Render style only. Default keyboard routing belongs to the caller."
     },
     {
@@ -162,7 +201,9 @@
         "dark/toggleButton",
         "toggleButton"
       ],
-      "passed": [],
+      "passed": [
+        "toggleButton"
+      ],
       "limits": ""
     },
     {
@@ -191,26 +232,38 @@
         "pressed/checkbox",
         "small/checkbox"
       ],
-      "passed": [],
+      "passed": [
+        "checkbox",
+        "dark/checkbox",
+        "disabled/checkbox",
+        "extraLarge/checkbox",
+        "large/checkbox",
+        "mini/checkbox",
+        "off/checkbox",
+        "pressed/checkbox"
+      ],
       "limits": ""
     },
     {
       "component": "Mixed checkbox",
       "category": "Controls",
       "api": "check",
-      "status": "Implemented, validation pending",
+      "status": "Validated within tolerance",
       "static_cases": [
         "dark/mixed",
         "mixed"
       ],
-      "passed": [],
+      "passed": [
+        "dark/mixed",
+        "mixed"
+      ],
       "limits": ""
     },
     {
       "component": "Radio button",
       "category": "Controls",
       "api": "check",
-      "status": "Implemented, validation pending",
+      "status": "Validated within tolerance",
       "static_cases": [
         "dark/radio",
         "disabled/radio",
@@ -222,7 +275,17 @@
         "radio",
         "small/radio"
       ],
-      "passed": [],
+      "passed": [
+        "dark/radio",
+        "disabled/radio",
+        "extraLarge/radio",
+        "large/radio",
+        "mini/radio",
+        "off/radio",
+        "pressed/radio",
+        "radio",
+        "small/radio"
+      ],
       "limits": ""
     },
     {
@@ -263,14 +326,18 @@
         "accent/purple/toggle",
         "accent/red/toggle",
         "accent/yellow/toggle",
+        "dark/swiftToggle",
         "dark/toggle",
+        "disabled/swiftToggle",
         "disabled/toggle",
         "extraLarge/toggle",
         "hovered/toggle",
         "large/toggle",
         "mini/toggle",
+        "off/swiftToggle",
         "off/toggle",
         "small/toggle",
+        "swiftToggle",
         "toggle"
       ],
       "limits": "See the separate motion and tracking reports.",
@@ -426,7 +493,13 @@
         "small/text",
         "text"
       ],
-      "passed": [],
+      "passed": [
+        "dark/text",
+        "disabled/text",
+        "extraLarge/text",
+        "large/text",
+        "text"
+      ],
       "limits": "Code-point editing. Complex shaping and candidate windows need platform tests."
     },
     {
@@ -628,7 +701,11 @@
         "small/menu"
       ],
       "passed": [
-        "disabled/menu"
+        "dark/menu",
+        "disabled/menu",
+        "hovered/menu",
+        "inactive/menu",
+        "menu"
       ],
       "limits": "Closed button only."
     },
@@ -636,12 +713,15 @@
       "component": "Pull-down menu",
       "category": "Menus",
       "api": "commands",
-      "status": "Implemented, validation pending",
+      "status": "Validated within tolerance",
       "static_cases": [
         "dark/pulldown",
         "pulldown"
       ],
-      "passed": [],
+      "passed": [
+        "dark/pulldown",
+        "pulldown"
+      ],
       "limits": "Closed button only."
     },
     {
@@ -716,7 +796,9 @@
         "dark/popover",
         "popover"
       ],
-      "passed": [],
+      "passed": [
+        "popover"
+      ],
       "limits": "Content plate and arrow. No automatic anchor placement."
     },
     {
@@ -1061,12 +1143,15 @@
       "component": "Label",
       "category": "Data",
       "api": "Context::text",
-      "status": "Implemented, validation pending",
+      "status": "Validated within tolerance",
       "static_cases": [
         "dark/label",
         "label"
       ],
-      "passed": [],
+      "passed": [
+        "dark/label",
+        "label"
+      ],
       "limits": ""
     },
     {

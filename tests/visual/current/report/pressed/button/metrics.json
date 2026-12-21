@@ -1,17 +1,17 @@
 {
   "width": 320,
   "height": 160,
-  "changed_pixels": 406,
-  "absolute_sum": 21444,
-  "mae": 0.139609375,
-  "max_abs": 73,
-  "ssim": 0.999014199818851,
+  "changed_pixels": 354,
+  "absolute_sum": 2559,
+  "mae": 0.01666015625,
+  "max_abs": 6,
+  "ssim": 0.9999652713878636,
   "delta_e_2000_median": 0.0,
-  "delta_e_2000_mean": 0.04528974185580767,
+  "delta_e_2000_mean": 0.005196437846334841,
   "delta_e_2000_p95": 0.0,
-  "delta_e_2000_max": 26.74225126630385,
-  "edge_max_px": 2.0,
-  "edge_p95_px": 1.0,
+  "delta_e_2000_max": 1.571920861447612,
+  "edge_max_px": 0.0,
+  "edge_p95_px": 0.0,
   "reference": {
     "file": "button.png",
     "sha256": "54bf06e7dfd1610aef3fdce97dd1547c949db8ff329260a459dae46d59d76e58",
@@ -48,7 +48,7 @@
   },
   "candidate": {
     "file": "button.png",
-    "sha256": "b6c462a2343aad2cffd261ccbe25f68ff11c1925a2631bf1c0b449170c118664",
+    "sha256": "f66fdfa8569cc228d29c09de5c0734ee536361919df71b9a617ce735b3c14144",
     "profile": "sRGB",
     "metadata": {
       "targetBuild": "25F84",
@@ -87,8 +87,8 @@
     "ssim": true,
     "delta_e": true,
     "frame_max_px": true,
-    "edge_max_px": false,
+    "edge_max_px": true,
     "baseline_error_px": true
   },
-  "status": "outside tolerance"
+  "status": "within static tolerance"
 }

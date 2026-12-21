@@ -1,17 +1,17 @@
 {
   "width": 320,
   "height": 160,
-  "changed_pixels": 367,
-  "absolute_sum": 8226,
-  "mae": 0.0535546875,
-  "max_abs": 27,
-  "ssim": 0.9990551706576932,
+  "changed_pixels": 165,
+  "absolute_sum": 516,
+  "mae": 0.003359375,
+  "max_abs": 2,
+  "ssim": 0.9999835883394019,
   "delta_e_2000_median": 0.0,
-  "delta_e_2000_mean": 0.01359321765323553,
+  "delta_e_2000_mean": 0.0007954404252441217,
   "delta_e_2000_p95": 0.0,
-  "delta_e_2000_max": 7.7075714611889,
-  "edge_max_px": 2.0,
-  "edge_p95_px": 1.0,
+  "delta_e_2000_max": 0.4371775322023089,
+  "edge_max_px": 1.0,
+  "edge_p95_px": 0.0,
   "reference": {
     "file": "swiftButton.png",
     "sha256": "a217adf92f6c6854fbb64521e8b412781dcf59de7b38f6bf01c6753fdb09c19d",
@@ -48,7 +48,7 @@
   },
   "candidate": {
     "file": "swiftButton.png",
-    "sha256": "9d02fb1d9d426d507578a1727a26f31453be0cb3bdb6cb90a44887d74892808b",
+    "sha256": "abbd76eca75179d0aad0d44f897aa8f900425ea65463f61538fcfb93451607d3",
     "profile": "sRGB",
     "metadata": {
       "targetBuild": "25F84",
@@ -87,8 +87,8 @@
     "ssim": true,
     "delta_e": true,
     "frame_max_px": true,
-    "edge_max_px": false,
+    "edge_max_px": true,
     "baseline_error_px": true
   },
-  "status": "outside tolerance"
+  "status": "within static tolerance"
 }

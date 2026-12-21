@@ -369,6 +369,34 @@ static void FramePresent(ImGui_ImplVulkanH_Window *wd) {
                        wd->SemaphoreCount; // Now we can use the next set of semaphores
 }
 
+static void configureFonts(ImFontAtlas *atlas) {
+  const char *font = getenv("MACUI_FONT");
+#ifdef MACUI_CORETEXT
+  if (!font) {
+    MacUI::addSystemFonts(atlas);
+    return;
+  }
+#endif
+#ifdef __APPLE__
+  if (!font)
+    font = "/System/Library/Fonts/SFNS.ttf";
+#elif defined(_WIN32)
+  if (!font)
+    font = "C:/Windows/Fonts/segoeui.ttf";
+#else
+  if (!font)
+    font = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf";
+#endif
+  if (!std::ifstream(font))
+    throw std::runtime_error("Set MACUI_FONT to a readable TTF");
+  MacUI::useOpticalSizes(atlas);
+  ImFontConfig config;
+  config.FontLoaderFlags = ImGuiFreeTypeLoaderFlags_NoHinting | ImGuiFreeTypeLoaderFlags_Bitmap;
+  atlas->AddFontFromFileTTF(font, 13, &config);
+  config.FontLoaderFlags |= ImGuiFreeTypeLoaderFlags_Bold;
+  atlas->AddFontFromFileTTF(font, 13, &config);
+}
+
 // Main code
 int main(int argc, char **argv) {
   std::vector<App> jobs;
@@ -505,26 +533,7 @@ int main(int argc, char **argv) {
     io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard; // Enable Keyboard Controls
 
     io.IniFilename = nullptr;
-    const char *font = getenv("MACUI_FONT");
-#ifdef __APPLE__
-    if (!font)
-      font = "/System/Library/Fonts/SFNS.ttf";
-#elif defined(_WIN32)
-    if (!font)
-      font = "C:/Windows/Fonts/segoeui.ttf";
-#else
-    if (!font)
-      font = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf";
-#endif
-    if (!std::ifstream(font))
-      throw std::runtime_error("Set MACUI_FONT to a readable TTF");
-    MacUI::useOpticalSizes(io.Fonts);
-    ImFontConfig config;
-    config.FontLoaderFlags =
-        ImGuiFreeTypeLoaderFlags_NoHinting | ImGuiFreeTypeLoaderFlags_Bitmap;
-    io.Fonts->AddFontFromFileTTF(font, 13, &config);
-    config.FontLoaderFlags |= ImGuiFreeTypeLoaderFlags_Bold;
-    io.Fonts->AddFontFromFileTTF(font, 13, &config);
+    configureFonts(io.Fonts);
     // Setup Platform/Renderer backends
     ImGui_ImplSDL3_InitForVulkan(window);
     ImGui_ImplVulkan_InitInfo init_info = {};

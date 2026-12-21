@@ -6,7 +6,9 @@
 namespace MacUI {
 bool Context::button(const char *id, Rect r, const std::string &title, Style style) {
   auto h = hit(id, r, "button", title.c_str());
-  bool primary = style == Style::Prominent;
+  bool primary = style == Style::Prominent && theme.active;
+  // Yellow is the only measured system accent with black action text.
+  const auto primaryInk = theme.accent == rgb(0xffc726) ? rgb(0) : rgb(0xffffff);
   float radius = style == Style::Circular ? r.h / 2 : 6 * theme.size;
   if (style == Style::Circular)
     fill(r, theme.face(), radius);
@@ -21,7 +23,7 @@ bool Context::button(const char *id, Rect r, const std::string &title, Style sty
     outline(r, theme.ink(), radius);
   text(r, title, 13 * theme.size,
        disabled                     ? rgb(0xa9a9a9)
-       : primary                    ? rgb(0xffffff)
+       : primary                    ? primaryInk
        : style == Style::Borderless ? rgb(0x777777)
                                     : theme.ink(),
        true);
@@ -101,14 +103,18 @@ bool Context::menu(const char *id, Rect r, const std::vector<std::string> &choic
     return false;
   index = std::clamp(index, 0, int(choices.size() - 1));
   auto h = hit(id, r, "popup", choices[index].c_str());
-  bezel(draw, r, theme.face());
+  const auto ink = disabled ? rgb(0xa9a9a9) : theme.ink();
+  bezel(draw, r, disabled ? rgb(theme.dark ? 0x303030 : 0xe4e4e4) : theme.face());
   if (h.down)
     fill(r, rgb(0, 26), 6);
-  text({r.x + 12, r.y, r.w - 34, r.h}, choices[index], 13 * theme.size);
+  text({r.x + 12, r.y, r.w - 34, r.h}, choices[index], 13 * theme.size, ink);
   for (int d : {-1, 1}) {
-    float x = r.x + r.w - 13.5f, y = r.y + r.h / 2 + d * 2;
-    draw->AddLine({x - 3, y}, {x, y + d * 2.5f}, theme.ink(), 1.4f);
-    draw->AddLine({x, y + d * 2.5f}, {x + 3, y}, theme.ink(), 1.4f);
+    // Measured inner endpoints of the regular 25F84 menu mark.
+    const float x = r.x + r.w - 13.35f, y = r.y + r.h * .5f + .65f + d * 1.8f;
+    const ImVec2 points[] = {{x - 2.8f, y}, {x, y + d * 2.5f}, {x + 2.8f, y}};
+    draw->AddPolyline(points, 3, ink, 1.5f, 0);
+    for (int i : {0, 2})
+      draw->AddCircleFilled(points[i], .75f, ink, 8);
   }
   ImGui::PushID(id);
   if (h.clicked)

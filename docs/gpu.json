@@ -1,5 +1,5 @@
 {
-  "binary_sha256": "2e9cadd8dffe60bfed1dec0afef052d44b2e304ccaaa85e4cb20bc98c65a6a65",
+  "binary_sha256": "41e94f22bffae8f6cdde79deccfacc6d0046ceb610504e6667cf066ec671e06f",
   "requested_layers": "VK_LAYER_KHRONOS_validation",
   "frames_per_run": 100,
   "results": [
@@ -9,8 +9,8 @@
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 1.8323,
-      "p95_ms": 2.0899
+      "median_ms": 1.877,
+      "p95_ms": 2.0804
     },
     {
       "scene": "Buttons",
@@ -18,8 +18,8 @@
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 1.4826,
-      "p95_ms": 1.765
+      "median_ms": 1.512,
+      "p95_ms": 1.7493
     },
     {
       "scene": "Controls",
@@ -27,8 +27,8 @@
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 1.3658,
-      "p95_ms": 1.6056
+      "median_ms": 1.5253,
+      "p95_ms": 1.7404
     },
     {
       "scene": "Text & Pickers",
@@ -36,8 +36,8 @@
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 1.4989,
-      "p95_ms": 1.7903
+      "median_ms": 1.4789,
+      "p95_ms": 1.7503
     },
     {
       "scene": "Menus & Popovers",
@@ -45,8 +45,8 @@
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 1.6906,
-      "p95_ms": 2.0294
+      "median_ms": 1.693,
+      "p95_ms": 2.063
     },
     {
       "scene": "Dialogs",
@@ -54,8 +54,8 @@
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 1.4393,
-      "p95_ms": 1.7582
+      "median_ms": 1.4274,
+      "p95_ms": 1.7271
     },
     {
       "scene": "Lists & Tables",
@@ -63,8 +63,8 @@
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 1.4519,
-      "p95_ms": 1.7332
+      "median_ms": 1.4245,
+      "p95_ms": 1.7069
     },
     {
       "scene": "Type & Color",
@@ -72,8 +72,8 @@
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 1.4439,
-      "p95_ms": 1.7259
+      "median_ms": 1.372,
+      "p95_ms": 1.6273
     },
     {
       "scene": "Motion",
@@ -81,8 +81,8 @@
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 1.4895,
-      "p95_ms": 1.7405
+      "median_ms": 1.4588,
+      "p95_ms": 1.7813
     },
     {
       "scene": "Comparison",
@@ -90,8 +90,8 @@
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 1.498,
-      "p95_ms": 1.8296
+      "median_ms": 1.6333,
+      "p95_ms": 1.8022
     },
     {
       "scene": "Diagnostics",
@@ -99,8 +99,8 @@
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 1.4618,
-      "p95_ms": 1.7741
+      "median_ms": 1.4813,
+      "p95_ms": 1.7617
     },
     {
       "scene": "Appearance",
@@ -108,8 +108,8 @@
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 1.4824,
-      "p95_ms": 1.803
+      "median_ms": 1.4302,
+      "p95_ms": 1.763
     },
     {
       "scene": "Windows",
@@ -117,8 +117,8 @@
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 2.5317,
-      "p95_ms": 2.7798
+      "median_ms": 2.5283,
+      "p95_ms": 2.7842
     },
     {
       "scene": "Catalogue",
@@ -126,8 +126,8 @@
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 1.4635,
-      "p95_ms": 1.7669
+      "median_ms": 1.4253,
+      "p95_ms": 1.7373
     },
     {
       "scene": "Glass fixture",
@@ -135,8 +135,8 @@
       "width": 320,
       "height": 160,
       "samples": 80,
-      "median_ms": 0.3779,
-      "p95_ms": 0.3798
+      "median_ms": 0.3784,
+      "p95_ms": 0.3805
     }
   ]
 }

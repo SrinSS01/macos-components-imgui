@@ -4,6 +4,8 @@ MacUI is an experimental C++20 component library and Vulkan showcase measured ag
 
 **Fidelity is incomplete.** See the [full-frame comparisons](docs/visual-fidelity.md), [switch motion](docs/motion.md) and [component coverage](docs/component-coverage.json) before choosing a component. Status applies only to recorded conditions. No widget is certified pixel-perfect.
 
+[Build the showcase](#build-and-run) · [Use the SDK](#sdk-quick-start) · [Widget API](docs/architecture.md#widget-contracts)
+
 ![Vulkan showcase with the live glass editor](docs/showcase.png)
 
 ## Build and run
@@ -17,7 +19,60 @@ ctest --test-dir build -C Release --output-on-failure
 ./build/showcase
 ```
 
-CMake fetches Dear ImGui at the pinned revision. For the existing checkout on the reference host, append `-DIMGUI_DIR="$PWD/../imgui"` when configuring. Multi-configuration generators may place the executable in `build/Release`. Set `MACUI_FONT` to an authorized readable TTF to override the host default. Keep the source tree available to the showcase for the reference browser and photo. The library does not require a reference archive.
+CMake fetches Dear ImGui at the pinned revision. For the existing checkout on the reference host, append `-DIMGUI_DIR="$PWD/../imgui"` when configuring. Multi-configuration generators may place the executable in `build/Release`. Keep the source tree available to the showcase for the reference browser and photo. The library does not require a reference archive.
+
+On macOS the showcase uses the installed regular and bold system fonts through Core Text. Glyphs are cached in the Vulkan atlas at the display density. No Apple font files are bundled. Set `MACUI_FONT` to an authorized readable TTF to use FreeType instead. Leave it unset to see the new rendering. See [light](docs/typography.png) and [dark](docs/typography-dark.png) captures of **Type & Color** and the [measurement report](docs/visual-fidelity.md).
+
+## SDK quick start
+
+This example draws a sound settings panel. Turn off **Play sounds** to disable the volume slider. Click **Reset** to restore both defaults.
+
+### 1. Link MacUI
+
+Place `macos-imgui/` beside your app’s `CMakeLists.txt`. After defining your executable, replace `my_app` with its target name. MacUI already includes Dear ImGui and its SDL3 and Vulkan backends, so build only one copy of ImGui.
+
+```cmake
+add_subdirectory(macos-imgui EXCLUDE_FROM_ALL)
+target_compile_features(my_app PRIVATE cxx_std_20)
+target_link_libraries(my_app PRIVATE macui)
+```
+
+### 2. Draw your first controls
+
+Add this function to your app. Call `drawSettings()` once per frame between `ImGui::NewFrame()` and `ImGui::Render()`. Your app owns the window, Vulkan setup and draw submission.
+
+```cpp
+#include <macui/selection.hpp>
+
+void drawSettings() {
+    static MacUI::Context ui;
+    static bool sound = true;
+    static float volume = 0.5f;
+
+    ui.begin(ImGui::GetTime());
+    ui.fill({12, 12, 256, 144}, MacUI::rgb(0xf6f6f6), 12);
+    ui.text({32, 28, 150, 24}, "Play sounds");
+    ui.toggle("sound", {194, 28, 54, 24}, sound);
+
+    ui.disabled = !sound;
+    MacUI::slider(ui, "volume", {32, 72, 216, 16}, volume);
+    ui.disabled = false;
+
+    if (ui.button("reset", {168, 112, 80, 24}, "Reset", MacUI::Style::Prominent)) {
+        sound = true;
+        volume = 0.5f;
+    }
+    ui.end();
+}
+```
+
+The `static` variables preserve animation state and settings across frames. Rectangles use `{x, y, width, height}` in logical points from the top left. The slider writes a value from 0 to 1.
+
+**Try it in the showcase** by pasting the function above `App::draw()` in [dashboard.cpp](apps/showcase/dashboard.cpp). Temporarily replace the body of `App::draw()` with `drawSettings();`, then rebuild and run the showcase.
+
+For the macOS system font, see [font setup](docs/architecture.md#geometry-text-and-input). This example uses solid thumbs. To enable Liquid Glass while pressing or dragging, follow the [Vulkan callback setup](docs/architecture.md#vulkan-material-integration). See the [widget API](docs/architecture.md#widget-contracts) and [field guide](docs/fields.md) for more controls.
+
+## Explore the showcase
 
 Click the sidebar icon next to **MacUI** or press **Control–Command–S** on macOS (**Ctrl–Alt–S** elsewhere). Drag the pane’s right edge to resize. After collapse the button stays beside the page title. See the [sidebar API and motion measurements](docs/sidebar.md).
 
@@ -26,35 +81,6 @@ Press or drag a slider or switch to reveal its glass thumb. See the [native obse
 Search the sidebar for a control family or open Catalogue to filter 38 live samples. In Liquid Glass, change the backdrop, pause playback, press the material, switch between single, merged and overlapping shapes, and select a render stage. Appearance changes the presentation and accessibility flags. The size menu applies to the button and switch demonstrations. Preview zoom is independent of the detected display scale. Motion plots the native switch samples against a spring. Comparison shows the last archived run. Reload after regenerating the reports.
 
 ![Native and Vulkan comparison view](docs/comparison.png)
-
-## Use in another application
-
-Link the `macui` CMake target. The host owns the Dear ImGui frame, backend, window and application state. Keep the context and bound values alive across frames. This example runs between ImGui's NewFrame and Render calls.
-
-```cpp
-#include <macui/selection.hpp>
-
-struct Inspector {
-    MacUI::Context ui;
-    bool audio = true;
-    float level = 0.5f;
-
-    bool draw(double seconds) {
-        ui.begin(seconds);
-        ui.text({20, 20, 140, 24}, "Play sounds");
-        ui.toggle("sound", {180, 20, 54, 24}, audio);
-        ui.disabled = !audio;
-        MacUI::slider(ui, "level", {20, 68, 214, 16}, level);
-        ui.disabled = false;
-        bool save = ui.button("save", {155, 104, 79, 24}, "Save",
-                              MacUI::Style::Prominent);
-        ui.end();
-        return save;
-    }
-};
-```
-
-[Public widget contracts and Vulkan integration](docs/architecture.md) describe IDs, clipping, lifetimes, keyboard focus and the extra callback required by glass. The [field guide](docs/fields.md) covers editing. See [the material study](docs/glass.md) for shader inputs, optical fits and debug modes.
 
 ## Reproduce the evaluation
 

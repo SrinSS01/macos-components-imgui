@@ -17,7 +17,7 @@ The versions below describe the reference Mac. The build pins Dear ImGui. Other 
 
 Portions of this software are copyright © 2026 The [FreeType Project](https://freetype.org/). All rights reserved.
 
-The macOS link check used `otool -L build/showcase`. It identified SDL3, libpng, FreeType, the Vulkan loader, libz, libc++ and libSystem. MoltenVK is reached through the Vulkan loader. Independently built binaries can resolve a different set of libraries. Check each distribution's actual binaries, accompanying licenses and transitive dependencies, including platform drivers. A Homebrew installation is a local development environment, not a self-contained application bundle.
+The macOS link check used `otool -L build/showcase`. It identified SDL3, libpng, FreeType, the Vulkan loader, Core Text, Core Graphics, Core Foundation, libz, libc++ and libSystem. MoltenVK is reached through the Vulkan loader. Independently built binaries can resolve a different set of libraries. Check each distribution's actual binaries, accompanying licenses and transitive dependencies, including platform drivers. A Homebrew installation is a local development environment, not a self-contained application bundle.
 
 ## Build and evaluation tools
 
@@ -29,15 +29,15 @@ The macOS link check used `otool -L build/showcase`. It identified SDL3, libpng,
 
 ## Fonts, illustrations and captures
 
-The host loads a local file. `MACUI_FONT` overrides the default. A missing file is an error. Use a readable font that you are authorized to use in the target application. The fallback paths are platform choices, and font substitutions change geometry, ink coverage and comparison results.
+The macOS default resolves the local system faces through public Core Text APIs. The renderer caches grayscale glyph coverage in memory. The file-based FreeType path is used on other platforms, with `-DMACUI_CORETEXT=OFF`, or whenever `MACUI_FONT` specifies an override. A missing file is an error. Use a readable font that you are authorized to use in the target application. The fallback paths are platform choices, and font substitutions change geometry, ink coverage and comparison results.
 
-| Host | Default file |
+| Host | Default source |
 |---|---|
-| macOS reference host | `/System/Library/Fonts/SFNS.ttf` |
+| macOS reference host | Core Text system and emphasized system. The optional FreeType build uses `/System/Library/Fonts/SFNS.ttf` locally. |
 | Windows | `C:/Windows/Fonts/segoeui.ttf` |
 | Linux | `/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf` |
 
-No font files, proprietary icon bundles or Apple design kits are packaged in the library. The showcase draws its own geometry and uses glyphs from the selected font. The [adapter](../src/typography/optical.cpp) includes fitted numeric tracking corrections, separate from the font data. System-installed fonts remain subject to their own terms. Do not infer redistribution rights from a successful local render.
+No font files, proprietary icon bundles or Apple design kits are packaged in the library. The showcase draws its own geometry and uses glyphs from the selected font. The [FreeType adapter](../src/typography/optical.cpp) includes fitted numeric tracking corrections, separate from the font data. System-installed fonts remain subject to their own terms. Do not infer redistribution rights from a successful local render.
 
 The [native samples](../reference/screenshots) and [recordings](../reference/recordings) are local test evidence. The comparison view decodes stills for inspection. Normal widgets and glass shaders do not load Apple screenshots. The showcase also reads report images and metadata from source-tree paths. Keep reference, motion and comparison artifacts separate from a redistributable library package and independently review their use before sharing them. The project does not include a license for Apple's visuals or branding.
 
