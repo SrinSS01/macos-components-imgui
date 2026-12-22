@@ -197,3 +197,7 @@ Reproduce the first two captures with the hidden showcase. Each `--click` resolv
 ./build/showcase --page 4 --click Actions --click Export --frames 16 --output build/menu-nested.png
 ctest --test-dir build -R popup --output-on-failure
 ```
+
+## Video overlays
+
+[Player and videoControls](player.md) separate transport state and presentation from decoding. Submit the current movie frame first, then the in-video glass and its foreground. Material flag 32 selects the media transfer and uses the tint alpha for visibility. Flag 16 retains circular capsule ends. Slider tracking uses the existing independent thumb pass. No additional descriptors or push constants are required for this material. The showcase's optional movie texture uses a separate ImGui descriptor and per-acquired-image staging allocations.

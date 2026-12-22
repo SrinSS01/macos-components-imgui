@@ -1,0 +1,491 @@
+{
+  "appearance" : "dark",
+  "capture" : "ScreenCaptureKit sRGB",
+  "controlStyle" : "floating",
+  "duration" : 120,
+  "height" : 480,
+  "increaseContrast" : false,
+  "key" : false,
+  "muted" : false,
+  "os" : "Version 26.5.2 (Build 25F84)",
+  "position" : 36,
+  "rate" : 0,
+  "reduceMotion" : false,
+  "reduceTransparency" : false,
+  "scale" : 1,
+  "timestamp" : "2026-12-22T12:31:57Z",
+  "views" : [
+    {
+      "frame" : [
+        0,
+        0,
+        856,
+        480
+      ],
+      "type" : "AVPlayerView"
+    },
+    {
+      "frame" : [
+        0,
+        0,
+        856,
+        480
+      ],
+      "type" : "AVDesktopPlayerViewContentView"
+    },
+    {
+      "frame" : [
+        0,
+        0,
+        856,
+        480
+      ],
+      "type" : "AVDesktopPlaybackContentContainerView"
+    },
+    {
+      "frame" : [
+        0,
+        0,
+        856,
+        480
+      ],
+      "type" : "AVDesktopVideoContentView"
+    },
+    {
+      "frame" : [
+        0,
+        0,
+        856,
+        480
+      ],
+      "type" : "AVDesktopAnalysisPlayerLayerView"
+    },
+    {
+      "frame" : [
+        0,
+        0,
+        856,
+        480
+      ],
+      "type" : "AVEventPassthroughView"
+    },
+    {
+      "frame" : [
+        200,
+        306,
+        457,
+        100
+      ],
+      "type" : "AVMovableView"
+    },
+    {
+      "frame" : [
+        200,
+        306,
+        457,
+        100
+      ],
+      "type" : "NSGlassContainerView"
+    },
+    {
+      "frame" : [
+        200,
+        306,
+        457,
+        100
+      ],
+      "type" : "NSGlassView"
+    },
+    {
+      "frame" : [
+        200,
+        306,
+        457,
+        100
+      ],
+      "type" : "ContentHolderView"
+    },
+    {
+      "frame" : [
+        200,
+        306,
+        457,
+        100
+      ],
+      "type" : "NSView"
+    },
+    {
+      "frame" : [
+        216,
+        322,
+        425,
+        30
+      ],
+      "type" : "NSView"
+    },
+    {
+      "frame" : [
+        331,
+        322,
+        195,
+        30
+      ],
+      "type" : "NSView"
+    },
+    {
+      "frame" : [
+        357,
+        329,
+        16,
+        15
+      ],
+      "type" : "NSView"
+    },
+    {
+      "enabled" : true,
+      "frame" : [
+        376,
+        329,
+        25,
+        15
+      ],
+      "label" : "rewind",
+      "type" : "AVDesktopButton"
+    },
+    {
+      "frame" : [
+        376,
+        329,
+        25,
+        15
+      ],
+      "type" : "NSButtonImageView"
+    },
+    {
+      "enabled" : true,
+      "frame" : [
+        413,
+        320,
+        30,
+        34
+      ],
+      "label" : "play\/pause",
+      "type" : "AVDesktopButton"
+    },
+    {
+      "frame" : [
+        413,
+        320,
+        30,
+        34
+      ],
+      "type" : "NSButtonImageView"
+    },
+    {
+      "enabled" : true,
+      "frame" : [
+        455,
+        329,
+        25,
+        15
+      ],
+      "label" : "fast forward",
+      "type" : "AVDesktopButton"
+    },
+    {
+      "frame" : [
+        455,
+        329,
+        25,
+        15
+      ],
+      "type" : "NSButtonImageView"
+    },
+    {
+      "frame" : [
+        483,
+        329,
+        16,
+        15
+      ],
+      "type" : "NSView"
+    },
+    {
+      "frame" : [
+        216,
+        322,
+        115,
+        30
+      ],
+      "type" : "NSView"
+    },
+    {
+      "frame" : [
+        216,
+        328,
+        107,
+        18
+      ],
+      "type" : "AVVolumeControlSlider"
+    },
+    {
+      "frame" : [
+        216,
+        328,
+        107,
+        18
+      ],
+      "type" : "AVScrollSliderView"
+    },
+    {
+      "enabled" : true,
+      "frame" : [
+        216,
+        329,
+        22,
+        14
+      ],
+      "label" : "mute",
+      "type" : "AVDesktopButton"
+    },
+    {
+      "frame" : [
+        218,
+        329,
+        19,
+        14
+      ],
+      "type" : "NSButtonImageView"
+    },
+    {
+      "frame" : [
+        240,
+        330,
+        81,
+        14
+      ],
+      "type" : "GlassVolumeSlider"
+    },
+    {
+      "frame" : [
+        537,
+        327,
+        104,
+        20
+      ],
+      "type" : "AVAuxiliaryControlsView"
+    },
+    {
+      "enabled" : true,
+      "frame" : [
+        621,
+        329,
+        20,
+        17
+      ],
+      "label" : "More Controls",
+      "type" : "AVDesktopButton"
+    },
+    {
+      "frame" : [
+        621,
+        329,
+        20,
+        17
+      ],
+      "type" : "NSButtonImageView"
+    },
+    {
+      "enabled" : true,
+      "frame" : [
+        537,
+        328,
+        21,
+        19
+      ],
+      "label" : "toggle full screen",
+      "type" : "AVDesktopButton"
+    },
+    {
+      "frame" : [
+        538,
+        328,
+        20,
+        18
+      ],
+      "type" : "NSButtonImageView"
+    },
+    {
+      "enabled" : true,
+      "frame" : [
+        576,
+        327,
+        26,
+        20
+      ],
+      "label" : "toggle picture in picture playback",
+      "type" : "AVDesktopButton"
+    },
+    {
+      "frame" : [
+        576,
+        327,
+        26,
+        20
+      ],
+      "type" : "NSButtonImageView"
+    },
+    {
+      "frame" : [
+        216,
+        372,
+        425,
+        15
+      ],
+      "type" : "NSStackView"
+    },
+    {
+      "frame" : [
+        216,
+        372,
+        34,
+        15
+      ],
+      "type" : "NSView"
+    },
+    {
+      "frame" : [
+        214,
+        372,
+        38,
+        15
+      ],
+      "text" : "00:36",
+      "type" : "NSTextField"
+    },
+    {
+      "frame" : [
+        214,
+        372,
+        38,
+        15
+      ],
+      "type" : "NSTextFieldSimpleLabel"
+    },
+    {
+      "enabled" : true,
+      "frame" : [
+        216,
+        372,
+        34,
+        15
+      ],
+      "label" : "toggle elapsed time, timecode, and framecount",
+      "type" : "NSButton"
+    },
+    {
+      "frame" : [
+        264,
+        367.5,
+        329,
+        21.5
+      ],
+      "type" : "AVDesktopScrubber"
+    },
+    {
+      "frame" : [
+        267,
+        372,
+        323,
+        15
+      ],
+      "type" : "AVScrubberSlider"
+    },
+    {
+      "frame" : [
+        599,
+        372,
+        42,
+        15
+      ],
+      "type" : "NSView"
+    },
+    {
+      "frame" : [
+        597,
+        372,
+        46,
+        15
+      ],
+      "text" : "02:00",
+      "type" : "NSTextField"
+    },
+    {
+      "frame" : [
+        597,
+        372,
+        46,
+        15
+      ],
+      "type" : "NSTextFieldSimpleLabel"
+    },
+    {
+      "enabled" : true,
+      "frame" : [
+        599,
+        372,
+        42,
+        15
+      ],
+      "label" : "toggle duration and remaining time",
+      "type" : "NSButton"
+    },
+    {
+      "frame" : [
+        200,
+        306,
+        457,
+        100
+      ],
+      "type" : "_NSCoreHostingView<RootView>"
+    },
+    {
+      "frame" : [
+        200,
+        306,
+        457,
+        100
+      ],
+      "type" : "_NSCoreHostingView<RootView>"
+    },
+    {
+      "frame" : [
+        0,
+        0,
+        856,
+        0
+      ],
+      "type" : "NSGlassContainerView"
+    },
+    {
+      "frame" : [
+        0,
+        0,
+        856,
+        0
+      ],
+      "type" : "NSView"
+    },
+    {
+      "frame" : [
+        0,
+        0,
+        856,
+        0
+      ],
+      "type" : "_NSCoreHostingView<RootView>"
+    }
+  ],
+  "volume" : 0.64999997615814209,
+  "width" : 856
+}

@@ -104,7 +104,9 @@ bool slider(Context &ui, const char *id, Rect r, float &value) {
         float offset = x - (start + v * range);
         store->SetFloat(hit.id, std::abs(x - rest) <= hw ? offset : 0);
       }
-      v = normalized((x - start - store->GetFloat(hit.id)) / range);
+      v = x <= r.x         ? 0.f
+          : x >= r.max().x ? 1.f
+                           : normalized((x - start - store->GetFloat(hit.id)) / range);
     }
     if (hit.focus) {
       for (auto key : {ImGuiKey_Home, ImGuiKey_End, ImGuiKey_UpArrow, ImGuiKey_DownArrow,
@@ -125,17 +127,17 @@ bool slider(Context &ui, const char *id, Rect r, float &value) {
   ui.semantics.back().value = std::to_string(std::lround(v * 100)) + "%";
   const float x = r.x + hw + v * (r.w - 2 * hw), thickness = r.h >= 16 ? 6 : 4;
   Rect track{r.x, y - thickness / 2, r.w, thickness};
-  auto rail = rgb(ui.theme.dark ? 0x555555 : 0xd7d7d7);
-  auto active = selectionColor(ui);
-  if (lift) {
-    rail = detail::mixColor(rail, rgb(ui.theme.dark ? 0x414142 : 0xd7d7d7), lift);
-    auto color = ui.theme.dark && ui.theme.accent == rgb(0xf74f9e) ? rgb(0xf7549f) : active;
-    active = detail::mixColor(
-        active, detail::mixColor(color, rgb(ui.theme.dark ? 0xffffff : 0), .1f), lift);
-  }
+  // Native registration bars pass through the unfilled part of the rail.
+  // At 1x its dark endpoints map 32 -> 54 and 223 -> 226.
+  auto rail = ui.theme.opaque ? rgb(ui.theme.dark ? 0x414142 : 0xd7d7d7)
+                              : rgb(ui.theme.dark ? 0xffffff : 0, 25);
+  auto active =
+      ui.theme.dark && ui.theme.accent == rgb(0xf74f9e) ? rgb(0xf854a0) : selectionColor(ui);
+  if (lift)
+    active = detail::mixColor(active, rgb(ui.theme.dark ? 0xffffff : 0), .1f * lift);
   ui.fill(track, rail, thickness / 2);
-  ui.fill({r.x, track.y, x - r.x, thickness},
-          ui.disabled ? rgb(ui.theme.dark ? 0x666666 : 0xd2d2d2) : active, thickness / 2);
+  detail::fillSlider(ui, track, x, v,
+                     ui.disabled ? rgb(ui.theme.dark ? 0x666666 : 0xd2d2d2) : active);
   float w = std::lerp(hw * 2, heldWidth, lift), height = r.h * (1 + .25f * lift);
   // The odd 25 px held width places its center at a half pixel at 1x.
   float scale = ImGui::GetIO().DisplayFramebufferScale.x;

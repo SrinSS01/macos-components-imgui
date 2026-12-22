@@ -1,0 +1,22 @@
+{
+  "component": "videoControls",
+  "state": "playing",
+  "colorSpace": "sRGB",
+  "controlSize": "automatic",
+  "frame": [
+    0,
+    0,
+    856,
+    480
+  ],
+  "targetBuild": "25F84",
+  "active": true,
+  "appearance": "dark",
+  "width": 856,
+  "height": 480,
+  "scale": 1,
+  "background": "sRGB #46698D swatch",
+  "increaseContrast": false,
+  "reduceMotion": false,
+  "reduceTransparency": false
+}

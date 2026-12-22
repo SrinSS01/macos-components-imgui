@@ -1,14 +1,14 @@
 {
   "width": 320,
   "height": 160,
-  "changed_pixels": 2715,
-  "absolute_sum": 28661,
-  "mae": 0.18659505208333332,
+  "changed_pixels": 2628,
+  "absolute_sum": 28493,
+  "mae": 0.18550130208333335,
   "max_abs": 49,
-  "ssim": 0.9949840851312711,
+  "ssim": 0.9949979697159059,
   "delta_e_2000_median": 0.0,
-  "delta_e_2000_mean": 0.06776038231496095,
-  "delta_e_2000_p95": 0.26062068567464935,
+  "delta_e_2000_mean": 0.06718484492443458,
+  "delta_e_2000_p95": 0.21360165788440844,
   "delta_e_2000_max": 16.072817771009028,
   "edge_max_px": 7.0,
   "edge_p95_px": 2.23606797749979,
@@ -44,7 +44,7 @@
   },
   "candidate": {
     "file": "toggle-light-held.png",
-    "sha256": "04a3ef8765201bdfa498b929c5f6bd117cb6f2d32419055f99c294488b661abd",
+    "sha256": "fc13af92138ffcfbe76cfdea4c65eb312135d7f17edf35c219af74b26dea42c1",
     "profile": "sRGB",
     "metadata": {
       "targetBuild": "25F84",
@@ -71,7 +71,7 @@
       "capture": "Vulkan",
       "pointerInside": true,
       "frameIndex": 36,
-      "value": 0
+      "value": 0.0
     }
   },
   "unrecorded_conditions": [

@@ -1,13 +1,13 @@
 {
   "width": 320,
   "height": 160,
-  "changed_pixels": 2926,
-  "absolute_sum": 39837,
-  "mae": 0.25935546875,
+  "changed_pixels": 2826,
+  "absolute_sum": 39665,
+  "mae": 0.25823567708333334,
   "max_abs": 149,
-  "ssim": 0.9934358982683457,
+  "ssim": 0.9934468643885321,
   "delta_e_2000_median": 0.0,
-  "delta_e_2000_mean": 0.13244160837846128,
+  "delta_e_2000_mean": 0.1313995364802533,
   "delta_e_2000_p95": 0.3513697686194221,
   "delta_e_2000_max": 36.997769244928264,
   "edge_max_px": 3.0,
@@ -44,7 +44,7 @@
   },
   "candidate": {
     "file": "toggle-light-mid.png",
-    "sha256": "0fb96d1209e26f6b5cba848720e8ea34186169c420f8d1e443f0e79c07c4feea",
+    "sha256": "4e133fc1c170703e9ae2e31bf3f964e4f8ef7a728abf01bcb00cec95d83148b6",
     "profile": "sRGB",
     "metadata": {
       "targetBuild": "25F84",
@@ -71,7 +71,7 @@
       "capture": "Vulkan",
       "pointerInside": true,
       "frameIndex": 65,
-      "value": 0
+      "value": 0.0
     }
   },
   "unrecorded_conditions": [

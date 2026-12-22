@@ -1,16 +1,16 @@
 {
   "width": 320,
   "height": 160,
-  "changed_pixels": 1187,
-  "absolute_sum": 12273,
-  "mae": 0.07990234375,
-  "max_abs": 135,
-  "ssim": 0.9982136991105771,
+  "changed_pixels": 1172,
+  "absolute_sum": 10094,
+  "mae": 0.06571614583333334,
+  "max_abs": 80,
+  "ssim": 0.9980396916477156,
   "delta_e_2000_median": 0.0,
-  "delta_e_2000_mean": 0.04486779268135539,
+  "delta_e_2000_mean": 0.03794676987988025,
   "delta_e_2000_p95": 0.0,
-  "delta_e_2000_max": 33.25603920801567,
-  "edge_max_px": 2.23606797749979,
+  "delta_e_2000_max": 18.101519548369133,
+  "edge_max_px": 3.0,
   "edge_p95_px": 1.0,
   "reference": {
     "file": "slider-dark-held.png",
@@ -44,7 +44,7 @@
   },
   "candidate": {
     "file": "slider-dark-held.png",
-    "sha256": "04db862622c4056e888f7645e62a50f3ee252c73745c492f2d2dfbbc914648f7",
+    "sha256": "c77bc0ceebd53942534112e82922b07f9aad02884e9aaade3a6f993656fad8f8",
     "profile": "sRGB",
     "metadata": {
       "targetBuild": "25F84",

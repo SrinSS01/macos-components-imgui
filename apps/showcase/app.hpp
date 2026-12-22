@@ -3,7 +3,16 @@
 #include <imgui.h>
 #include <string>
 #include <vector>
+namespace MacUI {
+struct Context;
+struct Rect;
+} // namespace MacUI
 struct App {
+  std::string videoPath, playerReference;
+  bool expanded = false;
+  void playerPage(MacUI::Context &, MacUI::Rect);
+  void suspendPlayer();
+  void pollVideo();
   std::string sample, output, page, sidebarMode, appearance, hold;
   ImVec2 holdPoint{};
   std::vector<std::string> clicks;
@@ -22,4 +31,6 @@ struct App {
 };
 void photograph(ImDrawList *, ImVec2, ImVec2, bool fixture);
 void releasePhoto();
+void releasePlayer();
+ImTextureID videoTexture(const unsigned char *, int, int);
 void submitGlass(const ImDrawList *, const ImDrawCmd *);

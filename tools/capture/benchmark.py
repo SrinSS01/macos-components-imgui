@@ -11,7 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 PAGES = ('Liquid Glass', 'Buttons', 'Controls', 'Text & Pickers', 'Menus & Popovers',
          'Dialogs', 'Lists & Tables', 'Type & Color', 'Motion', 'Comparison',
-         'Diagnostics', 'Appearance', 'Windows', 'Catalogue')
+         'Diagnostics', 'Appearance', 'Windows', 'Catalogue', 'Video Player')
 
 
 def main():

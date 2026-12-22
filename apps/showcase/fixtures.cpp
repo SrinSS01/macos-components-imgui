@@ -17,7 +17,15 @@ static void backdrop(Context &ui, std::string &bg) {
     photograph(ui.draw, panel.min(), panel.max(), true);
   else if (bg == "checker")
     ui.checker(panel);
-  else if (bg == "gradient" || bg == "vertical") {
+  else if (bg.starts_with("bars-")) {
+    bool vertical = bg.starts_with("bars-vertical");
+    float shift = bg.ends_with("-shift") ? 4 : 0;
+    for (int i = 0; i <= (vertical ? 40 : 20); ++i) {
+      float pos = i * 8 - shift;
+      ui.fill(vertical ? Rect{pos, 0, 8, 160} : Rect{0, pos, 320, 8},
+              rgb(i % 2 ? 0xdfdfdf : 0x202020));
+    }
+  } else if (bg == "gradient" || bg == "vertical") {
     bool v = bg == "vertical";
     int n = v ? 160 : 320;
     for (int i = 0; i < n; i++)
@@ -57,6 +65,20 @@ ImVec2 App::trackingInput(ImGuiIO &io) {
   bool slider = sample.ends_with("/slider"), click = sample.starts_with("click/");
   int steps = click ? 0 : int(frame >= 42) + int(frame >= 69);
   ImVec2 pos{slider ? 160.f + 16 * steps : 151.f + 9 * steps, 80};
+  // Endpoint and stripe trials follow the local NSSliderCell probe.
+  if (slider && frame >= 42 && sample.find("/lens/") != std::string::npos) {
+    const auto trial = std::filesystem::path(sample).parent_path().filename().string();
+    pos.x = trial == "min"             ? 80
+            : trial == "max"           ? 240
+            : trial == "low"           ? 106
+            : trial == "high"          ? 214
+            : trial == "one"           ? 93.85f
+            : trial == "five"          ? 99.25f
+            : trial == "quarter"       ? 126.25f
+            : trial == "almost"        ? 226.15f
+            : trial.ends_with("-drag") ? 176
+                                       : 160;
+  }
   io.AddMousePosEvent(pos.x, pos.y);
   if (frame == 6)
     io.AddMouseButtonEvent(0, true);
@@ -138,6 +160,13 @@ void fixture(Context &ui, App &app) {
                                  : "#eeeeee";
   if (app.tracking() && dark)
     bg = "#2c2c2e";
+  if (group.find("/lens/") != std::string::npos) {
+    auto trial = path.parent_path().filename().string();
+    if (trial.ends_with("-drag"))
+      trial.resize(trial.size() - 5);
+    if (trial.starts_with("horizontal") || trial.starts_with("vertical"))
+      bg = "bars-" + trial;
+  }
   // A solitary date or time editor otherwise receives default keyboard
   // navigation focus and paints a segment selection before any interaction.
   if (id == "date" || id == "time")
@@ -282,7 +311,7 @@ void fixture(Context &ui, App &app) {
       << (app.tracking() || state == "pressed" || state == "hovered" ? "true" : "false");
     if (app.tracking())
       f << R"(,"frameIndex":)" << app.frame << R"(,"value":)"
-        << (id == "slider" ? app.sliderValue : float(app.switchValue));
+        << std::fixed << std::setprecision(6) << (id == "slider" ? app.sliderValue : float(app.switchValue));
     if (motion)
       f << R"(,"seconds":)" << std::setprecision(17) << ui.time;
     if (overlap)

@@ -82,3 +82,7 @@ ctest --test-dir build --output-on-failure
 ```
 
 The first Python command submits one batch to a hidden Vulkan host. The final command scores the archived PNGs again and returns a failure for unresolved discrepancies. Capture needs a graphics session. Changing the GPU, font or reference conditions requires a separate report.
+
+## Video player calibration
+
+The [separate WebKit report](player.md) compares three full 856 × 480 frames. The reference uses decoded H.264 and the candidate uses a measured flat input color. These pairs are excluded from the 244-case AppKit and SwiftUI summary. The player is pending validation.

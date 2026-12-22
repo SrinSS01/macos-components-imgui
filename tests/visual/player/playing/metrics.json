@@ -1,0 +1,102 @@
+{
+  "width": 856,
+  "height": 480,
+  "changed_pixels": 2246,
+  "absolute_sum": 170491,
+  "mae": 0.13831370067497403,
+  "max_abs": 205,
+  "ssim": 0.9980792059905811,
+  "delta_e_2000_median": 0.0,
+  "delta_e_2000_mean": 0.04642991920955087,
+  "delta_e_2000_p95": 0.0,
+  "delta_e_2000_max": 59.92841460184327,
+  "edge_max_px": 4.0,
+  "edge_p95_px": 1.0,
+  "reference": {
+    "file": "playing.png",
+    "sha256": "0952f5ea8e7f522e6b5a9cfcd1811f8c8d73bcf9b7e785c0848cf69094ff8514",
+    "profile": "sRGB",
+    "metadata": {
+      "appearance": "dark",
+      "capture": "ScreenCaptureKit sRGB",
+      "controlStyle": "video controls",
+      "height": 480,
+      "increaseContrast": false,
+      "key": true,
+      "os": "Version 26.5.2 (Build 25F84)",
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "scale": 1,
+      "timestamp": "2026-12-22T12:34:51Z",
+      "video": {
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)",
+        "controls": true,
+        "duration": 120,
+        "fullscreen": true,
+        "muted": false,
+        "paused": false,
+        "position": 36.29303049500033,
+        "rate": 1,
+        "volume": 0.65
+      },
+      "width": 856,
+      "component": "videoControls",
+      "state": "playing",
+      "colorSpace": "sRGB",
+      "controlSize": "automatic",
+      "frame": [
+        0,
+        0,
+        856,
+        480
+      ],
+      "osBuild": "25F84",
+      "active": true,
+      "background": "WebKit decoded H.264, source #406080"
+    }
+  },
+  "candidate": {
+    "file": "vulkan.png",
+    "sha256": "360ae42ab0d33be50422f6ddb8e26f80f587c39958d00059be7f1f2093e7f328",
+    "profile": "sRGB",
+    "metadata": {
+      "component": "videoControls",
+      "state": "playing",
+      "colorSpace": "sRGB",
+      "controlSize": "automatic",
+      "frame": [
+        0,
+        0,
+        856,
+        480
+      ],
+      "targetBuild": "25F84",
+      "active": true,
+      "appearance": "dark",
+      "width": 856,
+      "height": 480,
+      "scale": 1,
+      "background": "sRGB #46698D swatch",
+      "increaseContrast": false,
+      "reduceMotion": false,
+      "reduceTransparency": false
+    }
+  },
+  "unrecorded_conditions": [
+    "accent",
+    "locale"
+  ],
+  "frame_max_px": 0.0,
+  "baseline_error_px": null,
+  "blockers": [
+    "missing or mismatched background",
+    "text baseline unavailable"
+  ],
+  "gates": {
+    "ssim": true,
+    "delta_e": true,
+    "frame_max_px": true,
+    "edge_max_px": false
+  },
+  "status": "validation pending"
+}

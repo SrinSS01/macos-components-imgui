@@ -4,6 +4,7 @@
 #include <cstdio>
 #include <limits>
 #include <macui/selection.hpp>
+#include "../../src/components/thumb.hpp"
 #include <macui/views.hpp>
 #include <string_view>
 
@@ -180,6 +181,20 @@ int test() {
   h.move(110, 198);
   h.mouse(true);
   VERIFY(h.thumb.thumb == Thumb::Slider && h.thumb.w == 50 && h.thumb.h == 40);
+  VERIFY(h.thumb.lens > 7 && h.thumb.scale == 2);
+  for (float w : {80.f, 160.f, 452.f}) {
+    float previous = 0;
+    for (int i = 0; i <= 1000; ++i) {
+      float t = i / 1000.f;
+      float length = detail::fillLength(w, 10 + (w - 20) * t, t);
+      VERIFY(length >= previous && length <= w);
+      if (i == 0 || i == 1000)
+        VERIFY(length == w * t);
+      previous = length;
+    }
+  }
+  VERIFY(std::abs(detail::fillLength(160, 11.4f, .01f) - 6.4f) < .01f);
+  VERIFY(std::abs(detail::fillLength(160, 148.6f, .99f) - 153.6f) < .01f);
   h.move(126, 198);
   VERIFY(std::abs(h.volume - (.5 + 16. / 135)) < 1e-6);
   h.move(142, 198);

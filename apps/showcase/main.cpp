@@ -193,7 +193,7 @@ static void SetupVulkan(ImVector<const char *> instance_extensions) {
   // If you wish to load e.g. additional textures you may need to alter pools sizes and maxSets.
   {
     VkDescriptorPoolSize pool_sizes[] = {
-        {VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE, IMGUI_IMPL_VULKAN_MINIMUM_SAMPLED_IMAGE_POOL_SIZE},
+        {VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE, IMGUI_IMPL_VULKAN_MINIMUM_SAMPLED_IMAGE_POOL_SIZE + 1},
         {VK_DESCRIPTOR_TYPE_SAMPLER, IMGUI_IMPL_VULKAN_MINIMUM_SAMPLER_POOL_SIZE},
     };
     VkDescriptorPoolCreateInfo pool_info = {};
@@ -309,6 +309,7 @@ static void FrameRender(ImGui_ImplVulkanH_Window *wd, ImDrawData *draw_data) {
   }
   {
     startFrame(fd->CommandBuffer, wd->FrameIndex);
+    uploadVideo(fd->CommandBuffer, wd->FrameIndex);
     VkRenderPassBeginInfo info = {};
     info.sType = VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO;
     info.renderPass = wd->RenderPass;
@@ -422,7 +423,16 @@ int main(int argc, char **argv) {
         app.sample = argv[++i];
       else if (opt == "--output")
         app.output = argv[++i];
-      else if (opt == "--page")
+      else if (opt == "--video") {
+        app.page = "14";
+        app.videoPath = argv[++i];
+      } else if (opt == "--player-reference") {
+        app.playerReference = argv[++i];
+        if (app.playerReference != "poster" && app.playerReference != "paused" &&
+            app.playerReference != "playing")
+          return 2;
+        app.page = "14";
+      } else if (opt == "--page")
         app.page = argv[++i];
       else if (opt == "--click")
         app.clicks.emplace_back(argv[++i]);
@@ -454,6 +464,9 @@ int main(int argc, char **argv) {
   if (jobs.empty())
     jobs.push_back(app);
   bool fixture = !app.sample.empty();
+  const bool reference = !app.playerReference.empty();
+  if (reference && (fixture || !app.limit || !app.videoPath.empty() || app.page != "14"))
+    return 2;
 
   // Setup SDL
   // [If using SDL_MAIN_USE_CALLBACKS: all code below until the main loop starts would likely be
@@ -466,9 +479,9 @@ int main(int argc, char **argv) {
   // Create window with Vulkan graphics context
   SDL_WindowFlags flags =
       SDL_WINDOW_VULKAN | SDL_WINDOW_HIDDEN |
-      (fixture ? SDL_WINDOW_BORDERLESS : SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY);
-  SDL_Window *window = SDL_CreateWindow("MacUI   /   Component Studio", fixture ? 320 : 1140,
-                                        fixture ? 160 : 764, flags);
+      (fixture || reference ? SDL_WINDOW_BORDERLESS : SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY);
+  SDL_Window *window = SDL_CreateWindow("MacUI   /   Component Studio", fixture ? 320 : reference ? 856 : 1140,
+                                        fixture ? 160 : reference ? 480 : 764, flags);
   if (window == nullptr) {
     printf("Error: SDL_CreateWindow(): %s\n", SDL_GetError());
     return 1;
@@ -501,7 +514,7 @@ int main(int argc, char **argv) {
     throw std::runtime_error("Swapchain must support transfer destination");
   wd->AttachmentDesc.finalLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
   SetupVulkanWindow(wd, surface, w, h);
-  if (!fixture)
+  if (!fixture && !reference)
     SDL_SetWindowMinimumSize(window, 960, 660);
   initPasses(wd);
   SDL_SetWindowPosition(window, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
@@ -562,6 +575,8 @@ int main(int argc, char **argv) {
       while (SDL_PollEvent(&event)) {
         if (!fixture)
           ImGui_ImplSDL3_ProcessEvent(&event);
+        if (!app.limit && event.type == SDL_EVENT_DROP_FILE && event.drop.data)
+          app.videoPath = event.drop.data;
         if (event.type == SDL_EVENT_QUIT)
           done = true;
         if (event.type == SDL_EVENT_WINDOW_CLOSE_REQUESTED &&
@@ -572,6 +587,7 @@ int main(int argc, char **argv) {
       // [If using SDL_MAIN_USE_CALLBACKS: all code below would likely be your SDL_AppIterate()
       // function]
       if (SDL_GetWindowFlags(window) & SDL_WINDOW_MINIMIZED) {
+        app.suspendPlayer();
         SDL_Delay(10);
         continue;
       }
@@ -623,7 +639,11 @@ int main(int argc, char **argv) {
           io.MousePos = {160, 80};
       }
       ++app.frame;
+      const bool wasExpanded=app.expanded;
       app.draw();
+      if (!app.limit && app.expanded != wasExpanded &&
+          !SDL_SetWindowFullscreen(window, app.expanded))
+        SDL_Log("Could not change full-screen mode: %s",SDL_GetError());
       if (app.limit && app.frame >= app.limit)
         done = true;
       ImGui::Render();
@@ -643,6 +663,8 @@ int main(int argc, char **argv) {
     err = vkDeviceWaitIdle(g_Device);
     check_vk_result(err);
     saveResults(wd);
+    releasePlayer();
+    releaseVideoTexture();
     ImGui_ImplVulkan_Shutdown();
     releasePhoto();
     ImGui_ImplSDL3_Shutdown();

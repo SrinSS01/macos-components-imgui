@@ -7,7 +7,7 @@ layout(push_constant) uniform Material {
     vec4 optics;   // scatter, displacement, rim width, shadow
     vec4 state;    // saturation, press, dark, opaque
     vec4 region;   // source origin, snapshot extent
-    vec4 extra;    // debug, max mip, leading reflection axis, flags (inactive=1, sidebar=2, slider=4, switch=8, capsule=16)
+    vec4 extra;    // debug, max mip, leading reflection axis, flags (inactive=1, sidebar=2, slider=4, switch=8, capsule=16, media=32)
 } m;
 vec3 linearize(vec3 c) {
     return mix(c/12.92, pow((c+0.055)/1.055, vec3(2.4)), greaterThan(c,vec3(.04045)));
@@ -98,6 +98,13 @@ vec3 thumbLens(vec2 p, bool toggle) {
     // Undo that translation and the 3/4 projection to find the source.
     vec2 source=p;
     if(toggle) source+=((p-axis)+2.*(axis-center))*(lift/3.);
+    // Fit to the displacement of shifted 8 pt registration bars. Near
+    // the center transmission is straight. At the curved boundary the
+    // sample turns inward far enough to wrap the rail around the cap.
+    float radial=clamp(length(v)/max(radius,.001),0.,1.);
+    float lens=toggle?m.optics.y:m.optics.y*s;
+    if(!toggle)
+        source-=normal*(lift*lens*pow(radial,8.36868));
     vec3 sampleRGB=encode(tap(source,0.));
     float lum=Y(sampleRGB);
     float chroma=max(max(sampleRGB.r,sampleRGB.g),sampleRGB.b)-min(min(sampleRGB.r,sampleRGB.g),sampleRGB.b);
@@ -105,15 +112,34 @@ vec3 thumbLens(vec2 p, bool toggle) {
                           : sampleRGB+mix(-.009,.040,smoothstep(0.,.45,chroma));
     // At the rim the rail reappears in a narrow reflected band. Sample
     // inward along the capsule normal, separately from the transmitted ray.
-    vec3 reflection=encode(tap(source-normal*m.optics.y,0.));
+    vec3 reflection=encode(tap((toggle?source:p)-normal*lens,0.));
     float colorful=smoothstep(.05,.45,length(reflection-Y(reflection)));
     float light=.5+.5*dot(normal,vec2(.707107,.707107));
     vec3 edge=mix(vec3(.35,.18,.24),vec3(.54,.58,.60),light);
     if(!dark) edge=mix(vec3(.66,.5,.60),vec3(1.),light);
     edge=mix(edge,reflection+(light-.5)*vec3(.03,.30,.18),colorful);
     float rim=clamp(d+s+.5,0.,1.);
-    if(!dark && !toggle)
-        edge=mix(vec3(.74,.62,.69),vec3(.95),light);
+    if(!toggle) {
+        // Independent, less focused reflected ray at the perimeter. Keep
+        // both rays live for neutral controls over video as well as accents.
+        // Neutral fit anchored to the flat probe. Reduce contrast near
+        // the sides, while preserving chromatic rails and their highlights.
+        float curve=pow(radial,4.);
+        float gain=(dark?.792:.808)-.13908*curve;
+        float neutral=dark?44./255.:238./255.;
+        float measured=dark?64./255.:231./255.;
+        vec3 body=(sampleRGB-neutral)*gain+measured;
+        vec3 pigment=mix(sampleRGB,vec3(1.),dark?.056:.08);
+        if(dark) pigment-=vec3(3.)/255.;
+        transmitted=mix(body,pigment,smoothstep(.05,.45,chroma));
+        // A second image of the rail spreads along the curve. Bend it
+        // independently of the primary ray and soften the specular fringe.
+        float reflectedWeight=curve*(1.-rim)*lift;
+        transmitted=mix(transmitted,reflection,.13908*reflectedWeight);
+        float glint=light*light;
+        edge=mix(reflection,sampleRGB,.35)+vec3((glint-.4)*.28);
+        edge=mix(edge,transmitted,dark?.25:.16);
+    }
     if(toggle) {
         // 1x 25F84: a two-row glint on the upper arc and a fine
         // lower glint one row below the main transmitted body.
@@ -199,7 +225,12 @@ void main() {
     highlight*=1.+.5*(.5-rel.x)*(.5-rel.y);
     vec3 reflected=dark?(.74*(soft-lum)):(.14*(soft-lum));
     layer=linearize(clamp(layer+highlight+rim*reflected+.08*press,0.,1.));
-    layer=mix(layer,linearize(m.tint.rgb),m.tint.a);
+    if ((profile&32)!=0) {
+        // WebKit 856 pt probe: #2a3f55 -> #32465b over the dimmed frame.
+        // Keep the transmitted movie chroma, with a slight white veil.
+        layer=linearize(mix(soft,vec3(1.),.037+.13*press)+highlight);
+        coverage*=m.tint.a;
+    } else layer=mix(layer,linearize(m.tint.rgb),m.tint.a);
     vec3 outRGB=mix(under,layer,coverage);
     if(debug==1) outRGB=base;
     if(debug==2) outRGB=vec3(coverage);

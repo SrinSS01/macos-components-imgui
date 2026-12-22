@@ -26,6 +26,7 @@ struct Glass {
   Thumb thumb{};
   float trackCenter{};
   bool capsule{}; // circular end caps for navigation controls
+  bool media{}; // WebKit overlay. tint[3] carries visibility.
 };
 
 // Single-queue recorder. Destroy after pending submissions have completed.

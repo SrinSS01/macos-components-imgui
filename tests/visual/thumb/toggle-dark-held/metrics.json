@@ -1,13 +1,13 @@
 {
   "width": 320,
   "height": 160,
-  "changed_pixels": 2210,
-  "absolute_sum": 18164,
-  "mae": 0.11825520833333333,
+  "changed_pixels": 2213,
+  "absolute_sum": 18171,
+  "mae": 0.11830078125,
   "max_abs": 47,
-  "ssim": 0.9976818092689673,
+  "ssim": 0.9976814409867494,
   "delta_e_2000_median": 0.0,
-  "delta_e_2000_mean": 0.07301239253691649,
+  "delta_e_2000_mean": 0.07306098686887348,
   "delta_e_2000_p95": 0.0,
   "delta_e_2000_max": 22.212282726503826,
   "edge_max_px": 3.1622776601683795,
@@ -44,7 +44,7 @@
   },
   "candidate": {
     "file": "toggle-dark-held.png",
-    "sha256": "7a1c244965fcae81fbe742406a8dc4e0b4ac30b8e35b03c5f3646e97b95145de",
+    "sha256": "7cea9e217123ee9b4974a1f36133abc99a84453e8cb487544149d82eb1d1345b",
     "profile": "sRGB",
     "metadata": {
       "targetBuild": "25F84",
@@ -71,7 +71,7 @@
       "capture": "Vulkan",
       "pointerInside": true,
       "frameIndex": 36,
-      "value": 0
+      "value": 0.0
     }
   },
   "unrecorded_conditions": [

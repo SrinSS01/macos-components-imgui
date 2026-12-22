@@ -1,0 +1,177 @@
+#include <macui/player.hpp>
+#include <cstdio>
+#include <algorithm>
+using namespace MacUI;
+#define CHECK(expr)                                                                            \
+  do {                                                                                         \
+    if (!(expr)) {                                                                             \
+      std::fprintf(stderr, "Line %d: %s failed\n", __LINE__, #expr);                           \
+      return 1;                                                                                \
+    }                                                                                          \
+  } while (false)
+static void capture(const ImDrawList *, const ImDrawCmd *) {}
+int main() {
+  ImGui::CreateContext();
+  auto &io = ImGui::GetIO();
+  io.IniFilename = nullptr;
+  io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
+  io.DisplaySize = {900, 540};
+  io.DisplayFramebufferScale = {2, 2};
+  io.Fonts->AddFontDefault();
+  io.Fonts->Build();
+  Context u;
+  u.theme.reduceMotion = true;
+  Player p;
+  p.duration = 120;
+  p.position = 36;
+  p.volume = .65;
+  std::vector<Glass> surfaces;
+  Rect video{10, 20, 856, 480};
+  bool renderer = true;
+  double time = 0;
+  auto frame = [&](double dt = 1. / 60) {
+    time += dt;
+    ImGui::NewFrame();
+    u.begin(time, renderer ? capture : nullptr);
+    videoControls(u, "test", video, p, true);
+    u.end();
+    ImGui::Render();
+    surfaces.clear();
+    for (auto *list : ImGui::GetDrawData()->CmdLists)
+      for (auto &cmd : list->CmdBuffer)
+        if (cmd.UserCallback == capture)
+          surfaces.push_back(*static_cast<const Glass *>(cmd.UserCallbackData));
+  };
+  auto find = [&](const char *name) {
+    for (const auto &e : u.semantics)
+      if (e.name == name)
+        return e.bounds;
+    return Rect{};
+  };
+  auto down = [&](const char *name) {
+    auto r = find(name);
+    io.AddMousePosEvent(r.x + r.w / 2, r.y + r.h / 2);
+    frame();
+    io.AddMouseButtonEvent(0, true);
+    frame();
+  };
+  auto up = [&]() {
+    io.AddMouseButtonEvent(0, false);
+    frame();
+    frame();
+  };
+  auto key = [&](ImGuiKey k) {
+    io.AddKeyEvent(k, true);
+    frame();
+    io.AddKeyEvent(k, false);
+    frame();
+  };
+  frame();
+  CHECK(surfaces.size() == 3 && !u.theme.dark);
+  CHECK(surfaces[2].media && surfaces[2].x == 126 && surfaces[2].w == 1500 &&
+        surfaces[2].clip.offset.x == 20);
+  CHECK(find("Timeline").x == 239 && find("Volume").w == 134);
+  down("Play");
+  CHECK(surfaces.size() == 4 && surfaces.back().press == 1);
+  up();
+  CHECK(p.playing);
+  down("Pause");
+  up();
+  CHECK(!p.playing);
+  down("Forward 15 seconds");
+  up();
+  CHECK(p.position == 51);
+  down("Back 15 seconds");
+  up();
+  CHECK(p.position == 36);
+  down("Timeline");
+  CHECK(p.scrubbing && std::abs(p.position - 60) < .2 &&
+        surfaces.back().thumb == Thumb::Slider);
+  CHECK(surfaces.back().lens > 7 && surfaces.back().scale == 2);
+  io.AddMousePosEvent(find("Timeline").x, 470);
+  frame();
+  CHECK(p.scrubbing && p.position == 0);
+  io.AddMousePosEvent(850, 400);
+  frame();
+  up();
+  CHECK(!p.scrubbing && p.position == 120);
+  down("Play");
+  up();
+  CHECK(p.playing && p.position == 0);
+  down("Volume");
+  CHECK(std::abs(p.volume - .5) < .01);
+  io.AddMousePosEvent(find("Volume").x, 49);
+  frame();
+  CHECK(p.volume == 0);
+  // A move and release can arrive in the same frame.
+  io.AddMousePosEvent(find("Volume").max().x, 49);
+  up();
+  CHECK(p.volume == 1);
+  down("Mute");
+  up();
+  CHECK(p.muted);
+  down("Unmute");
+  up();
+  CHECK(!p.muted);
+  down("Full screen");
+  up();
+  CHECK(p.expanded);
+  key(ImGuiKey_Escape);
+  CHECK(!p.expanded);
+  down("Playback options");
+  up();
+  CHECK(find("1.5×").w > 0);
+  down("1.5×");
+  up();
+  CHECK(p.rate == 1.5f);
+  io.AddMousePosEvent(400, 245);
+  frame();
+  frame(4);
+  CHECK(surfaces.empty());
+  io.AddMousePosEvent(401, 245);
+  frame();
+  CHECK(surfaces.size() == 3);
+  key(ImGuiKey_Space);
+  CHECK(!p.playing);
+  p.poster = true;
+  frame();
+  CHECK(surfaces.size() == 1 && find("Play").w == 60);
+  down("Play");
+  up();
+  CHECK(!p.poster && p.playing);
+  u.disabled = true;
+  down("Pause");
+  up();
+  CHECK(p.playing);
+  u.disabled = false;
+  u.theme.opaque = true;
+  frame();
+  CHECK(surfaces.empty());
+  u.theme.opaque = false;
+  renderer = false;
+  frame();
+  CHECK(surfaces.empty());
+  renderer = true;
+  io.DisplayFramebufferScale = {1, 1};
+  video = {30, 50, 320, 179};
+  frame();
+  CHECK(find("Timeline").w == 127 && !find("Back 15 seconds").w);
+  for (auto &e : u.semantics)
+    CHECK(e.bounds.x >= video.x && e.bounds.y >= video.y && e.bounds.max().x <= video.max().x &&
+          e.bounds.max().y <= video.max().y);
+  for (int fps : {30, 60, 120}) {
+    p.position = 0;
+    p.rate = 1.5f;
+    for (int i = 0; i < fps; i++)
+      p.advance(1. / fps);
+    CHECK(std::abs(p.position - 1.5) < 1e-8);
+  }
+  p.seek(119);
+  p.loop = true;
+  p.advance(2);
+  CHECK(p.position == 2 && p.playing);
+  p.loop = false;
+  p.advance(100);
+  CHECK(!p.playing && p.position == 120);
+  ImGui::DestroyContext();
+}

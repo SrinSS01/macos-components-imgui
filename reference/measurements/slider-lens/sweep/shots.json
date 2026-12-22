@@ -1,0 +1,161 @@
+{
+  "accent" : [
+    0.96862745098039216,
+    0.30980392156862746,
+    0.61960784313725492
+  ],
+  "appearance" : "dark",
+  "capture" : "ScreenCaptureKit\/sRGB",
+  "controlSize" : "regular",
+  "frame" : [
+    80,
+    72,
+    160,
+    16
+  ],
+  "increaseContrast" : false,
+  "method" : "NSSliderCell tracking",
+  "os" : "Version 26.5.2 (Build 25F84)",
+  "reduceMotion" : false,
+  "reduceTransparency" : false,
+  "scale" : 1,
+  "shots" : [
+    {
+      "background" : "solid",
+      "key" : false,
+      "name" : "idle",
+      "pointerX" : 160,
+      "time" : 1510.8319852340001,
+      "value" : 0.5
+    },
+    {
+      "background" : "solid",
+      "key" : false,
+      "name" : "held",
+      "pointerX" : 160,
+      "time" : 1511.279040033,
+      "value" : 0.5
+    },
+    {
+      "background" : "solid",
+      "key" : false,
+      "name" : "step-0",
+      "pointerX" : 92.5,
+      "time" : 1511.6851099630001,
+      "value" : 0
+    },
+    {
+      "background" : "solid",
+      "key" : false,
+      "name" : "step-1",
+      "pointerX" : 93,
+      "time" : 1512.1907299920001,
+      "value" : 0.0037037037037037038
+    },
+    {
+      "background" : "solid",
+      "key" : false,
+      "name" : "step-2",
+      "pointerX" : 93.5,
+      "time" : 1512.7326893280001,
+      "value" : 0.0074074074074074077
+    },
+    {
+      "background" : "solid",
+      "key" : true,
+      "name" : "step-3",
+      "pointerX" : 94,
+      "time" : 1513.1438656320001,
+      "value" : 0.011111111111111112
+    },
+    {
+      "background" : "solid",
+      "key" : true,
+      "name" : "step-4",
+      "pointerX" : 94.5,
+      "time" : 1513.5593232250001,
+      "value" : 0.014814814814814815
+    },
+    {
+      "background" : "solid",
+      "key" : true,
+      "name" : "step-5",
+      "pointerX" : 95,
+      "time" : 1513.9643136850002,
+      "value" : 0.018518518518518517
+    },
+    {
+      "background" : "solid",
+      "key" : true,
+      "name" : "step-6",
+      "pointerX" : 95.5,
+      "time" : 1514.3611624730001,
+      "value" : 0.022222222222222223
+    },
+    {
+      "background" : "solid",
+      "key" : true,
+      "name" : "step-7",
+      "pointerX" : 96,
+      "time" : 1514.760234781,
+      "value" : 0.025925925925925925
+    },
+    {
+      "background" : "solid",
+      "key" : true,
+      "name" : "step-8",
+      "pointerX" : 96.5,
+      "time" : 1515.1713531160001,
+      "value" : 0.029629629629629631
+    },
+    {
+      "background" : "solid",
+      "key" : true,
+      "name" : "step-9",
+      "pointerX" : 97,
+      "time" : 1515.595258434,
+      "value" : 0.033333333333333333
+    },
+    {
+      "background" : "solid",
+      "key" : true,
+      "name" : "step-10",
+      "pointerX" : 97.5,
+      "time" : 1516.0161830760001,
+      "value" : 0.037037037037037035
+    },
+    {
+      "background" : "solid",
+      "key" : true,
+      "name" : "step-11",
+      "pointerX" : 98,
+      "time" : 1516.427199921,
+      "value" : 0.040740740740740744
+    },
+    {
+      "background" : "solid",
+      "key" : true,
+      "name" : "step-12",
+      "pointerX" : 98.5,
+      "time" : 1516.8303844720001,
+      "value" : 0.044444444444444446
+    },
+    {
+      "background" : "solid",
+      "key" : true,
+      "name" : "end-rest",
+      "pointerX" : 98.5,
+      "time" : 1517.2418166740001,
+      "value" : 0.044444444444444446
+    },
+    {
+      "background" : "solid",
+      "key" : true,
+      "name" : "min-rest",
+      "pointerX" : 90,
+      "time" : 1517.6441439520001,
+      "value" : 0
+    }
+  ],
+  "timestamp" : "2026-12-22T17:59:50Z"
+}

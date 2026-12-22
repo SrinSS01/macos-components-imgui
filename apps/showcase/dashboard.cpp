@@ -34,7 +34,9 @@ constexpr Page pages[] = {
      "settings light dark contrast transparency accessibility reduce motion scale accent size"},
     {"Windows", "chrome traffic lights file chooser selection title toolbar resize menu bar "
                 "back forward navigation arrows"},
-    {"Catalogue", "individual components samples preview"}};
+    {"Catalogue", "individual components samples preview"},
+    {"Video Player",
+     "Safari media movie playback play pause audio volume seek timeline glass"}};
 struct Browser {
   std::string search;
   int page = 0, accent = 0, size = 2, scale = 0;
@@ -143,6 +145,10 @@ void icon(Context &u, int i, float x, float y, Color c) {
     box(-8, -6, 16, 13);
     line(-8, -2, 8, -2);
     break;
+  case 14:
+    box(-9, -7, 18, 14, 4);
+    d->AddTriangleFilled({x - 2, y - 3.5f}, {x + 4, y}, {x - 2, y + 3.5f}, c);
+    break;
   case 13:
     for (int j : {-7, 1})
       for (int k : {-7, 1})
@@ -178,7 +184,7 @@ void sidebarContents(Context &u, Browser &b, Rect pane) {
     b.side = {};
   auto filter = lower(b.search);
   std::vector<int> matches;
-  for (int i : {0, 13, 1, 2, 3, 4, 5, 6, 12, 7, 8, 9, 10, 11})
+  for (int i : {0, 13, 1, 2, 3, 4, 5, 6, 12, 14, 7, 8, 9, 10, 11})
     if (lower(std::string(pages[i].name) + " " + pages[i].keywords).find(filter) !=
         std::string::npos)
       matches.push_back(i);
@@ -186,7 +192,7 @@ void sidebarContents(Context &u, Browser &b, Rect pane) {
       ImGui::IsKeyPressed(ImGuiKey_Enter) && !matches.empty())
     b.visit(matches[0]);
   float height = pane.h - 154;
-  float step = std::clamp(std::floor((height - 96) / 14), 28.f, 36.f);
+  float step = std::clamp(std::floor((height - 96) / std::size(pages)), 28.f, 36.f);
   scroll(u, "catalogue", {x + 4, y0 + 94, w - 5, height},
          matches.size() * step + (filter.empty() ? 96 : 28), b.side, [&](float scroll) {
            float y = y0 + 94 - scroll;
@@ -302,67 +308,82 @@ void App::draw() {
   }
   if (frame == 2 && (sidebarMode == "expand" || sidebarMode == "collapse"))
     b.nav.expanded = sidebarMode == "expand";
-  const int modifiers =
-      ImGuiMod_Ctrl | (ImGui::GetIO().ConfigMacOSXBehaviors ? ImGuiMod_Super : ImGuiMod_Alt);
-  b.nav.shortcut = modifiers | ImGuiKey_S;
-  u.theme.accent = rgb(accents[b.accent].srgb);
-  auto layout = b.nav.layout(u, "navigation", {0, 0, screen.x, screen.y});
+  pollVideo();
+  if (!videoPath.empty())
+    b.visit(14);
+  if (b.page == 14 && (expanded || !playerReference.empty())) {
+    ImGui::PushID(14);
+    playerPage(u, {0, 0, screen.x, screen.y});
+    ImGui::PopID();
+  } else {
+    const int modifiers =
+        ImGuiMod_Ctrl | (ImGui::GetIO().ConfigMacOSXBehaviors ? ImGuiMod_Super : ImGuiMod_Alt);
+    b.nav.shortcut = modifiers | ImGuiKey_S;
+    u.theme.accent = rgb(accents[b.accent].srgb);
+    auto layout = b.nav.layout(u, "navigation", {0, 0, screen.x, screen.y});
 
-  u.fill({0, 0, screen.x, screen.y}, rgb(u.theme.dark ? 0x1c1c1e : 0xf6f6f8));
-  float x = layout.detail.x + 28, w = screen.x - x - 28;
-  const float historyX = std::max(x, layout.toggle.max().x + 16);
-  Rect history{historyX, 22, 73, 36};
-  auto action = navigation(u, "page-history", history, !b.back.empty(), !b.forward.empty());
-  if (!ImGui::IsPopupOpen(nullptr, ImGuiPopupFlags_AnyPopup) && !ImGui::GetIO().WantTextInput) {
-    const bool mac = ImGui::GetIO().ConfigMacOSXBehaviors;
-    if (ImGui::IsKeyChordPressed(mac ? ImGuiMod_Ctrl | ImGuiKey_LeftBracket
-                                     : ImGuiMod_Alt | ImGuiKey_LeftArrow))
-      action = NavigationAction::Back;
-    if (ImGui::IsKeyChordPressed(mac ? ImGuiMod_Ctrl | ImGuiKey_RightBracket
-                                     : ImGuiMod_Alt | ImGuiKey_RightArrow))
-      action = NavigationAction::Forward;
+    u.fill({0, 0, screen.x, screen.y}, rgb(u.theme.dark ? 0x1c1c1e : 0xf6f6f8));
+    float x = layout.detail.x + 28, w = screen.x - x - 28;
+    const float historyX = std::max(x, layout.toggle.max().x + 16);
+    Rect history{historyX, 22, 73, 36};
+    auto action = navigation(u, "page-history", history, !b.back.empty(), !b.forward.empty());
+    if (!ImGui::IsPopupOpen(nullptr, ImGuiPopupFlags_AnyPopup) &&
+        !ImGui::GetIO().WantTextInput) {
+      const bool mac = ImGui::GetIO().ConfigMacOSXBehaviors;
+      if (ImGui::IsKeyChordPressed(mac ? ImGuiMod_Ctrl | ImGuiKey_LeftBracket
+                                       : ImGuiMod_Alt | ImGuiKey_LeftArrow))
+        action = NavigationAction::Back;
+      if (ImGui::IsKeyChordPressed(mac ? ImGuiMod_Ctrl | ImGuiKey_RightBracket
+                                       : ImGuiMod_Alt | ImGuiKey_RightArrow))
+        action = NavigationAction::Forward;
+    }
+    b.navigate(action);
+    const float titleX = history.max().x + 16;
+    strong(u, {titleX, 20, x + w - titleX - 230, 41}, pages[b.page].name, 26);
+    int mode = u.theme.dark;
+    if (segments(u, "appearance", {x + w - 156, 28, 156, 27}, {"Light", "Dark"}, mode))
+      u.theme.dark = mode;
+    if (b.page <= 7) {
+      if (u.button("settings", {x + w - 201, 27, 32, 29}, "", Style::Circular))
+        b.visit(11);
+      icon(u, 11, x + w - 185, 41, u.theme.ink());
+      tooltip(u, {x + w - 201, 27, 32, 29}, "Appearance settings");
+    }
+    Rect content{x, 79, w, screen.y - 131};
+    ImGui::PushID(b.page);
+    u.disabled = b.disabled && b.page >= 1 && b.page <= 6;
+    if (!b.page)
+      opticsLab(u, content);
+    else if (b.page <= 7)
+      componentPage(u, content, b.page, b.size, 1 + .5f * b.scale);
+    else if (b.page <= 9)
+      comparison(u, content, b.page == 8);
+    else if (b.page == 10)
+      diagnostics(u, content, *this);
+    else if (b.page == 12)
+      windowPage(u, content);
+    else if (b.page == 14)
+      playerPage(u, content);
+    else if (b.page == 13)
+      catalogue(u, content);
+    else
+      appearanceSettings(u, b, content);
+    u.disabled = false;
+    ImGui::PopID();
+    separator(u, {x, screen.y - 37, w, 1});
+    u.draw->AddCircleFilled({x + 4, screen.y - 18}, 3.5f, rgb(0x30b751), 16);
+    u.text({x + 14, screen.y - 35, w * .49f, 34}, "Vulkan   ·   " + device, 11,
+           u.theme.muted());
+    std::string timing = "GPU  " + (gpu < 0 ? std::string("—") : number(gpu, 2) + " ms") +
+                         "       " + number(ImGui::GetIO().Framerate, 0) + " fps";
+    u.text({x + w - 170, screen.y - 35, 175, 34}, timing, 11, u.theme.muted(), true);
+    // The live detail scene is complete before Vulkan samples it. The
+    // comparison browser remains an isolated inspector for native images.
+    b.nav.extendBackground = b.page != 9;
+    b.nav.draw(u, "navigation", layout, [&](Rect pane) { sidebarContents(u, b, pane); }, 28);
   }
-  b.navigate(action);
-  const float titleX = history.max().x + 16;
-  strong(u, {titleX, 20, x + w - titleX - 230, 41}, pages[b.page].name, 26);
-  int mode = u.theme.dark;
-  if (segments(u, "appearance", {x + w - 156, 28, 156, 27}, {"Light", "Dark"}, mode))
-    u.theme.dark = mode;
-  if (b.page <= 7) {
-    if (u.button("settings", {x + w - 201, 27, 32, 29}, "", Style::Circular))
-      b.visit(11);
-    icon(u, 11, x + w - 185, 41, u.theme.ink());
-    tooltip(u, {x + w - 201, 27, 32, 29}, "Appearance settings");
-  }
-  Rect content{x, 79, w, screen.y - 131};
-  ImGui::PushID(b.page);
-  u.disabled = b.disabled && b.page >= 1 && b.page <= 6;
-  if (!b.page)
-    opticsLab(u, content);
-  else if (b.page <= 7)
-    componentPage(u, content, b.page, b.size, 1 + .5f * b.scale);
-  else if (b.page <= 9)
-    comparison(u, content, b.page == 8);
-  else if (b.page == 10)
-    diagnostics(u, content, *this);
-  else if (b.page == 12)
-    windowPage(u, content);
-  else if (b.page == 13)
-    catalogue(u, content);
-  else
-    appearanceSettings(u, b, content);
-  u.disabled = false;
-  ImGui::PopID();
-  separator(u, {x, screen.y - 37, w, 1});
-  u.draw->AddCircleFilled({x + 4, screen.y - 18}, 3.5f, rgb(0x30b751), 16);
-  u.text({x + 14, screen.y - 35, w * .49f, 34}, "Vulkan   ·   " + device, 11, u.theme.muted());
-  std::string timing = "GPU  " + (gpu < 0 ? std::string("—") : number(gpu, 2) + " ms") +
-                       "       " + number(ImGui::GetIO().Framerate, 0) + " fps";
-  u.text({x + w - 170, screen.y - 35, 175, 34}, timing, 11, u.theme.muted(), true);
-  // The live detail scene is complete before Vulkan samples it. The
-  // comparison browser remains an isolated inspector for native images.
-  b.nav.extendBackground = b.page != 9;
-  b.nav.draw(u, "navigation", layout, [&](Rect pane) { sidebarContents(u, b, pane); }, 28);
+  if (b.page != 14)
+    suspendPlayer();
   // Hidden dashboard captures send ordinary pointer input to the actual
   // widget. Resolve its position once, before the track starts responding.
   const size_t step = (frame - 1) / clickFrames;

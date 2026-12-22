@@ -3,7 +3,7 @@
   "scope": "Static statuses apply only to the listed pairs. Provisional APIs are not proof of complete native behavior.",
   "results": "tests/visual/current/report/summary.json",
   "summary": {
-    "Implemented, validation pending": 30,
+    "Implemented, validation pending": 31,
     "Validated within tolerance": 9,
     "Implemented, reference unavailable": 60,
     "Not implemented": 15
@@ -1456,6 +1456,22 @@
       "static_cases": [],
       "passed": [],
       "limits": "Awaiting native trajectories."
+    },
+    {
+      "component": "Video player",
+      "category": "Media",
+      "api": "videoControls + Player",
+      "status": "Implemented, validation pending",
+      "static_cases": [],
+      "passed": [],
+      "limits": "WebKit calibration only. Transfer, press responses, playback menu and timing remain provisional.",
+      "reference": "reference/measurements/player/webkit/856",
+      "reports": [
+        "tests/visual/player/poster/metrics.json",
+        "tests/visual/player/paused/metrics.json",
+        "tests/visual/player/playing/metrics.json"
+      ],
+      "interaction_test": "tests/interaction/player.cpp"
     },
     {
       "component": "Token field",

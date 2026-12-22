@@ -7,6 +7,7 @@ The versions below describe the reference Mac. The build pins Dear ImGui. Other 
 | Dependency | Observed version and use | License source |
 |---|---|---|
 | Dear ImGui | [e0a2f6dea98f76a793a6e62a2bdb7ee9b29f5add](https://github.com/ocornut/imgui/tree/e0a2f6dea98f76a793a6e62a2bdb7ee9b29f5add), 1.93.0 WIP. Core, backends and FreeType loader. The showcase bootstrap adapts its SDL3/Vulkan example. | MIT, © 2014–2026 Omar Cornut. The [included notice](../LICENSE.imgui) accompanies the adapted source. Preserve it with redistributions. |
+| FFmpeg | Optional for showcase file playback. The local 9.0.2 shared build reports `--enable-gpl` and `--enable-version3`. No FFmpeg library, executable, or movie file is bundled. | [FFmpeg license and build considerations](https://ffmpeg.org/legal.html). Check the specific build before distributing a linked binary. Configure with `-DMACUI_FFMPEG=OFF` to omit it. |
 | SDL3 | 3.4.16. Platform window, input, clipboard, IME and Vulkan surface. | [zlib license](https://github.com/libsdl-org/SDL/blob/main/LICENSE.txt), © 1997–2026 Sam Lantinga in the tested package. |
 | FreeType | 2.15.0. Glyph rasterization and variable font axes. | [FreeType License or GPLv2 or later](https://freetype.org/license.html). See the [FreeType Project License](https://raw.githubusercontent.com/freetype/freetype/master/docs/FTL.TXT) and module-specific notices in the package. |
 | Vulkan Headers | 1.4.363.0. Compile-time C interface. | [Apache 2.0 and MIT choices by file](https://github.com/KhronosGroup/Vulkan-Headers/blob/main/LICENSE.md). |

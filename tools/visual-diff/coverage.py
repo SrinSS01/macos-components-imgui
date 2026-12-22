@@ -89,6 +89,12 @@ add('Materials','Context::glass',{'Overlapping glass':'overlap'},'Two stationary
 group('Materials',None,'Vibrancy|Scroll edge effects','Requires content-dependent native observations.')
 group('Animation','Spring','Spring integration|Interruptible motion|Reduce Motion','Solver correctness does not establish native equivalence.')
 group('Animation',None,'Elastic overscroll|Sheet transition|Menu expansion and dismissal|Animated popover presentation|Native window resizing dynamics','Awaiting native trajectories.')
+group('Media','videoControls + Player','Video player',
+      'WebKit calibration only. Transfer, press responses, playback menu and timing remain provisional.')
+items[-1].update(status='Implemented, validation pending',
+                 reference='reference/measurements/player/webkit/856',
+                 reports=['tests/visual/player/'+s+'/metrics.json' for s in ('poster','paused','playing')],
+                 interaction_test='tests/interaction/player.cpp')
 group('Other',None,'Token field|Path picker|Rating indicator|Color panel|Font panel|Touch Bar|Sharing service picker','Additional catalogue items outside the current measured set.')
 covered={k for item in items for k in item['static_cases']}
 if covered!=set(results):raise ValueError(set(results)-covered)

@@ -26,6 +26,24 @@ inline Color mixColor(Color a, Color b, float t) {
                                          std::lerp(c.z, d.z, t), std::lerp(c.w, d.w, t)});
 }
 
+// The visible fill and the thumb have different travel at the caps.
+// The NSSlider endpoint sweep shows ~4 px of fill per normalized rail
+// pixel until the boundary catches up to the inset thumb center.
+inline float fillLength(float width, float center, float value) {
+  if (value <= 0)
+    return 0;
+  if (value >= 1)
+    return width;
+  return std::clamp(center, std::max(0.f, width * (4 * value - 3)),
+                    std::min(width, width * 4 * value));
+}
+
+inline void fillSlider(Context &ui, Rect track, float center, float value, Color color) {
+  float length = fillLength(track.w, center - track.x, value);
+  if (length > 0)
+    ui.fill({track.x, track.y, length, track.h}, color, track.h * .5f);
+}
+
 // Transmit the live track through the expanded capsule. The switch projection
 // moves between the rail center and the thumb center as the thumb moves.
 inline void drawThumb(Context &ui, Thumb kind, Rect r, Color rest, float a, float axis) {
@@ -36,7 +54,8 @@ inline void drawThumb(Context &ui, Thumb kind, Rect r, Color rest, float a, floa
     g.press = a;
     g.blur = 0;
     g.shadow = a; // displaced halo outside the raised thumb
-    g.lens = kind == Thumb::Switch ? r.h / 3 : r.h / 8;
+    // 7.351 pt at the 20 pt raised height (slider_lens.py).
+    g.lens = kind == Thumb::Switch ? r.h / 3 : r.h * .367545f;
     auto c = ImGui::ColorConvertU32ToFloat4(rest);
     g.tint[0] = c.x;
     g.tint[1] = c.y;

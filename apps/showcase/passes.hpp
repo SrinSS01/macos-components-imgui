@@ -6,6 +6,7 @@
 #include <fstream>
 #include <algorithm>
 #include "scene.hpp"
+#include "video_texture.hpp"
 static App app;
 static VkRenderPass resumePass;
 static std::unique_ptr<MacUI::GlassRenderer> optics;

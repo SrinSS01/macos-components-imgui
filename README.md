@@ -23,6 +23,19 @@ CMake fetches Dear ImGui at the pinned revision. For the existing checkout on th
 
 **No font setup is required.** Windows and Linux load embedded [Inter Regular and Bold](docs/typography-inter.png). macOS uses the installed San Francisco faces through Core Text. The repository does not contain Apple’s font files. If you previously set `MACUI_FONT`, remove it to use these defaults. A nonempty value still overrides the showcase font with your own readable TTF. See [font sources and redistribution notices](docs/dependencies.md#fonts-illustrations-and-captures).
 
+## Video player
+
+Open **Video Player** in the sidebar or start directly on the [player page](docs/video-player.png).
+
+```sh
+./build/showcase --page "Video Player"
+./build/showcase --video "/path/to/movie.mp4"
+```
+
+The first command runs a built-in silent animation. For local movies, install the FFmpeg development libraries and pkg-config before configuring CMake. With those available, choose **Open Movie…** or drop a file onto the window. Press **Space** to play, drag the timeline to seek, use **M** to mute and **F** to expand. The double chevron opens speed, loop and time display options.
+
+See the [overlay example and WebKit comparisons](docs/player.md) for the reusable SDK and the limits of the measurements.
+
 ## SDK quick start
 
 This example draws a sound settings panel. Turn off **Play sounds** to disable the volume slider. Click **Reset** to restore both defaults.

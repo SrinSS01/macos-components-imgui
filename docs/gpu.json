@@ -1,5 +1,5 @@
 {
-  "binary_sha256": "4e807f48b1cc678550781e9709c3bf943c6ef53308e5eeedc7f320094edec5dd",
+  "binary_sha256": "bc60f9a37f31b83188985dca2b9e0698d0303d5e5df64adcc04f9dc9e5c3133d",
   "requested_layers": "VK_LAYER_KHRONOS_validation",
   "frames_per_run": 100,
   "results": [
@@ -9,8 +9,8 @@
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 0.852,
-      "p95_ms": 0.8872
+      "median_ms": 0.8499,
+      "p95_ms": 0.9475
     },
     {
       "scene": "Buttons",
@@ -18,8 +18,8 @@
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 0.641,
-      "p95_ms": 0.6786
+      "median_ms": 0.6369,
+      "p95_ms": 0.648
     },
     {
       "scene": "Controls",
@@ -27,8 +27,8 @@
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 0.6475,
-      "p95_ms": 0.6943
+      "median_ms": 0.6492,
+      "p95_ms": 0.7406
     },
     {
       "scene": "Text & Pickers",
@@ -36,8 +36,8 @@
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 0.6436,
-      "p95_ms": 0.6975
+      "median_ms": 0.6463,
+      "p95_ms": 0.702
     },
     {
       "scene": "Menus & Popovers",
@@ -45,8 +45,8 @@
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 0.8341,
-      "p95_ms": 0.8632
+      "median_ms": 0.8319,
+      "p95_ms": 0.8513
     },
     {
       "scene": "Dialogs",
@@ -54,8 +54,8 @@
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 0.6349,
-      "p95_ms": 0.6648
+      "median_ms": 0.6306,
+      "p95_ms": 0.639
     },
     {
       "scene": "Lists & Tables",
@@ -63,8 +63,8 @@
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 0.6472,
-      "p95_ms": 0.6798
+      "median_ms": 0.6541,
+      "p95_ms": 0.6773
     },
     {
       "scene": "Type & Color",
@@ -72,8 +72,8 @@
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 0.6342,
-      "p95_ms": 0.6801
+      "median_ms": 0.6367,
+      "p95_ms": 0.6682
     },
     {
       "scene": "Motion",
@@ -81,8 +81,8 @@
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 0.6516,
-      "p95_ms": 0.7153
+      "median_ms": 0.6568,
+      "p95_ms": 0.6947
     },
     {
       "scene": "Comparison",
@@ -90,8 +90,8 @@
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 1.1968,
-      "p95_ms": 1.6652
+      "median_ms": 1.1879,
+      "p95_ms": 1.2143
     },
     {
       "scene": "Diagnostics",
@@ -99,8 +99,8 @@
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 0.6384,
-      "p95_ms": 0.6844
+      "median_ms": 0.6346,
+      "p95_ms": 0.645
     },
     {
       "scene": "Appearance",
@@ -108,8 +108,8 @@
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 0.6574,
-      "p95_ms": 0.707
+      "median_ms": 0.6595,
+      "p95_ms": 0.6914
     },
     {
       "scene": "Windows",
@@ -117,8 +117,8 @@
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 1.2206,
-      "p95_ms": 1.4652
+      "median_ms": 1.2235,
+      "p95_ms": 1.4351
     },
     {
       "scene": "Catalogue",
@@ -126,8 +126,17 @@
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 0.6379,
-      "p95_ms": 0.665
+      "median_ms": 0.6376,
+      "p95_ms": 0.6498
+    },
+    {
+      "scene": "Video Player",
+      "device": "NVIDIA GeForce GTX 1650 (NVMTL over NVIDIA GeForce GTX 1650 (NVK TU117-A))",
+      "width": 1140,
+      "height": 764,
+      "samples": 80,
+      "median_ms": 1.2617,
+      "p95_ms": 1.3454
     },
     {
       "scene": "Glass fixture",
@@ -135,8 +144,8 @@
       "width": 320,
       "height": 160,
       "samples": 80,
-      "median_ms": 0.1495,
-      "p95_ms": 0.1939
+      "median_ms": 0.1516,
+      "p95_ms": 0.1577
     }
   ]
 }
