@@ -26,6 +26,12 @@ enum class Tool { Back, Forward, Up, List, Grid, Sidebar };
 bool toolbarButton(Context &, const char *id, Rect, Tool, bool enabled = true,
                    bool selected = false);
 
+// Two independent buttons in one capsule. The caller owns navigation history.
+// Use 73 x 36 points for the regular size. A glass callback enables live sampling.
+enum class NavigationAction { None, Back, Forward };
+NavigationAction navigation(Context &, const char *id, Rect bounds, bool canBack,
+                            bool canForward);
+
 // A caller-owned tree. Keys are opaque, unique and nonempty. Empty parent =
 // root. No filesystem operations. Pass the selected key to the host's open
 // callback.

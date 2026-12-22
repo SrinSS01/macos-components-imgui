@@ -1,142 +1,142 @@
 {
-  "binary_sha256": "41e94f22bffae8f6cdde79deccfacc6d0046ceb610504e6667cf066ec671e06f",
+  "binary_sha256": "4e807f48b1cc678550781e9709c3bf943c6ef53308e5eeedc7f320094edec5dd",
   "requested_layers": "VK_LAYER_KHRONOS_validation",
   "frames_per_run": 100,
   "results": [
     {
       "scene": "Liquid Glass",
-      "device": "AMD Radeon RX Renoir Graphics",
+      "device": "NVIDIA GeForce GTX 1650 (NVMTL over NVIDIA GeForce GTX 1650 (NVK TU117-A))",
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 1.877,
-      "p95_ms": 2.0804
+      "median_ms": 0.852,
+      "p95_ms": 0.8872
     },
     {
       "scene": "Buttons",
-      "device": "AMD Radeon RX Renoir Graphics",
+      "device": "NVIDIA GeForce GTX 1650 (NVMTL over NVIDIA GeForce GTX 1650 (NVK TU117-A))",
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 1.512,
-      "p95_ms": 1.7493
+      "median_ms": 0.641,
+      "p95_ms": 0.6786
     },
     {
       "scene": "Controls",
-      "device": "AMD Radeon RX Renoir Graphics",
+      "device": "NVIDIA GeForce GTX 1650 (NVMTL over NVIDIA GeForce GTX 1650 (NVK TU117-A))",
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 1.5253,
-      "p95_ms": 1.7404
+      "median_ms": 0.6475,
+      "p95_ms": 0.6943
     },
     {
       "scene": "Text & Pickers",
-      "device": "AMD Radeon RX Renoir Graphics",
+      "device": "NVIDIA GeForce GTX 1650 (NVMTL over NVIDIA GeForce GTX 1650 (NVK TU117-A))",
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 1.4789,
-      "p95_ms": 1.7503
+      "median_ms": 0.6436,
+      "p95_ms": 0.6975
     },
     {
       "scene": "Menus & Popovers",
-      "device": "AMD Radeon RX Renoir Graphics",
+      "device": "NVIDIA GeForce GTX 1650 (NVMTL over NVIDIA GeForce GTX 1650 (NVK TU117-A))",
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 1.693,
-      "p95_ms": 2.063
+      "median_ms": 0.8341,
+      "p95_ms": 0.8632
     },
     {
       "scene": "Dialogs",
-      "device": "AMD Radeon RX Renoir Graphics",
+      "device": "NVIDIA GeForce GTX 1650 (NVMTL over NVIDIA GeForce GTX 1650 (NVK TU117-A))",
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 1.4274,
-      "p95_ms": 1.7271
+      "median_ms": 0.6349,
+      "p95_ms": 0.6648
     },
     {
       "scene": "Lists & Tables",
-      "device": "AMD Radeon RX Renoir Graphics",
+      "device": "NVIDIA GeForce GTX 1650 (NVMTL over NVIDIA GeForce GTX 1650 (NVK TU117-A))",
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 1.4245,
-      "p95_ms": 1.7069
+      "median_ms": 0.6472,
+      "p95_ms": 0.6798
     },
     {
       "scene": "Type & Color",
-      "device": "AMD Radeon RX Renoir Graphics",
+      "device": "NVIDIA GeForce GTX 1650 (NVMTL over NVIDIA GeForce GTX 1650 (NVK TU117-A))",
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 1.372,
-      "p95_ms": 1.6273
+      "median_ms": 0.6342,
+      "p95_ms": 0.6801
     },
     {
       "scene": "Motion",
-      "device": "AMD Radeon RX Renoir Graphics",
+      "device": "NVIDIA GeForce GTX 1650 (NVMTL over NVIDIA GeForce GTX 1650 (NVK TU117-A))",
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 1.4588,
-      "p95_ms": 1.7813
+      "median_ms": 0.6516,
+      "p95_ms": 0.7153
     },
     {
       "scene": "Comparison",
-      "device": "AMD Radeon RX Renoir Graphics",
+      "device": "NVIDIA GeForce GTX 1650 (NVMTL over NVIDIA GeForce GTX 1650 (NVK TU117-A))",
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 1.6333,
-      "p95_ms": 1.8022
+      "median_ms": 1.1968,
+      "p95_ms": 1.6652
     },
     {
       "scene": "Diagnostics",
-      "device": "AMD Radeon RX Renoir Graphics",
+      "device": "NVIDIA GeForce GTX 1650 (NVMTL over NVIDIA GeForce GTX 1650 (NVK TU117-A))",
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 1.4813,
-      "p95_ms": 1.7617
+      "median_ms": 0.6384,
+      "p95_ms": 0.6844
     },
     {
       "scene": "Appearance",
-      "device": "AMD Radeon RX Renoir Graphics",
+      "device": "NVIDIA GeForce GTX 1650 (NVMTL over NVIDIA GeForce GTX 1650 (NVK TU117-A))",
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 1.4302,
-      "p95_ms": 1.763
+      "median_ms": 0.6574,
+      "p95_ms": 0.707
     },
     {
       "scene": "Windows",
-      "device": "AMD Radeon RX Renoir Graphics",
+      "device": "NVIDIA GeForce GTX 1650 (NVMTL over NVIDIA GeForce GTX 1650 (NVK TU117-A))",
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 2.5283,
-      "p95_ms": 2.7842
+      "median_ms": 1.2206,
+      "p95_ms": 1.4652
     },
     {
       "scene": "Catalogue",
-      "device": "AMD Radeon RX Renoir Graphics",
+      "device": "NVIDIA GeForce GTX 1650 (NVMTL over NVIDIA GeForce GTX 1650 (NVK TU117-A))",
       "width": 1140,
       "height": 764,
       "samples": 80,
-      "median_ms": 1.4253,
-      "p95_ms": 1.7373
+      "median_ms": 0.6379,
+      "p95_ms": 0.665
     },
     {
       "scene": "Glass fixture",
-      "device": "AMD Radeon RX Renoir Graphics",
+      "device": "NVIDIA GeForce GTX 1650 (NVMTL over NVIDIA GeForce GTX 1650 (NVK TU117-A))",
       "width": 320,
       "height": 160,
       "samples": 80,
-      "median_ms": 0.3784,
-      "p95_ms": 0.3805
+      "median_ms": 0.1495,
+      "p95_ms": 0.1939
     }
   ]
 }

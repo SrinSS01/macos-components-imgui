@@ -371,30 +371,21 @@ static void FramePresent(ImGui_ImplVulkanH_Window *wd) {
 
 static void configureFonts(ImFontAtlas *atlas) {
   const char *font = getenv("MACUI_FONT");
-#ifdef MACUI_CORETEXT
-  if (!font) {
-    MacUI::addSystemFonts(atlas);
+  if (!font || !*font) {
+    MacUI::addDefaultFonts(atlas);
     return;
   }
-#endif
-#ifdef __APPLE__
-  if (!font)
-    font = "/System/Library/Fonts/SFNS.ttf";
-#elif defined(_WIN32)
-  if (!font)
-    font = "C:/Windows/Fonts/segoeui.ttf";
-#else
-  if (!font)
-    font = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf";
-#endif
   if (!std::ifstream(font))
-    throw std::runtime_error("Set MACUI_FONT to a readable TTF");
+    throw std::runtime_error("MACUI_FONT is unreadable. Unset it to use the default fonts.");
   MacUI::useOpticalSizes(atlas);
   ImFontConfig config;
   config.FontLoaderFlags = ImGuiFreeTypeLoaderFlags_NoHinting | ImGuiFreeTypeLoaderFlags_Bitmap;
-  atlas->AddFontFromFileTTF(font, 13, &config);
-  config.FontLoaderFlags |= ImGuiFreeTypeLoaderFlags_Bold;
-  atlas->AddFontFromFileTTF(font, 13, &config);
+  for (int weight = 0; weight < 2; ++weight) {
+    if (weight)
+      config.FontLoaderFlags |= ImGuiFreeTypeLoaderFlags_Bold;
+    if (!atlas->AddFontFromFileTTF(font, 13, &config))
+      throw std::runtime_error("Invalid MACUI_FONT. Unset it to use the default fonts.");
+  }
 }
 
 // Main code

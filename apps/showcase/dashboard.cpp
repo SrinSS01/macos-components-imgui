@@ -1,5 +1,6 @@
 #include "studio.hpp"
 #include <macui/sidebar.hpp>
+#include <macui/window.hpp>
 #include <algorithm>
 #include <cctype>
 #include <fstream>
@@ -31,13 +32,33 @@ constexpr Page pages[] = {
     {"Diagnostics", "GPU benchmark Vulkan performance"},
     {"Appearance",
      "settings light dark contrast transparency accessibility reduce motion scale accent size"},
-    {"Windows", "chrome traffic lights file chooser selection title toolbar resize menu bar"},
+    {"Windows", "chrome traffic lights file chooser selection title toolbar resize menu bar "
+                "back forward navigation arrows"},
     {"Catalogue", "individual components samples preview"}};
 struct Browser {
   std::string search;
   int page = 0, accent = 0, size = 2, scale = 0;
   bool disabled = false;
   Sidebar nav;
+  std::vector<int> back, forward;
+  void visit(int target) {
+    if (target == page)
+      return;
+    back.push_back(page);
+    forward.clear();
+    page = target;
+  }
+  void navigate(NavigationAction action) {
+    if (action == NavigationAction::None)
+      return;
+    const bool previous = action == NavigationAction::Back;
+    auto &from = previous ? back : forward;
+    if (!from.empty()) {
+      (previous ? forward : back).push_back(page);
+      page = from.back();
+      from.pop_back();
+    }
+  }
   Browser() {
     nav.minimum = 200;
     nav.maximum = 300;
@@ -148,7 +169,7 @@ std::string lower(std::string s) {
     c = char(std::tolower((unsigned char)c));
   return s;
 }
-void navigation(Context &u, Browser &b, Rect pane) {
+void sidebarContents(Context &u, Browser &b, Rect pane) {
   const float x = pane.x, y0 = pane.y, w = pane.w;
   emblem(u, {x + 12, y0 + 14, 36, 36});
   strong(u, {x + 56, y0 + 12, w - 104, 38}, "MacUI", 21);
@@ -163,7 +184,7 @@ void navigation(Context &u, Browser &b, Rect pane) {
       matches.push_back(i);
   if (!u.disabled && ImGui::IsItemFocused() && !filter.empty() &&
       ImGui::IsKeyPressed(ImGuiKey_Enter) && !matches.empty())
-    b.page = matches[0];
+    b.visit(matches[0]);
   float height = pane.h - 154;
   float step = std::clamp(std::floor((height - 96) / 14), 28.f, 36.f);
   scroll(u, "catalogue", {x + 4, y0 + 94, w - 5, height},
@@ -188,7 +209,7 @@ void navigation(Context &u, Browser &b, Rect pane) {
              if (sidebarItem(
                      u, pages[i].name, box, pages[i].name, b.page == i,
                      [&](ImVec2 center, Color ink) { icon(u, i, center.x, center.y, ink); }))
-               b.page = i;
+               b.visit(i);
              y += step;
            }
          });
@@ -202,7 +223,7 @@ void appearanceSettings(Context &u, Browser &b, Rect r) {
   group(u, {r.x, r.y, r.w, h * 9});
   auto row = [&](int i, std::string name, float w) {
     setting(u, {r.x, r.y + i * h, r.w, h}, name, i == 8);
-    return Rect{r.x + r.w - w - 19, r.y + (i + .5f) * h - 12, w, 24};
+    return r.relative({r.w - w - 19, (i + .5f) * h - 12, w, 24});
   };
   auto a = row(0, "Accent color", 256);
   for (int i = 0; i < 8; i++) {
@@ -289,14 +310,27 @@ void App::draw() {
 
   u.fill({0, 0, screen.x, screen.y}, rgb(u.theme.dark ? 0x1c1c1e : 0xf6f6f8));
   float x = layout.detail.x + 28, w = screen.x - x - 28;
-  float titleX = std::max(x, layout.toggle.max().x + 16);
+  const float historyX = std::max(x, layout.toggle.max().x + 16);
+  Rect history{historyX, 22, 73, 36};
+  auto action = navigation(u, "page-history", history, !b.back.empty(), !b.forward.empty());
+  if (!ImGui::IsPopupOpen(nullptr, ImGuiPopupFlags_AnyPopup) && !ImGui::GetIO().WantTextInput) {
+    const bool mac = ImGui::GetIO().ConfigMacOSXBehaviors;
+    if (ImGui::IsKeyChordPressed(mac ? ImGuiMod_Ctrl | ImGuiKey_LeftBracket
+                                     : ImGuiMod_Alt | ImGuiKey_LeftArrow))
+      action = NavigationAction::Back;
+    if (ImGui::IsKeyChordPressed(mac ? ImGuiMod_Ctrl | ImGuiKey_RightBracket
+                                     : ImGuiMod_Alt | ImGuiKey_RightArrow))
+      action = NavigationAction::Forward;
+  }
+  b.navigate(action);
+  const float titleX = history.max().x + 16;
   strong(u, {titleX, 20, x + w - titleX - 230, 41}, pages[b.page].name, 26);
   int mode = u.theme.dark;
   if (segments(u, "appearance", {x + w - 156, 28, 156, 27}, {"Light", "Dark"}, mode))
     u.theme.dark = mode;
   if (b.page <= 7) {
     if (u.button("settings", {x + w - 201, 27, 32, 29}, "", Style::Circular))
-      b.page = 11;
+      b.visit(11);
     icon(u, 11, x + w - 185, 41, u.theme.ink());
     tooltip(u, {x + w - 201, 27, 32, 29}, "Appearance settings");
   }
@@ -328,7 +362,7 @@ void App::draw() {
   // The live detail scene is complete before Vulkan samples it. The
   // comparison browser remains an isolated inspector for native images.
   b.nav.extendBackground = b.page != 9;
-  b.nav.draw(u, "navigation", layout, [&](Rect pane) { navigation(u, b, pane); }, 28);
+  b.nav.draw(u, "navigation", layout, [&](Rect pane) { sidebarContents(u, b, pane); }, 28);
   // Hidden dashboard captures send ordinary pointer input to the actual
   // widget. Resolve its position once, before the track starts responding.
   const size_t step = (frame - 1) / clickFrames;

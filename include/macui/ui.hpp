@@ -14,6 +14,8 @@ struct Rect {
   float x, y, w, h;
   ImVec2 min() const { return {x, y}; }
   ImVec2 max() const { return {x + w, y + h}; }
+  // Translate a local rectangle without changing its size or clipping it.
+  Rect relative(Rect child) const { return {x + child.x, y + child.y, child.w, child.h}; }
   Rect inset(float i) const { return {x + i, y + i, w - 2 * i, h - 2 * i}; }
 };
 struct Theme {
@@ -44,7 +46,16 @@ struct Context {
   float baseline = 0;
   bool disabled = false;
   void begin(double seconds, ImDrawCallback glass = nullptr);
+  // Attach to a visible ImGui window or child. The host still owns Begin/End.
+  void beginInWindow(ImDrawCallback glass = nullptr);
   void end();
+  // local() is relative to the cursor at attachment. next() reserves a slot
+  // at the live ImGui cursor. Width 0 fills, negative leaves a right margin.
+  Rect local(Rect r) const { return {origin.x + r.x, origin.y + r.y, r.w, r.h}; }
+  Rect next(float width, float height);
+  void text(const std::string &label, float size = 13, Color color = 0);
+  bool button(const char *id, const std::string &label, Style = Style::Standard);
+  bool toggle(const char *id, bool &value) { return toggle(id, next(54, 24), value); }
   Hit hit(const char *id, Rect, const char *role = "button", const char *label = nullptr);
   float animate(ImGuiID id, float target, float omega = 14, float damping = .74f,
                 bool stopAtTarget = false);
@@ -62,6 +73,11 @@ struct Context {
   void checker(Rect, float cell = 16);
 
 private:
+  void startFrame(double seconds, ImDrawCallback glass);
+  int frame = -1;
+  bool attached = false;
+  ImVec2 origin{};
+  ImDrawList *layoutDraw = nullptr;
   struct Motion {
     Spring spring;
     int seen;

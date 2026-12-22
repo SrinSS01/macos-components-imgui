@@ -3,9 +3,9 @@
   "scope": "Static statuses apply only to the listed pairs. Provisional APIs are not proof of complete native behavior.",
   "results": "tests/visual/current/report/summary.json",
   "summary": {
-    "Implemented, validation pending": 29,
+    "Implemented, validation pending": 30,
     "Validated within tolerance": 9,
-    "Implemented, reference unavailable": 61,
+    "Implemented, reference unavailable": 60,
     "Not implemented": 15
   },
   "components": [
@@ -948,11 +948,13 @@
     {
       "component": "Navigation controls",
       "category": "Windows",
-      "api": "window.hpp",
-      "status": "Implemented, reference unavailable",
+      "api": "navigation + toolbarButton",
+      "status": "Implemented, validation pending",
       "static_cases": [],
       "passed": [],
-      "limits": "In-canvas window and file model. OS integration and open menu behavior unvalidated."
+      "limits": "Dark crop geometry only. Native scale, light state and motion unverified.",
+      "evidence": "docs/evidence.md",
+      "interaction_test": "tests/interaction/navigation.cpp"
     },
     {
       "component": "Resize handle",

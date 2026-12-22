@@ -21,7 +21,7 @@ ctest --test-dir build -C Release --output-on-failure
 
 CMake fetches Dear ImGui at the pinned revision. For the existing checkout on the reference host, append `-DIMGUI_DIR="$PWD/../imgui"` when configuring. Multi-configuration generators may place the executable in `build/Release`. Keep the source tree available to the showcase for the reference browser and photo. The library does not require a reference archive.
 
-On macOS the showcase uses the installed regular and bold system fonts through Core Text. Glyphs are cached in the Vulkan atlas at the display density. No Apple font files are bundled. Set `MACUI_FONT` to an authorized readable TTF to use FreeType instead. Leave it unset to see the new rendering. See [light](docs/typography.png) and [dark](docs/typography-dark.png) captures of **Type & Color** and the [measurement report](docs/visual-fidelity.md).
+**No font setup is required.** Windows and Linux load embedded [Inter Regular and Bold](docs/typography-inter.png). macOS uses the installed San Francisco faces through Core Text. The repository does not contain Apple’s font files. If you previously set `MACUI_FONT`, remove it to use these defaults. A nonempty value still overrides the showcase font with your own readable TTF. See [font sources and redistribution notices](docs/dependencies.md#fonts-illustrations-and-captures).
 
 ## SDK quick start
 
@@ -37,9 +37,23 @@ target_compile_features(my_app PRIVATE cxx_std_20)
 target_link_libraries(my_app PRIVATE macui)
 ```
 
-### 2. Draw your first controls
+### 2. Register fonts once
 
-Add this function to your app. Call `drawSettings()` once per frame between `ImGui::NewFrame()` and `ImGui::Render()`. Your app owns the window, Vulkan setup and draw submission.
+After `ImGui::CreateContext()`, call this on an empty atlas before the first frame. The showcase already does this for you.
+
+```cpp
+#include <macui/typography.hpp>
+
+void setupFonts() {
+    MacUI::addDefaultFonts(ImGui::GetIO().Fonts);
+}
+```
+
+To use Inter everywhere, call `MacUI::addEmbeddedFonts` instead. Ship [Inter’s license](src/typography/inter/LICENSE.txt) with applications containing the fonts.
+
+### 3. Draw controls in an ImGui window
+
+Call `drawSettings()` after `ImGui::NewFrame()` and before `ImGui::Render()`. The example uses the host’s ImGui window, so moving or scrolling it moves the controls. Your app owns the window backend, Vulkan setup and submission.
 
 ```cpp
 #include <macui/selection.hpp>
@@ -49,30 +63,53 @@ void drawSettings() {
     static bool sound = true;
     static float volume = 0.5f;
 
-    ui.begin(ImGui::GetTime());
-    ui.fill({12, 12, 256, 144}, MacUI::rgb(0xf6f6f6), 12);
-    ui.text({32, 28, 150, 24}, "Play sounds");
-    ui.toggle("sound", {194, 28, 54, 24}, sound);
+    if (ImGui::Begin("Audio")) {
+        ui.beginInWindow();
+        ui.theme.dark = true;
+        ui.text("Play sounds");
+        ImGui::SameLine();
+        ui.toggle("sound", sound);
 
-    ui.disabled = !sound;
-    MacUI::slider(ui, "volume", {32, 72, 216, 16}, volume);
-    ui.disabled = false;
+        ui.disabled = !sound;
+        ImGui::SetNextItemWidth(216);
+        MacUI::slider(ui, "volume", volume);
+        ui.disabled = false;
 
-    if (ui.button("reset", {168, 112, 80, 24}, "Reset", MacUI::Style::Prominent)) {
-        sound = true;
-        volume = 0.5f;
+        if (ui.button("reset", "Reset", MacUI::Style::Prominent)) {
+            sound = true;
+            volume = 0.5f;
+        }
+        ui.end();
     }
-    ui.end();
+    ImGui::End();
 }
 ```
 
-The `static` variables preserve animation state and settings across frames. Rectangles use `{x, y, width, height}` in logical points from the top left. The slider writes a value from 0 to 1.
+### Choosing coordinates
 
-**Try it in the showcase** by pasting the function above `App::draw()` in [dashboard.cpp](apps/showcase/dashboard.cpp). Temporarily replace the body of `App::draw()` with `drawSettings();`, then rebuild and run the showcase.
+Inside a visible window or child, use `ui.beginInWindow()` and `ui.end()`. The short forms above advance the ImGui cursor. Every existing widget that takes a `Rect` also accepts these helpers.
 
-For the macOS system font, see [font setup](docs/architecture.md#geometry-text-and-input). This example uses solid thumbs. To enable Liquid Glass while pressing or dragging, follow the [Vulkan callback setup](docs/architecture.md#vulkan-material-integration). See the [widget API](docs/architecture.md#widget-contracts) and [field guide](docs/fields.md) for more controls.
+| Expression | Placement |
+|---|---|
+| `ui.next(0, 28)` | Reserve a 28 pt row using the remaining width |
+| `ui.local({12, 8, 80, 24})` | Offset from the cursor where you called `beginInWindow()` |
+| `panel.relative({12, 8, 80, 24})` | Offset from the top left of any `MacUI::Rect panel` |
+
+Only `next` advances the cursor among these three helpers. For the original full-screen canvas, keep using `ui.begin(ImGui::GetTime())` and explicit screen rectangles. See [layout and clipping](docs/architecture.md#window-relative-layout) and [glass callback setup](docs/architecture.md#vulkan-material-integration).
+
+### Back and Forward
+
+Use the paired control with your own history. Include `<macui/window.hpp>` and call this inside the same drawing scope.
+
+```cpp
+auto action = MacUI::navigation(ui, "history", ui.next(73, 36), canBack, canForward);
+```
+
+Pass two booleans to enable each direction. Handle `MacUI::NavigationAction::Back`, `Forward` or `None`. See [the showcase implementation](apps/showcase/dashboard.cpp) for an example with history stacks.
 
 ## Explore the showcase
+
+Select a page to enable [**Back**](docs/navigation.png). Returning to a previous page enables **Forward**. Choosing a new destination clears the forward history. Use **⌘[** and **⌘]** on macOS or **Alt+Left** and **Alt+Right** elsewhere. The [file chooser](docs/navigation-files.png) on the Windows page keeps its own folder history.
 
 Click the sidebar icon next to **MacUI** or press **Control–Command–S** on macOS (**Ctrl–Alt–S** elsewhere). Drag the pane’s right edge to resize. After collapse the button stays beside the page title. See the [sidebar API and motion measurements](docs/sidebar.md).
 

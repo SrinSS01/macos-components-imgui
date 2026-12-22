@@ -4,6 +4,10 @@ On 2026-12-21, the Vulkan host rendered 244 stills against 244 native references
 
 The [complete machine-readable report](../tests/visual/current/report/summary.json) tracks all 38 sample names and their available combinations. Each case has a native PNG, a [Vulkan PNG](../tests/visual/current/vulkan), and a [metrics folder](../tests/visual/current/report) with absolute RGB differences, a false-color heatmap, equal-weight overlay, hashes and metadata. Both PNG digests and sidecars were checked against the 244 saved reports. The native population contains repeated conditions, such as primary and optical checkerboards. The pass fraction is not an independent estimate of generalization.
 
+## Same-device comparison on 2026-12-22
+
+The NVIDIA GTX 1650 run under MoltenVK 1.4.2 on macOS 26.5.2 produced 134 passes. The only gate outcome that differed from the AMD archive was the purple prominent button. Maximum edge deviation was 1.414 px on NVIDIA and 1 px on AMD. Rerendering the complete set with the previous revision (61ed4ae) on NVIDIA produced identical RGB values to this update across all 244 frames. The AMD report remains the comparison browser’s dataset. These fixtures use Core Text and exclude the new paired arrows. See [N20–N22](evidence.md) for the separate screenshot measurements, portable font probe and layout checks.
+
 ## System font comparison
 
 The [light](typography.png) and [dark](typography-dark.png) Type & Color pages use the system adapter. The table compares the previous FreeType build (5cb690b) with this revision on the same 1× host. Errors include the entire frame. The new run also includes the control contrast and pop-up mark corrections described in [N19](evidence.md). The archive supplied calibration data, so the results measure agreement on known examples.

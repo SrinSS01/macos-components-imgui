@@ -1,4 +1,5 @@
 #include <macui/ui.hpp>
+#include <imgui_internal.h> // ItemAdd and ButtonBehavior for preallocated layout slots
 #include <algorithm>
 #include <stdexcept>
 namespace MacUI {
@@ -6,14 +7,30 @@ namespace MacUI {
 bool drawSystemText(const Context &, ImFont *, float, float, ImU32, const char *,
                     const ImVec4 &);
 #endif
-void Context::begin(double seconds, ImDrawCallback glass) {
+void Context::startFrame(double seconds, ImDrawCallback glass) {
+  glassCallback = glass;
+  layoutDraw = nullptr;
+  // Multiple windows can share a context. Advance and clear semantics once.
+  if (frame == ImGui::GetFrameCount())
+    return;
+  frame = ImGui::GetFrameCount();
   delta = generation ? std::max(0., seconds - time) : 0;
   time = seconds;
   ++generation;
   if (generation % 120 == 0)
     std::erase_if(motions, [&](auto &item) { return generation - item.second.seen > 120; });
   semantics.clear();
-  glassCallback = glass;
+}
+void Context::beginInWindow(ImDrawCallback glass) {
+  startFrame(ImGui::GetTime(), glass);
+  attached = true;
+  draw = layoutDraw = ImGui::GetWindowDrawList();
+  origin = ImGui::GetCursorScreenPos();
+}
+void Context::begin(double seconds, ImDrawCallback glass) {
+  startFrame(seconds, glass);
+  attached = false;
+  origin = {};
   ImGui::SetNextWindowPos({0, 0});
   ImGui::SetNextWindowSize(ImGui::GetIO().DisplaySize);
   ImGui::Begin("##macui", nullptr,
@@ -24,13 +41,48 @@ void Context::begin(double seconds, ImDrawCallback glass) {
   draw->PushClipRectFullScreen();
 }
 void Context::end() {
-  draw->PopClipRect();
-  ImGui::End();
+  if (!attached) {
+    draw->PopClipRect();
+    ImGui::End();
+  }
+  layoutDraw = nullptr;
+}
+Rect Context::next(float width, float height) {
+  const auto p = ImGui::GetCursorScreenPos();
+  if (width <= 0)
+    width += ImGui::GetContentRegionAvail().x;
+  Rect r{p.x, p.y, std::max(1.f, width), std::max(1.f, height)};
+  // Reserve once, including for labels and controls with multiple hit regions.
+  layoutDraw = draw;
+  ImGui::Dummy({r.w, r.h});
+  return r;
+}
+void Context::text(const std::string &label, float size, Color color) {
+  auto extent = ImGui::GetFont()->CalcTextSizeA(size, FLT_MAX, 0, label.c_str());
+  text(next(std::max(1.f, extent.x + 4), std::max(24.f, extent.y + 4)), label, size, color);
+}
+bool Context::button(const char *id, const std::string &label, Style style) {
+  const auto width =
+      ImGui::GetFont()->CalcTextSizeA(13 * theme.size, FLT_MAX, 0, label.c_str()).x;
+  // Regular Continue measures 79 x 24 with about 24 points of horizontal insets.
+  const float height = 24 * theme.size;
+  return button(id, next(style == Style::Circular ? height : std::ceil(width + height), height),
+                label, style);
 }
 Hit Context::hit(const char *id, Rect r, const char *role, const char *label) {
-  ImGui::SetCursorScreenPos(r.min());
   ImGui::BeginDisabled(disabled);
-  bool c = ImGui::InvisibleButton(id, {r.w, r.h}, ImGuiButtonFlags_EnableNav);
+  bool c = false;
+  if (draw == layoutDraw) {
+    // The parent owns layout. Only register input here so sub-controls don't
+    // move the cursor or overwrite SameLine's tallest item.
+    const ImRect bounds(r.min(), r.max());
+    const auto key = ImGui::GetID(id);
+    if (ImGui::ItemAdd(bounds, key))
+      c = ImGui::ButtonBehavior(bounds, key, nullptr, nullptr);
+  } else {
+    ImGui::SetCursorScreenPos(r.min());
+    c = ImGui::InvisibleButton(id, {r.w, r.h}, ImGuiButtonFlags_EnableNav);
+  }
   Hit h{c, ImGui::IsItemHovered(), ImGui::IsItemActive(), ImGui::IsItemFocused(),
         ImGui::GetItemID()};
   ImGui::EndDisabled();

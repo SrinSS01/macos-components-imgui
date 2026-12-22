@@ -326,7 +326,8 @@ void GlassRenderer::draw(VkCommandBuffer cmd, VkImage target, VkExtent2D extent,
       {g.saturation, press, float(g.dark), float(g.opaque)},
       {float(left), float(upper), float(w), float(h)},
       {float(g.debug), float(top), mirror,
-       float(g.inactive) + 2.f * float(g.sidebar) + 4.f * float(g.thumb)}};
+       float(g.inactive) + 2.f * float(g.sidebar) + 4.f * float(g.thumb) +
+           16.f * float(g.capsule)}};
   vkCmdPushConstants(cmd, impl_->layout, VK_SHADER_STAGE_FRAGMENT_BIT, 0, sizeof(push), push);
   vkCmdDraw(cmd, 3, 1, 0, 0);
   vkCmdEndRenderPass(cmd);

@@ -1,4 +1,4 @@
-"""Vulkan capture isolation. Requires a working display, driver and host font."""
+"""Vulkan capture isolation. Requires a working display and driver."""
 from pathlib import Path
 import json
 import subprocess
@@ -45,3 +45,14 @@ with tempfile.TemporaryDirectory(prefix='MacUI batch ') as output:
     jobs.write_text('button\t0\tunused.png\n', encoding='utf-8')
     if subprocess.run([sys.argv[1], '--batch', str(jobs)], timeout=5).returncode != 2:
         raise RuntimeError('Invalid frame limit accepted')
+
+    # Each click resolves a live enabled item. Delete exists only on Buttons,
+    # and Allow notifications only on Controls. Revisiting Buttons is a no-op.
+    route = ['Buttons', 'Buttons', 'Controls', 'Back', 'Delete', 'Forward',
+             'Allow notifications', 'Back', 'Back', 'Reset']
+    clicks = [arg for name in route for arg in ('--click', name)]
+    result = subprocess.run([sys.argv[1], *clicks, '--frames', '55',
+                             '--output', str(root/'history.png')],
+                            check=True, capture_output=True, text=True, timeout=45)
+    if 'VUID-' in result.stdout + result.stderr:
+        raise RuntimeError('Vulkan validation error during navigation')

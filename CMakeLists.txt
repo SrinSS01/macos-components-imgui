@@ -23,7 +23,13 @@ target_compile_definitions(imgui PUBLIC IMGUI_ENABLE_FREETYPE)
 target_link_libraries(imgui PUBLIC SDL3::SDL3 Vulkan::Vulkan Freetype::Freetype)
 add_subdirectory(src/materials)
 add_library(macui STATIC src/components/sidebar.cpp src/components/window.cpp src/components/pickers.cpp src/components/views.cpp src/components/controls.cpp src/components/field.cpp src/components/selection.cpp src/core/context.cpp)
-target_include_directories(macui PUBLIC include)
+set(inter_header "${CMAKE_CURRENT_BINARY_DIR}/macui_inter.hpp")
+add_custom_command(OUTPUT "${inter_header}"
+  COMMAND "${CMAKE_COMMAND}" "-DOUTPUT=${inter_header}" -P "${CMAKE_CURRENT_SOURCE_DIR}/src/typography/embed.cmake"
+  DEPENDS src/typography/embed.cmake src/typography/inter/Inter-Regular.ttf src/typography/inter/Inter-Bold.ttf
+  VERBATIM)
+target_sources(macui PRIVATE src/typography/defaults.cpp "${inter_header}")
+target_include_directories(macui PUBLIC include PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
 target_link_libraries(macui PUBLIC imgui macui_glass)
 if(APPLE)
   option(MACUI_CORETEXT "Enable the macOS system font adapter" ON)
@@ -35,8 +41,16 @@ if(APPLE)
 endif()
 add_executable(showcase apps/showcase/photo.cpp apps/showcase/windows.cpp apps/showcase/catalogue.cpp apps/showcase/main.cpp apps/showcase/dashboard.cpp apps/showcase/pages.cpp apps/showcase/optics.cpp apps/showcase/comparison.cpp apps/showcase/fixtures.cpp)
 target_link_libraries(showcase PRIVATE macui PNG::PNG)
+add_custom_command(TARGET showcase POST_BUILD
+  COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/typography/inter/LICENSE.txt"
+    "$<TARGET_FILE_DIR:showcase>/Inter-LICENSE.txt"
+  VERBATIM)
 target_compile_definitions(showcase PRIVATE MACUI_ROOT="${CMAKE_CURRENT_SOURCE_DIR}" MACUI_BUILD="${CMAKE_BINARY_DIR}")
 enable_testing()
+add_executable(embedded_font_test tests/unit/embedded_fonts.cpp)
+target_link_libraries(embedded_font_test PRIVATE macui)
+add_test(NAME embedded_fonts COMMAND embedded_font_test)
 add_executable(unit tests/unit/main.cpp)
 target_link_libraries(unit PRIVATE macui)
 add_test(NAME unit COMMAND unit)
@@ -68,3 +82,11 @@ if(APPLE AND MACUI_CORETEXT)
   target_link_libraries(system_font_test PRIVATE macui)
   add_test(NAME system_fonts COMMAND system_font_test)
 endif()
+
+add_executable(navigation_test tests/interaction/navigation.cpp)
+target_link_libraries(navigation_test PRIVATE macui)
+add_test(NAME navigation COMMAND navigation_test)
+
+add_executable(layout_test tests/interaction/layout.cpp)
+target_link_libraries(layout_test PRIVATE macui)
+add_test(NAME layout COMMAND layout_test)

@@ -7,7 +7,7 @@ layout(push_constant) uniform Material {
     vec4 optics;   // scatter, displacement, rim width, shadow
     vec4 state;    // saturation, press, dark, opaque
     vec4 region;   // source origin, snapshot extent
-    vec4 extra;    // debug, max mip, leading reflection axis, flags (inactive=1, sidebar=2, slider=4, switch=8)
+    vec4 extra;    // debug, max mip, leading reflection axis, flags (inactive=1, sidebar=2, slider=4, switch=8, capsule=16)
 } m;
 vec3 linearize(vec3 c) {
     return mix(c/12.92, pow((c+0.055)/1.055, vec3(2.4)), greaterThan(c,vec3(.04045)));
@@ -19,6 +19,10 @@ vec3 encode(vec3 v) {
 bool sidebar() {return (int(m.extra.w) & 2) != 0;}
 float rect(vec2 p, vec4 r, float radius) {
     vec2 halfSize=r.zw*.5;
+    if ((int(m.extra.w) & 16) != 0) {
+        float cap = min(halfSize.x, halfSize.y);
+        return length(max(abs(p-r.xy-halfSize)-halfSize+cap,vec2(0)))-cap;
+    }
     float rad=clamp(sidebar()?radius:1.2464*radius,0.,min(halfSize.x,halfSize.y));
     float n=sidebar()?2.1785:2.645;
     vec2 d=abs(p-r.xy-halfSize)-halfSize+rad;

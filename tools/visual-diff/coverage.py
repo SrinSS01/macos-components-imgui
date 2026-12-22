@@ -64,6 +64,11 @@ group('Surfaces','notice','Notification')
 group('Surfaces','dialog','Alert|Modal dialog|Sheet|Confirmation|Information dialog|Floating panel|Modal backdrop','In-canvas presentations. No native focus or transition validation.')
 group('Surfaces',None,'Command palette','No native reference identified for the selected release.')
 group('Windows','window.hpp','Window chrome|Traffic lights|Title bar|Toolbar|Toolbar button|Menu bar|Navigation controls|Resize handle|File selection','In-canvas window and file model. OS integration and open menu behavior unvalidated.')
+for item in items:
+    if item['component'] == 'Navigation controls':
+        item.update(api='navigation + toolbarButton',status='Implemented, validation pending',
+                    limits='Dark crop geometry only. Native scale, light state and motion unverified.',
+                    evidence='docs/evidence.md', interaction_test='tests/interaction/navigation.cpp')
 group('Navigation','Sidebar::layout + Sidebar::draw + sidebarItem','Sidebar',
       'Native 25F84 endpoints and edge trajectories available. Layout replay misses tolerance. No matching full-window pixel score.')
 items[-1].update(status='Implemented, validation pending', reference='reference/measurements/sidebar/analysis.json',

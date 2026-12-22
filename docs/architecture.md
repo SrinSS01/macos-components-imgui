@@ -63,6 +63,25 @@ struct Preferences {
 - Most editable controls update the argument passed by reference and return a change flag. Buttons return activation. Switches return a committed value change. `menu` reports a chosen item, which can include reselecting the current entry. `ui.disabled` persists until restored. A control can normalize its input index even when untouched.
 - The public `semantics` vector is a per-frame observation surface. Read it after submitting the widgets. Its storage can move as widgets append records. It lacks platform accessibility tree registration, assistive actions and announcements. The host must supply system preference values. Contrast, opacity and motion flags affect some paths, with incomplete state coverage.
 
+## Window-relative layout
+
+Use one of these two scopes at a time per `MacUI::Context`.
+
+- For the existing canvas, `begin(seconds, callback)` owns the fullscreen ImGui window and `end()` closes it. Existing rectangles remain screen coordinates.
+- For an existing ImGui window, call `beginInWindow(callback)` inside a successful `ImGui::Begin` or `ImGui::BeginChild`. It borrows the current draw list, clip and ID stack, and uses ImGui time. Call `end()` before switching windows or ending the host. It leaves window ownership with the host. Multiple sequential attachments share a single frame clock and semantics list. Use distinct IDs or ImGui ID scopes when repeating a component.
+
+The [README example](../README.md#3-draw-controls-in-an-imgui-window) uses implicit layout. The label, regular toggle, button and slider overloads call `ui.next(width, height)`. This reserves space once using the current ImGui cursor. Width zero fills the available width. Negative width leaves that much space on the right. Item spacing, groups, indentation, columns and `ImGui::SameLine()` follow the host layout. Use `ImGui::SetNextItemWidth` for the short slider overload. For any other component, pass `ui.next(...)` as the rectangle.
+
+```cpp
+auto row = ui.next(0, 36);
+ui.text(row.relative({0, 6, 120, 24}), "Notifications");
+ui.toggle("notify", row.relative({row.w - 54, 6, 54, 24}), enabled);
+```
+
+For a fixed position `ui.local({x, y, w, h})` resolves from the cursor captured at attachment, including scrolling and any preceding widgets. A rectangle's `relative` method resolves from its top left. Neither reserves space or introduces a new clip. Use `next` to reserve a parent region for scrolling or auto-sizing. Recompute placements each frame. All helpers return logical screen points shared by drawing, hit tests, semantics and popup anchors. For glass, pass the resulting x, y, w and h to `ui.glass` with a registered callback. The callback receives scaled physical pixels and the current clip.
+
+In attached windows and after the first `next` in the canvas, [Context::hit](../src/core/context.cpp) uses the pinned internal ImGui `ItemAdd` and `ButtonBehavior` functions to register each hit rectangle without moving the cursor again. Explicit canvas controls keep their original InvisibleButton path until flow layout begins. Popup windows use their own registration and scroll extent. Recheck [layout tests](../tests/interaction/layout.cpp) when upgrading ImGui.
+
 ## Widget contracts
 
 | Header | Usage and limits |
@@ -73,21 +92,19 @@ struct Preferences {
 | [pickers.hpp](../include/macui/pickers.hpp) | Gregorian year, month and day, or 24-hour components, with the fixture's month-first and 12-hour presentation. Color well and editable combo box use custom popups. This is a fixed presentation without a general locale or time-zone service. |
 | [views.hpp](../include/macui/views.hpp) | A command with an empty label is a separator. Action 0 means no choice. Bind accelerators separately from shortcut labels. Dialog responses are −1 for cancel, 0 while unresolved and 1 for confirmation. The popup supplies in-window interaction. Host-level modality and document ownership remain external. |
 | [views.hpp](../include/macui/views.hpp) | Pass persistent `ScrollState` and current row to `table`. Rows are a flat vector in preorder with nesting determined by `level`. Use reordering on flat lists only, since it moves one element at a time. The scroll callback receives vertical displacement to subtract from content positions. Scrolling clips and damps velocity, then clamps at the ends. Elastic overscroll is unverified. |
-| [window.hpp](../include/macui/window.hpp) | `window` updates a caller-owned in-canvas window and returns toolbar and content bounds. `menuBar` accepts flat command groups. `fileChooser` uses a caller-supplied tree of unique keys and requires at least 460 × 220 points. Its callback receives Open with a key or Cancel with an empty key. The host handles any file access. |
+| [window.hpp](../include/macui/window.hpp) | `navigation` draws a paired Back/Forward capsule and returns a NavigationAction. Enable each direction from the caller’s history. The regular bounds are 73 × 36 pt. It uses glass with a callback and a solid fallback without one or with reduced transparency. `window` updates a caller-owned in-canvas window and returns toolbar and content bounds. `menuBar` accepts flat command groups. `fileChooser` uses a caller-supplied tree of unique keys and requires at least 460 × 220 points. Its callback receives Open with a key or Cancel with an empty key. The host handles any file access. |
 
 ### Geometry, text and input
 
 [Bezel generation](../include/macui/geometry.hpp) tessellates a fitted superellipse for the regular button and related controls. Other primitives include circles, polylines and ordinary rounded rectangles. A shared corner formula has not been established for all controls. [The measurement ledger](evidence.md) distinguishes fits from direct observations.
 
-For the macOS default, use the [system font adapter](../src/platform/system_macos.cpp) after creating the ImGui context and before the first frame.
+After creating the ImGui context and before the first frame, register the [platform default](../src/typography/defaults.cpp) once on an empty atlas. This selects the [system font adapter](../src/platform/system_macos.cpp) on macOS with Core Text enabled and the two embedded Inter faces elsewhere. To force Inter, substitute `MacUI::addEmbeddedFonts`.
 
 ```cpp
-#ifdef MACUI_CORETEXT
-MacUI::addSystemFonts(ImGui::GetIO().Fonts);
-#endif
+MacUI::addDefaultFonts(ImGui::GetIO().Fonts);
 ```
 
-The adapter requires an empty atlas and an ImGui backend that supports dynamic textures. Keep its sources together until teardown. Index 0 is the regular face and index 1 is the emphasized face. Use `ImGui::PushFont(io.Fonts->Fonts[1], size)` and `ImGui::PopFont()` around `Context::text` for emphasis. The remaining sources cache alternate glyph masks. Only requested glyphs are rasterized. For each baked point size Core Text resolves the system face, its metrics and individual advances. The field caret and text width queries share these advances. The canvas still uses the control's baseline and clip.
+The macOS adapter requires an empty atlas and an ImGui backend that supports dynamic textures. Keep its sources together until teardown. Index 0 is the regular face and index 1 is the emphasized face. Use `ImGui::PushFont(io.Fonts->Fonts[1], size)` and `ImGui::PopFont()` around `Context::text` for emphasis. The remaining sources cache alternate glyph masks. Only requested glyphs are rasterized. For each baked point size Core Text resolves the system face, its metrics and individual advances. The field caret and text width queries share these advances. The canvas still uses the control's baseline and clip.
 
 The [phase probe](../reference/measurements/font/phase.swift) sweeps one physical pixel at 1/64 px increments. The [observations](../reference/measurements/font/phase.txt) determine how many distinct horizontal placements to cache. Core Graphics draws each glyph within its measured interval in a temporary RGB buffer. The loader keeps separate alpha masks for dark and light ink because smoothing depends on polarity. Foreground brightness selects the mask, with disabled text following the appearance of its backing. That choice is provisional on colored or translucent backgrounds. Vulkan tints each mask and draws it at a physical pixel boundary. Fractional advances accumulate before quantization. The backend retains its ordinary sampler for graphics and uploads the atlas using its usual texture updates. The library never writes system glyphs to disk as a font asset.
 

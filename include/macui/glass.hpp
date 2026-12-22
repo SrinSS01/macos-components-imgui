@@ -25,6 +25,7 @@ struct Glass {
   // is the opaque resting color, trackCenter is the switch rail midpoint.
   Thumb thumb{};
   float trackCenter{};
+  bool capsule{}; // circular end caps for navigation controls
 };
 
 // Single-queue recorder. Destroy after pending submissions have completed.

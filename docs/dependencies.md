@@ -29,15 +29,16 @@ The macOS link check used `otool -L build/showcase`. It identified SDL3, libpng,
 
 ## Fonts, illustrations and captures
 
-The macOS default resolves the local system faces through public Core Text APIs. The renderer caches grayscale glyph coverage in memory. The file-based FreeType path is used on other platforms, with `-DMACUI_CORETEXT=OFF`, or whenever `MACUI_FONT` specifies an override. A missing file is an error. Use a readable font that you are authorized to use in the target application. The fallback paths are platform choices, and font substitutions change geometry, ink coverage and comparison results.
+The [default font API](../include/macui/typography.hpp) registers regular and bold faces in an empty Dear ImGui atlas. The showcase calls `MacUI::addDefaultFonts` when `MACUI_FONT` is unset or empty. An explicit override must name an authorized, readable font file. The single-file override uses FreeType with synthetic bold. A different font changes geometry, ink coverage and comparison results.
 
 | Host | Default source |
 |---|---|
-| macOS reference host | Core Text system and emphasized system. The optional FreeType build uses `/System/Library/Fonts/SFNS.ttf` locally. |
-| Windows | `C:/Windows/Fonts/segoeui.ttf` |
-| Linux | `/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf` |
+| macOS | Locally installed system and emphasized faces via public Core Text APIs. No Apple font files are packaged. |
+| Windows, Linux and macOS with `-DMACUI_CORETEXT=OFF` | Inter Regular and Bold compiled into the library and loaded from memory by FreeType. |
 
-No font files, proprietary icon bundles or Apple design kits are packaged in the library. The showcase draws its own geometry and uses glyphs from the selected font. The [FreeType adapter](../src/typography/optical.cpp) includes fitted numeric tracking corrections, separate from the font data. System-installed fonts remain subject to their own terms. Do not infer redistribution rights from a successful local render.
+The two unmodified TTF files in [src/typography/inter](../src/typography/inter) come from `extras/ttf/` in the [Inter 4.1 release](https://github.com/rsms/inter/releases/tag/v4.1), © 2016 The Inter Project Authors. SHA-256 of `Inter-4.1.zip` is `9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e`. The [SIL Open Font License 1.1 and copyright notice](../src/typography/inter/LICENSE.txt) accompany the source. CMake copies this notice beside the showcase as `Inter-LICENSE.txt`. Include the notice with distributions containing Inter, including SDK applications. The [embedding script](../src/typography/embed.cmake) uses local files at build time. There is no runtime font download or installation step.
+
+The showcase draws its own geometry. No proprietary icon bundles or Apple design kits are packaged. The [FreeType adapter](../src/typography/optical.cpp) applies its fitted tracking corrections only to the matching local SFNS font when explicitly selected. System-installed fonts remain subject to their own terms.
 
 The [native samples](../reference/screenshots) and [recordings](../reference/recordings) are local test evidence. The comparison view decodes stills for inspection. Normal widgets and glass shaders do not load Apple screenshots. The showcase also reads report images and metadata from source-tree paths. Keep reference, motion and comparison artifacts separate from a redistributable library package and independently review their use before sharing them. The project does not include a license for Apple's visuals or branding.
 

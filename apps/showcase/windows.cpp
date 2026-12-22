@@ -87,8 +87,15 @@ void windowPage(Context &u, Rect r) {
   float y = r.max().y - 42;
   separator(u, {r.x, y - 11, r.w, 1});
   u.text({r.x, y, r.w - 335, 26}, outcome, 13, u.theme.muted());
-  u.text({r.max().x - 324, y, 72, 26}, "Active");
-  u.toggle("Active window", {r.max().x - 263, y, 54, 24}, active);
-  u.text({r.max().x - 181, y, 110, 26}, "Unified toolbar");
-  u.toggle("Unified toolbar", {r.max().x - 55, y, 54, 24}, unified);
+  // Let Dear ImGui place the controls relative to the start of the group.
+  ImGui::SetCursorScreenPos({r.max().x - 324, y});
+  ImGui::BeginGroup();
+  u.text(u.next(53, 24), "Active");
+  ImGui::SameLine(0, 8);
+  u.toggle("Active window", active);
+  ImGui::SameLine(0, 28);
+  u.text(u.next(99, 24), "Unified toolbar");
+  ImGui::SameLine(0, 8);
+  u.toggle("Unified toolbar", unified);
+  ImGui::EndGroup();
 }

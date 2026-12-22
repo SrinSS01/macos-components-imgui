@@ -6,11 +6,11 @@ The showcase asks for Vulkan 1.1, a graphics queue with presentation support, th
 
 | Environment | Evidence and open work |
 |---|---|
-| macOS 26.5.2 25F84 on x86_64 | Built and tested using MoltenVK 1.4.2, AMD Radeon RX Renoir Graphics and a 1920 × 1080 1× 60 Hz display. Portability enumeration and the portability subset extension are enabled when advertised. The Swift reference app is a separate executable. Apple Silicon and Retina require their own tests. |
-| Linux | Native Vulkan, SDL3, libpng and FreeType build path. Provide a working X11 or Wayland session and an installed TTF. No Linux build or presentation measurements on this host. |
+| macOS 26.5.2 25F84 on x86_64 | Tested with MoltenVK 1.4.2. The archived native comparison used AMD Radeon RX Renoir Graphics at 1×. The latest performance run used NVIDIA GeForce GTX 1650 through NVMTL and NVK. Portability enumeration and the portability subset extension are enabled when advertised. The Swift reference app is a separate executable. Apple Silicon and Retina require their own tests. |
+| Linux | Native Vulkan, SDL3, libpng and FreeType build path. Provide a working X11 or Wayland session. No Linux build or presentation measurements on this host. |
 | Windows | Native Vulkan path. Use the Vulkan SDK, CMake packages for SDL3, libpng and FreeType and a C++20 compiler. Use the chosen configuration's executable directory for Python `--build`. Windows runtime, font selection, DPI and IME remain unverified. |
 
-The showcase needs its source-tree comparison files at runtime. The library and embedded shaders do not depend on the Swift app or metal2vulkan. The optional macOS font adapter uses Core Text, Core Graphics and Core Foundation. The portable path uses FreeType. See [dependencies](dependencies.md). A different font changes both glyph shapes and metrics.
+The showcase needs its source-tree comparison files at runtime. The library and embedded shaders do not depend on the Swift app or metal2vulkan. The optional macOS font adapter uses Core Text, Core Graphics and Core Foundation. Windows, Linux and macOS builds configured with `-DMACUI_CORETEXT=OFF` use FreeType with embedded Inter Regular and Bold. They require no installed TTF, font path or environment variable. The portable configuration can be tested on macOS separately from the system-font reference run. See [dependencies](dependencies.md). A different font changes both glyph shapes and metrics.
 
 ## Measurement procedure
 
@@ -21,25 +21,25 @@ export VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation
 .venv/bin/python tools/capture/benchmark.py --frames 100 --out build/performance
 ```
 
-Install the Khronos layer or set `VK_LAYER_PATH` to its manifest directory before enabling it. The 2026-12-21 run used validation layer 1.4.357.0. Logs contained no reported validation errors. The [machine-readable report](gpu.json) records the executable hash, requested layer and 80 collected samples per scene. All dashboard runs used 1140 × 764. The glass fixture used 320 × 160.
+Install the Khronos layer or set `VK_LAYER_PATH` to its manifest directory before enabling it. The 2026-12-22 run used the NVIDIA device and requested validation layer 1.4.357.0. Logs contained no reported Vulkan validation errors. Some runs emitted `[!] ent == NULL` without additional diagnostic context. The cause remains unresolved. These measurements cannot establish a speedup over the earlier AMD run. The [machine-readable report](gpu.json) records the executable hash, requested layer and 80 collected samples per scene. All dashboard runs used 1140 × 764. The glass fixture used 320 × 160.
 
 | Page | Median GPU ms | p95 GPU ms |
 |---|---:|---:|
-| Liquid Glass | 1.8770 | 2.0804 |
-| Buttons | 1.5120 | 1.7493 |
-| Controls | 1.5253 | 1.7404 |
-| Text & Pickers | 1.4789 | 1.7503 |
-| Menus & Popovers | 1.6930 | 2.0630 |
-| Dialogs | 1.4274 | 1.7271 |
-| Lists & Tables | 1.4245 | 1.7069 |
-| Type & Color | 1.3720 | 1.6273 |
-| Motion | 1.4588 | 1.7813 |
-| Comparison | 1.6333 | 1.8022 |
-| Diagnostics | 1.4813 | 1.7617 |
-| Appearance | 1.4302 | 1.7630 |
-| Windows | 2.5283 | 2.7842 |
-| Catalogue | 1.4253 | 1.7373 |
-| Glass fixture | 0.3784 | 0.3805 |
+| Liquid Glass | 0.8520 | 0.8872 |
+| Buttons | 0.6410 | 0.6786 |
+| Controls | 0.6475 | 0.6943 |
+| Text & Pickers | 0.6436 | 0.6975 |
+| Menus & Popovers | 0.8341 | 0.8632 |
+| Dialogs | 0.6349 | 0.6648 |
+| Lists & Tables | 0.6472 | 0.6798 |
+| Type & Color | 0.6342 | 0.6801 |
+| Motion | 0.6516 | 0.7153 |
+| Comparison | 1.1968 | 1.6652 |
+| Diagnostics | 0.6384 | 0.6844 |
+| Appearance | 0.6574 | 0.7070 |
+| Windows | 1.2206 | 1.4652 |
+| Catalogue | 0.6379 | 0.6650 |
+| Glass fixture | 0.1495 | 0.1939 |
 
 ## Development failures
 

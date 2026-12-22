@@ -176,6 +176,61 @@ bool toolbarButton(Context &u, const char *id, Rect r, Tool tool, bool enabled, 
   return h.clicked;
 }
 
+NavigationAction navigation(Context &u, const char *id, Rect r, bool canBack, bool canForward) {
+  if (r.w <= 0 || r.h <= 0)
+    return NavigationAction::None;
+
+  // User's dark toolbar crop: [13,86) x [17,53), 1 x 20 divider.
+  const float scale = std::min(r.w / 73, r.h / 36);
+  const float mid = r.x + r.w / 2, radius = r.h / 2;
+  if (u.glassCallback && !u.theme.opaque) {
+    Glass plate{r.x, r.y, r.w, r.h, radius};
+    plate.capsule = true;
+    plate.lens = radius;
+    u.glass(plate);
+  } else {
+    u.fill(r, light(u, 0xf4f4f7, 0x262724), radius);
+    u.outline(r, light(u, 0xdcdcdc, 0x3e403b), radius);
+  }
+  if (u.theme.contrast)
+    u.outline(r, u.theme.ink(), radius);
+
+  ImGui::PushID(id);
+  NavigationAction result = NavigationAction::None;
+  const bool disabled = u.disabled;
+  for (bool back : {true, false}) {
+    const Rect half{back ? r.x : mid, r.y, r.w / 2, r.h};
+    u.disabled = disabled || !(back ? canBack : canForward);
+    auto hit = u.hit(back ? "Back" : "Forward", half);
+    if (!u.disabled && hit.clicked)
+      result = back ? NavigationAction::Back : NavigationAction::Forward;
+
+    const float target = hit.down ? 48 : hit.over ? 16 : 0;
+    const float alpha = u.animate(hit.id, u.disabled ? 0 : target);
+    if (!u.disabled && alpha > 0) {
+      u.draw->PushClipRect(half.min(), half.max(), true);
+      u.fill(r.inset(scale), rgb(u.theme.dark ? 0xffffff : 0, std::min(alpha, 255.f)), radius);
+      u.draw->PopClipRect();
+    }
+    // Rounded stroke fit to the two sampled chevrons, in capsule coordinates.
+    const auto ink = u.disabled
+                         ? (u.theme.contrast ? u.theme.muted() : light(u, 0xb9b9b9, 0x5e5f5c))
+                         : light(u, 0x222222, 0xe9e9e9);
+    const float x = half.x + half.w / 2 - .45f * scale;
+    const float y = half.y + half.h / 2 - .08f * scale;
+    const float dx = (back ? 1 : -1) * 3.225f * scale, dy = 6.225f * scale;
+    const ImVec2 vertices[] = {{x + dx, y - dy}, {x - dx, y}, {x + dx, y + dy}};
+    u.draw->AddPolyline(vertices, 3, ink, 1.66f * scale);
+    for (int end : {0, 2})
+      u.draw->AddCircleFilled(vertices[end], .83f * scale, ink, 12);
+  }
+  u.disabled = disabled;
+  ImGui::PopID();
+  u.fill({mid - .5f * scale, r.y + r.h / 2 - 10 * scale, scale, 20 * scale},
+         u.theme.contrast ? u.theme.muted() : rgb(u.theme.dark ? 0xffffff : 0, 24));
+  return result;
+}
+
 int menuBar(Context &u, const char *id, Rect bar, std::span<const Menu> menus) {
   ImGui::PushID(id);
   u.fill(bar, light(u, 0xfafafa, 0x313133), 6);
@@ -263,9 +318,10 @@ void fileChooser(Context &u, const char *id, Rect r, FileSelection &s,
     src.pop_back();
   };
   float x = r.x + 14, y = r.y + 6;
-  if (toolbarButton(u, "Back", {x, y, 27, 26}, Tool::Back, !s.back.empty()))
+  auto action = navigation(u, "history", {x, y, 55, 26}, !s.back.empty(), !s.forward.empty());
+  if (action == NavigationAction::Back)
     history(s.back, s.forward);
-  if (toolbarButton(u, "Forward", {x + 28, y, 27, 26}, Tool::Forward, !s.forward.empty()))
+  if (action == NavigationAction::Forward)
     history(s.forward, s.back);
   auto dir = find(s.directory);
   if (toolbarButton(u, "Parent", {x + 56, y, 27, 26}, Tool::Up, dir != nullptr) && dir)
