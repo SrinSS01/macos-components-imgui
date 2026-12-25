@@ -1,6 +1,8 @@
 #include "popup.hpp"
 #include <algorithm>
 #include <cctype>
+#include <cmath>
+#include <numbers>
 #include <macui/field.hpp>
 #include <macui/window.hpp>
 
@@ -9,15 +11,28 @@ namespace {
 Color light(Context &u, unsigned normal, unsigned dark) {
   return rgb(u.theme.dark ? dark : normal);
 }
+Color scaleColor(unsigned v, float k) {
+  auto ch = [&](int shift) {
+    return static_cast<unsigned>(std::clamp(std::lround(((v >> shift) & 255) * k), 0l, 255l));
+  };
+  return IM_COL32(ch(16), ch(8), ch(0), 255);
+}
 void line(Context &u, float x, float y, float dx, float dy, Color c, float w = 1.45f) {
   u.draw->AddLine({x, y}, {x + dx, y + dy}, c, w);
 }
+void capsule(ImDrawList *d, ImVec2 a, ImVec2 b, float r, Color c) {
+  constexpr float pi = std::numbers::pi_v<float>;
+  const float t = std::atan2(b.y - a.y, b.x - a.x);
+  d->PathArcTo(a, r, t + .5f * pi, t + 1.5f * pi, 8);
+  d->PathArcTo(b, r, t - .5f * pi, t + .5f * pi, 8);
+  d->PathFillConvex(c);
+}
 // AppKit 25F84, 1× standardWindowButton frames converted to window coordinates.
-// NSView.cacheDisplay sRGB samples at (7,7) and (0,7) for key and inactive
-// windows.
+// Color-managed sRGB circle, rim and hover glyph samples.
 WindowAction traffic(Context &u, ImVec2 first, bool zoomed) {
-  static constexpr unsigned center[] = {0xff536c, 0xfbd800, 0x00dc66},
-                            rim[] = {0xff2720, 0xf9c900, 0x00d015};
+  static constexpr unsigned center[] = {0xff5c5f, 0xfac800, 0x34c759},
+                            rim[] = {0xf90f15, 0xf2ae00, 0x00ad0b},
+                            symbol[] = {0x8b2e30, 0x886c00, 0x186c2d};
   bool hover =
       ImGui::IsMouseHoveringRect({first.x - 8, first.y - 8}, {first.x + 54, first.y + 8}) &&
       !u.disabled;
@@ -30,22 +45,34 @@ WindowAction traffic(Context &u, ImVec2 first, bool zoomed) {
                             : "Zoom",
                    {x - 7, y - 7, 14, 14});
     bool active = (u.theme.active || hover) && !u.disabled;
-    u.draw->AddCircleFilled({x, y}, 7, active ? rgb(rim[i]) : light(u, 0xd6d6d6, 0x464646), 32);
-    u.draw->AddCircleFilled({x, y}, 6, active ? rgb(center[i]) : light(u, 0xe2e2e2, 0x353535),
-                            32);
-    if (h.down)
+    float press = h.down ? .825f : 1.f;
+    u.draw->AddCircleFilled(
+        {x, y}, 7, active ? scaleColor(rim[i], press) : light(u, 0xcecece, 0x4e4e4e), 32);
+    u.draw->AddCircleFilled(
+        {x, y}, 6, active ? scaleColor(center[i], press) : light(u, 0xdcdcdc, 0x414141), 32);
+    if (!active && h.down)
       u.draw->AddCircleFilled({x, y}, 7, rgb(0, 40), 32);
     if (hover || u.theme.contrast) {
-      Color c = rgb(0, 165);
+      Color c = active ? scaleColor(symbol[i], press) : light(u, 0x5f5f5f, 0xaaaaae);
       if (i == 0) {
-        line(u, x - 3, y - 3, 5, 5, c);
-        line(u, x - 3, y + 2, 5, -5, c);
-      } else if (i == 1)
-        line(u, x - 4, y, 7, 0, c);
-      else
+        for (float s : {-1.f, 1.f})
+          capsule(u.draw, {x - 2.4f, y - 2.4f * s}, {x + 2.4f, y + 2.4f * s}, 1.02f, c);
+      } else if (i == 1) {
+        capsule(u.draw, {x - 2.97f, y}, {x + 2.97f, y}, 1.f, c);
+      } else if (zoomed) {
         for (float d : {-1.f, 1.f})
-          u.draw->AddTriangleFilled({x + d * 3, y + d * 3}, {x + d * 3, y - d},
-                                    {x - d, y + d * 3}, c);
+          u.draw->AddTriangleFilled({x + d * 3.3f, y + d * .2f}, {x + d * .2f, y + d * 3.3f},
+                                    {x + d * .2f, y + d * .2f}, c);
+      } else {
+        constexpr float pi = std::numbers::pi_v<float>;
+        for (int s : {0, 1}) {
+          const float d = s ? 1.f : -1.f, a = s ? 0.f : pi;
+          u.draw->PathLineTo({x + d * 3, y - d * 2});
+          u.draw->PathArcTo({x + d * 1.6f, y + d * 1.6f}, 1.4f, a, a + .5f * pi, 6);
+          u.draw->PathLineTo({x - d * 2, y + d * 3});
+          u.draw->PathFillConvex(c);
+        }
+      }
     }
     if (h.clicked)
       action = i == 0   ? WindowAction::Close

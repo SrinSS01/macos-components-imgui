@@ -1,16 +1,16 @@
 {
   "width": 320,
   "height": 160,
-  "changed_pixels": 2213,
-  "absolute_sum": 18171,
-  "mae": 0.11830078125,
-  "max_abs": 47,
-  "ssim": 0.9976814409867494,
+  "changed_pixels": 2288,
+  "absolute_sum": 22098,
+  "mae": 0.1438671875,
+  "max_abs": 56,
+  "ssim": 0.9966466062005679,
   "delta_e_2000_median": 0.0,
-  "delta_e_2000_mean": 0.07306098686887348,
+  "delta_e_2000_mean": 0.08719961238582236,
   "delta_e_2000_p95": 0.0,
-  "delta_e_2000_max": 22.212282726503826,
-  "edge_max_px": 3.1622776601683795,
+  "delta_e_2000_max": 20.26776693660244,
+  "edge_max_px": 3.0,
   "edge_p95_px": 1.0,
   "reference": {
     "file": "toggle-dark-held.png",
@@ -44,7 +44,7 @@
   },
   "candidate": {
     "file": "toggle-dark-held.png",
-    "sha256": "7cea9e217123ee9b4974a1f36133abc99a84453e8cb487544149d82eb1d1345b",
+    "sha256": "423951224fe912485722df6046c8a29686b96ea692260858507cefddfcef2005",
     "profile": "sRGB",
     "metadata": {
       "targetBuild": "25F84",

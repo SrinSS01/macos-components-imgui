@@ -96,6 +96,70 @@ int run() {
   CHECK(selection.directory.empty() && selection.back.empty() && selection.forward.size() == 1);
   click(135);
   CHECK(selection.directory == "a" && selection.forward.empty() && selection.back.size() == 1);
+
+  // Traffic light colors, group hover glyphs, press darkening and actions.
+  Window win{{10, 12, 360, 220}};
+  u.theme = {};
+  u.disabled = false;
+  auto hasColor = [](Color target) {
+    for (auto *list : ImGui::GetDrawData()->CmdLists)
+      for (const auto &v : list->VtxBuffer)
+        if (v.col == target)
+          return true;
+    return false;
+  };
+  auto winFrame = [&]() {
+    ImGui::NewFrame();
+    u.begin(ImGui::GetTime(), capture);
+    auto out = window(u, "win", {0, 0, 500, 360}, win, "Document", true);
+    u.end();
+    ImGui::Render();
+    return out;
+  };
+  io.AddMousePosEvent(300, 300);
+  winFrame();
+  CHECK(hasColor(rgb(0xff5c5f)) && hasColor(rgb(0xfac800)) && hasColor(rgb(0x34c759)));
+  CHECK(!hasColor(rgb(0x8b2e30)) && !hasColor(rgb(0x886c00)) && !hasColor(rgb(0x186c2d)));
+
+  // Hovering one button lights all three active fills and opaque symbols, even when inactive.
+  u.theme.active = false;
+  io.AddMousePosEvent(36, 38); // Close center is (10 + 26, 12 + 26) = (36, 38)
+  winFrame();
+  CHECK(hasColor(rgb(0xff5c5f)) && hasColor(rgb(0xfac800)) && hasColor(rgb(0x34c759)));
+  CHECK(hasColor(rgb(0x8b2e30)) && hasColor(rgb(0x886c00)) && hasColor(rgb(0x186c2d)));
+
+  // Holding Close darkens its circle and opaque symbol without affecting sibling fills.
+  io.AddMouseButtonEvent(0, true);
+  winFrame();
+  CHECK(!hasColor(rgb(0xff5c5f)) && hasColor(rgb(0xfac800)) && hasColor(rgb(0x34c759)));
+  CHECK(!hasColor(rgb(0x8b2e30)) && hasColor(rgb(0x886c00)) && hasColor(rgb(0x186c2d)));
+  io.AddMousePosEvent(300, 300); // release outside cancels Close
+  io.AddMouseButtonEvent(0, false);
+  CHECK(winFrame().action == WindowAction::None && win.visible);
+
+  // Inactive + Increase contrast draws neutral opaque symbols without hover.
+  u.theme.contrast = true;
+  u.theme.dark = true;
+  winFrame();
+  CHECK(hasColor(rgb(0x414141)) && hasColor(rgb(0xaaaaae)));
+  u.theme.contrast = false;
+  u.theme.active = true;
+
+  // Zoom -> Restore -> Minimize -> Close.
+  auto winClick = [&](float x, float y) {
+    io.AddMousePosEvent(x, y);
+    winFrame();
+    io.AddMouseButtonEvent(0, true);
+    winFrame();
+    io.AddMouseButtonEvent(0, false);
+    return winFrame();
+  };
+  CHECK(winClick(82, 38).action == WindowAction::Zoom && win.zoomed);
+  // In zoomed mode, Restore center is at (0 + 26 + 46, 0 + 26) = (72, 26).
+  CHECK(winClick(72, 26).action == WindowAction::Restore && !win.zoomed);
+  CHECK(winClick(59, 38).action == WindowAction::Minimize && win.minimized);
+  win.minimized = false;
+  CHECK(winClick(36, 38).action == WindowAction::Close && !win.visible);
   return 0;
 }
 } // namespace

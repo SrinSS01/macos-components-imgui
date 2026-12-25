@@ -91,8 +91,11 @@ bool Context::toggle(const char *id, Rect r, bool &on, ControlSize size) {
     knob = {knob.x - dx, knob.y - dy, knob.w + 2 * dx, knob.h + 2 * dy};
   }
   fill(r, rail, r.h / 2);
-  detail::drawThumb(*this, Thumb::Switch, knob,
-                    theme.dark && on ? rgb(0xfee5f1) : rgb(0xffffff), lift, r.x + r.w * .5f);
+  const auto rest = theme.dark && on ? (theme.accent == rgb(0xf74f9e)
+                                            ? rgb(0xfee5f1)
+                                            : detail::mixColor(rgb(0xffffff), track, .15f))
+                                     : rgb(0xffffff);
+  detail::drawThumb(*this, Thumb::Switch, knob, rest, lift, r.x + r.w * .5f);
   if (theme.contrast)
     outline(r, theme.ink(), r.h / 2);
   return old != on;

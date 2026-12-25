@@ -91,20 +91,84 @@ vec3 thumbLens(vec2 p, bool toggle) {
     vec3 halo=toggle ? (dark?vec3(15.90,6.93,10.87):vec3(-19.83,-28.94,-24.71))
                      : (dark?vec3(16.45,7.13,11.18):vec3(-20.50,-29.87,-25.50));
     vec3 behind=linearize(clamp(encode(base)+halo*(falloff/255.),0.,1.));
-    if(d>1.5*s+.5) return behind;
     vec2 normal=v/max(length(v),.001);
     vec2 axis=vec2(m.secondary.x,center.y);
+    float radial=clamp(length(v)/max(radius,.001),0.,1.);
+    if(toggle) {
+        float dPt=d/max(s,.001);
+        vec3 baseRGB=encode(base);
+        float baseChroma=max(max(baseRGB.r,baseRGB.g),baseRGB.b)-min(min(baseRGB.r,baseRGB.g),baseRGB.b);
+        float overRail=smoothstep(.14,.42,baseChroma);
+        if(dark) {
+            float ao=.045*overRail*exp(-max(dPt,0.)/1.4);
+            behind=linearize(clamp(baseRGB*(1.-ao)+halo*(falloff/255.)*(1.-.85*overRail),0.,1.));
+        }
+        if(d>1.5*s+.5) return behind;
+        // Paraxial 3/4 rail projection plus convex bevel refraction and RGB dispersion.
+        vec2 paraxial=p+((p-axis)+2.*(axis-center))*(lift/3.);
+        float nx2=normal.x*normal.x;
+        float bend=lift*s*(7.4*pow(radial,7.4)+3.1*nx2*pow(radial,4.4));
+        const float disp=.016;
+        vec2 src=paraxial-normal*bend;
+        vec3 sampleRGB=vec3(
+            encode(tap(paraxial-normal*(bend*(1.-disp)),0.)).r,
+            encode(tap(src,0.)).g,
+            encode(tap(paraxial-normal*(bend*(1.+disp)),0.)).b);
+        vec3 upSoft=encode(.35*tap(src-vec2(0.,.9*s),0.)+.4*tap(src-vec2(0.,1.9*s),0.)+.25*tap(src-vec2(0.,3.*s),0.));
+        vec3 dnSoft=encode(.6*tap(src+vec2(0.,.8*s),0.)+.4*tap(src+vec2(0.,1.6*s),0.));
+        float lum=Y(sampleRGB);
+        float chroma=max(max(sampleRGB.r,sampleRGB.g),sampleRGB.b)-min(min(sampleRGB.r,sampleRGB.g),sampleRGB.b);
+        float isRail=smoothstep(.05,.40,chroma);
+        float upRail=smoothstep(.05,.40,max(max(upSoft.r,upSoft.g),upSoft.b)-min(min(upSoft.r,upSoft.g),upSoft.b));
+        float dnRail=smoothstep(.05,.40,max(max(dnSoft.r,dnSoft.g),dnSoft.b)-min(min(dnSoft.r,dnSoft.g),dnSoft.b));
+        float dirSign=(center.x>=axis.x)?1.:-1.;
+        float capShade=clamp(-q.x*dirSign/max(m.primary.z*.5,1.),0.,1.)*radial*radial;
+        float cushion=isRail*(.085*(1.-upRail)+.055*capShade);
+        float lowerLip=isRail*(1.-dnRail)*.045;
+        vec3 reflection=encode(tap(p-normal*(9.2*s*lift),0.));
+        float colorful=smoothstep(.05,.42,length(reflection-Y(reflection)));
+        vec3 transmitted;
+        if(dark) {
+            vec3 body=sampleRGB+mix(.081,.028,smoothstep(.16,.55,lum));
+            float wallGlow=.024*pow(radial,3.5)*(1.-isRail);
+            transmitted=body*(1.-cushion)+wallGlow+lowerLip;
+        } else {
+            vec3 neutralBody=(sampleRGB-238./255.)*.81+231./255.;
+            vec3 railBody=sampleRGB+vec3(.042,.047,.044);
+            transmitted=mix(neutralBody,railBody,isRail);
+        }
+        transmitted+=.028*(reflection-sampleRGB)*(1.-isRail)*colorful;
+        // Beer-Lambert meniscus absorption on the upper-left arc and Fresnel glint on the lower-right arc.
+        float light=clamp(.5+.5*dot(normal,vec2(.58,.8146)),0.,1.);
+        vec3 beer=pow(max(reflection,vec3(0.)),vec3(1.82));
+        vec3 litRefl=mix(reflection,vec3(1.),dark?.12:.28);
+        vec3 caustic=mix(litRefl,beer,(1.-light)*(dark?.92:.58));
+        float upper=max(0.,-normal.y);
+        float down=max(0.,normal.y);
+        float specGlint=(dark?.17:.26)*pow(light,2.4);
+        caustic=clamp(caustic+specGlint,0.,1.);
+        vec3 meniscus=pow(max(baseRGB,vec3(0.)),vec3(2.15))*.84;
+        caustic=mix(caustic,meniscus,.76*overRail*(1.-.4*upper*upper));
+        vec3 neutralRim=dark?vec3(.24+.33*light):vec3(.67+.33*light);
+        vec3 edge=mix(neutralRim,caustic,colorful);
+        float shift=(.45+.55/max(s,1.))*s*down*down*lift;
+        coverage=clamp(.5-d+shift,0.,1.);
+        float rimPx=max(1.15,.62*s)*(1.+.60*upper*upper);
+        float rimT=clamp((d-.75*shift+rimPx+.45)/rimPx,0.,1.);
+        vec3 layer=mix(transmitted,edge,.91*pow(rimT,1.35));
+        if(m.state.w>.5) layer=m.tint.rgb;
+        layer=mix(m.tint.rgb,layer,lift);
+        return mix(behind,linearize(clamp(layer,0.,1.)),coverage);
+    }
+    if(d>1.5*s+.5) return behind;
     // The inset rail center lies halfway from the rail to the thumb.
     // Undo that translation and the 3/4 projection to find the source.
     vec2 source=p;
-    if(toggle) source+=((p-axis)+2.*(axis-center))*(lift/3.);
     // Fit to the displacement of shifted 8 pt registration bars. Near
     // the center transmission is straight. At the curved boundary the
     // sample turns inward far enough to wrap the rail around the cap.
-    float radial=clamp(length(v)/max(radius,.001),0.,1.);
-    float lens=toggle?m.optics.y:m.optics.y*s;
-    if(!toggle)
-        source-=normal*(lift*lens*pow(radial,8.36868));
+    float lens=m.optics.y*s;
+    source-=normal*(lift*lens*pow(radial,8.36868));
     vec3 sampleRGB=encode(tap(source,0.));
     float lum=Y(sampleRGB);
     float chroma=max(max(sampleRGB.r,sampleRGB.g),sampleRGB.b)-min(min(sampleRGB.r,sampleRGB.g),sampleRGB.b);
@@ -112,45 +176,32 @@ vec3 thumbLens(vec2 p, bool toggle) {
                           : sampleRGB+mix(-.009,.040,smoothstep(0.,.45,chroma));
     // At the rim the rail reappears in a narrow reflected band. Sample
     // inward along the capsule normal, separately from the transmitted ray.
-    vec3 reflection=encode(tap((toggle?source:p)-normal*lens,0.));
+    vec3 reflection=encode(tap(p-normal*lens,0.));
     float colorful=smoothstep(.05,.45,length(reflection-Y(reflection)));
     float light=.5+.5*dot(normal,vec2(.707107,.707107));
     vec3 edge=mix(vec3(.35,.18,.24),vec3(.54,.58,.60),light);
     if(!dark) edge=mix(vec3(.66,.5,.60),vec3(1.),light);
     edge=mix(edge,reflection+(light-.5)*vec3(.03,.30,.18),colorful);
     float rim=clamp(d+s+.5,0.,1.);
-    if(!toggle) {
-        // Independent, less focused reflected ray at the perimeter. Keep
-        // both rays live for neutral controls over video as well as accents.
-        // Neutral fit anchored to the flat probe. Reduce contrast near
-        // the sides, while preserving chromatic rails and their highlights.
-        float curve=pow(radial,4.);
-        float gain=(dark?.792:.808)-.13908*curve;
-        float neutral=dark?44./255.:238./255.;
-        float measured=dark?64./255.:231./255.;
-        vec3 body=(sampleRGB-neutral)*gain+measured;
-        vec3 pigment=mix(sampleRGB,vec3(1.),dark?.056:.08);
-        if(dark) pigment-=vec3(3.)/255.;
-        transmitted=mix(body,pigment,smoothstep(.05,.45,chroma));
-        // A second image of the rail spreads along the curve. Bend it
-        // independently of the primary ray and soften the specular fringe.
-        float reflectedWeight=curve*(1.-rim)*lift;
-        transmitted=mix(transmitted,reflection,.13908*reflectedWeight);
-        float glint=light*light;
-        edge=mix(reflection,sampleRGB,.35)+vec3((glint-.4)*.28);
-        edge=mix(edge,transmitted,dark?.25:.16);
-    }
-    if(toggle) {
-        // 1x 25F84: a two-row glint on the upper arc and a fine
-        // lower glint one row below the main transmitted body.
-        float down=max(0.,normal.y);
-        float lower=down*down;
-        float shift=s*lower*lift;
-        coverage=clamp(.5-d+shift,0.,1.);
-        float upper=max(0.,-normal.y);
-        rim=clamp(d+s*(1.+upper*upper)-shift+.5,0.,1.);
-        if(d < -s) edge=mix(dark?vec3(.35,.37,.39):vec3(.84,.82,.82),reflection,.81*colorful);
-    }
+    // Independent, less focused reflected ray at the perimeter. Keep
+    // both rays live for neutral controls over video as well as accents.
+    // Neutral fit anchored to the flat probe. Reduce contrast near
+    // the sides, while preserving chromatic rails and their highlights.
+    float curve=pow(radial,4.);
+    float gain=(dark?.792:.808)-.13908*curve;
+    float neutral=dark?44./255.:238./255.;
+    float measured=dark?64./255.:231./255.;
+    vec3 body=(sampleRGB-neutral)*gain+measured;
+    vec3 pigment=mix(sampleRGB,vec3(1.),dark?.056:.08);
+    if(dark) pigment-=vec3(3.)/255.;
+    transmitted=mix(body,pigment,smoothstep(.05,.45,chroma));
+    // A second image of the rail spreads along the curve. Bend it
+    // independently of the primary ray and soften the specular fringe.
+    float reflectedWeight=curve*(1.-rim)*lift;
+    transmitted=mix(transmitted,reflection,.13908*reflectedWeight);
+    float glint=light*light;
+    edge=mix(reflection,sampleRGB,.35)+vec3((glint-.4)*.28);
+    edge=mix(edge,transmitted,dark?.25:.16);
     vec3 layer=mix(transmitted,edge,rim*.9);
     if(m.state.w>.5) layer=m.tint.rgb;
     // The measured transition curve is fitted in display bytes.
