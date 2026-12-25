@@ -21,6 +21,7 @@ struct App {
   double gpu = -1;
   std::string device;
   // Input and bound values for reproducible thumb capture jobs.
+  bool switchProbe() const { return sample == "tracking/dark/green4x/toggle"; }
   bool tracking() const {
     return sample.starts_with("tracking/") || sample.starts_with("click/");
   }

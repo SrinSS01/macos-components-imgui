@@ -1,8 +1,14 @@
 # Video player
 
-[Showcase](video-player.png) · [Glass scrubber](video-scrub.png) · [Playback menu](video-options.png) · [Public API](../include/macui/player.hpp)
+[Cinema showcase](video-cinema.png) · [Cinema timeline](video-cinema-held.png) · [Inline showcase](video-player.png) · [Glass scrubber](video-scrub.png) · [Playback menu](video-options.png) · [Public API](../include/macui/player.hpp)
 
-The target is the inline WebKit video player on macOS 26.5.2 (25F84). The showcase opens on the paused animation with the controls visible. Opening a local movie starts on the poster with the centered play button. The upper-left control expands the player. The upper-right group contains the volume slider and mute control when audio is available. The lower group contains 15-second skips, playback, time labels, seeking and playback options. Narrow frames progressively remove controls.
+The showcase opens on **Cinema**. The segmented control below the picture switches to **Inline** without restarting the movie. The SDK defaults to Inline for compatibility.
+
+Cinema follows the supplied still. Relative to its approximately 464 × 260 raster, the central 64-pixel play control sits between 48-pixel ten-second skip buttons with centers 76 pixels apart. The close and mini-player buttons and the timeline are about 34 pixels tall. At the reference size, the timeline rail is 347 pixels wide. It shows elapsed and remaining time and exposes the thumb for interaction. On smaller frames, corner actions and skips give way to the main controls. The showcase mini-player keeps the same media clock in the lower right of the page. Closing pauses the movie and preserves the playhead for reopening.
+
+These are estimates from the user's screenshot at an assumed 1× scale. The source app, build, physical scale, glass parameters and interaction timing are unverified. The native WebKit scores below apply only to Inline.
+
+Inline targets the WebKit video player on macOS 26.5.2 (25F84). Opening a local movie starts on the poster with the centered play button. The upper-left control expands the player. The upper-right group contains the volume slider and mute control when audio is available. The lower group contains 15-second skips, playback, time labels, seeking and playback options. Narrow frames progressively remove controls.
 
 Each glass group samples the video below it. Hovering or pressing a button introduces its own lens. Grabbing either thumb lifts the glass over the live rail. Reduce Transparency and hosts without a glass callback get solid controls. Reduce Motion snaps the transitions. The three-second idle delay, interaction feedback and menu choices are provisional.
 
@@ -14,7 +20,12 @@ Keep one `Player` per movie and a unique ID per overlay. Initialize the duration
 #include <macui/player.hpp>
 
 void drawMovie(MacUI::Context& ui, MacUI::Player& player, ImTextureID frame) {
-    auto bounds = ui.next(0, 320);
+    player.style = MacUI::PlayerStyle::Cinema;
+    if (player.closed) {
+        if (ui.button("reopen", "Reopen player")) player.closed = false;
+        return;
+    }
+    auto bounds = player.mini ? ui.next(320, 180) : ui.next(0, 320);
     ui.draw->AddImage(frame, bounds.min(), bounds.max());
     MacUI::videoControls(ui, "movie", bounds, player, true);
 }
@@ -26,12 +37,14 @@ Before drawing, call `player.advance(ui.delta)` once when using the SDK clock. A
 |---|---|
 | `duration`, `position` | Use seconds. Supply a positive finite duration. Call `seek(seconds)` to clamp to the track. |
 | `playing`, `scrubbing`, `rate`, `loop` | Update the decoder at the selected time. Pause audio while scrubbing. The SDK clock handles looping and end of stream. |
-| `poster` | Set true on a new file to show the initial play button. |
+| `style` | Choose `PlayerStyle::Inline` or `PlayerStyle::Cinema`. |
+| `mini`, `closed` | Cinema sets these flags. The host positions the smaller frame and stops audio when closed. Reset `closed` to reopen. |
+| `poster` | Set true on a new file to show the initial play button in Inline. |
 | `muted`, `volume`, `showVolume` | Apply zero gain when muted. Otherwise use the normalized volume. Hide the group for silent sources. |
 | `expanded`, `allowExpand` | React to changes in your host window or omit the control. |
-| `remaining` | Show negative remaining time in place of duration. |
+| `remaining` | Show negative remaining time in Inline. Cinema always uses remaining time. |
 
-Space toggles playback, the horizontal arrows skip 15 seconds, M toggles mute, F toggles full screen and Escape exits it. Text entry and open popups suppress player shortcuts. Keyboard navigation leaves activation to the focused control. The double chevron opens a viewport-constrained menu with 0.5×, 1×, 1.25×, 1.5× and 2× playback, looping and time display.
+Space toggles playback, the horizontal arrows skip 10 seconds in Cinema or 15 seconds in Inline, M toggles mute, F toggles full screen and Escape exits it. Text entry and open popups suppress player shortcuts. Keyboard navigation leaves activation to the focused control. Inline exposes volume, full screen and options within the picture. Its double chevron opens a viewport-constrained menu with 0.5×, 1×, 1.25×, 1.5× and 2× playback, looping and time display.
 
 ## Showcase sources
 
@@ -41,10 +54,10 @@ The [animated landscape](../apps/showcase/player.cpp) uses only drawing primitiv
 ./build/showcase --page 14
 ./build/showcase --video "/path/to/movie.mp4"
 ./build/showcase --page 14 --hold Timeline --frames 30 --output build/scrub.png
-./build/showcase --page 14 --click "Playback options" --frames 10 --output build/options.png
+./build/showcase --page 14 --click "Inline" --click "Playback options" --frames 10 --output build/options.png
 ```
 
-The [showcase adapter](../apps/showcase/movie.cpp) reads finite local files and converts SDR video to RGBA8 at up to 1280 × 720. Decode and seeks run synchronously and can stall on expensive streams. Audio uses a separate demux position and SDL output. Rate changes affect pitch. The [Vulkan uploader](../apps/showcase/video_texture.hpp) recycles mapped coherent buffers after the acquired image fence. A resolution change drains the queue before replacing the texture. An unchanged frame uses the previous image. Hiding the page or minimizing the host pauses playback. Streaming, DRM, HDR, subtitle rendering, rotation metadata, AirPlay and picture-in-picture are outside this implementation.
+The [showcase adapter](../apps/showcase/movie.cpp) reads finite local files and converts SDR video to RGBA8 at up to 1280 × 720. Decode and seeks run synchronously and can stall on expensive streams. Audio uses a separate demux position and SDL output. Rate changes affect pitch. The [Vulkan uploader](../apps/showcase/video_texture.hpp) recycles mapped coherent buffers after the acquired image fence. A resolution change drains the queue before replacing the texture. An unchanged frame uses the previous image. Hiding the page or minimizing the host pauses playback. Streaming, DRM, HDR, subtitle rendering, rotation metadata, AirPlay and system-wide picture-in-picture are outside this implementation.
 
 ## Native reference and calibration
 

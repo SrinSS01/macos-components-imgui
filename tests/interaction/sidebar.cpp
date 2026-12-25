@@ -114,6 +114,7 @@ int main(int argc, char **argv) {
   draw(.4);
   CHECK(layout.detail.x == 0 && layout.detail.w == 1140);
   CHECK(!captured.sidebar && layout.toggle.x >= 0);
+  CHECK(captured.capsule && captured.lens == 18);
   int before = renders;
   click(85, 65);
   CHECK(clicks == 1 && renders == before);

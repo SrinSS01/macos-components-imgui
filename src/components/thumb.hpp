@@ -38,19 +38,26 @@ inline float fillLength(float width, float center, float value) {
                     std::min(width, width * 4 * value));
 }
 
-inline void fillSlider(Context &ui, Rect track, float center, float value, Color color) {
+inline float fillSlider(Context &ui, Rect track, float center, float value, Color color) {
   float length = fillLength(track.w, center - track.x, value);
   if (length > 0)
     ui.fill({track.x, track.y, length, track.h}, color, track.h * .5f);
+  return length;
 }
 
 // Transmit the live track through the expanded capsule. The switch projection
 // moves between the rail center and the thumb center as the thumb moves.
-inline void drawThumb(Context &ui, Thumb kind, Rect r, Color rest, float a, float axis) {
+inline void drawThumb(Context &ui, Thumb kind, Rect r, Color rest, float a, float axis,
+                      Rect track = {}, float fillWidth = 0, Color active = 0) {
   if (a && ui.glassCallback && !ui.theme.opaque) {
     Glass g{r.x, r.y, r.w, r.h, r.h / 2};
     g.thumb = kind;
     g.trackCenter = axis;
+    if (track.h > 0) {
+      const auto color = ImGui::ColorConvertU32ToFloat4(active);
+      g.rail = {track.x, track.x + fillWidth, track.y + track.h / 2, track.h / 2,
+                {color.x, color.y, color.z}};
+    }
     g.press = a;
     g.blur = 0;
     g.shadow = a; // displaced halo outside the raised thumb

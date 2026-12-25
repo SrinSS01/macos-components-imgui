@@ -95,7 +95,7 @@ bool Context::toggle(const char *id, Rect r, bool &on, ControlSize size) {
                                             ? rgb(0xfee5f1)
                                             : detail::mixColor(rgb(0xffffff), track, .15f))
                                      : rgb(0xffffff);
-  detail::drawThumb(*this, Thumb::Switch, knob, rest, lift, r.x + r.w * .5f);
+  detail::drawThumb(*this, Thumb::Switch, knob, rest, lift, r.x + r.w * .5f, r, r.w, track);
   if (theme.contrast)
     outline(r, theme.ink(), r.h / 2);
   return old != on;
@@ -125,7 +125,7 @@ bool Context::menu(const char *id, Rect r, const std::vector<std::string> &choic
   float height = choices.size() * 26 + 12, idealY = r.y - index * 26 - 6;
   auto panel = detail::fit(detail::popupArea(), {r.x, idealY, std::max(r.w, 165.f), height});
   bool changed = false;
-  if (detail::Popup menu{*this, "options", panel, height, h.clicked, false, 13,
+  if (detail::Popup menu{*this, "options", panel, height, h.clicked, 13,
                          std::clamp(panel.y - idealY, 0.f, height - panel.h)}) {
     for (int i = 0; i < choices.size(); ++i) {
       ImGui::PushID(i);
@@ -163,7 +163,12 @@ void Context::popover(Rect anchor, ImVec2 size, const std::string &title) {
     return;
   const float y = b.above ? r.max().y : r.y, sign = b.above ? -1.f : 1.f;
   draw->PushClipRectFullScreen();
-  for (int i = 0; i < 2; i++) {
+  if (glassCallback && !theme.opaque) {
+    Glass panel{r.x, r.y, r.w, r.h, 20};
+    panel.arrow = {b.base, b.tip, b.halfWidth, sign * b.depth};
+    panel.shadow = 0; // No exterior shadow in the 25F84 popover captures.
+    glass(panel);
+  } else for (int i = 0; i < 2; i++) {
     auto c = i ? rgb(theme.dark ? 0x252525 : 0xf7f7f7) : rgb(theme.dark ? 0x3d3d3d : 0xffffff);
     fill(r.inset(i), c, 20 - i);
     const float base = y + sign * std::min(r.h, 2.f + i);

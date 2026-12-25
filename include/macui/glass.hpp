@@ -27,6 +27,17 @@ struct Glass {
   float trackCenter{};
   bool capsule{}; // circular end caps for navigation controls
   bool media{}; // WebKit overlay. tint[3] carries visibility.
+  // Painted slider segment or full switch rail, in the same coordinate space as the thumb.
+  // The accent remains available for ambient reflections even at zero fill.
+  struct {
+    float start{}, end{}, y{}, halfHeight{};
+    float rgb[3]{}; // straight sRGB accent, including when the switch is off
+  } rail;
+  // Optional popover arrow. Positive depth points up, negative down.
+  // Uses the second shape slot and cannot be combined with a merge.
+  struct {
+    float base{}, tip{}, halfWidth{}, depth{};
+  } arrow;
 };
 
 // Single-queue recorder. Destroy after pending submissions have completed.

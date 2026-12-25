@@ -1,16 +1,16 @@
 {
   "width": 320,
   "height": 160,
-  "changed_pixels": 1624,
-  "absolute_sum": 11166,
-  "mae": 0.0726953125,
-  "max_abs": 81,
-  "ssim": 0.9979785904073954,
+  "changed_pixels": 1880,
+  "absolute_sum": 9246,
+  "mae": 0.0601953125,
+  "max_abs": 94,
+  "ssim": 0.9987564122150652,
   "delta_e_2000_median": 0.0,
-  "delta_e_2000_mean": 0.04771100862487677,
+  "delta_e_2000_mean": 0.04211160476895484,
   "delta_e_2000_p95": 0.0,
-  "delta_e_2000_max": 17.71594145950924,
-  "edge_max_px": 3.0,
+  "delta_e_2000_max": 22.213873194924773,
+  "edge_max_px": 1.4142135623730951,
   "edge_p95_px": 1.0,
   "reference": {
     "file": "dark-held.png",
@@ -44,7 +44,7 @@
   },
   "candidate": {
     "file": "dark-held.png",
-    "sha256": "c77bc0ceebd53942534112e82922b07f9aad02884e9aaade3a6f993656fad8f8",
+    "sha256": "4734477f1e0f6afabe11f0629732fe01c770d8e342759846ed2b48fc03a17292",
     "profile": "sRGB",
     "metadata": {
       "targetBuild": "25F84",

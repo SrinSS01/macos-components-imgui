@@ -60,9 +60,11 @@ int run() {
                              {"Export", "", 0, false, false, {{"PNG", "", 2}, {"PDF", "", 3}}}};
   std::vector<Menu> menus{{"File", items}};
   enum Mode { Options, Commands, ContextMenu, MenuBar, Combo, Popover } mode = Options;
+  std::vector<Glass> surfaces;
+  bool renderer = true;
   auto frame = [&]() {
     ImGui::NewFrame();
-    ui.begin(ui.time + io.DeltaTime, discard);
+    ui.begin(ui.time + io.DeltaTime, renderer ? discard : nullptr);
     if (mode == Options)
       ui.menu("options", trigger, choices, choice);
     if (mode == Commands || mode == ContextMenu) {
@@ -78,6 +80,11 @@ int run() {
       ui.popover(trigger, {160, 64}, "Details");
     ui.end();
     ImGui::Render();
+    surfaces.clear();
+    for (auto *list : ImGui::GetDrawData()->CmdLists)
+      for (const auto &cmd : list->CmdBuffer)
+        if (cmd.UserCallback == discard)
+          surfaces.push_back(*static_cast<const Glass *>(cmd.UserCallbackData));
   };
   auto click = [&](float x, float y, int mouse = 0) {
     io.AddMousePosEvent(x, y);
@@ -111,6 +118,7 @@ int run() {
   frame();
   click(570, 351);
   CHECK(visible("One") && visible("Six"));
+  CHECK(surfaces.size() == 1 && surfaces.front().scale == 2);
   choose("Six");
   CHECK(choice == 5);
   trigger = {5, 5, 100, 24};
@@ -123,6 +131,7 @@ int run() {
   CHECK(visible("Open") && item("Export").max().y < trigger.y);
   choose("Export");
   CHECK(visible("PNG") && item("PNG").max().x < item("Export").x);
+  CHECK(surfaces.size() == 2);
   io.DisplaySize = {500, 300};
   trigger = {390, 260, 100, 24};
   frame();
@@ -141,6 +150,7 @@ int run() {
   mode = Combo;
   click(478, 270);
   CHECK(visible("One") && visible("Six") && item("Six").max().y < trigger.y);
+  CHECK(surfaces.size() == 1);
   choose("Three");
   CHECK(comboValue == "Three");
   mode = Options;
@@ -162,6 +172,18 @@ int run() {
   mode = Popover;
   frame();
   CHECK(!ImGui::GetDrawData()->CmdLists.empty());
+  CHECK(surfaces.size() == 1 && surfaces[0].arrow.depth == -24);
+  CHECK(surfaces[0].arrow.tip == 195 && surfaces[0].arrow.halfWidth == 26);
+  trigger = {30, 15, 75, 20};
+  frame();
+  CHECK(surfaces.size() == 1 && surfaces[0].arrow.depth == 24);
+  ui.theme.opaque = true;
+  frame();
+  CHECK(surfaces.empty());
+  ui.theme.opaque = false;
+  renderer = false;
+  frame();
+  CHECK(surfaces.empty());
   for (auto *list : ImGui::GetDrawData()->CmdLists)
     for (auto &v : list->VtxBuffer)
       CHECK(v.pos.x >= 0 && v.pos.x <= io.DisplaySize.x && v.pos.y >= 0 &&

@@ -388,7 +388,8 @@ void App::draw() {
   // widget. Resolve its position once, before the track starts responding.
   const size_t step = (frame - 1) / clickFrames;
   bool click = step < clicks.size() && (frame - 1) % clickFrames == 0;
-  if (click || (frame == 1 && !hold.empty())) {
+  const int holdStart = int(clicks.size()) * clickFrames + 1;
+  if (click || (frame == holdStart && !hold.empty())) {
     const auto &name = click ? clicks[step] : hold;
     const auto item =
         std::find_if(u.semantics.rbegin(), u.semantics.rend(), [&](const auto &e) {

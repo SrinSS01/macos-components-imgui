@@ -1,15 +1,15 @@
 {
   "width": 320,
   "height": 160,
-  "changed_pixels": 2357,
-  "absolute_sum": 46486,
-  "mae": 0.3026432291666667,
-  "max_abs": 136,
-  "ssim": 0.9935004476377923,
+  "changed_pixels": 3258,
+  "absolute_sum": 89710,
+  "mae": 0.5840494791666667,
+  "max_abs": 123,
+  "ssim": 0.9897628920621592,
   "delta_e_2000_median": 0.0,
-  "delta_e_2000_mean": 0.14574513827178343,
-  "delta_e_2000_p95": 0.0,
-  "delta_e_2000_max": 35.63290638073488,
+  "delta_e_2000_mean": 0.24734676285609367,
+  "delta_e_2000_p95": 0.665286558964691,
+  "delta_e_2000_max": 32.24003298858775,
   "edge_max_px": 2.23606797749979,
   "edge_p95_px": 1.0,
   "reference": {
@@ -44,7 +44,7 @@
   },
   "candidate": {
     "file": "toggle-dark-mid.png",
-    "sha256": "7e9a4726a4c7cb924e2b888d3e2b066407ca30bc7416e2e717b0ffcafa86f8f5",
+    "sha256": "b9b424260c04c61710159533b6c6bb69717d5d36b524b971d76ddf0464befab3",
     "profile": "sRGB",
     "metadata": {
       "targetBuild": "25F84",
@@ -81,7 +81,7 @@
   "baseline_error_px": null,
   "blockers": [],
   "gates": {
-    "ssim": true,
+    "ssim": false,
     "delta_e": true,
     "frame_max_px": true,
     "edge_max_px": false

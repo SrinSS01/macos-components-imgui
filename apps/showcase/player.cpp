@@ -16,6 +16,7 @@ Player demo() {
   return p;
 }
 Player state = demo();
+int layout = 0;
 std::string title = "Evening passage", problem;
 #ifdef MACUI_FFMPEG
 std::unique_ptr<Movie> movie;
@@ -142,6 +143,7 @@ void releasePlayer() {
   movie.reset();
 #endif
   state = demo();
+  state.style = layout ? PlayerStyle::Inline : PlayerStyle::Cinema;
   problem.clear();
   title = "Evening passage";
 }
@@ -176,14 +178,25 @@ void App::playerPage(Context &u, Rect r) {
       std::fprintf(stderr, "%s\n", problem.c_str());
     videoPath.clear();
   }
+  state.style = layout ? PlayerStyle::Inline : PlayerStyle::Cinema;
   state.advance(u.delta);
   Rect screen = r;
   if (!expanded) {
     screen = fitMovie({r.x, r.y, r.w, r.h - 84}, 16.f / 9);
     float y = screen.max().y + 16;
-    strong(u, {screen.x, y, screen.w - 260, 24}, title, 17);
-    std::string info = "Silent demo    ·    Space to play or pause    ·    ←  →  Skip 15s    · "
-                       "   F  Full screen";
+    float right = screen.max().x;
+#ifdef MACUI_FFMPEG
+    right -= movie ? 228 : 122;
+#endif
+    if (segments(u, "controls", {right - 160, y + 4, 160, 28}, {"Cinema", "Inline"}, layout)) {
+      state.style = layout ? PlayerStyle::Inline : PlayerStyle::Cinema;
+      state.mini = false;
+      state.idle = 0;
+    }
+    strong(u, {screen.x, y, std::max(0.f, right - screen.x - 172), 24}, title, 17);
+    std::string info =
+        std::string("Silent demo    ·    Space  Play or pause    ·    ←  →  Skip ") +
+        (layout ? "15s" : "10s") + "    ·    F  Full screen";
 #ifdef MACUI_FFMPEG
     if (movie) {
       info = std::to_string(movie->width()) + " × " + std::to_string(movie->height()) +
@@ -199,9 +212,26 @@ void App::playerPage(Context &u, Rect r) {
     info = "Built-in animation    ·    Install FFmpeg development libraries and rebuild for "
            "local files";
 #endif
-    u.text({screen.x, y + 26, screen.w - 120, 22}, problem.empty() ? info : problem, 12,
+    u.text({screen.x, y + 36, screen.w, 22}, problem.empty() ? info : problem, 12,
            problem.empty() ? u.theme.muted() : rgb(0xef5b50));
   }
+  if (state.closed || state.mini) {
+    u.fill(screen, rgb(u.theme.dark ? 0x29292b : 0xe8e8ed), 24);
+    float mid = screen.x + screen.w / 2;
+    float cy = screen.y + (state.closed ? screen.h / 2 : screen.h * .18f);
+    if (u.button("restore", {mid - 76, cy - 15, 152, 30},
+                 state.closed ? "Reopen player" : "Restore to full size")) {
+      state.closed = state.mini = false;
+      state.idle = 0;
+    }
+    if (state.closed)
+      return;
+    if (state.mini) {
+      float w = std::min({464.f, screen.w - 24, screen.h * .6f * 16 / 9});
+      screen = {screen.max().x - w - 12, screen.max().y - w * 9 / 16 - 12, w, w * 9 / 16};
+    }
+  }
+  bool mini = state.mini;
   u.fill(screen, rgb(0));
 #ifdef MACUI_FFMPEG
   if (movie) {
@@ -221,5 +251,30 @@ void App::playerPage(Context &u, Rect r) {
 #endif
     passage(u.draw, fitMovie(screen, 16.f / 9), float(state.position));
   videoControls(u, "video", screen, state, true);
+#ifdef MACUI_FFMPEG
+  if (state.closed && movie)
+    movie->update(state.position, false, state.rate, 0);
+#endif
+  if (!expanded && state.style == PlayerStyle::Cinema) {
+    // Cover the four corners of both the procedural and decoded video.
+    auto bg = mini ? rgb(u.theme.dark ? 0x29292b : 0xe8e8ed)
+                   : rgb(u.theme.dark ? 0x1c1c1e : 0xf6f6f8);
+    float radius = std::min(24.f, screen.h / 4);
+    for (float dx : {-1.f, 1.f})
+      for (float dy : {-1.f, 1.f}) {
+        float x = dx > 0 ? screen.x : screen.max().x, y = dy > 0 ? screen.y : screen.max().y;
+        ImVec2 last{x, y + dy * radius};
+        auto flags = u.draw->Flags;
+        u.draw->Flags &= ~ImDrawListFlags_AntiAliasedFill;
+        for (int i = 1; i <= 24; i++) {
+          float a = i * 1.5707963f / 24;
+          ImVec2 next{x + dx * radius * (1 - std::cos(a)), y + dy * radius * (1 - std::sin(a))};
+          u.draw->AddTriangleFilled({x, y}, last, next, bg);
+          last = next;
+        }
+        u.draw->Flags = flags;
+      }
+    u.outline(screen, rgb(0xffffff, 60), radius, 1);
+  }
   expanded = state.expanded;
 }

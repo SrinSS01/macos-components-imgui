@@ -238,6 +238,9 @@ void GlassRenderer::draw(VkCommandBuffer cmd, VkImage target, VkExtent2D extent,
   if (!extent.width || !extent.height || g.w <= 0 || g.h <= 0 || g.scale <= 0)
     return;
   const bool pair = g.w2 > 0 && g.h2 > 0;
+  const bool arrow = g.arrow.depth != 0 && g.arrow.halfWidth > 0;
+  if (arrow && (pair || g.thumb != Thumb::None))
+    throw std::invalid_argument("The popover arrow needs its own secondary shape slot");
   const int width = int(extent.width), height = int(extent.height);
   const float press = std::clamp(g.press, 0.f, 1.f);
   const float spread =
@@ -246,6 +249,13 @@ void GlassRenderer::draw(VkCommandBuffer cmd, VkImage target, VkExtent2D extent,
   int y0 = int(std::floor((pair ? std::min(g.y, g.y2) : g.y) - spread));
   int x1 = int(std::ceil((pair ? std::max(g.x + g.w, g.x2 + g.w2) : g.x + g.w) + spread));
   int y1 = int(std::ceil((pair ? std::max(g.y + g.h, g.y2 + g.h2) : g.y + g.h) + spread));
+  if (arrow) {
+    const float tipY = (g.arrow.depth > 0 ? g.y : g.y + g.h) - g.arrow.depth;
+    x0 = std::min(x0, int(std::floor(g.arrow.tip - spread)));
+    x1 = std::max(x1, int(std::ceil(g.arrow.tip + spread)));
+    y0 = std::min(y0, int(std::floor(tipY - spread)));
+    y1 = std::max(y1, int(std::ceil(tipY + spread)));
+  }
   if (g.clip.extent.width && g.clip.extent.height) {
     x0 = std::max(x0, g.clip.offset.x);
     y0 = std::max(y0, g.clip.offset.y);
@@ -317,7 +327,7 @@ void GlassRenderer::draw(VkCommandBuffer cmd, VkImage target, VkExtent2D extent,
   VkRect2D clip{{x0, y0}, {uint32_t(x1 - x0), uint32_t(y1 - y0)}};
   vkCmdSetViewport(cmd, 0, 1, &vp);
   vkCmdSetScissor(cmd, 0, 1, &clip);
-  const float push[8][4]{
+  float push[8][4]{
       {g.x, g.y, g.w, g.h},
       {g.thumb == Thumb::None ? g.x2 : g.trackCenter, g.y2, pair ? g.w2 : 0.f, g.h2},
       {g.tint[0], g.tint[1], g.tint[2], std::clamp(g.tint[3], 0.f, 1.f)},
@@ -328,6 +338,23 @@ void GlassRenderer::draw(VkCommandBuffer cmd, VkImage target, VkExtent2D extent,
       {float(g.debug), float(top), mirror,
        float(g.inactive) + 2.f * float(g.sidebar) + 4.f * float(g.thumb) +
            16.f * float(g.capsule) + 32.f * float(g.media)}};
+  // Tracking thumbs are single capsules. Reuse the unused second shape, merge
+  // parameters and tint strength to stay within Vulkan's 128 byte minimum.
+  if (arrow) {
+    push[7][3] += 64;
+    push[1][0] = g.arrow.base;
+    push[1][1] = g.arrow.tip;
+    push[1][2] = g.arrow.halfWidth;
+    push[1][3] = g.arrow.depth;
+  } else if (g.thumb == Thumb::Slider || (g.thumb == Thumb::Switch && g.rail.halfHeight > 0)) {
+    push[1][0] = g.rail.start;
+    push[1][1] = g.rail.end;
+    push[1][2] = g.rail.y;
+    push[1][3] = g.rail.halfHeight;
+    push[3][1] = g.rail.rgb[0];
+    push[3][2] = g.rail.rgb[1];
+    push[2][3] = g.rail.rgb[2];
+  }
   vkCmdPushConstants(cmd, impl_->layout, VK_SHADER_STAGE_FRAGMENT_BIT, 0, sizeof(push), push);
   vkCmdDraw(cmd, 3, 1, 0, 0);
   vkCmdEndRenderPass(cmd);

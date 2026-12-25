@@ -1,16 +1,16 @@
 {
   "width": 320,
   "height": 160,
-  "changed_pixels": 2288,
-  "absolute_sum": 22098,
-  "mae": 0.1438671875,
-  "max_abs": 56,
-  "ssim": 0.9966466062005679,
+  "changed_pixels": 3231,
+  "absolute_sum": 75461,
+  "mae": 0.4912825520833333,
+  "max_abs": 115,
+  "ssim": 0.9881672740672824,
   "delta_e_2000_median": 0.0,
-  "delta_e_2000_mean": 0.08719961238582236,
-  "delta_e_2000_p95": 0.0,
-  "delta_e_2000_max": 20.26776693660244,
-  "edge_max_px": 3.0,
+  "delta_e_2000_mean": 0.20875294915537185,
+  "delta_e_2000_p95": 0.7363281211078901,
+  "delta_e_2000_max": 39.75825908899478,
+  "edge_max_px": 3.1622776601683795,
   "edge_p95_px": 1.0,
   "reference": {
     "file": "toggle-dark-held.png",
@@ -44,7 +44,7 @@
   },
   "candidate": {
     "file": "toggle-dark-held.png",
-    "sha256": "423951224fe912485722df6046c8a29686b96ea692260858507cefddfcef2005",
+    "sha256": "676b7783c6cd40d131e7e778407039ba1379db355f093571adc2f442d74f2c32",
     "profile": "sRGB",
     "metadata": {
       "targetBuild": "25F84",
@@ -81,7 +81,7 @@
   "baseline_error_px": null,
   "blockers": [],
   "gates": {
-    "ssim": true,
+    "ssim": false,
     "delta_e": true,
     "frame_max_px": true,
     "edge_max_px": false

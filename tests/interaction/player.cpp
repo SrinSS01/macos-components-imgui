@@ -173,5 +173,44 @@ int main() {
   p.loop = false;
   p.advance(100);
   CHECK(!p.playing && p.position == 120);
+  p = Player{};
+  p.duration = 524;
+  p.position = 48;
+  p.style = PlayerStyle::Cinema;
+  video = {32, 44, 464, 260};
+  frame();
+  CHECK(surfaces.size() == 6 && find("Play").w == 64 && find("Back 10 seconds").w == 48);
+  CHECK(find("Close player").x == 40 && find("Picture in picture").max().x == 488);
+  CHECK(find("Timeline").x == 87 && find("Timeline").w == 347);
+  for (const auto &surface : surfaces)
+    CHECK(surface.media && surface.capsule && surface.shadow > 0);
+  down("Forward 10 seconds");
+  up();
+  CHECK(p.position == 58);
+  key(ImGuiKey_LeftArrow);
+  CHECK(p.position == 48);
+  down("Timeline");
+  const auto rail = find("Timeline");
+  const auto target = (io.MousePos.x - rail.x) / rail.w * p.duration;
+  CHECK(p.scrubbing && std::abs(p.position - target) < .001 &&
+        surfaces.back().thumb == Thumb::Slider);
+  up();
+  down("Play");
+  up();
+  CHECK(p.playing);
+  down("Picture in picture");
+  up();
+  CHECK(p.playing && p.mini && !p.expanded);
+  down("Restore player");
+  up();
+  CHECK(!p.mini && p.playing);
+  down("Close player");
+  up();
+  CHECK(p.closed && !p.playing && surfaces.empty() && u.semantics.empty());
+  p.closed = false;
+  p.duration = 4100;
+  video = {30, 50, 186, 100};
+  frame();
+  CHECK(find("Play").w == 48 && find("Timeline").w > 0 && !find("Back 10 seconds").w);
   ImGui::DestroyContext();
 }

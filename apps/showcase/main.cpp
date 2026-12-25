@@ -458,8 +458,9 @@ int main(int argc, char **argv) {
     app.limit = 6;
   if (!app.hold.empty() && (!app.sample.empty() || app.limit < 3))
     return 2;
-  if (!app.clicks.empty() && (!app.sample.empty() || !app.hold.empty() ||
-                              app.limit < int(app.clicks.size()) * App::clickFrames))
+  if (!app.clicks.empty() && (!app.sample.empty() ||
+                              app.limit < int(app.clicks.size()) * App::clickFrames +
+                                              (app.hold.empty() ? 0 : 3)))
     return 2;
   if (jobs.empty())
     jobs.push_back(app);
@@ -607,6 +608,11 @@ int main(int argc, char **argv) {
       // Start the Dear ImGui frame
       ImGui_ImplVulkan_NewFrame();
       ImGui_ImplSDL3_NewFrame();
+      // Exercise the regular desktop switch at a 4x framebuffer scale.
+      if (app.switchProbe()) {
+        io.DisplaySize = {80, 40};
+        io.DisplayFramebufferScale = {4, 4};
+      }
       bool sampleHover =
           app.sample.starts_with("hovered/") || app.sample.starts_with("pressed/");
       ImVec2 pointer{-FLT_MAX, -FLT_MAX};
@@ -617,9 +623,10 @@ int main(int argc, char **argv) {
         if (step == 2 || step == 3)
           io.AddMouseButtonEvent(0, step == 2);
       }
-      if (!app.hold.empty() && app.frame >= 1) {
+      const int holdStart = int(app.clicks.size()) * App::clickFrames + 1;
+      if (!app.hold.empty() && app.frame >= holdStart) {
         io.AddMousePosEvent(app.holdPoint.x, app.holdPoint.y);
-        if (app.frame == 2)
+        if (app.frame == holdStart + 1)
           io.AddMouseButtonEvent(0, true);
       }
       if (app.tracking())

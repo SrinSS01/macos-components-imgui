@@ -1,0 +1,90 @@
+{
+  "width": 320,
+  "height": 160,
+  "changed_pixels": 2334,
+  "absolute_sum": 10954,
+  "mae": 0.07131510416666667,
+  "max_abs": 108,
+  "ssim": 0.998633253770245,
+  "delta_e_2000_median": 0.0,
+  "delta_e_2000_mean": 0.047384574157270674,
+  "delta_e_2000_p95": 0.0,
+  "delta_e_2000_max": 18.08559635592567,
+  "edge_max_px": 2.0,
+  "edge_p95_px": 1.0,
+  "reference": {
+    "file": "blue-dark-almost.png",
+    "sha256": "6f4a644ee61f36e866683e05c21a40cd49b779096c3d64cb1360da03a5a48ebf",
+    "profile": "sRGB",
+    "metadata": {
+      "frame": [
+        80,
+        72,
+        160,
+        16
+      ],
+      "scale": 1,
+      "appearance": "dark",
+      "controlSize": "regular",
+      "increaseContrast": false,
+      "reduceTransparency": false,
+      "reduceMotion": false,
+      "osBuild": "25F84",
+      "component": "slider",
+      "state": "dragging",
+      "active": true,
+      "width": 320,
+      "height": 160,
+      "colorSpace": "sRGB",
+      "background": "#2c2c2e",
+      "accent": "#007aff",
+      "value": 0.99,
+      "source": "reference/measurements/slider-lens/blue-dark/almost.png"
+    }
+  },
+  "candidate": {
+    "file": "blue-dark-almost.png",
+    "sha256": "b9d2fcfe851354a8123e721868e0e26e14a65ef9874a37a4b06a6b59c74c598f",
+    "profile": "sRGB",
+    "metadata": {
+      "targetBuild": "25F84",
+      "active": true,
+      "scale": 1,
+      "width": 320,
+      "height": 160,
+      "colorSpace": "sRGB",
+      "state": "dragging",
+      "controlSize": "regular",
+      "appearance": "dark",
+      "component": "slider",
+      "background": "#2c2c2e",
+      "frame": [
+        80,
+        72,
+        160,
+        16
+      ],
+      "accent": "#007aff",
+      "increaseContrast": false,
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "capture": "Vulkan",
+      "pointerInside": true,
+      "frameIndex": 65,
+      "value": 0.99
+    }
+  },
+  "unrecorded_conditions": [
+    "locale"
+  ],
+  "frame_max_px": 0.0,
+  "baseline_error_px": null,
+  "blockers": [],
+  "gates": {
+    "ssim": true,
+    "delta_e": true,
+    "frame_max_px": true,
+    "edge_max_px": false
+  },
+  "status": "outside tolerance"
+}

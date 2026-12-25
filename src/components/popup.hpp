@@ -73,7 +73,7 @@ class Popup {
 public:
   Rect bounds{};
   float top{};
-  Popup(Context &ctx, const char *id, Rect panel, float contentHeight, bool opening, bool glass,
+  Popup(Context &ctx, const char *id, Rect panel, float contentHeight, bool opening,
         float radius, float initialScroll = 0)
       : ui(ctx) {
     if (!ImGui::IsPopupOpen(id) || panel.w <= 0 || panel.h <= 0)
@@ -92,7 +92,7 @@ public:
     auto p = ImGui::GetWindowPos();
     bounds = {p.x, p.y, panel.w, panel.h};
     ui.draw->PushClipRectFullScreen();
-    if (glass)
+    if (ui.glassCallback && !ui.theme.opaque)
       ui.glass({p.x, p.y, panel.w, panel.h, radius});
     else {
       for (int i = 12; i > 0; --i)

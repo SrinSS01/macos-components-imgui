@@ -133,18 +133,23 @@ bool slider(Context &ui, const char *id, Rect r, float &value) {
                               : rgb(ui.theme.dark ? 0xffffff : 0, 25);
   auto active =
       ui.theme.dark && ui.theme.accent == rgb(0xf74f9e) ? rgb(0xf854a0) : selectionColor(ui);
+  // Measured sRGB system blue on the regular 25F84 rail.
+  if (ui.theme.accent == rgb(0x007aff))
+    active = rgb(ui.theme.dark ? 0x067dff : 0x0077f9);
   if (lift)
     active = detail::mixColor(active, rgb(ui.theme.dark ? 0xffffff : 0), .1f * lift);
   ui.fill(track, rail, thickness / 2);
-  detail::fillSlider(ui, track, x, v,
-                     ui.disabled ? rgb(ui.theme.dark ? 0x666666 : 0xd2d2d2) : active);
+  if (ui.disabled)
+    active = rgb(ui.theme.dark ? 0x666666 : 0xd2d2d2);
+  const float fill = detail::fillSlider(ui, track, x, v, active);
   float w = std::lerp(hw * 2, heldWidth, lift), height = r.h * (1 + .25f * lift);
   // The odd 25 px held width places its center at a half pixel at 1x.
   float scale = ImGui::GetIO().DisplayFramebufferScale.x;
   float left = std::round((x - heldWidth / 2) * scale) / scale;
   Rect thumb{std::lerp(x - hw, left, lift), y - height / 2, w, height};
   shadow(ui, {x, y}, r.h / 16, lift);
-  detail::drawThumb(ui, Thumb::Slider, thumb, rgb(0xffffff), lift, x);
+  const auto rest = rgb(ui.theme.dark && !ui.disabled ? 0xe0e0e0 : 0xffffff);
+  detail::drawThumb(ui, Thumb::Slider, thumb, rest, lift, x, track, fill, active);
   return old != value;
 }
 

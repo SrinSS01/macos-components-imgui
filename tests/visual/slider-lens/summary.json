@@ -1,128 +1,142 @@
 {
   "dark-idle": {
-    "ssim": 0.999507910045255,
-    "mae": 0.20797526041666667,
+    "ssim": 0.9997302545736634,
+    "mae": 0.04471354166666667,
     "edge_max_px": 1.0,
-    "changed_pixels": 998,
+    "changed_pixels": 770,
     "status": "within static tolerance"
   },
   "dark-held": {
-    "ssim": 0.9979785904073954,
-    "mae": 0.0726953125,
-    "edge_max_px": 3.0,
-    "changed_pixels": 1624,
+    "ssim": 0.9987564122150652,
+    "mae": 0.0601953125,
+    "edge_max_px": 1.4142135623730951,
+    "changed_pixels": 1880,
     "status": "outside tolerance"
   },
   "dark-min": {
-    "ssim": 0.997627098992953,
-    "mae": 0.04490234375,
-    "edge_max_px": 3.0,
-    "changed_pixels": 1233,
+    "ssim": 0.9991972150284418,
+    "mae": 0.028932291666666665,
+    "edge_max_px": 1.4142135623730951,
+    "changed_pixels": 1185,
     "status": "outside tolerance"
   },
   "dark-one": {
-    "ssim": 0.9978352158561017,
-    "mae": 0.0616796875,
-    "edge_max_px": 3.0,
-    "changed_pixels": 1250,
+    "ssim": 0.9990603593609289,
+    "mae": 0.04685546875,
+    "edge_max_px": 1.4142135623730951,
+    "changed_pixels": 1218,
     "status": "outside tolerance"
   },
   "dark-five": {
-    "ssim": 0.9979750633310936,
-    "mae": 0.06890625,
-    "edge_max_px": 3.0,
-    "changed_pixels": 1268,
+    "ssim": 0.9987543958190696,
+    "mae": 0.05516927083333333,
+    "edge_max_px": 1.4142135623730951,
+    "changed_pixels": 1307,
     "status": "outside tolerance"
   },
   "dark-low": {
-    "ssim": 0.997978691879636,
-    "mae": 0.07049479166666667,
-    "edge_max_px": 3.0,
-    "changed_pixels": 1290,
+    "ssim": 0.9987566344005228,
+    "mae": 0.05681640625,
+    "edge_max_px": 1.4142135623730951,
+    "changed_pixels": 1373,
     "status": "outside tolerance"
   },
   "dark-quarter": {
-    "ssim": 0.997979238124999,
-    "mae": 0.07111328125,
-    "edge_max_px": 3.0,
-    "changed_pixels": 1409,
+    "ssim": 0.9987582016357259,
+    "mae": 0.05827473958333333,
+    "edge_max_px": 1.4142135623730951,
+    "changed_pixels": 1613,
     "status": "outside tolerance"
   },
   "dark-high": {
-    "ssim": 0.9979802106536875,
-    "mae": 0.07481119791666667,
-    "edge_max_px": 3.0,
-    "changed_pixels": 1953,
+    "ssim": 0.9987576602939094,
+    "mae": 0.06231770833333333,
+    "edge_max_px": 1.4142135623730951,
+    "changed_pixels": 2209,
     "status": "outside tolerance"
   },
   "dark-almost": {
-    "ssim": 0.9982395438219996,
-    "mae": 0.09323567708333333,
-    "edge_max_px": 2.0,
-    "changed_pixels": 2040,
+    "ssim": 0.9986096595387285,
+    "mae": 0.07444661458333333,
+    "edge_max_px": 1.4142135623730951,
+    "changed_pixels": 2271,
     "status": "outside tolerance"
   },
   "dark-max": {
-    "ssim": 0.9984818534690686,
-    "mae": 0.09877604166666666,
-    "edge_max_px": 2.0,
-    "changed_pixels": 2052,
+    "ssim": 0.9987248247528392,
+    "mae": 0.07651041666666666,
+    "edge_max_px": 1.4142135623730951,
+    "changed_pixels": 2293,
     "status": "outside tolerance"
   },
+  "dark-max-rest": {
+    "ssim": 0.9997458228272266,
+    "mae": 0.043515625,
+    "edge_max_px": 1.0,
+    "changed_pixels": 735,
+    "status": "within static tolerance"
+  },
+  "dark-min-rest": {
+    "ssim": 0.9997504807969027,
+    "mae": 0.038098958333333335,
+    "edge_max_px": 1.0,
+    "changed_pixels": 647,
+    "status": "within static tolerance"
+  },
   "dark-vertical": {
-    "ssim": 0.9988850877236845,
-    "mae": 0.21746744791666667,
-    "edge_max_px": 3.0,
-    "changed_pixels": 1940,
+    "ssim": 0.9993142751597852,
+    "mae": 0.10815755208333333,
+    "edge_max_px": 2.0,
+    "changed_pixels": 2011,
     "status": "outside tolerance"
   },
   "dark-vertical-drag": {
-    "ssim": 0.9988399302182306,
-    "mae": 0.2224609375,
-    "edge_max_px": 3.0,
-    "changed_pixels": 2050,
+    "ssim": 0.9992655180864722,
+    "mae": 0.11281901041666667,
+    "edge_max_px": 2.0,
+    "changed_pixels": 2120,
     "status": "outside tolerance"
   },
   "dark-horizontal": {
-    "ssim": 0.9991377975196618,
-    "mae": 0.22189453125,
+    "ssim": 0.9992822170814445,
+    "mae": 0.102578125,
     "edge_max_px": 3.0,
-    "changed_pixels": 1944,
+    "changed_pixels": 2015,
     "status": "outside tolerance"
   },
   "dark-horizontal-drag": {
-    "ssim": 0.9991034167419368,
-    "mae": 0.22536458333333334,
+    "ssim": 0.9992467818666021,
+    "mae": 0.106640625,
     "edge_max_px": 3.0,
-    "changed_pixels": 2042,
+    "changed_pixels": 2115,
     "status": "outside tolerance"
   },
   "dark-vertical-shift": {
-    "ssim": 0.9989648586026785,
-    "mae": 0.21784505208333332,
+    "ssim": 0.9993874690743096,
+    "mae": 0.10671875,
     "edge_max_px": 4.0,
-    "changed_pixels": 1955,
+    "changed_pixels": 2052,
     "status": "outside tolerance"
   },
   "dark-vertical-shift-drag": {
-    "ssim": 0.9989264164848657,
-    "mae": 0.22442708333333333,
+    "ssim": 0.9993605191405368,
+    "mae": 0.11166015625,
     "edge_max_px": 4.0,
-    "changed_pixels": 2051,
+    "changed_pixels": 2151,
     "status": "outside tolerance"
   },
   "dark-horizontal-shift": {
-    "ssim": 0.9987347780571355,
-    "mae": 0.23281901041666667,
+    "ssim": 0.9993973047711555,
+    "mae": 0.10849609375,
     "edge_max_px": 3.0,
-    "changed_pixels": 2001,
+    "changed_pixels": 1950,
     "status": "outside tolerance"
   },
   "dark-horizontal-shift-drag": {
-    "ssim": 0.9986988954740504,
-    "mae": 0.238671875,
+    "ssim": 0.9993614726281392,
+    "mae": 0.11376953125,
     "edge_max_px": 3.0,
-    "changed_pixels": 2097,
+    "changed_pixels": 2054,
     "status": "outside tolerance"
   },
   "light-idle": {
@@ -133,122 +147,416 @@
     "status": "outside tolerance"
   },
   "light-held": {
-    "ssim": 0.9981213784303986,
-    "mae": 0.07116536458333333,
+    "ssim": 0.9989300141996698,
+    "mae": 0.053411458333333335,
     "edge_max_px": 2.23606797749979,
-    "changed_pixels": 1476,
+    "changed_pixels": 1862,
     "status": "outside tolerance"
   },
   "light-min": {
-    "ssim": 0.9980879312106977,
-    "mae": 0.051569010416666665,
-    "edge_max_px": 7.0710678118654755,
-    "changed_pixels": 1403,
+    "ssim": 0.9990772808345969,
+    "mae": 0.04198567708333333,
+    "edge_max_px": 7.0,
+    "changed_pixels": 1520,
     "status": "outside tolerance"
   },
   "light-one": {
-    "ssim": 0.9983006470585055,
-    "mae": 0.05893880208333333,
+    "ssim": 0.9990600292230618,
+    "mae": 0.04837890625,
     "edge_max_px": 2.23606797749979,
-    "changed_pixels": 1422,
+    "changed_pixels": 1609,
     "status": "outside tolerance"
   },
   "light-five": {
-    "ssim": 0.9981280910937681,
-    "mae": 0.07022135416666667,
+    "ssim": 0.9989406162023197,
+    "mae": 0.050970052083333335,
     "edge_max_px": 2.23606797749979,
-    "changed_pixels": 1451,
+    "changed_pixels": 1672,
     "status": "outside tolerance"
   },
   "light-low": {
-    "ssim": 0.9981204305065571,
-    "mae": 0.07109375,
+    "ssim": 0.9989292635434844,
+    "mae": 0.052408854166666664,
     "edge_max_px": 2.23606797749979,
-    "changed_pixels": 1462,
+    "changed_pixels": 1720,
     "status": "outside tolerance"
   },
   "light-quarter": {
-    "ssim": 0.9981289754977589,
-    "mae": 0.07095052083333334,
+    "ssim": 0.9989392587485759,
+    "mae": 0.05276692708333333,
     "edge_max_px": 2.23606797749979,
-    "changed_pixels": 1479,
+    "changed_pixels": 1809,
     "status": "outside tolerance"
   },
   "light-high": {
-    "ssim": 0.998122719258569,
-    "mae": 0.07109375,
+    "ssim": 0.9989311773200753,
+    "mae": 0.0533984375,
     "edge_max_px": 2.23606797749979,
-    "changed_pixels": 1468,
+    "changed_pixels": 1856,
     "status": "outside tolerance"
   },
   "light-almost": {
-    "ssim": 0.9973194262377247,
-    "mae": 0.09223958333333333,
-    "edge_max_px": 5.0,
-    "changed_pixels": 1484,
+    "ssim": 0.998434439634561,
+    "mae": 0.06667317708333333,
+    "edge_max_px": 6.0,
+    "changed_pixels": 1859,
     "status": "outside tolerance"
   },
   "light-max": {
-    "ssim": 0.9977246889335557,
-    "mae": 0.09673828125,
-    "edge_max_px": 5.0,
-    "changed_pixels": 1484,
+    "ssim": 0.9986020324318952,
+    "mae": 0.06690104166666666,
+    "edge_max_px": 6.0,
+    "changed_pixels": 1872,
+    "status": "outside tolerance"
+  },
+  "light-max-rest": {
+    "ssim": 0.9990958745167163,
+    "mae": 0.12524739583333333,
+    "edge_max_px": 1.0,
+    "changed_pixels": 3040,
+    "status": "within static tolerance"
+  },
+  "light-min-rest": {
+    "ssim": 0.9991182433082755,
+    "mae": 0.1261328125,
+    "edge_max_px": 1.4142135623730951,
+    "changed_pixels": 3033,
     "status": "outside tolerance"
   },
   "light-vertical": {
-    "ssim": 0.9986537220336266,
-    "mae": 0.22785807291666665,
+    "ssim": 0.9992938187132246,
+    "mae": 0.11756510416666667,
     "edge_max_px": 3.0,
-    "changed_pixels": 1807,
+    "changed_pixels": 1825,
     "status": "outside tolerance"
   },
   "light-vertical-drag": {
-    "ssim": 0.99859972417951,
-    "mae": 0.2301953125,
+    "ssim": 0.9992414555005683,
+    "mae": 0.12103515625,
     "edge_max_px": 3.0,
-    "changed_pixels": 1807,
+    "changed_pixels": 1826,
     "status": "outside tolerance"
   },
   "light-horizontal": {
-    "ssim": 0.9990070049304878,
-    "mae": 0.19314453125,
+    "ssim": 0.9993325275290943,
+    "mae": 0.1084375,
     "edge_max_px": 2.0,
-    "changed_pixels": 1807,
+    "changed_pixels": 1821,
     "status": "outside tolerance"
   },
   "light-horizontal-drag": {
-    "ssim": 0.998962358094177,
-    "mae": 0.19537109375,
+    "ssim": 0.9992916948605864,
+    "mae": 0.11149088541666667,
     "edge_max_px": 2.0,
-    "changed_pixels": 1807,
+    "changed_pixels": 1821,
     "status": "outside tolerance"
   },
   "light-vertical-shift": {
-    "ssim": 0.998902058872616,
-    "mae": 0.2151171875,
+    "ssim": 0.9995696993573404,
+    "mae": 0.09966796875,
     "edge_max_px": 3.0,
-    "changed_pixels": 1799,
+    "changed_pixels": 1853,
     "status": "outside tolerance"
   },
   "light-vertical-shift-drag": {
-    "ssim": 0.9988707695862077,
-    "mae": 0.21697265625,
+    "ssim": 0.9995421576889665,
+    "mae": 0.10276692708333333,
     "edge_max_px": 3.0,
-    "changed_pixels": 1803,
+    "changed_pixels": 1852,
     "status": "outside tolerance"
   },
   "light-horizontal-shift": {
-    "ssim": 0.9986898395456086,
-    "mae": 0.216328125,
-    "edge_max_px": 3.0,
-    "changed_pixels": 1742,
+    "ssim": 0.9994768008786802,
+    "mae": 0.10872395833333333,
+    "edge_max_px": 1.4142135623730951,
+    "changed_pixels": 1792,
     "status": "outside tolerance"
   },
   "light-horizontal-shift-drag": {
-    "ssim": 0.9986603064848987,
-    "mae": 0.2180078125,
+    "ssim": 0.9994442557009987,
+    "mae": 0.11204427083333333,
+    "edge_max_px": 1.4142135623730951,
+    "changed_pixels": 1795,
+    "status": "outside tolerance"
+  },
+  "blue-dark-idle": {
+    "ssim": 0.9997368798285284,
+    "mae": 0.042018229166666664,
+    "edge_max_px": 1.0,
+    "changed_pixels": 771,
+    "status": "within static tolerance"
+  },
+  "blue-dark-held": {
+    "ssim": 0.9989508689456069,
+    "mae": 0.05630859375,
+    "edge_max_px": 2.0,
+    "changed_pixels": 1919,
+    "status": "outside tolerance"
+  },
+  "blue-dark-min": {
+    "ssim": 0.999146114231792,
+    "mae": 0.031901041666666664,
+    "edge_max_px": 2.0,
+    "changed_pixels": 1201,
+    "status": "outside tolerance"
+  },
+  "blue-dark-one": {
+    "ssim": 0.9990792462550917,
+    "mae": 0.044947916666666664,
+    "edge_max_px": 2.0,
+    "changed_pixels": 1228,
+    "status": "outside tolerance"
+  },
+  "blue-dark-five": {
+    "ssim": 0.9989664197985971,
+    "mae": 0.05123697916666667,
+    "edge_max_px": 2.0,
+    "changed_pixels": 1308,
+    "status": "outside tolerance"
+  },
+  "blue-dark-low": {
+    "ssim": 0.9989568094510379,
+    "mae": 0.05279947916666667,
+    "edge_max_px": 2.0,
+    "changed_pixels": 1381,
+    "status": "outside tolerance"
+  },
+  "blue-dark-quarter": {
+    "ssim": 0.9989630719950782,
+    "mae": 0.0541015625,
+    "edge_max_px": 2.0,
+    "changed_pixels": 1631,
+    "status": "outside tolerance"
+  },
+  "blue-dark-high": {
+    "ssim": 0.9989461248380671,
+    "mae": 0.058444010416666664,
+    "edge_max_px": 2.0,
+    "changed_pixels": 2249,
+    "status": "outside tolerance"
+  },
+  "blue-dark-almost": {
+    "ssim": 0.998633253770245,
+    "mae": 0.07131510416666667,
+    "edge_max_px": 2.0,
+    "changed_pixels": 2334,
+    "status": "outside tolerance"
+  },
+  "blue-dark-max": {
+    "ssim": 0.9986190558408924,
+    "mae": 0.07072916666666666,
+    "edge_max_px": 2.0,
+    "changed_pixels": 2355,
+    "status": "outside tolerance"
+  },
+  "blue-dark-max-rest": {
+    "ssim": 0.9997417624059316,
+    "mae": 0.04168619791666667,
+    "edge_max_px": 1.0,
+    "changed_pixels": 744,
+    "status": "within static tolerance"
+  },
+  "blue-dark-min-rest": {
+    "ssim": 0.999739538117334,
+    "mae": 0.0389453125,
+    "edge_max_px": 1.0,
+    "changed_pixels": 655,
+    "status": "within static tolerance"
+  },
+  "blue-dark-vertical": {
+    "ssim": 0.9993252566759518,
+    "mae": 0.111328125,
+    "edge_max_px": 2.0,
+    "changed_pixels": 2115,
+    "status": "outside tolerance"
+  },
+  "blue-dark-vertical-drag": {
+    "ssim": 0.9992814471554549,
+    "mae": 0.11541015625,
+    "edge_max_px": 2.0,
+    "changed_pixels": 2221,
+    "status": "outside tolerance"
+  },
+  "blue-dark-horizontal": {
+    "ssim": 0.9992936288716255,
+    "mae": 0.10347005208333333,
     "edge_max_px": 3.0,
-    "changed_pixels": 1744,
+    "changed_pixels": 2122,
+    "status": "outside tolerance"
+  },
+  "blue-dark-horizontal-drag": {
+    "ssim": 0.9992470040148684,
+    "mae": 0.10787760416666667,
+    "edge_max_px": 3.0,
+    "changed_pixels": 2221,
+    "status": "outside tolerance"
+  },
+  "blue-dark-vertical-shift": {
+    "ssim": 0.9993573138665522,
+    "mae": 0.11115885416666667,
+    "edge_max_px": 1.4142135623730951,
+    "changed_pixels": 2167,
+    "status": "outside tolerance"
+  },
+  "blue-dark-vertical-shift-drag": {
+    "ssim": 0.9993294667649533,
+    "mae": 0.11572916666666666,
+    "edge_max_px": 1.4142135623730951,
+    "changed_pixels": 2268,
+    "status": "outside tolerance"
+  },
+  "blue-dark-horizontal-shift": {
+    "ssim": 0.9994413778098836,
+    "mae": 0.11081380208333333,
+    "edge_max_px": 3.0,
+    "changed_pixels": 2093,
+    "status": "outside tolerance"
+  },
+  "blue-dark-horizontal-shift-drag": {
+    "ssim": 0.9994138200790398,
+    "mae": 0.11509765625,
+    "edge_max_px": 3.0,
+    "changed_pixels": 2191,
+    "status": "outside tolerance"
+  },
+  "blue-light-idle": {
+    "ssim": 0.999183609644306,
+    "mae": 0.12427734375,
+    "edge_max_px": 1.4142135623730951,
+    "changed_pixels": 3059,
+    "status": "outside tolerance"
+  },
+  "blue-light-held": {
+    "ssim": 0.9989089886037156,
+    "mae": 0.062578125,
+    "edge_max_px": 2.23606797749979,
+    "changed_pixels": 2304,
+    "status": "outside tolerance"
+  },
+  "blue-light-min": {
+    "ssim": 0.9990618305822143,
+    "mae": 0.043828125,
+    "edge_max_px": 3.0,
+    "changed_pixels": 1438,
+    "status": "outside tolerance"
+  },
+  "blue-light-one": {
+    "ssim": 0.9989707445140493,
+    "mae": 0.05570963541666667,
+    "edge_max_px": 2.23606797749979,
+    "changed_pixels": 1561,
+    "status": "outside tolerance"
+  },
+  "blue-light-five": {
+    "ssim": 0.998929467900064,
+    "mae": 0.05646484375,
+    "edge_max_px": 2.23606797749979,
+    "changed_pixels": 1651,
+    "status": "outside tolerance"
+  },
+  "blue-light-low": {
+    "ssim": 0.9989146577620868,
+    "mae": 0.058470052083333335,
+    "edge_max_px": 2.23606797749979,
+    "changed_pixels": 1720,
+    "status": "outside tolerance"
+  },
+  "blue-light-quarter": {
+    "ssim": 0.998923200391182,
+    "mae": 0.060006510416666665,
+    "edge_max_px": 2.23606797749979,
+    "changed_pixels": 2004,
+    "status": "outside tolerance"
+  },
+  "blue-light-high": {
+    "ssim": 0.9989049117173685,
+    "mae": 0.06474609375,
+    "edge_max_px": 2.23606797749979,
+    "changed_pixels": 2633,
+    "status": "outside tolerance"
+  },
+  "blue-light-almost": {
+    "ssim": 0.9982183050033545,
+    "mae": 0.08503255208333334,
+    "edge_max_px": 1.4142135623730951,
+    "changed_pixels": 2705,
+    "status": "outside tolerance"
+  },
+  "blue-light-max": {
+    "ssim": 0.9985231738880613,
+    "mae": 0.08483072916666666,
+    "edge_max_px": 1.4142135623730951,
+    "changed_pixels": 2737,
+    "status": "outside tolerance"
+  },
+  "blue-light-max-rest": {
+    "ssim": 0.9990795647831373,
+    "mae": 0.12335286458333333,
+    "edge_max_px": 1.0,
+    "changed_pixels": 3040,
+    "status": "within static tolerance"
+  },
+  "blue-light-min-rest": {
+    "ssim": 0.9991182433082755,
+    "mae": 0.1261328125,
+    "edge_max_px": 1.4142135623730951,
+    "changed_pixels": 3033,
+    "status": "outside tolerance"
+  },
+  "blue-light-vertical": {
+    "ssim": 0.9992973807305774,
+    "mae": 0.1213671875,
+    "edge_max_px": 3.0,
+    "changed_pixels": 2240,
+    "status": "outside tolerance"
+  },
+  "blue-light-vertical-drag": {
+    "ssim": 0.9992476364497054,
+    "mae": 0.12554036458333334,
+    "edge_max_px": 3.0,
+    "changed_pixels": 2338,
+    "status": "outside tolerance"
+  },
+  "blue-light-horizontal": {
+    "ssim": 0.9992625977448801,
+    "mae": 0.11271484375,
+    "edge_max_px": 1.4142135623730951,
+    "changed_pixels": 2241,
+    "status": "outside tolerance"
+  },
+  "blue-light-horizontal-drag": {
+    "ssim": 0.9992120229829303,
+    "mae": 0.1173046875,
+    "edge_max_px": 1.4142135623730951,
+    "changed_pixels": 2340,
+    "status": "outside tolerance"
+  },
+  "blue-light-vertical-shift": {
+    "ssim": 0.9995510904050392,
+    "mae": 0.105625,
+    "edge_max_px": 3.0,
+    "changed_pixels": 2282,
+    "status": "outside tolerance"
+  },
+  "blue-light-vertical-shift-drag": {
+    "ssim": 0.9995210259304255,
+    "mae": 0.10956380208333333,
+    "edge_max_px": 3.0,
+    "changed_pixels": 2378,
+    "status": "outside tolerance"
+  },
+  "blue-light-horizontal-shift": {
+    "ssim": 0.9995046743149277,
+    "mae": 0.1126171875,
+    "edge_max_px": 2.0,
+    "changed_pixels": 2258,
+    "status": "outside tolerance"
+  },
+  "blue-light-horizontal-shift-drag": {
+    "ssim": 0.9994734178472866,
+    "mae": 0.11677734375,
+    "edge_max_px": 2.0,
+    "changed_pixels": 2358,
     "status": "outside tolerance"
   }
 }

@@ -10,7 +10,7 @@ void Player::seek(double seconds) {
   idle = 0;
 }
 void Player::togglePlayback() {
-  if (duration <= 0)
+  if (duration <= 0 || closed)
     return;
   if (!playing && position >= duration)
     seek(0);
@@ -19,7 +19,7 @@ void Player::togglePlayback() {
   idle = 0;
 }
 void Player::advance(double elapsed) {
-  if (!playing || scrubbing || elapsed <= 0)
+  if (closed || !playing || scrubbing || elapsed <= 0)
     return;
   position += elapsed * rate;
   if (position >= duration) {
@@ -52,14 +52,15 @@ struct Overlay {
     return rgb(0xffffff,
                unsigned(std::round(255 * factor * opacity * (u.disabled ? .48f : 1.f))));
   }
+  bool cinema() const { return p.style == PlayerStyle::Cinema; }
   void surface(Rect r, float press = 0) {
     if (u.glassCallback && !u.theme.opaque) {
       Glass g{r.x, r.y, r.w, r.h, r.h * .5f};
       g.media = g.capsule = true;
       g.press = press;
       g.tint[3] = opacity;
-      g.rim = press;
-      g.shadow = 0;
+      g.rim = cinema() ? 1.f : press;
+      g.shadow *= opacity * (cinema() ? 1.f : press);
       g.lens = r.h / 2;
       u.glass(g);
     } else {
@@ -87,9 +88,20 @@ struct Overlay {
     if (control("play", p.playing ? "Pause" : "Play", r, poster).clicked)
       p.togglePlayback();
     if (p.playing) {
+      float k = cinema() ? size / 32.f : 1.f;
       for (float a : {-5.f, 1.f})
-        u.fill({x + a, y - 6, 4, 13}, white(), 1);
+        u.fill({x + k * a, y - 6 * k, 4 * k, 13 * k}, white(), k);
     } else {
+      if (cinema()) {
+        // Rounded triangle with the optical center shifted toward the tip.
+        const float k = size / 64.f;
+        auto d = u.draw;
+        d->PathArcTo({x - 9 * k, y - 12 * k}, 3 * k, 3.14159f, 5.236f, 10);
+        d->PathArcTo({x + 12 * k, y}, 3 * k, -1.0472f, 1.0472f, 10);
+        d->PathArcTo({x - 9 * k, y + 12 * k}, 3 * k, 1.0472f, 3.14159f, 10);
+        d->PathFillConvex(white());
+        return;
+      }
       float k = poster ? size / 60.f : .56f;
       if (poster)
         x += k;
@@ -120,6 +132,65 @@ struct Overlay {
                          white());
     u.text({x - 7, y - 5, 15, 12}, "15", 7, white(), true);
   }
+  void skipTen(float x, float y, int dir) {
+    if (control(dir < 0 ? "back" : "forward",
+                dir < 0 ? "Back 10 seconds" : "Forward 10 seconds", {x - 24, y - 24, 48, 48},
+                true)
+            .clicked)
+      p.seek(p.position + 10 * dir);
+    auto d = u.draw;
+    d->PathArcTo({x, y + 1}, 12, dir < 0 ? -1.5f : -1.08f, dir < 0 ? 4.22f : 4.64f, 40);
+    d->PathStroke(white(), 2.3f);
+    d->AddTriangleFilled({x + dir * 5, y - 11}, {x - dir * 2, y - 16}, {x - dir * 2, y - 6},
+                         white());
+    u.text({x - 10, y - 8, 20, 18}, "10", 12, white(), true);
+  }
+  void cinemaControls(Rect r, bool &overPanel) {
+    float x = r.x + r.w / 2, y = r.y + r.h / 2;
+    bool tall = r.h >= 152;
+    if (tall) {
+      float top = r.y + 25;
+      if (control("close", "Close player", {r.x + 8, r.y + 8, 34, 34}, true).clicked) {
+        p.playing = p.expanded = p.mini = false;
+        p.closed = true;
+      }
+      for (float sign : {-1.f, 1.f})
+        u.draw->AddLine({r.x + 19, top + 6 * sign}, {r.x + 31, top - 6 * sign}, white(), 1.7f);
+      float pip = r.max().x - 25;
+      if (control("mini", p.mini ? "Restore player" : "Picture in picture",
+                  {pip - 17, top - 17, 34, 34}, true)
+              .clicked) {
+        p.mini = !p.mini;
+        p.expanded = false;
+      }
+      u.outline({pip - 10, top - 8, 16, 12}, white(), 2, 1.4f);
+      u.fill({pip - 3, top - 2, 14, 11}, white(), 2);
+    } else {
+      y -= 19;
+    }
+    if (r.w >= 208) {
+      skipTen(x - 76, y, -1);
+      skipTen(x + 76, y, 1);
+    }
+    play(x, y, tall ? 64 : 48, true);
+    Rect bar{r.x + 8, r.max().y - 42, r.w - 16, 34};
+    overPanel = ImGui::IsMouseHoveringRect(bar.min(), bar.max());
+    if (overPanel)
+      p.idle = 0;
+    surface(bar);
+    bool hours = p.duration >= 3600;
+    float pad = hours ? 64 : 47;
+    auto label = [&](float left, double seconds, bool remaining) {
+      auto str = timestamp(seconds, hours);
+      if (!hours && str[0] == '0')
+        str.erase(0, 1);
+      u.text({left, bar.y, pad, 34}, (remaining ? "-" : "") + str, 11,
+             white(u.theme.contrast ? 1.f : .64f), true);
+    };
+    label(bar.x + 2, p.position, false);
+    label(bar.max().x - pad - 4, p.duration - p.position, true);
+    slider({bar.x + pad, bar.y + 13, bar.w - 2 * pad - 7, 8}, false);
+  }
   void slider(Rect track, bool volume) {
     const char *id = volume ? "Volume" : "Timeline";
     Rect hit{track.x, track.y - 10, track.w, 28};
@@ -137,11 +208,12 @@ struct Overlay {
       delta = float(ImGui::IsKeyPressed(ImGuiKey_RightArrow)) -
               float(ImGui::IsKeyPressed(ImGuiKey_LeftArrow));
     // Observed centers fit an 8 pt endpoint inset, with a 21 pt visible thumb.
-    float length = track.w - 16;
+    const float inset = cinema() ? 0 : 8;
+    float length = track.w - 2 * inset;
     const bool release = !u.disabled && ImGui::IsItemDeactivated() && ImGui::IsMouseReleased(0);
     if (drag || release || delta) {
       value = std::clamp((drag || release)
-                             ? (ImGui::GetIO().MousePos.x - track.x - 8) / length
+                             ? (ImGui::GetIO().MousePos.x - track.x - inset) / length
                              : value + delta * (volume ? .05f : float(5 / p.duration)),
                          0.f, 1.f);
       if (volume) {
@@ -152,7 +224,14 @@ struct Overlay {
     }
     u.semantics.back().value = std::to_string(std::lround(value * 100));
     float center = std::floor(track.x + length * value) + 8.5f;
-    u.fill(track, white(.102f), 4);
+    u.fill(track, white(cinema() ? .22f : .102f), 4);
+    if (cinema()) {
+      center = track.x + length * value;
+      if (!a && !(h.focus && ImGui::GetIO().NavVisible) && !h.over && !u.theme.contrast) {
+        detail::fillSlider(u, track, center, value, white());
+        return;
+      }
+    }
     Rect thumb{center - 10.5f, track.y - 5, 21, 17};
     if (!u.theme.opaque)
       for (int i = 3; i > 0; --i)
@@ -162,8 +241,9 @@ struct Overlay {
                                          : 2) *
                                opacity * (1 - a))),
                9 + i);
-    detail::fillSlider(u, track, center, value, white());
-    detail::drawThumb(u, Thumb::Slider, thumb.inset(-2 * a), white(), a, center);
+    const float fill = detail::fillSlider(u, track, center, value, white());
+    detail::drawThumb(u, Thumb::Slider, thumb.inset(-2 * a), white(), a, center, track, fill,
+                      white());
   }
   void speaker(Rect r) {
     surface(r);
@@ -215,8 +295,7 @@ struct Overlay {
       return;
     p.idle = 0;
     auto panel = detail::dropdown(detail::popupArea(), r, {174, 210});
-    detail::Popup popup{u, "options", panel, 210, opening, u.glassCallback && !u.theme.opaque,
-                        16};
+    detail::Popup popup{u, "options", panel, 210, opening, 16};
     if (!popup)
       return;
     float top = popup.top + 7;
@@ -254,13 +333,15 @@ struct Overlay {
 } // namespace
 
 void videoControls(Context &u, const char *id, Rect r, Player &p, bool shortcuts) {
-  if (r.w <= 0 || r.h <= 0 || !(p.duration > 0)) {
+  if (p.closed || r.w <= 0 || r.h <= 0 || !(p.duration > 0)) {
     p.scrubbing = false;
     return;
   }
   ImGui::PushID(id);
   ImGui::PushClipRect(r.min(), r.max(), true);
   bool dark = u.theme.dark;
+  const bool cinema = p.style == PlayerStyle::Cinema;
+  const int step = cinema ? 10 : 15;
   u.theme.dark = true;
   auto &io = ImGui::GetIO();
   bool inside = ImGui::IsMouseHoveringRect(r.min(), r.max()) && ImGui::IsWindowHovered();
@@ -268,8 +349,10 @@ void videoControls(Context &u, const char *id, Rect r, Player &p, bool shortcuts
   if (shortcuts && !u.disabled && !popup && !io.WantTextInput && !io.KeyMods) {
     if (ImGui::IsKeyPressed(ImGuiKey_Escape))
       p.expanded = false;
-    if (p.allowExpand && ImGui::IsKeyPressed(ImGuiKey_F, false))
+    if (p.allowExpand && ImGui::IsKeyPressed(ImGuiKey_F, false)) {
+      p.mini = false;
       p.expanded = !p.expanded;
+    }
     if (p.showVolume && ImGui::IsKeyPressed(ImGuiKey_M, false)) {
       p.muted = !p.muted;
       if (!p.muted && p.volume == 0)
@@ -280,9 +363,9 @@ void videoControls(Context &u, const char *id, Rect r, Player &p, bool shortcuts
       if (ImGui::IsKeyPressed(ImGuiKey_Space, false))
         p.togglePlayback();
       if (ImGui::IsKeyPressed(ImGuiKey_LeftArrow))
-        p.seek(p.position - 15);
+        p.seek(p.position - step);
       if (ImGui::IsKeyPressed(ImGuiKey_RightArrow))
-        p.seek(p.position + 15);
+        p.seek(p.position + step);
     }
   }
   if (!p.playing || p.scrubbing || popup || io.NavVisible ||
@@ -298,8 +381,10 @@ void videoControls(Context &u, const char *id, Rect r, Player &p, bool shortcuts
     Overlay hud{u, p, opacity};
     if (!u.theme.opaque)
       u.fill(r, rgb(0, unsigned(102 * opacity)));
-    if ((p.poster && !p.playing) || r.w < 186 || r.h < 62)
+    if ((!cinema && p.poster && !p.playing) || r.w < 186 || r.h < (cinema ? 100 : 62))
       hud.play(r.x + r.w / 2, r.y + r.h / 2, std::min({60.f, r.w, r.h}), true);
+    else if (cinema)
+      hud.cinemaControls(r, overPanel);
     else {
       if (r.h >= 112) {
         if (p.allowExpand)

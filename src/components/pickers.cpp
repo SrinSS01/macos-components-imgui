@@ -181,7 +181,7 @@ bool colorPicker(Context &ui, const char *id, Rect r, Color &color) {
     ImGui::OpenPopup("panel");
   {
     auto rect = detail::dropdown(detail::popupArea(), r, {232, 136});
-    if (detail::Popup panel{ui, "panel", rect, 136, h.clicked, false, 13}) {
+    if (detail::Popup panel{ui, "panel", rect, 136, h.clicked, 13}) {
       auto p = panel.bounds;
       p.y = panel.top;
       char hex[16];
@@ -242,7 +242,7 @@ bool combo(Context &ui, const char *id, Rect r, std::string &value,
   {
     const int count = int(choices.size()), visible = std::min(8, count);
     auto rect = detail::dropdown(detail::popupArea(), r, {r.w, visible * 25.f + 10});
-    if (detail::Popup panel{ui, "panel", rect, count * 25.f + 10, h.clicked, false, 13}) {
+    if (detail::Popup panel{ui, "panel", rect, count * 25.f + 10, h.clicked, 13}) {
       for (int i = 0; i < count; i++) {
         ImGui::PushID(i);
         Rect row{panel.bounds.x + 5, panel.top + 5 + i * 25, std::max(1.f, panel.bounds.w - 10),

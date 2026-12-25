@@ -128,13 +128,20 @@ void Context::text(Rect r, const std::string &s, float size, Color c, bool cente
                 s.c_str(), nullptr, 0, &clip);
 }
 void Context::glass(Glass g) {
-  if (!glassCallback)
-    throw std::logic_error("Provide a Vulkan glass draw callback");
+  if (!glassCallback) {
+    const auto surface = rgb(theme.dark ? 0x252525 : 0xf7f7f7);
+    fill({g.x, g.y, g.w, g.h}, surface, g.radius);
+    if (g.w2 > 0 && g.h2 > 0)
+      fill({g.x2, g.y2, g.w2, g.h2}, surface, g.radius2);
+    return;
+  }
   auto s = ImGui::GetIO().DisplayFramebufferScale;
   if (s.x != s.y)
     throw std::runtime_error("Nonuniform framebuffer scale");
   for (auto p : {&g.x, &g.y, &g.w, &g.h, &g.radius, &g.x2, &g.y2, &g.w2, &g.h2, &g.radius2,
-                 &g.merge, &g.scale, &g.mirrorX, &g.trackCenter})
+                 &g.merge, &g.scale, &g.mirrorX, &g.trackCenter, &g.rail.start, &g.rail.end,
+                 &g.rail.y, &g.rail.halfHeight, &g.arrow.base, &g.arrow.tip,
+                 &g.arrow.halfWidth, &g.arrow.depth})
     *p *= s.x;
   g.dark = theme.dark;
   g.inactive |= !theme.active;

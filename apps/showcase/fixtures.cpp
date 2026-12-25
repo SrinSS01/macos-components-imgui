@@ -79,6 +79,8 @@ ImVec2 App::trackingInput(ImGuiIO &io) {
             : trial.ends_with("-drag") ? 176
                                        : 160;
   }
+  if (switchProbe())
+    pos = {31.f + 9 * steps, 20};
   io.AddMousePosEvent(pos.x, pos.y);
   if (frame == 6)
     io.AddMouseButtonEvent(0, true);
@@ -136,6 +138,10 @@ void fixture(Context &ui, App &app) {
   for (auto a : accents)
     if (group == "accent/" + std::string(a.name))
       acc = a;
+  if (group.find("/blue/lens/") != std::string::npos)
+    acc = accents[0];
+  if (app.switchProbe())
+    acc = {"green4x", 0x34c759};
   ui.theme.accent = rgb(acc.srgb);
   size_t k = 2;
   for (size_t i = 0; i < std::size(sizes); ++i)
@@ -174,6 +180,8 @@ void fixture(Context &ui, App &app) {
   bool overlap = bg == "overlap" || bg == "photoOverlap";
   if (overlap)
     bg = bg == "overlap" ? "checker" : "photo";
+  if (app.switchProbe())
+    bg = "#1c1c1e";
   backdrop(ui, bg);
   ui.baseline = 0;
   Rect r{};
@@ -234,7 +242,8 @@ void fixture(Context &ui, App &app) {
   else if (id == "label")
     ui.text(r = {142, 72, 35, 16}, "Hello", 13, 0, true);
   else if (id == "toggle")
-    ui.toggle("switch", r = centered(54, 24), app.tracking() ? app.switchValue : yes,
+    ui.toggle("switch", r = app.switchProbe() ? Rect{13, 8, 54, 24} : centered(54, 24),
+              app.tracking() ? app.switchValue : yes,
               static_cast<ControlSize>(k));
   else if (id == "menu")
     ui.menu("m", r = centered(menuWidths[k], size.height), {"Options", "Settings", "About"},
@@ -297,7 +306,7 @@ void fixture(Context &ui, App &app) {
       throw std::runtime_error("Hover not established");
     std::ofstream f(std::filesystem::path(app.output).replace_extension(".json"));
     f << R"({"targetBuild":"25F84","active":)" << (ui.theme.active ? "true" : "false")
-      << R"(,"scale":1,"width":320,"height":160,"colorSpace":"sRGB","state":")" << state
+      << R"(,"scale":)" << (app.switchProbe() ? 4 : 1) << R"(,"width":320,"height":160,"colorSpace":"sRGB","state":")" << state
       << R"(","controlSize":")" << size.name << R"(","appearance":")"
       << (dark ? "dark" : "light") << R"(","component":")" << id << R"(","background":")" << bg
       << R"(","frame":[)" << r.x << "," << r.y << "," << r.w << "," << r.h << "]";

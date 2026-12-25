@@ -2,6 +2,8 @@
 
 The target is the default NSGlassEffectView, active on macOS 26.5.2 (25F84), scale 1, in a 320 × 160 point window. The control starts at (60,44), measures 200 × 72 points, and requests a 24 point radius. See [the reference app](../reference/native-macos-app/Reference.swift), [the light probes](../reference/screenshots/optics) and [the dark probes](../reference/screenshots/dark/optics). Each probe includes capture metadata. Only the comparison tools read native pixels.
 
+See the [current cross-control comparisons](glass-controls/README.md) for changes to rim lighting, reflection and shadow after these initial fits.
+
 ## Evidence
 
 - G1, documented qualitative behavior. Apple's [Meet Liquid Glass, WWDC25](https://developer.apple.com/videos/play/wwdc2025/219/) discusses lensing and flex at 1:29, environment-dependent tint, shadows and scattering at 6:00, and geometry-dependent highlights and accessibility in the chapter at 10:31. These statements motivate visual experiments. They disclose no shader constants.

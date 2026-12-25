@@ -1,0 +1,90 @@
+{
+  "width": 320,
+  "height": 160,
+  "changed_pixels": 2167,
+  "absolute_sum": 17074,
+  "mae": 0.11115885416666667,
+  "max_abs": 88,
+  "ssim": 0.9993573138665522,
+  "delta_e_2000_median": 0.0,
+  "delta_e_2000_mean": 0.058317865588652554,
+  "delta_e_2000_p95": 0.0,
+  "delta_e_2000_max": 33.10397751973593,
+  "edge_max_px": 1.4142135623730951,
+  "edge_p95_px": 0.0,
+  "reference": {
+    "file": "blue-dark-vertical-shift.png",
+    "sha256": "5d6729598084e41bfb1a312ea9586ba9ac5f02f5ea84ecec508f82cc1f169192",
+    "profile": "sRGB",
+    "metadata": {
+      "frame": [
+        80,
+        72,
+        160,
+        16
+      ],
+      "scale": 1,
+      "appearance": "dark",
+      "controlSize": "regular",
+      "increaseContrast": false,
+      "reduceTransparency": false,
+      "reduceMotion": false,
+      "osBuild": "25F84",
+      "component": "slider",
+      "state": "pressed",
+      "active": true,
+      "width": 320,
+      "height": 160,
+      "colorSpace": "sRGB",
+      "background": "bars-vertical-shift",
+      "accent": "#007aff",
+      "value": 0.5,
+      "source": "reference/measurements/slider-lens/blue-dark/vertical-shift.png"
+    }
+  },
+  "candidate": {
+    "file": "blue-dark-vertical-shift.png",
+    "sha256": "01f31f04449865c6c556889c80812fb6026b82b0233d22b483674a15521ea799",
+    "profile": "sRGB",
+    "metadata": {
+      "targetBuild": "25F84",
+      "active": true,
+      "scale": 1,
+      "width": 320,
+      "height": 160,
+      "colorSpace": "sRGB",
+      "state": "pressed",
+      "controlSize": "regular",
+      "appearance": "dark",
+      "component": "slider",
+      "background": "bars-vertical-shift",
+      "frame": [
+        80,
+        72,
+        160,
+        16
+      ],
+      "accent": "#007aff",
+      "increaseContrast": false,
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "capture": "Vulkan",
+      "pointerInside": true,
+      "frameIndex": 36,
+      "value": 0.5
+    }
+  },
+  "unrecorded_conditions": [
+    "locale"
+  ],
+  "frame_max_px": 0.0,
+  "baseline_error_px": null,
+  "blockers": [],
+  "gates": {
+    "ssim": true,
+    "delta_e": true,
+    "frame_max_px": true,
+    "edge_max_px": false
+  },
+  "status": "outside tolerance"
+}

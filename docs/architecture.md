@@ -136,7 +136,7 @@ void glassFrame(MacUI::Context& ui, double now, ImDrawCallback renderGlass) {
 }
 ```
 
-The callback runs during Vulkan draw submission. It must enter and leave with the renderer's color pass active. [submitGlass](../apps/showcase/passes.hpp) is the host implementation. A callback is also required for command surfaces, notices and dialogs that invoke glass internally. A missing callback raises a logic error.
+The callback runs during Vulkan draw submission. It must enter and leave with the renderer's color pass active. [submitGlass](../apps/showcase/passes.hpp) is the host implementation. Provide the same callback for menus, notices, dialogs, navigation and tracking controls. Without it, controls draw solid fallback surfaces and omit backdrop effects. See [glass controls](glass-controls/README.md) for profile details.
 
 1. Create one `GlassRenderer` per compatible render configuration. Supply the physical device, device, a single-color LOAD/STORE render pass and an RGBA8 or BGRA8 UNORM format. The pass must start and finish in `COLOR_ATTACHMENT_OPTIMAL`. The target contains opaque sRGB bytes and has color-attachment and transfer-source usage.
 2. Record the background first. `Context::glass` scales geometry and the optical scale by the uniform ImGui framebuffer scale, copies the clip from the current draw list, sets the theme flags and schedules two callbacks. If calling `GlassRenderer::draw` directly, supply **physical pixel** bounds and clip yourself. Direct optical lengths use the supplied scale. A zero clip extent denotes the whole target.

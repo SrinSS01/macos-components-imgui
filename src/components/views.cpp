@@ -239,7 +239,7 @@ static int popup(Context &u, const char *id, const std::vector<Command> &items, 
   auto panel = where == Attachment::Button    ? detail::dropdown(area, anchor, size)
                : where == Attachment::Pointer ? detail::atPointer(area, anchor.min(), size)
                                               : detail::beside(area, anchor, size, preferLeft);
-  if (detail::Popup menu{u, id, panel, height, opening, true, 14}) {
+  if (detail::Popup menu{u, id, panel, height, opening, 14}) {
     auto p = menu.bounds;
     const float width = std::max(1.f, p.w - 10);
     const bool preferLeftChild = where == Attachment::Submenu && p.x < anchor.x;

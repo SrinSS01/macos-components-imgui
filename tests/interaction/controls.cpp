@@ -153,6 +153,8 @@ int test() {
   VERIFY(h.thumb.thumb == Thumb::Switch && h.thumb.press > 0 && h.thumb.press < 1);
   h.settle();
   VERIFY(h.thumb.w == 50 && h.thumb.h == 30 && h.thumb.x == 23);
+  VERIFY(h.thumb.rail.start == 30 && h.thumb.rail.end == 84 && h.thumb.rail.halfHeight == 12);
+  VERIFY(h.thumb.rail.rgb[0] > h.thumb.rail.rgb[1]);
   h.move(56, 82);
   h.settle();
   VERIFY(h.thumb.x == 23);
@@ -173,6 +175,7 @@ int test() {
   h.mouse(true);
   h.move(57, 82);
   VERIFY(h.thumb.x == 41);
+  VERIFY(h.thumb.rail.start == 30 && h.thumb.rail.end == 84);
   h.move(15, 82);
   VERIFY(h.thumb.x == 23 && h.on);
   h.mouse(false);
@@ -182,6 +185,9 @@ int test() {
   h.mouse(true);
   VERIFY(h.thumb.thumb == Thumb::Slider && h.thumb.w == 50 && h.thumb.h == 40);
   VERIFY(h.thumb.lens > 7 && h.thumb.scale == 2);
+  VERIFY(h.thumb.rail.start == 60 && h.thumb.rail.end == 220);
+  VERIFY(h.thumb.rail.y == 396 && h.thumb.rail.halfHeight == 6);
+  VERIFY(h.thumb.rail.rgb[0] > h.thumb.rail.rgb[1]);
   for (float w : {80.f, 160.f, 452.f}) {
     float previous = 0;
     for (int i = 0; i <= 1000; ++i) {
@@ -225,7 +231,9 @@ int test() {
   h.mouse(true);
   h.move(230, 198);
   VERIFY(h.volume == 1);
+  VERIFY(h.thumb.rail.end == 190);
   h.move(10, 198);
+  VERIFY(h.thumb.rail.end == h.thumb.rail.start);
   h.mouse(false);
   VERIFY(h.volume == 0);
   h.click(110, 198);

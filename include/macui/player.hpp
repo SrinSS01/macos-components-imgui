@@ -2,6 +2,8 @@
 #include "ui.hpp"
 
 namespace MacUI {
+enum class PlayerStyle { Inline, Cinema };
+
 // Persist one state per player. Position and duration are in seconds.
 // The host provides frames, audio output and the full-screen presentation.
 struct Player {
@@ -12,6 +14,9 @@ struct Player {
   bool showVolume = true, allowExpand = true;
   bool remaining = false;
   double idle = 0;
+  PlayerStyle style = PlayerStyle::Inline;
+  // The host presents the smaller frame or removes the video when requested.
+  bool mini = false, closed = false;
   void seek(double seconds);
   void advance(double elapsed);
   void togglePlayback();

@@ -210,10 +210,19 @@ NavigationAction navigation(Context &u, const char *id, Rect r, bool canBack, bo
   // User's dark toolbar crop: [13,86) x [17,53), 1 x 20 divider.
   const float scale = std::min(r.w / 73, r.h / 36);
   const float mid = r.x + r.w / 2, radius = r.h / 2;
+  ImGui::PushID(id);
+  const bool disabled = u.disabled;
+  Hit hits[2];
+  for (int i = 0; i < 2; ++i) {
+    u.disabled = disabled || !(i ? canForward : canBack);
+    hits[i] = u.hit(i ? "Forward" : "Back", {i ? mid : r.x, r.y, r.w / 2, r.h});
+  }
+  u.disabled = disabled;
   if (u.glassCallback && !u.theme.opaque) {
     Glass plate{r.x, r.y, r.w, r.h, radius};
     plate.capsule = true;
     plate.lens = radius;
+    plate.press = u.animate(ImGui::GetID("plate"), hits[0].down || hits[1].down);
     u.glass(plate);
   } else {
     u.fill(r, light(u, 0xf4f4f7, 0x262724), radius);
@@ -222,13 +231,11 @@ NavigationAction navigation(Context &u, const char *id, Rect r, bool canBack, bo
   if (u.theme.contrast)
     u.outline(r, u.theme.ink(), radius);
 
-  ImGui::PushID(id);
   NavigationAction result = NavigationAction::None;
-  const bool disabled = u.disabled;
   for (bool back : {true, false}) {
     const Rect half{back ? r.x : mid, r.y, r.w / 2, r.h};
     u.disabled = disabled || !(back ? canBack : canForward);
-    auto hit = u.hit(back ? "Back" : "Forward", half);
+    auto hit = hits[back ? 0 : 1];
     if (!u.disabled && hit.clicked)
       result = back ? NavigationAction::Back : NavigationAction::Forward;
 
@@ -279,7 +286,7 @@ int menuBar(Context &u, const char *id, Rect bar, std::span<const Menu> menus) {
     for (auto &cmd : menu.items)
       height += cmd.label.empty() ? 9 : 26;
     auto panel = detail::dropdown(detail::popupArea(), b, {208, height}, 0);
-    if (detail::Popup dropdown{u, "items", panel, height, hit.clicked, true, 13}) {
+    if (detail::Popup dropdown{u, "items", panel, height, hit.clicked, 13}) {
       auto pos = dropdown.bounds;
       float y = dropdown.top + 6;
       for (const auto &cmd : menu.items) {

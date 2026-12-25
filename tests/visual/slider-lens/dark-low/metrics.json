@@ -1,16 +1,16 @@
 {
   "width": 320,
   "height": 160,
-  "changed_pixels": 1290,
-  "absolute_sum": 10828,
-  "mae": 0.07049479166666667,
-  "max_abs": 81,
-  "ssim": 0.997978691879636,
+  "changed_pixels": 1373,
+  "absolute_sum": 8727,
+  "mae": 0.05681640625,
+  "max_abs": 94,
+  "ssim": 0.9987566344005228,
   "delta_e_2000_median": 0.0,
-  "delta_e_2000_mean": 0.04624661345784942,
+  "delta_e_2000_mean": 0.03833704005598282,
   "delta_e_2000_p95": 0.0,
-  "delta_e_2000_max": 17.71594145950924,
-  "edge_max_px": 3.0,
+  "delta_e_2000_max": 22.213873194924773,
+  "edge_max_px": 1.4142135623730951,
   "edge_p95_px": 1.0,
   "reference": {
     "file": "dark-low.png",
@@ -44,7 +44,7 @@
   },
   "candidate": {
     "file": "dark-low.png",
-    "sha256": "c4de3cdb369fcfb7ac5ba73af72bcb91b192eaaf1229c592fbe132be0cd55183",
+    "sha256": "add83bd865f282fe78124d07eb48d98e0ad4db3f85760fb52597a412f2c94cf9",
     "profile": "sRGB",
     "metadata": {
       "targetBuild": "25F84",

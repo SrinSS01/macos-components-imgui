@@ -24,17 +24,21 @@ native = root/'reference/measurements/slider-lens'
 results = {}
 with tempfile.TemporaryDirectory() as temp:
     jobs, pairs = [], []
-    for mode in ('dark', 'light'):
-        src = native/mode
+    for trial in ('dark', 'light', 'blue-dark', 'blue-light'):
+        mode = trial.split('-')[-1]
+        group = mode + ('/blue' if trial.startswith('blue') else '')
+        src = native/trial
         meta = json.loads((src/'shots.json').read_text())
         assert '25F84' in meta['os'] and meta['scale'] == 1
         for shot in meta['shots']:
             name = shot['name']
-            if name.endswith('-rest'):
+            if name.endswith('-rest') and name not in ('max-rest', 'min-rest'):
                 continue
             assert shot['key']
             count = 6 if name == 'idle' else 36 if name == 'held' or name == shot['background'] else 65
-            state = {6:'normal',36:'pressed',65:'dragging'}[count]
+            if name.endswith('-rest'):
+                count = 130
+            state = {6:'normal',36:'pressed',65:'dragging',130:'released'}[count]
             bg = 'bars-'+shot['background'] if shot['background']!='solid' else (
                 '#2c2c2e' if mode=='dark' else '#eeeeee')
             info = {key:meta[key] for key in ('frame','scale','appearance','controlSize',
@@ -43,11 +47,11 @@ with tempfile.TemporaryDirectory() as temp:
                         width=320, height=160, colorSpace='sRGB', background=bg,
                         accent='#'+''.join(f'{round(c*255):02x}' for c in meta['accent']),
                         value=round(shot['value'],6), source=str((src/(name+'.png')).relative_to(root)))
-            key = mode+'-'+name
+            key = trial+'-'+name
             ref, dst = Path(temp)/(key+'.png'), out/(key+'.png')
             shutil.copyfile(src/(name+'.png'), ref)
             ref.with_suffix('.json').write_text(json.dumps(info))
-            jobs.append(f'tracking/{mode}/lens/{name}/slider\t{count}\t{dst}\n')
+            jobs.append(f"tracking/{group}/lens/{name.removesuffix('-rest')}/slider\t{count}\t{dst}\n")
             pairs.append((ref,dst))
     plan = Path(temp)/'lens.tsv'
     plan.write_text(''.join(jobs))
@@ -75,3 +79,26 @@ for mode in ('dark','light'):
     for case, x in [('horizontal',160),('horizontal-drag',177)]:
         if pixel(case,x,71)[1]-pixel(case,x,88)[1] < 80:
             raise AssertionError('Expected reversed registration bars inside the lens')
+
+# Probe above the rail and below the lower lip. Both blue and pink frames
+# share the same neutral backdrop, so the signed differences isolate tint.
+for mode in ('dark', 'light'):
+    def color(case, x, y):
+        with Image.open(out / (case+'.png')) as image:
+            return image.getpixel((x,y))[:3]
+
+    pink, blue = mode+'-held', 'blue-'+mode+'-held'
+    for x, y in [(152,75), (160,92), (160,70)]:
+        p, b = color(pink,x,y), color(blue,x,y)
+        if not (p[0] > b[0] and b[2] > p[2]):
+            raise AssertionError(f'{mode} accent response missing at {x},{y}')
+    for prefix in (mode, 'blue-'+mode):
+        # The illuminated side changes with the fill. Compare matching
+        # thumb-local coordinates at 0%, 50% and 100% travel.
+        def tint(case, x):
+            r, _, b = color(prefix+'-'+case,x,75)
+            return b-r if prefix.startswith('blue') else r-b
+        if not (tint('held',152) > tint('held',168) and
+                tint('max',238) > tint('held',168) and
+                tint('held',152) > tint('min',82)):
+            raise AssertionError(f'{prefix} scatter disconnected from rail')

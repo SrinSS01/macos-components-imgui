@@ -1,0 +1,90 @@
+{
+  "width": 320,
+  "height": 160,
+  "changed_pixels": 2378,
+  "absolute_sum": 16829,
+  "mae": 0.10956380208333333,
+  "max_abs": 76,
+  "ssim": 0.9995210259304255,
+  "delta_e_2000_median": 0.0,
+  "delta_e_2000_mean": 0.05675112498310799,
+  "delta_e_2000_p95": 0.0,
+  "delta_e_2000_max": 28.94497071525874,
+  "edge_max_px": 3.0,
+  "edge_p95_px": 0.0,
+  "reference": {
+    "file": "blue-light-vertical-shift-drag.png",
+    "sha256": "5bfe68162754bfb11b80b033a3aa7b3744babf02642913bae8c265fdec5d1445",
+    "profile": "sRGB",
+    "metadata": {
+      "frame": [
+        80,
+        72,
+        160,
+        16
+      ],
+      "scale": 1,
+      "appearance": "light",
+      "controlSize": "regular",
+      "increaseContrast": false,
+      "reduceTransparency": false,
+      "reduceMotion": false,
+      "osBuild": "25F84",
+      "component": "slider",
+      "state": "dragging",
+      "active": true,
+      "width": 320,
+      "height": 160,
+      "colorSpace": "sRGB",
+      "background": "bars-vertical-shift",
+      "accent": "#007aff",
+      "value": 0.618519,
+      "source": "reference/measurements/slider-lens/blue-light/vertical-shift-drag.png"
+    }
+  },
+  "candidate": {
+    "file": "blue-light-vertical-shift-drag.png",
+    "sha256": "c307f2e4bf7bc2ec1814d42a518ff6f2f6716af4f6eabaa94c4ab0586f38b9f3",
+    "profile": "sRGB",
+    "metadata": {
+      "targetBuild": "25F84",
+      "active": true,
+      "scale": 1,
+      "width": 320,
+      "height": 160,
+      "colorSpace": "sRGB",
+      "state": "dragging",
+      "controlSize": "regular",
+      "appearance": "light",
+      "component": "slider",
+      "background": "bars-vertical-shift",
+      "frame": [
+        80,
+        72,
+        160,
+        16
+      ],
+      "accent": "#007aff",
+      "increaseContrast": false,
+      "reduceMotion": false,
+      "reduceTransparency": false,
+      "capture": "Vulkan",
+      "pointerInside": true,
+      "frameIndex": 65,
+      "value": 0.618519
+    }
+  },
+  "unrecorded_conditions": [
+    "locale"
+  ],
+  "frame_max_px": 0.0,
+  "baseline_error_px": null,
+  "blockers": [],
+  "gates": {
+    "ssim": true,
+    "delta_e": true,
+    "frame_max_px": true,
+    "edge_max_px": false
+  },
+  "status": "outside tolerance"
+}

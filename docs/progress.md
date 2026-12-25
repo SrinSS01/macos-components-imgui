@@ -66,3 +66,17 @@ All 13 CTests passed with the validation layer requested. A separate macOS build
 ## Traffic light colors and glyphs · 2026-12-25
 
 Replaced the calibrated-RGB-shifted traffic light fills, translucent double-blended strokes and counter-clockwise zoom triangles in [window.cpp](../src/components/window.cpp) with color-managed sRGB circle, rim and opaque symbol tokens plus fitted stadium capsules and clockwise rounded-corner triangles ([N26](evidence.md)). Vulkan readbacks match the supplied native dark hovered crop to 1.34, 0.18 and 0.95 interior byte MAE across Close, Minimize and Zoom, and [navigation_test](../tests/interaction/navigation.cpp) covers group hover, press darkening, contrast fallback and window actions.
+
+## Switch Liquid Glass refraction, reflection and drop shadow · 2026-12-25
+
+Replaced the flat paraxial switch lens, hardcoded pink rim/resting-thumb constants and borderless dark additive glow in [material.frag](../shaders/glass/material.frag) and [controls.cpp](../src/components/controls.cpp) with convex capsule bevel refraction and RGB dispersion, multi-tap inner dome cushion shading, Beer-Lambert and Fresnel perimeter reflection with a crossing-track meniscus, and a three-part multiplicative elevated drop shadow ([N27](evidence.md), [thumbs.md](thumbs.md)). All 13 CTests pass under Vulkan validation, static switch and accent fixtures remain within static tolerance, all six slider tracking comparisons stay at 0.9979–0.9982 SSIM, and switch tracking edge distance tightens to 1.41–5.39 px across the six 25F84 captures.
+
+## Slider optics and Cinema player · 2026-12-25
+
+Added [N28](evidence.md), two blue capture series and the [matched comparison](slider-optics.md). All 13 CTests passed with Vulkan validation enabled. The six switch replays retained their prior PNGs. Mean RGB error inside the held slider fell from 6.544 to 4.084 across 12 matched positions. The 80 full frames all improved in MAE and SSIM. The one-pixel maximum edge gate still fails on 72. Next measurements should target soft-shadow edges on light backgrounds, rim color at high curvature, other accents and 2× capture.
+
+The showcase opens the [video player](player.md) in Cinema mode. Inline remains the SDK default. Player tests and three WebKit replays ran. Inline numbers are unchanged, with background metadata and text baseline still unresolved. Cinema is based on the supplied still and awaits a matched native player capture.
+
+## Shared glass lighting · 2026-12-26
+
+[Control comparisons](glass-controls/README.md) cover the regular desktop switch, new 4× green diagnostic, glass planes, popover, player and slider. Replayed 244 static captures under validation with 136 passing. Compared with a fresh pre-change run, the two dark saturated glass planes gained passes. The older checked-in report also differed on the unrelated purple prominent button, which reproduced identically on the before and after executables used here. All 13 CTests, 11 visual metric tests and the new 4× switch check passed. Keep switch and general material validation pending. Further work should measure the light switch shadow, contrast-heavy text and live popup backdrops.

@@ -116,8 +116,13 @@ void Sidebar::draw(Context &u, const char *id, const SidebarLayout &r,
     ImGui::PopClipRect();
   }
   auto button = r.toggle;
-  if (r.fraction == 0)
-    u.glass({button.x - 3, button.y - 4, 40, 36, 18});
+  if (r.fraction == 0) {
+    Glass plate{button.x - 3, button.y - 4, 40, 36, 18};
+    plate.capsule = true;
+    plate.lens = plate.radius;
+    plate.press = u.animate(ImGui::GetID("plate"), toggleHit.down);
+    u.glass(plate);
+  }
   if (toggleHit.over || toggleHit.down)
     u.fill(button, rgb(u.theme.dark ? 0xffffff : 0, toggleHit.down ? 44 : 20), 8);
   if (toggleHit.focus && ImGui::GetIO().NavVisible)
