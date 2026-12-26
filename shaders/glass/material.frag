@@ -7,7 +7,7 @@ layout(push_constant) uniform Material {
     vec4 optics;   // scatter, displacement, rim width, shadow
     vec4 state;    // saturation, press, dark, opaque
     vec4 region;   // source origin, snapshot extent
-    vec4 extra;    // debug, max mip, leading reflection axis, flags (inactive=1, sidebar=2, slider=4, switch=8, capsule=16, media=32, arrow=64)
+    vec4 extra;    // debug, max mip, leading reflection axis, flags (inactive=1, sidebar=2, slider=4, switch=8, capsule=16, media=32, arrow=64, TV panel=128, TV transport=256, TV menu=384)
 } m;
 vec3 linearize(vec3 c) {
     return mix(c/12.92, pow((c+0.055)/1.055, vec3(2.4)), greaterThan(c,vec3(.04045)));
@@ -19,6 +19,12 @@ vec3 encode(vec3 v) {
 bool sidebar() {return (int(m.extra.w) & 2) != 0;}
 float rect(vec2 p, vec4 r, float radius) {
     vec2 halfSize=r.zw*.5;
+    if ((int(m.extra.w) & 384) == 128 && halfSize.x>halfSize.y) {
+        // TV utility panel. Fit to the 34 px volume capsule's visible cap.
+        vec2 radiusXY=vec2(min(halfSize.x,1.27014*halfSize.y),halfSize.y);
+        vec2 q=max(vec2(0.),abs(p-r.xy-halfSize)-halfSize+radiusXY)/radiusXY;
+        return halfSize.y*(pow(dot(pow(q,vec2(2.39159)),vec2(1.)),1./2.39159)-1.);
+    }
     if ((int(m.extra.w) & 16) != 0) {
         float cap = min(halfSize.x, halfSize.y);
         return length(max(abs(p-r.xy-halfSize)-halfSize+cap,vec2(0)))-cap;
@@ -451,6 +457,28 @@ void main() {
     if(media) {
         // WebKit 856 pt probe: #2a3f55 -> #32465b over the dimmed frame.
         layer=mix(soft,vec3(1.),.037+.13*press);
+        if ((profile & 384) == 384) {
+            // Dark playback menus retain a faint, scattered image of the rail.
+            layer=vec3(17./255.)+.22*soft;
+            highlight=rim*(.275+.06*(.5-rel.y));
+        } else if ((profile & 384) != 0) {
+            // Black-frame samples from the TV volume crop and Mac playback guide.
+            // Keep the live refracted scene, with less lift over bright footage.
+            bool panel=(profile&128)!=0;
+            float floorValue=(panel?80.:19.)/255.;
+            layer=soft*(panel?.38:.76)+floorValue+.13*press;
+            float lip=clamp(d+s+.5,0.,1.);
+            float shoulder=clamp(d+2.*s+.5,0.,1.);
+            if (panel) {
+                lip=pow(lip,3.69466);
+                coverage=pow(coverage,1.44192);
+            }
+            // Brightest at the diagonal poles, subdued on the opposite arcs.
+            vec2 normal = (rel-.5)*2.;
+            float pole = clamp(2.*normal.x*normal.y,-1.,1.);
+            float crest = 20. + min(pole,0.)*20. + max(pole,0.)*5.;
+            highlight=(panel?(32.*lip+2.*shoulder):crest*lip)/255.;
+        }
         coverage*=m.tint.a;
     }
     if(opaque) {

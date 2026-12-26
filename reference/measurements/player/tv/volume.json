@@ -1,0 +1,12 @@
+{
+  "source": "Unmodified user-supplied Apple TV player crop, codex-clipboard-7PMb2b.png",
+  "sha256": "c41ebb9580975654b9469f8564e682f60236e4e6b07d2b03107c173de1d80cc2",
+  "component": "slider",
+  "width": 106,
+  "height": 58,
+  "osBuild": null,
+  "scale": null,
+  "colorSpace": null,
+  "observed": "Black surround, capsule rows 15 through 48, bright rail rows 30 through 33, round thumb centered on pixel (99,31).",
+  "inferred": "Volume at the right endpoint. Capsule starts about six pixels outside the left edge. The crop does not establish source scale, build, or profile."
+}

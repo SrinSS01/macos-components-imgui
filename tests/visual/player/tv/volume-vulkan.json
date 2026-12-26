@@ -1,0 +1,14 @@
+{
+  "component": "slider",
+  "state": "volume maximum",
+  "scale": 1,
+  "width": 106,
+  "height": 58,
+  "colorSpace": "sRGB",
+  "background": "black",
+  "source": "tv.png",
+  "origin": [
+    673,
+    17
+  ]
+}

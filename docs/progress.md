@@ -80,3 +80,9 @@ The showcase opens the [video player](player.md) in Cinema mode. Inline remains 
 ## Shared glass lighting · 2026-12-26
 
 [Control comparisons](glass-controls/README.md) cover the regular desktop switch, new 4× green diagnostic, glass planes, popover, player and slider. Replayed 244 static captures under validation with 136 passing. Compared with a fresh pre-change run, the two dark saturated glass planes gained passes. The older checked-in report also differed on the unrelated purple prominent button, which reproduced identically on the before and after executables used here. All 13 CTests, 11 visual metric tests and the new 4× switch check passed. Keep switch and general material validation pending. Further work should measure the light switch shadow, contrast-heavy text and live popup backdrops.
+
+## Apple TV desktop overlay · 2026-12-26
+
+Cinema is now the SDK and showcase default. The earlier compact player remains for mini and small frames. Select Inline explicitly in SDK hosts that require WebKit controls. See [player](player.md) and [evidence N30](evidence.md). The desktop player and full-frame fidelity remain pending. The native window capture was black. Next compare matched full-window and pressed-state captures at a known scale, including timeline endpoints, hover, and varied content.
+
+Rebuilt on macOS 26.5.2 and ran 13/13 CTests successfully with Vulkan validation enabled. Replayed all three Inline captures with unchanged results. The fixed-volume replay passed the pixel probes. Checked the demo, upper/lower tracking thumbs, audio menu, mini-player and FFmpeg test movie. The 1140 × 764 dark showcase with the stationary procedural frame on GTX 1650 via NVMTL recorded 76 GPU samples after warmup in 96 frames, median 1.5975 ms and p95 1.6164 ms. These times exclude CPU decoding. Some runs wrote unclassified `[!] ent == NULL` messages. No Vulkan validation VUIDs were reported.

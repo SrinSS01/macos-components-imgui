@@ -12,12 +12,14 @@ Player demo() {
   Player p;
   p.duration = 120;
   p.position = 36;
-  p.volume = .65f;
+  p.title = "Evening Passage";
+  p.subtitle = "S1, E1 · The Crossing";
+  p.hasCaptions = true;
+  p.subtitleTracks = {"English", "French", "Spanish"};
   return p;
 }
 Player state = demo();
-int layout = 0;
-std::string title = "Evening passage", problem;
+std::string problem;
 #ifdef MACUI_FFMPEG
 std::unique_ptr<Movie> movie;
 std::mutex dialogLock;
@@ -28,6 +30,13 @@ void SDLCALL chosen(void *, const char *const *files, int) {
     selection = *files;
 }
 #endif
+
+// Window chrome belongs to the host. Use the same edge in the showcase and
+// in the full-window comparison. Embedded overlays never draw a second frame.
+void movieBorder(Context &u, Rect r, float radius) {
+  u.outline(r, rgb(0xffffff, 51), radius, 1);
+  u.fill({r.x + radius, r.y, r.w - 2 * radius, 1}, rgb(0xffffff, 26));
+}
 
 Rect fitMovie(Rect r, float aspect) {
   float w = std::min(r.w, r.h * aspect), h = w / aspect;
@@ -143,13 +152,37 @@ void releasePlayer() {
   movie.reset();
 #endif
   state = demo();
-  state.style = layout ? PlayerStyle::Inline : PlayerStyle::Cinema;
   problem.clear();
-  title = "Evening passage";
 }
 void App::playerPage(Context &u, Rect r) {
   if (!playerReference.empty()) {
     state = demo();
+    if (playerReference == "tv" || playerReference == "tv-wide") {
+      state.titleFont = ImGui::GetIO().Fonts->Fonts[1];
+      // Static comparison at the supplied TV window's native raster.
+      if (playerReference == "tv-wide") {
+        state.title = "Big Beasts";
+        state.subtitle = "S1, E1 · The Grey Whale";
+        state.position = 5;
+        // Non-playing metadata fixture. Only the first page was captured.
+        state.captionsEnabled = true;
+        state.subtitleTracks = {"English", "Arabic", "Bulgarian", "Cantonese, Traditional",
+                                "Chinese, Simplified", "Chinese, Traditional", "Czech",
+                                "Danish", "Dutch", "Estonian"};
+        state.audioTracks = {"Original: English", "Original: English AD", "French (Canada)",
+                             "French (Canada) AD", "French (France)", "French (France) AD",
+                             "German", "German AD"};
+      } else {
+        state.position = 7;
+      }
+      state.duration = 1871;
+      u.fill(r, rgb(0));
+      videoControls(u, "video", r, state);
+      movieBorder(u, r, 16);
+      return;
+    }
+    state.style = PlayerStyle::Inline;
+    state.volume = .65f;
     state.poster = playerReference == "poster";
     state.playing = playerReference == "playing";
     if (state.playing)
@@ -167,7 +200,13 @@ void App::playerPage(Context &u, Rect r) {
       state.duration = source->duration();
       state.showVolume = source->hasAudio();
       state.poster = true;
-      title = videoPath.substr(videoPath.find_last_of("/\\") + 1);
+      state.audioTracks = source->audioTracks();
+      state.audioTrack = source->audioTrack();
+      state.subtitleTracks = source->subtitleTracks();
+      state.hasCaptions = !state.subtitleTracks.empty();
+      state.captionsEnabled = state.hasCaptions;
+      state.subtitle.clear();
+      state.title = videoPath.substr(videoPath.find_last_of("/\\") + 1);
       movie = std::move(source);
     } else
       problem = source->error();
@@ -178,8 +217,31 @@ void App::playerPage(Context &u, Rect r) {
       std::fprintf(stderr, "%s\n", problem.c_str());
     videoPath.clear();
   }
-  state.style = layout ? PlayerStyle::Inline : PlayerStyle::Cinema;
   state.advance(u.delta);
+  state.titleFont = ImGui::GetIO().Fonts->Fonts[1];
+#ifdef MACUI_FFMPEG
+  if (movie) {
+    if (state.audioTrack != movie->audioTrack() && !movie->selectAudio(state.audioTrack)) {
+      state.audioTrack = movie->audioTrack();
+      problem = "Could not switch audio tracks.";
+    }
+    int index = state.subtitleTrack < 0 ? movie->defaultSubtitleTrack() : state.subtitleTrack;
+    state.caption = state.captionsEnabled && index >= 0
+                        ? movie->subtitleAt(index, state.position)
+                        : std::string{};
+  } else
+#endif
+  {
+    constexpr const char *cues[][3] = {
+        {"Birds drift over the mountains.", "A sailboat crosses the lake.",
+         "The sun sets behind the ridge."},
+        {"Des oiseaux survolent les montagnes.", "Un voilier traverse le lac.",
+         "Le soleil se couche derrière la crête."},
+        {"Unas aves sobrevuelan las montañas.", "Un velero cruza el lago.",
+         "El sol se pone tras la montaña."}};
+    state.caption = cues[std::clamp(state.subtitleTrack, 0, 2)]
+                        [state.position < 30 ? 0 : state.position < 80 ? 1 : 2];
+  }
   Rect screen = r;
   if (!expanded) {
     screen = fitMovie({r.x, r.y, r.w, r.h - 84}, 16.f / 9);
@@ -188,15 +250,9 @@ void App::playerPage(Context &u, Rect r) {
 #ifdef MACUI_FFMPEG
     right -= movie ? 228 : 122;
 #endif
-    if (segments(u, "controls", {right - 160, y + 4, 160, 28}, {"Cinema", "Inline"}, layout)) {
-      state.style = layout ? PlayerStyle::Inline : PlayerStyle::Cinema;
-      state.mini = false;
-      state.idle = 0;
-    }
-    strong(u, {screen.x, y, std::max(0.f, right - screen.x - 172), 24}, title, 17);
-    std::string info =
-        std::string("Silent demo    ·    Space  Play or pause    ·    ←  →  Skip ") +
-        (layout ? "15s" : "10s") + "    ·    F  Full screen";
+    strong(u, {screen.x, y, std::max(0.f, right - screen.x - 12), 24},
+           "Space  Play or pause     ←  →  Skip 10s     F  Full screen", 13);
+    std::string info = "Silent demo    ·    Right-click for playback speed and loop";
 #ifdef MACUI_FFMPEG
     if (movie) {
       info = std::to_string(movie->width()) + " × " + std::to_string(movie->height()) +
@@ -259,7 +315,7 @@ void App::playerPage(Context &u, Rect r) {
     // Cover the four corners of both the procedural and decoded video.
     auto bg = mini ? rgb(u.theme.dark ? 0x29292b : 0xe8e8ed)
                    : rgb(u.theme.dark ? 0x1c1c1e : 0xf6f6f8);
-    float radius = std::min(24.f, screen.h / 4);
+    float radius = std::min(mini ? 24.f : 16.f, screen.h / 4);
     for (float dx : {-1.f, 1.f})
       for (float dy : {-1.f, 1.f}) {
         float x = dx > 0 ? screen.x : screen.max().x, y = dy > 0 ? screen.y : screen.max().y;
@@ -274,7 +330,7 @@ void App::playerPage(Context &u, Rect r) {
         }
         u.draw->Flags = flags;
       }
-    u.outline(screen, rgb(0xffffff, 60), radius, 1);
+    movieBorder(u, screen, radius);
   }
   expanded = state.expanded;
 }

@@ -11,6 +11,8 @@ extern "C" {
 #include <cerrno>
 #include <cmath>
 #include <filesystem>
+#include <string_view>
+#include <utility>
 #include <vector>
 
 namespace {
@@ -34,7 +36,7 @@ struct Track {
     avio_closep(&file);
   }
 
-  bool open(const std::string &url, AVMediaType type) {
+  bool open(const std::string &url, AVMediaType type, int wanted = -1) {
     if (!packet || !frame || avio_open(&file, url.c_str(), AVIO_FLAG_READ) < 0)
       return false;
     format = avformat_alloc_context();
@@ -54,7 +56,7 @@ struct Track {
     if (status < 0 || avformat_find_stream_info(format, nullptr) < 0)
       return false;
     const AVCodec *decoder = nullptr;
-    int index = av_find_best_stream(format, type, -1, -1, &decoder, 0);
+    int index = av_find_best_stream(format, type, wanted, -1, &decoder, 0);
     if (index < 0)
       return false;
     stream = format->streams[index];
@@ -124,8 +126,8 @@ struct Audio {
     swr_free(&converter);
   }
 
-  bool open(const std::string &url) {
-    if (!track.open(url, AVMEDIA_TYPE_AUDIO))
+  bool open(const std::string &url, int stream) {
+    if (!track.open(url, AVMEDIA_TYPE_AUDIO, stream))
       return false;
     auto *codec = track.codec;
     AVChannelLayout stereo = AV_CHANNEL_LAYOUT_STEREO;
@@ -196,11 +198,170 @@ struct Audio {
       active = SDL_ResumeAudioStreamDevice(output);
   }
 };
+// FFmpeg exposes ISO 639 and BCP 47 tags, sometimes only a descriptive title.
+// Unknown tags are retained instead of assigning a guessed language.
+std::string trackName(const AVStream *stream) {
+  auto tag = [&](const char *key) -> std::string {
+    auto *entry = av_dict_get(stream->metadata, key, nullptr, 0);
+    return entry ? entry->value : "";
+  };
+  auto title = tag("title"), code = tag("language");
+  static constexpr std::pair<std::string_view, std::string_view> names[] = {
+      {"en", "English"}, {"eng", "English"}, {"fr", "French"}, {"fra", "French"},
+      {"fre", "French"}, {"fr-CA", "French (Canada)"}, {"fr-FR", "French (France)"},
+      {"es", "Spanish"}, {"spa", "Spanish"}, {"de", "German"}, {"deu", "German"},
+      {"ger", "German"}, {"ita", "Italian"}, {"jpn", "Japanese"}, {"kor", "Korean"},
+      {"ara", "Arabic"}, {"bul", "Bulgarian"}, {"zho", "Chinese"}, {"chi", "Chinese"},
+      {"yue", "Cantonese"}, {"ces", "Czech"}, {"dan", "Danish"}, {"nld", "Dutch"},
+      {"por", "Portuguese"}, {"rus", "Russian"}, {"hin", "Hindi"}, {"tam", "Tamil"},
+      {"tel", "Telugu"}, {"pol", "Polish"}, {"swe", "Swedish"}, {"tur", "Turkish"}};
+  if (code == "und")
+    code.clear();
+  for (auto [id, label] : names)
+    if (id == code) {
+      code = label;
+      break;
+    }
+  std::string name = title.empty() ? code : title;
+  if (name.empty())
+    name = "Track " + std::to_string(stream->index + 1);
+  if ((stream->disposition & AV_DISPOSITION_ORIGINAL) && !name.starts_with("Original:"))
+    name = "Original: " + name;
+  if ((stream->disposition & AV_DISPOSITION_VISUAL_IMPAIRED) && !name.ends_with(" AD"))
+    name += " AD";
+  if ((stream->disposition & AV_DISPOSITION_HEARING_IMPAIRED) && !name.ends_with(" SDH"))
+    name += " SDH";
+  return name;
+}
+
+struct Tracks {
+  std::vector<int> ids;
+  std::vector<std::string> labels;
+  void add(const AVStream *stream) {
+    auto name = trackName(stream);
+    if (std::find(labels.begin(), labels.end(), name) != labels.end())
+      name += " (" + std::to_string(stream->index + 1) + ")";
+    labels.push_back(name);
+    ids.push_back(stream->index);
+  }
+  bool contains(int index) const { return index >= 0 && size_t(index) < ids.size(); }
+};
+
+// The text decoders emit ASS events. Strip eight header fields, formatting
+// overrides and hard line breaks for the overlay's single-line caption.
+std::string cueText(const AVSubtitleRect &rect) {
+  if (rect.text) {
+    std::string plain = rect.text;
+    std::replace(plain.begin(), plain.end(), '\n', ' ');
+    std::replace(plain.begin(), plain.end(), '\r', ' ');
+    return plain;
+  }
+  if (!rect.ass)
+    return {};
+  std::string_view line(rect.ass);
+  for (int i = 0; i < 8; ++i) {
+    auto comma = line.find(',');
+    if (comma == line.npos)
+      return {};
+    line.remove_prefix(comma + 1);
+  }
+  std::string result;
+  while (!line.empty()) {
+    if (line.starts_with("{\\")) {
+      auto end = line.find('}');
+      if (end != line.npos) {
+        line.remove_prefix(end + 1);
+        continue;
+      }
+    }
+    if (line.starts_with("\\N") || line.starts_with("\\n") || line.starts_with("\\h")) {
+      result += ' ';
+      line.remove_prefix(2);
+    } else {
+      result += line.front();
+      line.remove_prefix(1);
+    }
+  }
+  return result;
+}
+
+struct Captions {
+  Track track;
+  std::string text;
+  double start = 0, end = 0, last = 0, nextPacket = 0;
+
+  std::string at(double position) {
+    // Seek with preroll to catch a subtitle that began before the seek target.
+    if (position < last || position > last + 1.) {
+      if (!track.seek(std::max(0., position - 10.)))
+        return {};
+      text.clear();
+      nextPacket = 0;
+      av_packet_unref(track.packet);
+    }
+    last = position;
+    auto *pkt = track.packet;
+    while (!track.eof && nextPacket <= position) {
+      if (!pkt->data) {
+        if (av_read_frame(track.format, pkt) < 0) {
+          track.eof = true;
+          break;
+        }
+        auto *s = track.format->streams[pkt->stream_index];
+        // Keep one packet of lookahead so sparse captions do not force a
+        // synchronous read to the end of a long movie.
+        // Reordered video PTS can run ahead of the demux clock.
+        int64_t timestamp = s != track.stream && pkt->dts != AV_NOPTS_VALUE ? pkt->dts : pkt->pts;
+        if (timestamp != AV_NOPTS_VALUE) {
+          nextPacket = timestamp * av_q2d(s->time_base) - track.origin;
+          if (nextPacket > position)
+            break;
+        }
+      }
+      if (pkt->stream_index == track.stream->index) {
+        AVSubtitle sub{};
+        int got = 0;
+        if (avcodec_decode_subtitle2(track.codec, &sub, &got, pkt) >= 0 && got) {
+          start = nextPacket + sub.start_display_time / 1000.;
+          end = nextPacket + (pkt->duration > 0 ? pkt->duration * av_q2d(track.stream->time_base)
+                                                 : sub.end_display_time / 1000.);
+          text.clear();
+          for (unsigned i = 0; i < sub.num_rects; ++i) {
+            if (!text.empty())
+              text += ' ';
+            text += cueText(*sub.rects[i]);
+          }
+        }
+        avsubtitle_free(&sub);
+      }
+      av_packet_unref(pkt);
+    }
+    return start <= position && position < end ? text : std::string{};
+  }
+};
 } // namespace
 
 struct Movie::Impl {
   Track video;
   std::unique_ptr<Audio> audio;
+  std::unique_ptr<Captions> captions;
+  Tracks sounds, subtitles;
+  std::string url;
+  int selectedAudio = -1, forced = -1;
+
+  bool selectAudio(int index) {
+    if (!sounds.contains(index))
+      return false;
+    if (index == selectedAudio)
+      return true;
+    auto next = std::make_unique<Audio>();
+    if (!next->open(url, sounds.ids[index]))
+      return false;
+    audio = std::move(next);
+    selectedAudio = index;
+    return true;
+  }
+
   AVFrame *current = av_frame_alloc();
   SwsContext *scaler = nullptr;
   std::vector<unsigned char> pixels;
@@ -227,7 +388,7 @@ struct Movie::Impl {
       return false;
     }
     auto utf8 = local.u8string();
-    auto url = "file:" + std::string(utf8.begin(), utf8.end());
+    url = "file:" + std::string(utf8.begin(), utf8.end());
     if (!current || !video.open(url, AVMEDIA_TYPE_VIDEO) || !video.peek()) {
       error = "Cannot decode this movie.";
       return false;
@@ -246,9 +407,23 @@ struct Movie::Impl {
     width = std::max(1, int(std::round(w * scale)));
     height = std::max(1, int(std::round(h * scale)));
     pixels.resize(width * height * 4 + AV_INPUT_BUFFER_PADDING_SIZE);
-    audio = std::make_unique<Audio>();
-    if (!audio->open(url))
-      audio.reset();
+    int best = av_find_best_stream(video.format, AVMEDIA_TYPE_AUDIO, -1, -1, nullptr, 0);
+    for (unsigned i = 0; i < video.format->nb_streams; ++i) {
+      auto *s = video.format->streams[i];
+      auto id = s->codecpar->codec_id;
+      if (!avcodec_find_decoder(id))
+        continue;
+      if (s->codecpar->codec_type == AVMEDIA_TYPE_AUDIO) {
+        sounds.add(s);
+        if (s->index == best)
+          selectAudio(int(sounds.ids.size()) - 1);
+      } else if (id == AV_CODEC_ID_SUBRIP || id == AV_CODEC_ID_MOV_TEXT ||
+                 id == AV_CODEC_ID_WEBVTT || id == AV_CODEC_ID_ASS || id == AV_CODEC_ID_TEXT) {
+        if (forced < 0 && (s->disposition & AV_DISPOSITION_FORCED))
+          forced = int(subtitles.ids.size());
+        subtitles.add(s);
+      }
+    }
     return true;
   }
 
@@ -306,6 +481,25 @@ double Movie::duration() const { return impl->duration; }
 int Movie::width() const { return impl->width; }
 int Movie::height() const { return impl->height; }
 bool Movie::hasAudio() const { return impl->audio != nullptr; }
+const std::vector<std::string> &Movie::audioTracks() const { return impl->sounds.labels; }
+int Movie::audioTrack() const { return impl->selectedAudio; }
+bool Movie::selectAudio(int index) { return impl->selectAudio(index); }
+const std::vector<std::string> &Movie::subtitleTracks() const { return impl->subtitles.labels; }
+int Movie::defaultSubtitleTrack() const { return impl->forced; }
+std::string Movie::subtitleAt(int index, double positionSeconds) {
+  if (!impl->subtitles.contains(index) || !std::isfinite(positionSeconds) ||
+      positionSeconds < 0 || positionSeconds >= impl->duration)
+    return {};
+  int id = impl->subtitles.ids[index];
+  auto &captions = impl->captions;
+  if (!captions || captions->track.stream->index != id) {
+    auto next = std::make_unique<Captions>();
+    if (!next->track.open(impl->url, AVMEDIA_TYPE_SUBTITLE, id))
+      return {};
+    captions = std::move(next);
+  }
+  return captions->at(positionSeconds);
+}
 const std::string &Movie::error() const { return impl->error; }
 const unsigned char *Movie::update(double seconds, bool playing, float speed, float volume) {
   return impl->update(seconds, playing, speed, volume);

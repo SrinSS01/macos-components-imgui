@@ -337,7 +337,8 @@ void GlassRenderer::draw(VkCommandBuffer cmd, VkImage target, VkExtent2D extent,
       {float(left), float(upper), float(w), float(h)},
       {float(g.debug), float(top), mirror,
        float(g.inactive) + 2.f * float(g.sidebar) + 4.f * float(g.thumb) +
-           16.f * float(g.capsule) + 32.f * float(g.media)}};
+           16.f * float(g.capsule) + 32.f * float(g.media) +
+           128.f * float(g.mediaTone)}};
   // Tracking thumbs are single capsules. Reuse the unused second shape, merge
   // parameters and tint strength to stay within Vulkan's 128 byte minimum.
   if (arrow) {

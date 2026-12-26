@@ -36,7 +36,7 @@ constexpr Page pages[] = {
                 "back forward navigation arrows"},
     {"Catalogue", "individual components samples preview"},
     {"Video Player",
-     "Safari media movie playback play pause audio volume seek timeline glass"}};
+     "Apple TV media movie playback play pause audio volume seek timeline glass subtitles"}};
 struct Browser {
   std::string search;
   int page = 0, accent = 0, size = 2, scale = 0;
@@ -394,7 +394,7 @@ void App::draw() {
     const auto item =
         std::find_if(u.semantics.rbegin(), u.semantics.rend(), [&](const auto &e) {
           return e.name == name && !e.disabled &&
-                 (click || e.role == "switch" || e.role == "slider");
+                 (click || e.role == "switch" || e.role == "slider" || e.role == "menuitem");
         });
     if (item == u.semantics.rend())
       throw std::runtime_error("No matching enabled control named " + name);

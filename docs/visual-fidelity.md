@@ -86,3 +86,5 @@ The first Python command submits one batch to a hidden Vulkan host. The final co
 ## Video player calibration
 
 The [separate WebKit report](player.md) compares three full 856 × 480 frames. The reference uses decoded H.264 and the candidate uses a measured flat input color. These pairs are excluded from the 244-case AppKit and SwiftUI summary. The player is pending validation.
+
+Desktop Cinema has a separate [TV calibration report](player.md#tv-measurements) and [fixed-region replay](../tests/visual/tv_volume.py). Only the supplied 106 × 58 volume crop has numerical results. The photograph informs layout. Neither source establishes full-player equivalence.

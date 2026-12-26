@@ -1,0 +1,78 @@
+{
+  "width": 106,
+  "height": 58,
+  "changed_pixels": 189,
+  "absolute_sum": 2616,
+  "mae": 0.14183474300585555,
+  "max_abs": 36,
+  "ssim": 0.998582239036218,
+  "delta_e_2000_median": 0.0,
+  "delta_e_2000_mean": 0.05162167569206445,
+  "delta_e_2000_p95": 0.0,
+  "delta_e_2000_max": 13.032325456083553,
+  "edge_max_px": 1.0,
+  "edge_p95_px": 0.0,
+  "reference": {
+    "file": "volume.png",
+    "sha256": "c41ebb9580975654b9469f8564e682f60236e4e6b07d2b03107c173de1d80cc2",
+    "profile": "untagged assumed sRGB",
+    "metadata": {
+      "source": "Unmodified user-supplied Apple TV player crop, codex-clipboard-7PMb2b.png",
+      "sha256": "c41ebb9580975654b9469f8564e682f60236e4e6b07d2b03107c173de1d80cc2",
+      "component": "slider",
+      "width": 106,
+      "height": 58,
+      "osBuild": null,
+      "scale": null,
+      "colorSpace": null,
+      "observed": "Black surround, capsule rows 15 through 48, bright rail rows 30 through 33, round thumb centered on pixel (99,31).",
+      "inferred": "Volume at the right endpoint. Capsule starts about six pixels outside the left edge. The crop does not establish source scale, build, or profile."
+    }
+  },
+  "candidate": {
+    "file": "volume-vulkan.png",
+    "sha256": "3e288ba2fddaaa2f62f4810e7060aa22ca6e829a930a688b765795564bd7397d",
+    "profile": "sRGB (declared)",
+    "metadata": {
+      "component": "slider",
+      "state": "volume maximum",
+      "scale": 1,
+      "width": 106,
+      "height": 58,
+      "colorSpace": "sRGB",
+      "background": "black",
+      "source": "tv.png",
+      "origin": [
+        673,
+        17
+      ]
+    }
+  },
+  "unrecorded_conditions": [
+    "accent",
+    "increaseContrast",
+    "reduceTransparency",
+    "reduceMotion",
+    "locale"
+  ],
+  "frame_max_px": null,
+  "baseline_error_px": null,
+  "blockers": [
+    "missing or different target build",
+    "missing or mismatched state",
+    "missing or mismatched appearance",
+    "missing or mismatched scale",
+    "missing or mismatched background",
+    "missing or mismatched controlSize",
+    "missing or mismatched active",
+    "reference does not declare sRGB",
+    "invalid scale"
+  ],
+  "gates": {
+    "ssim": true,
+    "delta_e": true,
+    "frame_max_px": false,
+    "edge_max_px": true
+  },
+  "status": "validation pending"
+}

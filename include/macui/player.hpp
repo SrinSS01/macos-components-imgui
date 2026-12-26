@@ -14,9 +14,17 @@ struct Player {
   bool showVolume = true, allowExpand = true;
   bool remaining = false;
   double idle = 0;
-  PlayerStyle style = PlayerStyle::Inline;
+  PlayerStyle style = PlayerStyle::Cinema;
   // The host presents the smaller frame or removes the video when requested.
   bool mini = false, closed = false;
+  // Desktop overlay metadata. The host supplies the current caption cue.
+  std::string title, subtitle, caption;
+  ImFont *titleFont = nullptr;
+  bool hasCaptions = false, captionsEnabled = false;
+  // Lists are in host playback order. With captions enabled, -1 selects
+  // automatic cues. Otherwise the host supplies the selected track's cue.
+  std::vector<std::string> subtitleTracks, audioTracks;
+  int subtitleTrack = -1, audioTrack = 0;
   void seek(double seconds);
   void advance(double elapsed);
   void togglePlayback();

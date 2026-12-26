@@ -429,7 +429,8 @@ int main(int argc, char **argv) {
       } else if (opt == "--player-reference") {
         app.playerReference = argv[++i];
         if (app.playerReference != "poster" && app.playerReference != "paused" &&
-            app.playerReference != "playing")
+            app.playerReference != "playing" && app.playerReference != "tv" &&
+            app.playerReference != "tv-wide")
           return 2;
         app.page = "14";
       } else if (opt == "--page")
@@ -481,8 +482,10 @@ int main(int argc, char **argv) {
   SDL_WindowFlags flags =
       SDL_WINDOW_VULKAN | SDL_WINDOW_HIDDEN |
       (fixture || reference ? SDL_WINDOW_BORDERLESS : SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY);
-  SDL_Window *window = SDL_CreateWindow("MacUI   /   Component Studio", fixture ? 320 : reference ? 856 : 1140,
-                                        fixture ? 160 : reference ? 480 : 764, flags);
+  const bool wide = app.playerReference == "tv-wide";
+  SDL_Window *window = SDL_CreateWindow("MacUI   /   Component Studio",
+                                        fixture ? 320 : wide ? 1851 : reference ? 856 : 1140,
+                                        fixture ? 160 : wide ? 1041 : reference ? 480 : 764, flags);
   if (window == nullptr) {
     printf("Error: SDL_CreateWindow(): %s\n", SDL_GetError());
     return 1;

@@ -1,16 +1,31 @@
 # Video player
 
-[Cinema showcase](video-cinema.png) · [Cinema timeline](video-cinema-held.png) · [Inline showcase](video-player.png) · [Glass scrubber](video-scrub.png) · [Playback menu](video-options.png) · [Public API](../include/macui/player.hpp)
+[Showcase](video-tv.png) · [Wide desktop overlay](video-tv-wide.png) · [Dragging the timeline](video-tv-held.png) · [Audio menu](video-tv-audio.png) · [SDK](../include/macui/player.hpp)
 
-The showcase opens on **Cinema**. The segmented control below the picture switches to **Inline** without restarting the movie. The SDK defaults to Inline for compatibility.
+The showcase and SDK now open with the desktop **Cinema** overlay. Its controls follow the supplied photo of Apple TV on Mac and the [Mac playback guide](https://support.apple.com/guide/tvapp-mac/atv31d6caa7/mac). The showcase uses its own movie and metadata. The two corner groups, three central buttons and lower options group each sample the frame beneath them. The slim seek bar and time labels sit directly over the movie.
 
-Cinema follows the supplied still. Relative to its approximately 464 × 260 raster, the central 64-pixel play control sits between 48-pixel ten-second skip buttons with centers 76 pixels apart. The close and mini-player buttons and the timeline are about 34 pixels tall. At the reference size, the timeline rail is 347 pixels wide. It shows elapsed and remaining time and exposes the thumb for interaction. On smaller frames, corner actions and skips give way to the main controls. The showcase mini-player keeps the same media clock in the lower right of the page. Closing pauses the movie and preserves the playhead for reopening.
+- The red window button closes and pauses, yellow switches to the in-page mini-player, and green expands. Press Escape to exit full screen. Move the pointer to the upper left to reveal window controls in full screen.
+- Picture in Picture keeps the same clock in a smaller frame. Share opens local copy actions for title and playback time. It does not invoke a system share sheet.
+- Drag the upper-right slider to change volume or click the speaker to mute. Time and volume thumbs lift into the existing glass material during tracking.
+- Click the center to play or pause. The circular arrows skip 10 seconds. Drag the lower rail to seek. The bottom-right buttons open subtitles and audio options. The demo has timed descriptive captions. Audio options expose mute, playback speed and looping. The local file adapter does not enumerate subtitle or alternate audio tracks.
 
-These are estimates from the user's screenshot at an assumed 1× scale. The source app, build, physical scale, glass parameters and interaction timing are unverified. The native WebKit scores below apply only to Inline.
+The compact overlay is used for mini playback and frames below 384 × 300 points on either axis. It retains the earlier 464 × 260 reference's central 64-point play button, 48-point skip buttons, corner actions and floating timeline. Very small frames drop controls progressively. The SDK also supports the earlier WebKit layout via `PlayerStyle::Inline`. Set it explicitly if migrating an Inline host.
 
-Inline targets the WebKit video player on macOS 26.5.2 (25F84). Opening a local movie starts on the poster with the centered play button. The upper-left control expands the player. The upper-right group contains the volume slider and mute control when audio is available. The lower group contains 15-second skips, playback, time labels, seeking and playback options. Narrow frames progressively remove controls.
+The desktop positions, icons, fade timing, glass response over moving content and popup behavior are reconstructions. Reduce Transparency uses solid controls and Reduce Motion snaps transitions. See [evidence N30](evidence.md) for the limits of the reference.
 
-Each glass group samples the video below it. Hovering or pressing a button introduces its own lens. Grabbing either thumb lifts the glass over the live rail. Reduce Transparency and hosts without a glass callback get solid controls. Reduce Motion snaps the transitions. The three-second idle delay, interaction feedback and menu choices are provisional.
+## TV measurements
+
+| Reference | Vulkan | Absolute difference | Heatmap |
+|---|---|---|---|
+| ![Original](../reference/measurements/player/tv/volume.png) | ![Rendered](../tests/visual/player/tv/volume-vulkan.png) | ![Absolute](../tests/visual/player/tv/absolute.png) | ![Heatmap](../tests/visual/player/tv/heatmap.png) |
+
+The [report](../tests/visual/player/tv/metrics.json) covers the complete **106 × 58 supplied volume crop only**. The [fixture](../tests/visual/player/tv/tv.png) is 856 × 480 at 1× with a black backdrop. Its declared comparison origin is (672, 17). No image registration or scaling is performed. The same PNG informed the fit, so this is a calibration check. SSIM is 0.998582, mean absolute channel error is 0.142 on a 0–255 scale and maximum edge deviation is 1 px. 189 of 6,148 pixels differ. The largest channel error is 36. Differences remain at the capsule edge, rail cap, thumb and shadow. The crop lacks confirmed build, display scale and color profile. The full-window HEIC is an angled photograph with glare, suitable for layout review only. Overall validation remains pending.
+
+```sh
+./build/showcase --player-reference tv-wide --output build/tv-wide.png
+.venv/bin/python tools/parameter-fitting/tv_panel.py
+.venv/bin/python tests/visual/tv_volume.py build/showcase build/tv-comparison
+```
 
 ## SDK example
 
@@ -20,7 +35,8 @@ Keep one `Player` per movie and a unique ID per overlay. Initialize the duration
 #include <macui/player.hpp>
 
 void drawMovie(MacUI::Context& ui, MacUI::Player& player, ImTextureID frame) {
-    player.style = MacUI::PlayerStyle::Cinema;
+    player.title = "Evening Passage";
+    player.subtitle = "S1, E1 · The Crossing";
     if (player.closed) {
         if (ui.button("reopen", "Reopen player")) player.closed = false;
         return;
@@ -37,7 +53,9 @@ Before drawing, call `player.advance(ui.delta)` once when using the SDK clock. A
 |---|---|
 | `duration`, `position` | Use seconds. Supply a positive finite duration. Call `seek(seconds)` to clamp to the track. |
 | `playing`, `scrubbing`, `rate`, `loop` | Update the decoder at the selected time. Pause audio while scrubbing. The SDK clock handles looping and end of stream. |
-| `style` | Choose `PlayerStyle::Inline` or `PlayerStyle::Cinema`. |
+| `style` | Defaults to `PlayerStyle::Cinema`. Choose `PlayerStyle::Inline` for the WebKit layout. |
+| `title`, `subtitle`, `titleFont` | Desktop title and smaller episode line. Supply an optional borrowed bold ImFont from the host atlas. |
+| `hasCaptions`, `captionsEnabled`, `caption` | Advertise a track, observe the menu selection and supply the current single-line cue or an empty string between cues. |
 | `mini`, `closed` | Cinema sets these flags. The host positions the smaller frame and stops audio when closed. Reset `closed` to reopen. |
 | `poster` | Set true on a new file to show the initial play button in Inline. |
 | `muted`, `volume`, `showVolume` | Apply zero gain when muted. Otherwise use the normalized volume. Hide the group for silent sources. |
@@ -54,12 +72,12 @@ The [animated landscape](../apps/showcase/player.cpp) uses only drawing primitiv
 ./build/showcase --page 14
 ./build/showcase --video "/path/to/movie.mp4"
 ./build/showcase --page 14 --hold Timeline --frames 30 --output build/scrub.png
-./build/showcase --page 14 --click "Inline" --click "Playback options" --frames 10 --output build/options.png
+./build/showcase --page 14 --click "Audio options" --frames 10 --output build/options.png
 ```
 
-The [showcase adapter](../apps/showcase/movie.cpp) reads finite local files and converts SDR video to RGBA8 at up to 1280 × 720. Decode and seeks run synchronously and can stall on expensive streams. Audio uses a separate demux position and SDL output. Rate changes affect pitch. The [Vulkan uploader](../apps/showcase/video_texture.hpp) recycles mapped coherent buffers after the acquired image fence. A resolution change drains the queue before replacing the texture. An unchanged frame uses the previous image. Hiding the page or minimizing the host pauses playback. Streaming, DRM, HDR, subtitle rendering, rotation metadata, AirPlay and system-wide picture-in-picture are outside this implementation.
+The [showcase adapter](../apps/showcase/movie.cpp) reads finite local files and converts SDR video to RGBA8 at up to 1280 × 720. Decode and seeks run synchronously and can stall on expensive streams. Audio uses a separate demux position and SDL output. Rate changes affect pitch. The [Vulkan uploader](../apps/showcase/video_texture.hpp) recycles mapped coherent buffers after the acquired image fence. A resolution change drains the queue before replacing the texture. An unchanged frame uses the previous image. Hiding the page or minimizing the host pauses playback. Streaming, DRM, HDR, embedded subtitle decoding, rotation metadata, AirPlay and system-wide picture-in-picture are outside this implementation.
 
-## Native reference and calibration
+## Inline WebKit calibration
 
 The [probe](../reference/measurements/player/WebPlayer.swift) displays a local HTML video with WebKit's own controls and captures only its window. The [capture script](../reference/measurements/player/capture.sh) requires macOS, Swift, screen capture access and an FFmpeg CLI with libx264. Choose a new destination for each capture. Use the project's visual test environment to replay the archived images.
 

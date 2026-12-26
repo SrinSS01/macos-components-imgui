@@ -26,7 +26,7 @@ struct Glass {
   Thumb thumb{};
   float trackCenter{};
   bool capsule{}; // circular end caps for navigation controls
-  bool media{}; // WebKit overlay. tint[3] carries visibility.
+  bool media{}; // Video overlay. tint[3] carries visibility.
   // Painted slider segment or full switch rail, in the same coordinate space as the thumb.
   // The accent remains available for ambient reflections even at zero fill.
   struct {
@@ -38,6 +38,8 @@ struct Glass {
   struct {
     float base{}, tip{}, halfWidth{}, depth{};
   } arrow;
+  enum class MediaTone { Inline, Panel, Transport, Menu };
+  MediaTone mediaTone = MediaTone::Inline;
 };
 
 // Single-queue recorder. Destroy after pending submissions have completed.

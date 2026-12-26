@@ -1,0 +1,229 @@
+{
+  "width": 1851,
+  "height": 1041,
+  "changed_pixels": 14840,
+  "absolute_sum": 1746088,
+  "mae": 0.30205617927185985,
+  "max_abs": 239,
+  "ssim": 0.9853677951286618,
+  "delta_e_2000_median": 0.0,
+  "delta_e_2000_mean": 0.0872573483239902,
+  "delta_e_2000_p95": 0.0,
+  "delta_e_2000_max": 93.79306117354736,
+  "edge_max_px": 501.8067357060883,
+  "edge_p95_px": 361.8031913640488,
+  "status": "validation pending",
+  "reference": {
+    "file": "source.png",
+    "sha256": "0fc004baa0f4b6a454b8fcadf10b4efcd67000479956f312f13127e62254f0eb",
+    "profile": "untagged assumed sRGB",
+    "metadata": {}
+  },
+  "frame": [
+    65,
+    30,
+    1851,
+    1041
+  ],
+  "vulkan": {
+    "file": "video-tv-wide.png",
+    "sha256": "19fd712c899991d291df0e65770874cb19c27dcba00fd3612a55eb97a029a9ad",
+    "profile": "sRGB",
+    "metadata": {}
+  },
+  "limitations": [
+    "Native build and physical display scale not recorded",
+    "Additional full-screen button and host window chrome differ"
+  ],
+  "regions": {
+    "play": {
+      "bounds": [
+        878,
+        472,
+        96,
+        96
+      ],
+      "width": 96,
+      "height": 96,
+      "changed_pixels": 590,
+      "absolute_sum": 13755,
+      "mae": 0.4975043402777778,
+      "max_abs": 60,
+      "ssim": 0.9939585474565916,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.14735655245460771,
+      "delta_e_2000_p95": 0.3143071560701354,
+      "delta_e_2000_max": 22.055655147623135,
+      "edge_max_px": 3.1622776601683795,
+      "edge_p95_px": 2.8284271247461903
+    },
+    "backward": {
+      "bounds": [
+        750,
+        488,
+        64,
+        64
+      ],
+      "width": 64,
+      "height": 64,
+      "changed_pixels": 663,
+      "absolute_sum": 38148,
+      "mae": 3.1044921875,
+      "max_abs": 147,
+      "ssim": 0.9778563585548424,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.9656975796142845,
+      "delta_e_2000_p95": 3.7996474242830667,
+      "delta_e_2000_max": 56.687047061307574,
+      "edge_max_px": 3.1622776601683795,
+      "edge_p95_px": 1.4142135623730951
+    },
+    "forward": {
+      "bounds": [
+        1038,
+        488,
+        64,
+        64
+      ],
+      "width": 64,
+      "height": 64,
+      "changed_pixels": 669,
+      "absolute_sum": 40116,
+      "mae": 3.2646484375,
+      "max_abs": 147,
+      "ssim": 0.9767355128377148,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 1.0241240833643361,
+      "delta_e_2000_p95": 4.548944849268294,
+      "delta_e_2000_max": 56.687047061307574,
+      "edge_max_px": 3.1622776601683795,
+      "edge_p95_px": 1.4142135623730951
+    },
+    "picture_and_share": {
+      "bounds": [
+        40,
+        32,
+        69,
+        34
+      ],
+      "width": 69,
+      "height": 34,
+      "changed_pixels": 677,
+      "absolute_sum": 19653,
+      "mae": 2.7924126172208013,
+      "max_abs": 102,
+      "ssim": 0.9371403619045952,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.9408471153903881,
+      "delta_e_2000_p95": 5.169383737957467,
+      "delta_e_2000_max": 37.60768093216191,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0
+    },
+    "volume": {
+      "bounds": [
+        1662,
+        32,
+        149,
+        34
+      ],
+      "width": 149,
+      "height": 34,
+      "changed_pixels": 526,
+      "absolute_sum": 21099,
+      "mae": 1.3882747729964469,
+      "max_abs": 92,
+      "ssim": 0.9653535097734705,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.47352128022321444,
+      "delta_e_2000_p95": 2.246323947644778,
+      "delta_e_2000_max": 35.80725801485547,
+      "edge_max_px": 2.23606797749979,
+      "edge_p95_px": 1.0
+    },
+    "subtitles_and_audio": {
+      "bounds": [
+        1730,
+        947,
+        81,
+        36
+      ],
+      "width": 81,
+      "height": 36,
+      "changed_pixels": 586,
+      "absolute_sum": 23070,
+      "mae": 2.6371742112482854,
+      "max_abs": 79,
+      "ssim": 0.9431255373630958,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.8973076078268836,
+      "delta_e_2000_p95": 6.231956756477902,
+      "delta_e_2000_max": 31.456552034609523,
+      "edge_max_px": 2.0,
+      "edge_p95_px": 1.0
+    },
+    "title": {
+      "bounds": [
+        40,
+        935,
+        210,
+        53
+      ],
+      "width": 210,
+      "height": 53,
+      "changed_pixels": 1346,
+      "absolute_sum": 158139,
+      "mae": 4.736118598382749,
+      "max_abs": 212,
+      "ssim": 0.946577250936995,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 1.5143214320031602,
+      "delta_e_2000_p95": 7.413350980714593,
+      "delta_e_2000_max": 77.6507450477065,
+      "edge_max_px": 2.23606797749979,
+      "edge_p95_px": 1.0
+    },
+    "timeline": {
+      "bounds": [
+        32,
+        990,
+        1790,
+        26
+      ],
+      "width": 1790,
+      "height": 26,
+      "changed_pixels": 2187,
+      "absolute_sum": 169444,
+      "mae": 1.213608365563673,
+      "max_abs": 239,
+      "ssim": 0.9790757231474791,
+      "delta_e_2000_median": 0.0,
+      "delta_e_2000_mean": 0.40231599604449536,
+      "delta_e_2000_p95": 0.0,
+      "delta_e_2000_max": 93.79306117354736,
+      "edge_max_px": 2.23606797749979,
+      "edge_p95_px": 1.0
+    },
+    "added_fullscreen": {
+      "bounds": [
+        117,
+        32,
+        34,
+        34
+      ],
+      "width": 34,
+      "height": 34,
+      "changed_pixels": 952,
+      "absolute_sum": 246066,
+      "mae": 70.95328719723183,
+      "max_abs": 227,
+      "ssim": 0.03777014125002859,
+      "delta_e_2000_median": 22.833410367707817,
+      "delta_e_2000_mean": 20.753947059972337,
+      "delta_e_2000_p95": 34.3458888138972,
+      "delta_e_2000_max": 85.61374739713234,
+      "edge_max_px": null,
+      "edge_p95_px": null
+    }
+  }
+}

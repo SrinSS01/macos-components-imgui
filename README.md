@@ -25,16 +25,16 @@ CMake fetches Dear ImGui at the pinned revision. For the existing checkout on th
 
 ## Video player
 
-Open **Video Player** in the sidebar or start directly on the [player page](docs/video-player.png).
+Open **Video Player** in the sidebar or start directly on the [player page](docs/video-tv.png).
 
 ```sh
 ./build/showcase --page "Video Player"
 ./build/showcase --video "/path/to/movie.mp4"
 ```
 
-The first command runs a built-in silent animation. For local movies, install the FFmpeg development libraries and pkg-config before configuring CMake. With those available, choose **Open Movie…** or drop a file onto the window. Press **Space** to play, drag the timeline to seek, use **M** to mute and **F** to expand. The double chevron opens speed, loop and time display options.
+The first command runs a built-in silent animation. For local movies, install the FFmpeg development libraries and pkg-config before configuring CMake. With those available, choose **Open Movie…** or drop a file onto the window. Press **Space** to play, drag the timeline to seek, use **M** to mute and **F** to expand. The bottom-right audio button opens speed and loop options. The upper-left picture-in-picture button switches to the mini-player.
 
-See the [overlay example and WebKit comparisons](docs/player.md) for the reusable SDK and the limits of the measurements.
+See the [desktop overlay, SDK example and visual comparisons](docs/player.md) for the reusable SDK and the limits of the measurements.
 
 ## SDK quick start
 

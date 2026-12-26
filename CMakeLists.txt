@@ -123,5 +123,12 @@ if(TARGET PkgConfig::FFMPEG AND MACUI_FFMPEG)
     set_tests_properties(generate_movie PROPERTIES FIXTURES_SETUP local_movie)
     add_test(NAME movie COMMAND movie_test "${movie_fixture}")
     set_tests_properties(movie PROPERTIES FIXTURES_REQUIRED local_movie ENVIRONMENT "SDL_AUDIO_DRIVER=dummy")
+    find_package(Python3 3.10 QUIET COMPONENTS Interpreter)
+    if(Python3_Interpreter_FOUND)
+      add_test(NAME movie_tracks COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/interaction/movie_tracks.py"
+        $<TARGET_FILE:movie_test> "${movie_fixture}" --ffmpeg "${MACUI_FFMPEG_CLI}")
+      set_tests_properties(movie_tracks PROPERTIES FIXTURES_REQUIRED local_movie)
+    endif()
   endif()
 endif()

@@ -1,4 +1,5 @@
 #include "popup.hpp"
+#include "traffic.hpp"
 #include <algorithm>
 #include <cctype>
 #include <cmath>
@@ -27,9 +28,13 @@ void capsule(ImDrawList *d, ImVec2 a, ImVec2 b, float r, Color c) {
   d->PathArcTo(b, r, t - .5f * pi, t + .5f * pi, 8);
   d->PathFillConvex(c);
 }
+} // namespace
 // AppKit 25F84, 1× standardWindowButton frames converted to window coordinates.
 // Color-managed sRGB circle, rim and hover glyph samples.
-WindowAction traffic(Context &u, ImVec2 first, bool zoomed) {
+WindowAction detail::traffic(Context &u, ImVec2 first, bool zoomed, float opacity, bool allowZoom) {
+  auto fade = [opacity](Color c) {
+    return (c & ~IM_COL32_A_MASK) | (unsigned((c >> IM_COL32_A_SHIFT) * opacity) << IM_COL32_A_SHIFT);
+  };
   static constexpr unsigned center[] = {0xff5c5f, 0xfac800, 0x34c759},
                             rim[] = {0xf90f15, 0xf2ae00, 0x00ad0b},
                             symbol[] = {0x8b2e30, 0x886c00, 0x186c2d};
@@ -39,6 +44,8 @@ WindowAction traffic(Context &u, ImVec2 first, bool zoomed) {
   WindowAction action = WindowAction::None;
   for (int i = 0; i < 3; ++i) {
     float x = first.x + 23 * i, y = first.y;
+    bool disabled = u.disabled;
+    u.disabled |= i == 2 && !allowZoom;
     auto h = u.hit(i == 0   ? "Close"
                    : i == 1 ? "Minimize"
                    : zoomed ? "Restore"
@@ -47,13 +54,13 @@ WindowAction traffic(Context &u, ImVec2 first, bool zoomed) {
     bool active = (u.theme.active || hover) && !u.disabled;
     float press = h.down ? .825f : 1.f;
     u.draw->AddCircleFilled(
-        {x, y}, 7, active ? scaleColor(rim[i], press) : light(u, 0xcecece, 0x4e4e4e), 32);
+        {x, y}, 7, fade(active ? scaleColor(rim[i], press) : light(u, 0xcecece, 0x4e4e4e)), 32);
     u.draw->AddCircleFilled(
-        {x, y}, 6, active ? scaleColor(center[i], press) : light(u, 0xdcdcdc, 0x414141), 32);
+        {x, y}, 6, fade(active ? scaleColor(center[i], press) : light(u, 0xdcdcdc, 0x414141)), 32);
     if (!active && h.down)
-      u.draw->AddCircleFilled({x, y}, 7, rgb(0, 40), 32);
+      u.draw->AddCircleFilled({x, y}, 7, fade(rgb(0, 40)), 32);
     if (hover || u.theme.contrast) {
-      Color c = active ? scaleColor(symbol[i], press) : light(u, 0x5f5f5f, 0xaaaaae);
+      Color c = fade(active ? scaleColor(symbol[i], press) : light(u, 0x5f5f5f, 0xaaaaae));
       if (i == 0) {
         for (float s : {-1.f, 1.f})
           capsule(u.draw, {x - 2.4f, y - 2.4f * s}, {x + 2.4f, y + 2.4f * s}, 1.02f, c);
@@ -74,6 +81,7 @@ WindowAction traffic(Context &u, ImVec2 first, bool zoomed) {
         }
       }
     }
+    u.disabled = disabled;
     if (h.clicked)
       action = i == 0   ? WindowAction::Close
                : i == 1 ? WindowAction::Minimize
@@ -82,6 +90,7 @@ WindowAction traffic(Context &u, ImVec2 first, bool zoomed) {
   }
   return action;
 }
+namespace {
 std::string fold(std::string s) {
   for (auto &c : s)
     c = char(std::tolower(static_cast<unsigned char>(c)));
@@ -127,7 +136,7 @@ WindowLayout window(Context &u, const char *id, Rect desktop, Window &state,
   else
     separator(u, {r.x, r.y + h - 1, r.w, 1});
   auto &action = result.action;
-  action = traffic(u, {r.x + first, r.y + first}, state.zoomed);
+  action = detail::traffic(u, {r.x + first, r.y + first}, state.zoomed);
   Rect handle{r.x + first + 62, r.y, r.w - 2 * (first + 62), h};
   if (handle.w > 0) {
     auto drag = u.hit("Title", handle, "titlebar", title.c_str());
