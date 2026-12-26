@@ -30,11 +30,24 @@ struct Navigation {
 };
 ```
 
-The detail rectangle reflows as the pane slides off the leading edge. The navigation callback receives a translated, clipped pane with the original width. A closed pane registers no navigation rows. Reserve the button rectangle in your header. Use a unique ID for each item. Set `expanded` before layout for application-driven changes. Bind `shortcut` on the primary pane only. Set `extendBackground=false` where content should not be mirrored. The comparison page leaves its reference images isolated.
+The detail rectangle reflows as the pane slides off the leading edge. The navigation callback receives a translated, clipped pane with the original width. A closed pane registers no navigation rows. Reserve the button rectangle in your header. Use a unique ID for each item. Set `expanded` before layout for application-driven changes. Bind `shortcut` on the primary pane only. Set `extendBackground=false` to suppress the broad color spill. The pane can still transmit real content beneath it. The comparison page leaves its reference images isolated.
 
 ## Material and motion
 
-The showcase renders the detail view before the panel. The glass renderer extends the source region of its existing GPU snapshot to cover the reflected content. `mirrorX` is the leading edge of the detail artwork. The fragment shader reflects the displaced sample about that axis and filters it through the mip chain. The original destination remains available for the shadow and antialiased edge. The approach follows the visual description of mirroring and blurring in [Apple’s WWDC25 overview](https://developer.apple.com/videos/play/meet-with-apple/201/?time=1303). The showcase uses a 32-point scattering footprint and neutral saturation as provisional choices. There is no additional CPU readback on interactive frames.
+Open **Laboratory → Sidebar Glass** for a [draggable gallery](sidebar-lab.png). Drag or scroll anywhere in the artwork area, including when a single swatch is completely hidden. Use the slider or presets to compare 96 pt away, 28 pt away, contact, half covered and [fully under](sidebar-under.png). Position measures the leading edge of the first print or swatch relative to the sidebar. Play moves the scene at 84 pt/s until paused. This is a test speed. The slide animation of the sidebar itself is independent.
+
+The Vulkan material samples the actual framebuffer under the pane for refraction and local transmission. A second, vertically dispersed signal gathers color in a narrow strip at the divider and fades with distance into the pane. This replaces the mirrored detail image. The light and dark [fits](../tools/parameter-fitting/sidebar_spill.py) use seven isolated colors from an active AppKit overlay on 25F84. The sampling kernel, rim and blending model are independent approximations. The shader reuses the existing snapshot and mip chain.
+
+The [before](../tests/visual/sidebar/before/metrics.json) and [current](../tests/visual/sidebar/current/metrics.json) comparisons cover a 218 × 560 region from (8, 196) to (226, 756) at 1×. This is the entire sidebar width below the last native row, including both side rims and bottom corners. The native and showcase toolbar and list differ. The scores describe the unobstructed material only. The comparison images show AppKit, Vulkan and absolute difference from left to right.
+
+| Appearance and position | Previous SSIM | Current SSIM | Mean absolute error (0–255) |
+|---|---:|---:|---:|
+| [Dark, 28 pt away](../tests/visual/sidebar/current/dark-gap28-pair.png) | 0.96002 | 0.99789 | 0.378 |
+| [Light, 28 pt away](../tests/visual/sidebar/current/light-gap28-pair.png) | 0.98036 | 0.99815 | 0.423 |
+| [Dark, 176 pt under](../tests/visual/sidebar/current/dark-gap-176-pair.png) | 0.77131 | 0.97809 | 1.849 |
+| [Light, 176 pt under](../tests/visual/sidebar/current/light-gap-176-pair.png) | 0.92362 | 0.98734 | 2.141 |
+
+All 12 neutral and nonoverlap samples meet the static SSIM, median ΔE and edge thresholds in this calibration. The six overlap cases still miss at least one gate. The largest discrepancies occur around transmitted boundaries and rim color. The comparisons measure a calibrated set of synthetic scenes. Validation on unseen content, at 2× and in inactive windows remains pending.
 
 The [native probe](../reference/measurements/sidebar/README.md) recorded both appearances at 1× on 25F84. The pane spans [8, 8, 218, 748] in a 1140 × 764 window with a 226 pt split. The selection is 24 pt high and inset 10 pt. The [corner analysis](../reference/measurements/sidebar/analysis.json) informs the sidebar shader and selected row. The showcase retains its own branding, search, icons, section spacing and footer. Its toggle sits on the trailing side of this custom header and moves to the upper left on collapse. The native probe has window buttons in the toolbar.
 
@@ -44,6 +57,10 @@ The [joint fit](../tests/visual/results/sidebar-fit.json) uses the observed righ
 
 ```sh
 ctest --test-dir build -R sidebar --output-on-failure
+./build/showcase --page "Sidebar Glass"
+./build/showcase --sidebar-gap -72 --appearance dark --output build/halfway.png
+.venv/bin/python tools/parameter-fitting/sidebar_spill.py
+.venv/bin/python tests/visual/sidebar_spill.py build/showcase build/spill-replay
 .venv/bin/python tools/parameter-fitting/sidebar.py
 .venv/bin/python tests/animation/sidebar.py
 ./build/showcase --frames 100 --appearance dark --output build/sidebar-dark.png

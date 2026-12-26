@@ -66,6 +66,9 @@ inline void subtitles(ImDrawList *d, float x, float y, Color c) {
   dash(2, 4, 1);
 }
 inline void audio(ImDrawList *d, float x, float y, Color c) {
+  // The 13 px waveform ring is centered on a pixel in the resting capture.
+  x += .5f;
+  y += .5f;
   d->PathArcTo({x, y}, 6, 0, 6.283185f * 39 / 40, 39);
   d->PathStroke(c, 1.1f, ImDrawFlags_Closed);
   constexpr float heights[] = {1, 3.5f, 1.8f, 2.7f, 1};

@@ -87,4 +87,8 @@ The first Python command submits one batch to a hidden Vulkan host. The final co
 
 The [separate WebKit report](player.md) compares three full 856 × 480 frames. The reference uses decoded H.264 and the candidate uses a measured flat input color. These pairs are excluded from the 244-case AppKit and SwiftUI summary. The player is pending validation.
 
-Desktop Cinema has a separate [TV calibration report](player.md#tv-measurements) and [fixed-region replay](../tests/visual/tv_volume.py). Only the supplied 106 × 58 volume crop has numerical results. The photograph informs layout. Neither source establishes full-player equivalence.
+Desktop Cinema has a separate [TV calibration report](player.md#tv-measurements) and [fixed-region replay](../tests/visual/tv_volume.py). The supplied volume crop, [desktop window](../tests/visual/tv_window.py) and [open track menus](../tests/visual/tv_menus.py) have separate measurements. The largely black window scores 0.99792 SSIM including the additional full-screen button. Its maximum edge deviation is 42 px. The subtitles and audio panels score 0.95568 and 0.97142 respectively. The overlays remain below the acceptance criteria.
+
+## Sidebar material calibration
+
+The [18 sidebar replays](sidebar.md#material-and-motion) compare the full width below the native list in two active appearances. These are separate from the static AppKit reference catalogue. All 12 neutral or nonoverlapping cases meet the SSIM, median ΔE and maximum edge thresholds in that region. All six overlaps remain outside at least one tolerance. See [before](../tests/visual/sidebar/before/metrics.json) and [current](../tests/visual/sidebar/current/metrics.json).

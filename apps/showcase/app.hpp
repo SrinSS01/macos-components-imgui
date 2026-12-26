@@ -14,6 +14,9 @@ struct App {
   void suspendPlayer();
   void pollVideo();
   std::string sample, output, page, sidebarMode, appearance, hold;
+  bool sidebarProbe = false;
+  int sidebarGap = 0;
+  bool sidebarNeutral = false;
   ImVec2 holdPoint{};
   std::vector<std::string> clicks;
   static constexpr int clickFrames = 5;

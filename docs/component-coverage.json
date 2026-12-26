@@ -981,7 +981,8 @@
       "status": "Implemented, validation pending",
       "static_cases": [],
       "passed": [],
-      "limits": "Native 25F84 endpoints and edge trajectories available. Layout replay misses tolerance. No matching full-window pixel score.",
+      "limits": "Active 25F84 sidebar material tested at 1x below native rows. Six overlap cases and motion replay miss tolerance. No matching full-window pixel score.",
+      "reports": ["tests/visual/sidebar/current/metrics.json"],
       "reference": "reference/measurements/sidebar/analysis.json",
       "trajectory": "tests/animation/sidebar.json"
     },
@@ -1460,17 +1461,21 @@
     {
       "component": "Video player",
       "category": "Media",
-      "api": "videoControls + Player",
+      "api": "videoControls + Player + TrackProvider",
       "status": "Implemented, validation pending",
       "static_cases": [],
       "passed": [],
-      "limits": "Desktop Cinema calibrated to a supplied volume crop and a photographed layout. Full TV appearance and timings pending. Inline has separate WebKit comparisons.",
+      "limits": "Desktop Cinema calibrated against the supplied TV window, volume crop and open audio and subtitle menus. The additional full-screen button differs from the reference. Menu accuracy, scale and motion remain pending. Inline has separate WebKit comparisons.",
       "reference": "reference/measurements/player/webkit/856",
       "reports": [
         "tests/visual/player/poster/metrics.json",
         "tests/visual/player/paused/metrics.json",
         "tests/visual/player/playing/metrics.json",
-        "tests/visual/player/tv/metrics.json"
+        "tests/visual/player/tv/metrics.json",
+        "tests/visual/player/tv-window/current/metrics.json",
+        "tests/visual/player/tv-menus/subtitles.json",
+        "tests/visual/player/tv-menus/audio.json",
+        "tests/visual/player/tv-hover/metrics.json"
       ],
       "interaction_test": "tests/interaction/player.cpp"
     },

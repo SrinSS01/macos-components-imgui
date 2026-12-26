@@ -32,7 +32,15 @@ Open **Video Player** in the sidebar or start directly on the [player page](docs
 ./build/showcase --video "/path/to/movie.mp4"
 ```
 
-The first command runs a built-in silent animation. For local movies, install the FFmpeg development libraries and pkg-config before configuring CMake. With those available, choose **Open Movie…** or drop a file onto the window. Press **Space** to play, drag the timeline to seek, use **M** to mute and **F** to expand. The bottom-right audio button opens speed and loop options. The upper-left picture-in-picture button switches to the mini-player.
+The first command runs a built-in silent animation. For local movies, install the FFmpeg development libraries and pkg-config before configuring CMake. With those available, choose **Open Movie…** or drop a file onto the window. Press **Space** to play, drag the timeline to seek, use **M** to mute and click the diagonal arrows beside Share to toggle full screen (**F**). The lower-right buttons select subtitles and audio tracks. Right-click the picture for playback speed and looping. Picture in Picture switches to the mini-player.
+
+To supply your own tracks, implement [MacUI::TrackProvider](include/macui/player_tracks.hpp) and attach it once when you open a source.
+
+```cpp
+player.trackProvider = std::make_shared<MyTracks>();
+```
+
+Your provider supplies both menus, handles track changes by stable ID and can return timed captions. See the [adapter example](docs/player.md#track-provider) and [working showcase providers](apps/showcase/track_providers.hpp).
 
 See the [desktop overlay, SDK example and visual comparisons](docs/player.md) for the reusable SDK and the limits of the measurements.
 
@@ -125,6 +133,8 @@ Pass two booleans to enable each direction. Handle `MacUI::NavigationAction::Bac
 Select a page to enable [**Back**](docs/navigation.png). Returning to a previous page enables **Forward**. Choosing a new destination clears the forward history. Use **⌘[** and **⌘]** on macOS or **Alt+Left** and **Alt+Right** elsewhere. The [file chooser](docs/navigation-files.png) on the Windows page keeps its own folder history.
 
 Click the sidebar icon next to **MacUI** or press **Control–Command–S** on macOS (**Ctrl–Alt–S** elsewhere). Drag the pane’s right edge to resize. After collapse the button stays beside the page title. See the [sidebar API and motion measurements](docs/sidebar.md).
+
+Open **Laboratory → Sidebar Glass** or run `./build/showcase --page "Sidebar Glass"`. Drag or scroll the gallery into the actual navigation pane. Play sweeps it back and forth. Switch to Red, Green, Blue or Photo to isolate a single source. [Near the edge](docs/sidebar-lab.png) · [Underneath](docs/sidebar-under.png) · [Native comparison](docs/sidebar.md#material-and-motion)
 
 Press or drag a slider or switch to reveal its glass thumb. See the [native observations and Vulkan comparisons](docs/thumbs.md).
 

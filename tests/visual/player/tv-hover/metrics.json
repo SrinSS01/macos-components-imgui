@@ -1,0 +1,52 @@
+{
+  "reference": {
+    "file": "subtitles-hover.png",
+    "sha256": "ec7a6d43551a571379a297e910a9c03059fa5d334852b0b4c966a3c8d2a254b9",
+    "profile": "untagged assumed sRGB",
+    "metadata": {}
+  },
+  "native_origin": [
+    106,
+    116
+  ],
+  "candidate_origin": [
+    1730,
+    947
+  ],
+  "status": "validation pending",
+  "subtitles": {
+    "width": 81,
+    "height": 36,
+    "changed_pixels": 630,
+    "absolute_sum": 25783,
+    "mae": 2.947302240512117,
+    "max_abs": 111,
+    "ssim": 0.9449855063057742,
+    "delta_e_2000_median": 0.0,
+    "delta_e_2000_mean": 0.9655822807118404,
+    "delta_e_2000_p95": 7.5437766511893045,
+    "delta_e_2000_max": 34.96504878797106,
+    "edge_max_px": 2.0,
+    "edge_p95_px": 1.0
+  },
+  "limitations": [
+    "Native build and scale unconfirmed",
+    "Panel-only comparison",
+    "Only the subtitle hover has a native reference"
+  ],
+  "before": {
+    "width": 81,
+    "height": 36,
+    "changed_pixels": 2466,
+    "absolute_sum": 138175,
+    "mae": 15.79503886602652,
+    "max_abs": 144,
+    "ssim": 0.7366832275271441,
+    "delta_e_2000_median": 1.960700999722465,
+    "delta_e_2000_mean": 5.817144252115197,
+    "delta_e_2000_p95": 17.353194475731943,
+    "delta_e_2000_max": 47.9478538081332,
+    "edge_max_px": 6.082762530298219,
+    "edge_p95_px": 5.0
+  }
+}

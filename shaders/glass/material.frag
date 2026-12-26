@@ -96,7 +96,7 @@ vec2 warp(vec4 bounds,float radius,vec2 p) {
     return -v/max(length(v),.0001);
 }
 vec2 backdropPoint(vec2 p) {
-    if(m.extra.z>0.) p.x=m.extra.z+abs(p.x-m.extra.z);
+    if(!sidebar() && m.extra.z>0.) p.x=m.extra.z+abs(p.x-m.extra.z);
     return p;
 }
 float saturationOf(vec3 c) {
@@ -345,6 +345,80 @@ vec3 thumbLens(vec2 p, bool toggle) {
     layer=mix(m.tint.rgb,layer,lift);
     return mix(behind,linearize(clamp(layer,0.,1.)),coverage);
 }
+// The active 25F84 overlay has two distinct responses. A covered object
+// transmits locally. A nearby one contributes a much wider color field.
+// See tools/parameter-fitting/sidebar_spill.py for the fitted coefficients.
+vec3 sidebarTap(vec2 p, float lod) {
+    vec2 halfTexel = vec2(.5 * exp2(lod));
+    vec2 extent = floor(m.region.zw / exp2(lod)) * exp2(lod);
+    vec2 q = clamp(p - m.region.xy, halfTexel, max(halfTexel, extent - halfTexel));
+    return textureLod(backdrop, q / vec2(textureSize(backdrop, 0)), lod).rgb;
+}
+vec3 sidebarTransfer(vec3 c, float gain, float saturation) {
+    float grey = Y(c);
+    return gain * grey + saturation * (c - grey);
+}
+vec3 sidebarLight(vec2 p, float s, float edge, bool dark, vec3 background) {
+    // Fit the vertical response to an isolated 144 x 112 pt swatch.
+    // Integrate the live coarse mip in a narrow strip along the divider.
+    // The outer probe falls out of range between 72 and 96 pt on 25F84.
+    float lod = min(m.extra.y, round(log2(32.*s)));
+    float sigma = dark ? 142.76 : 143.22;
+    float total = 0.;
+    vec3 sum = vec3(0.), local = vec3(0.);
+    for(int i = -7; i <= 7; ++i) {
+        float dy = float(i) * 48.;
+        float w = exp(-.5 * dy * dy / (sigma * sigma));
+        float y = clamp(p.y + dy*s, m.primary.y, m.primary.y + m.primary.w);
+        vec3 outer = sidebarTap(vec2(edge + 76.*s, y), lod);
+        vec3 near = sidebarTap(vec2(edge + 22.*s, y), lod);
+        // Broad return from content already underneath the glass.
+        vec2 inner = clamp(p.xx + vec2(-55.,55.)*s, m.primary.x, edge - 24.*s);
+        local += .5*w*(sidebarTap(vec2(inner.x,y), lod) + sidebarTap(vec2(inner.y,y), lod));
+        sum += w * (.84 * outer + .36 * near);
+        total += w;
+    }
+    float distance = max(0., (edge - p.x)/s);
+    float decay = exp(-pow(distance / (dark ? 103.28 : 110.57), dark ? .948 : 1.071));
+    vec3 incident = sum / total - 1.20 * background;
+    vec3 ambient = local / total - background;
+    return sidebarTransfer((1.12*decay)*incident + ambient,
+                           dark ? .1194 : .04106, dark ? .2153 : .2863);
+}
+vec3 sidebarMaterial(vec2 p, vec2 delta, float s, float d, bool dark, bool opaque,
+                     out vec3 transmitted, out float highlight) {
+    vec3 background = vec3(dark ? 30./255. : 1.);
+    vec3 neutral = vec3((dark ? 27. : 250.)/255.);
+    float edge = m.primary.x + m.primary.z;
+    // Covered edges have a steep central transition with softer shoulders.
+    // Keep the local transmission footprint inside the actual pane.
+    float lod = clamp(round(log2(8.*s)), 0., m.extra.y);
+    vec2 o = vec2(7.)*s;
+    vec2 q = p + delta;
+    vec2 hi = m.primary.xy + m.primary.zw - 8.*s;
+    vec2 lo = min(hi, m.primary.xy + 8.*s);
+    vec2 a = clamp(q - o, lo, hi), b = clamp(q + o, lo, hi);
+    transmitted = opaque ? background : .25 * (sidebarTap(a, lod) + sidebarTap(b, lod)
+                  + sidebarTap(vec2(a.x,b.y), lod) + sidebarTap(vec2(b.x,a.y), lod));
+    if (!opaque) {
+        vec3 core = sidebarTap(clamp(q, lo, hi), max(lod - 1., 0.));
+        transmitted = mix(transmitted, core, .33);
+    }
+    vec3 direct = transmitted - background;
+    vec3 spill = vec3(0.);
+    if (!opaque && m.extra.z > 0. && m.extra.z < edge + 96.*s)
+        spill = sidebarLight(p, s, edge, dark, background);
+    float occupied = max(max(abs(direct.r), abs(direct.g)), abs(direct.b));
+    vec3 body = neutral + sidebarTransfer(direct, dark ? .23888 : .26256, dark ? .3907 : .3926)
+                         + (1.-smoothstep(0., .9, occupied)) * spill;
+    // Return colored light to the one-point lip. The inside shoulder is
+    // visible on neutral backgrounds in both appearances.
+    float lip = clamp(d+s+.5, 0., 1.);
+    float shoulder = clamp(d+2.*s+.5, 0., 1.);
+    highlight = ((dark ? 30. : 2.)*lip + (dark ? 1. : 3.)*shoulder)/255.;
+    return body + highlight + lip * ((dark ? 3. : .7)*(1.-occupied)*spill +
+                                     (dark ? .27 : -.12)*direct);
+}
 void main() {
     vec2 p=gl_FragCoord.xy;
     int profile=int(m.extra.w);
@@ -359,6 +433,12 @@ void main() {
     float band=s*abs(m.optics.y)*thickness;
     float slope=pow(clamp(1.+d/max(.01,.53975*band),0.,1.),3.83632);
     vec2 direction=warp(m.primary,m.geometry.x,p);
+    if(sidebar() && abs(d)<band) {
+        // At a straight edge the refracted ray is perpendicular to the rim.
+        vec2 offset = p - m.primary.xy - .5*m.primary.zw;
+        vec2 normal = sign(offset)*max(abs(offset)-.5*m.primary.zw+m.geometry.x, vec2(0.));
+        if (length(normal)>0.) direction = -normalize(normal);
+    }
     if(popover() && abs(d)<2.*s) {
         vec2 dx=vec2(.5*s,0.);
         vec2 grad=vec2(sd(p+dx)-sd(p-dx),sd(p+dx.yx)-sd(p-dx.yx));
@@ -397,6 +477,19 @@ void main() {
         color=vec4(shadowed,1.);
         return;
     }
+    if(sidebar() && !inactive) {
+        float highlight;
+        vec3 transmitted;
+        vec3 plate = sidebarMaterial(p, delta, s, d, dark, opaque, transmitted, highlight);
+        vec3 result = mix(linearize(shadowed), linearize(clamp(plate, 0., 1.)), coverage);
+        if(debug==1) result=base;
+        if(debug==2) result=vec3(coverage);
+        if(debug==3) result=vec3(.5+.5*delta/max(1.,band),0.);
+        if(debug==4) result=linearize(transmitted);
+        if(debug==5) result=vec3(highlight*coverage);
+        color=vec4(encode(result),1.);
+        return;
+    }
     // Extend the detail pane without mirroring the shadow or the destination.
     // Sample the same live color attachment as other glass draws.
     vec2 source=backdropPoint(p+delta);
@@ -419,9 +512,6 @@ void main() {
     float lum=Y(soft);
     vec3 under=linearize(shadowed);
     vec3 layer=vec3(dark?28./255.:174./255.)+vec3((dark?.24:.306)*lum)+m.state.x*.306*(soft-lum);
-    // Sidebar interiors are 250 on white and 29 on #1e1e1e in the
-    // active probes. Preserve the original pigment slope for color changes.
-    if(sidebar()) layer -= (dark?6.2:2.)/255.;
     if(inactive) {
         float neutral = dark ? 33.+66.*lum : 172.+75.*lum;
         float chroma = dark ? 166.627 : 166.794;

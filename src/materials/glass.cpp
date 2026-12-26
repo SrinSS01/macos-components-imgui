@@ -282,7 +282,9 @@ void GlassRenderer::draw(VkCommandBuffer cmd, VkImage target, VkExtent2D extent,
   // The original scene is still required for the shadow and AA fringe.
   // Include the reflected footprint in the same fence-protected snapshot.
   const float mirror = std::clamp(g.mirrorX, 0.f, float(width));
-  const int right = std::max(x1, int(std::ceil(2 * mirror - x0)));
+  // Sidebar light samples a fixed strip next to the pane. It never needs
+  // the whole mirrored detail region. The blur margin covers the strip.
+  const int right = g.sidebar ? x1 : std::max(x1, int(std::ceil(2 * mirror - x0)));
   int w = std::min(width, ((right + margin + align - 1) / align) * align) - left;
   int h = std::min(height, ((y1 + margin + align - 1) / align) * align) - upper;
 

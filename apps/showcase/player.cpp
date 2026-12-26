@@ -1,9 +1,9 @@
 #include "studio.hpp"
 #include <utility>
 #include <macui/player.hpp>
+#include "track_providers.hpp"
 #include <SDL3/SDL.h>
 #ifdef MACUI_FFMPEG
-#include "movie.hpp"
 #include <mutex>
 #endif
 
@@ -14,14 +14,13 @@ Player demo() {
   p.position = 36;
   p.title = "Evening Passage";
   p.subtitle = "S1, E1 · The Crossing";
-  p.hasCaptions = true;
-  p.subtitleTracks = {"English", "French", "Spanish"};
+  p.trackProvider = std::make_shared<Showcase::DemoTracks>();
   return p;
 }
 Player state = demo();
 std::string problem;
 #ifdef MACUI_FFMPEG
-std::unique_ptr<Movie> movie;
+std::shared_ptr<Movie> movie;
 std::mutex dialogLock;
 std::string selection;
 void SDLCALL chosen(void *, const char *const *files, int) {
@@ -164,14 +163,7 @@ void App::playerPage(Context &u, Rect r) {
         state.title = "Big Beasts";
         state.subtitle = "S1, E1 · The Grey Whale";
         state.position = 5;
-        // Non-playing metadata fixture. Only the first page was captured.
-        state.captionsEnabled = true;
-        state.subtitleTracks = {"English", "Arabic", "Bulgarian", "Cantonese, Traditional",
-                                "Chinese, Simplified", "Chinese, Traditional", "Czech",
-                                "Danish", "Dutch", "Estonian"};
-        state.audioTracks = {"Original: English", "Original: English AD", "French (Canada)",
-                             "French (Canada) AD", "French (France)", "French (France) AD",
-                             "German", "German AD"};
+        state.trackProvider = std::make_shared<Showcase::ReferenceTracks>();
       } else {
         state.position = 7;
       }
@@ -194,17 +186,13 @@ void App::playerPage(Context &u, Rect r) {
   if (!videoPath.empty()) {
     releasePlayer();
 #ifdef MACUI_FFMPEG
-    auto source = std::make_unique<Movie>();
+    auto source = std::make_shared<Movie>();
     if (source->open(videoPath)) {
       state.position = 0;
       state.duration = source->duration();
       state.showVolume = source->hasAudio();
       state.poster = true;
-      state.audioTracks = source->audioTracks();
-      state.audioTrack = source->audioTrack();
-      state.subtitleTracks = source->subtitleTracks();
-      state.hasCaptions = !state.subtitleTracks.empty();
-      state.captionsEnabled = state.hasCaptions;
+      state.trackProvider = std::make_shared<Showcase::MovieTracks>(source, problem);
       state.subtitle.clear();
       state.title = videoPath.substr(videoPath.find_last_of("/\\") + 1);
       movie = std::move(source);
@@ -219,29 +207,6 @@ void App::playerPage(Context &u, Rect r) {
   }
   state.advance(u.delta);
   state.titleFont = ImGui::GetIO().Fonts->Fonts[1];
-#ifdef MACUI_FFMPEG
-  if (movie) {
-    if (state.audioTrack != movie->audioTrack() && !movie->selectAudio(state.audioTrack)) {
-      state.audioTrack = movie->audioTrack();
-      problem = "Could not switch audio tracks.";
-    }
-    int index = state.subtitleTrack < 0 ? movie->defaultSubtitleTrack() : state.subtitleTrack;
-    state.caption = state.captionsEnabled && index >= 0
-                        ? movie->subtitleAt(index, state.position)
-                        : std::string{};
-  } else
-#endif
-  {
-    constexpr const char *cues[][3] = {
-        {"Birds drift over the mountains.", "A sailboat crosses the lake.",
-         "The sun sets behind the ridge."},
-        {"Des oiseaux survolent les montagnes.", "Un voilier traverse le lac.",
-         "Le soleil se couche derrière la crête."},
-        {"Unas aves sobrevuelan las montañas.", "Un velero cruza el lago.",
-         "El sol se pone tras la montaña."}};
-    state.caption = cues[std::clamp(state.subtitleTrack, 0, 2)]
-                        [state.position < 30 ? 0 : state.position < 80 ? 1 : 2];
-  }
   Rect screen = r;
   if (!expanded) {
     screen = fitMovie({r.x, r.y, r.w, r.h - 84}, 16.f / 9);

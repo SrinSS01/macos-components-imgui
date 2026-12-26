@@ -392,6 +392,7 @@ static void configureFonts(ImFontAtlas *atlas) {
 // Main code
 int main(int argc, char **argv) {
   std::vector<App> jobs;
+  bool hoverOnly = false;
   if (argc == 3 && std::string_view(argv[1]) == "--batch") {
     std::ifstream file(argv[2]);
     std::string row;
@@ -437,9 +438,21 @@ int main(int argc, char **argv) {
         app.page = argv[++i];
       else if (opt == "--click")
         app.clicks.emplace_back(argv[++i]);
-      else if (opt == "--hold")
+      else if (opt == "--hold" || opt == "--hover") {
+        if (!app.hold.empty())
+          return 2;
         app.hold = argv[++i];
-      else if (opt == "--sidebar") {
+        hoverOnly = opt == "--hover";
+      } else if (opt == "--sidebar-gap") {
+        std::string_view gap = argv[++i];
+        app.sidebarProbe = true;
+        app.sidebarNeutral = gap == "neutral";
+        if (!app.sidebarNeutral) {
+          auto [end, ec] = std::from_chars(gap.data(), gap.data() + gap.size(), app.sidebarGap);
+          if (ec != std::errc{} || end != gap.data() + gap.size())
+            return 2;
+        }
+      } else if (opt == "--sidebar") {
         app.sidebarMode = argv[++i];
         if (app.sidebarMode != "open" && app.sidebarMode != "closed" &&
             app.sidebarMode != "collapse" && app.sidebarMode != "expand")
@@ -467,6 +480,8 @@ int main(int argc, char **argv) {
     jobs.push_back(app);
   bool fixture = !app.sample.empty();
   const bool reference = !app.playerReference.empty();
+  if (app.sidebarProbe && (fixture || reference || !app.limit || !app.sidebarMode.empty()))
+    return 2;
   if (reference && (fixture || !app.limit || !app.videoPath.empty() || app.page != "14"))
     return 2;
 
@@ -629,7 +644,7 @@ int main(int argc, char **argv) {
       const int holdStart = int(app.clicks.size()) * App::clickFrames + 1;
       if (!app.hold.empty() && app.frame >= holdStart) {
         io.AddMousePosEvent(app.holdPoint.x, app.holdPoint.y);
-        if (app.frame == holdStart + 1)
+        if (!hoverOnly && app.frame == holdStart + 1)
           io.AddMouseButtonEvent(0, true);
       }
       if (app.tracking())

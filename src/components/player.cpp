@@ -3,6 +3,7 @@
 #include "thumb.hpp"
 #include "traffic.hpp"
 #include "player_icons.hpp"
+#include "field_tracks.hpp"
 #include <cmath>
 #include <cstdio>
 
@@ -77,20 +78,37 @@ struct Overlay {
     if (u.theme.contrast)
       u.outline(r, white(), r.h / 2);
   }
+  float feedback(const Hit &h) {
+    if (h.over || h.down || h.clicked)
+      p.idle = 0;
+    return std::clamp(u.animate(h.id, h.down ? 1.f : h.over ? .42f : 0.f, 28, .85f),
+                      0.f, 1.f);
+  }
   Hit control(const char *key, const char *label, Rect r, bool group = false,
               bool utility = false) {
     auto h = u.hit(key, r, "button", label);
-    float press = std::clamp(u.animate(h.id,
-                                       h.down   ? 1.f
-                                       : h.over ? .42f
-                                                : 0.f,
-                                       28, .85f),
-                             0.f, 1.f);
+    float press = feedback(h);
     if (group || press > .004f)
       surface(r, press, group && !utility);
-    if (h.over || h.down || h.clicked)
-      p.idle = 0;
     return h;
+  }
+  // The hit cells tile the entire pill. The circular hover and glyph share
+  // the center of the corresponding end cap, independent of the cell width.
+  template <class Icon>
+  bool panelButton(const char *key, const char *label, Rect cell, bool trailing, Icon icon) {
+    auto h = u.hit(key, cell, "button", label);
+    float press = feedback(h);
+    float radius = cell.h * .5f;
+    float x = trailing ? cell.max().x - radius : cell.x + radius;
+    float y = cell.y + radius;
+    // Native black-frame hover lifts the panel from 80 to 98. Lighten
+    // the existing glass without drawing a second lens, rim or shadow.
+    float hover = press / .42f;
+    if (hover > .004f)
+      u.draw->AddCircleFilled({x, y}, radius, white(hover * (18.f / 175.f)), 48);
+    float ink = u.theme.contrast ? 1.f : std::lerp(.60f, .95f, std::min(1.f, hover));
+    icon(u.draw, x, y, white(ink));
+    return h.clicked;
   }
   void play(float x, float y, float size, bool poster) {
     Rect r{x - size / 2, y - size / 2, size, size};
@@ -205,22 +223,28 @@ struct Overlay {
     }
     surface(r);
   }
-  void tracks(bool captions, Rect button) {
+  void tracks(TrackKind kind, Rect button) {
+    const bool captions = kind == TrackKind::Subtitles;
     const char *key = captions ? "captions" : "audio";
-    const char *title = captions ? "Subtitles" : "Audio";
-    bool opening = control(key, captions ? title : "Audio options", button).clicked;
+    bool opening = panelButton(key, captions ? "Subtitles" : "Audio options", button,
+                               !captions, captions ? detail::player::subtitles : detail::player::audio);
     if (opening)
       ImGui::OpenPopup(key);
     if (!ImGui::IsPopupOpen(key))
       return;
     p.idle = 0;
-    const auto &list = captions ? p.subtitleTracks : p.audioTracks;
-    const bool single = captions && p.hasCaptions && list.empty();
-    const int count = int(list.size()) + (single ? 1 : 0);
-    const int rows = captions ? 2 + count : std::max(count, 1);
-    int checked = count ? p.audioTrack : -1;
-    if (captions)
-      checked = !p.captionsEnabled ? 1 : p.subtitleTrack < 0 ? 0 : p.subtitleTrack + 2;
+    detail::FieldTracks fallback(p);
+    auto owner = p.trackProvider;
+    TrackProvider &provider = owner ? *owner : fallback;
+    auto menu = provider.menu(kind);
+    if (menu.title.empty())
+      menu.title = captions ? "Subtitles" : "Audio";
+    if (menu.options.empty()) {
+      if (menu.emptyLabel.empty())
+        menu.emptyLabel = captions ? "No subtitles available" : "No audio available";
+      menu.options.push_back({{}, menu.emptyLabel, false});
+    }
+    const int rows = int(menu.options.size());
     // Both native menus meet the bottom-right corner of the video. Reserve
     // one row for the scroll indicator when more tracks are available.
     auto viewport = ImGui::GetMainViewport();
@@ -229,12 +253,19 @@ struct Overlay {
     float bottom = std::min(end.y, viewport->WorkPos.y + viewport->WorkSize.y) - 4;
     float room = bottom - std::max(video.y, viewport->WorkPos.y) - 4;
     float width = std::min(captions ? 192.f : 213.f, right - viewport->WorkPos.x - 4);
-    if (width < 60 || room < 54)
+    constexpr float inset = 5, rowHeight = 24, header = inset + rowHeight;
+    // A short menu ends with the same inset as the sides. Scrolling menus
+    // instead reserve the measured 25 pt footer for the downward chevron.
+    constexpr float scrollFooter = 25;
+    const int maxRows = captions ? 10 : 6;
+    bool scrollable = rows > maxRows || header + rows * rowHeight + inset > room;
+    float footer = scrollable ? scrollFooter : inset;
+    if (width < 60 || room < header + rowHeight + footer)
       return;
-    int capacity = std::min(captions ? 10 : 6, std::max(1, int((room - 54) / 24)));
+    int capacity = std::min(maxRows, int((room - header - footer) / rowHeight));
     int visible = std::min(rows, capacity);
     int limit = rows - visible;
-    float height = std::min(room, 30 + 24.f * (visible + (limit > 0)));
+    float height = header + visible * rowHeight + footer;
     Rect bounds{right - width, bottom - height, width, height};
     detail::Popup popup{u, key, bounds, height, opening, 13, 0, true};
     if (!popup)
@@ -263,7 +294,7 @@ struct Overlay {
         first -= visible;
     }
     first = std::clamp(first, 0, limit);
-    u.text({bounds.x + 16, bounds.y + 5, width - 38, 24}, title, 13,
+    u.text({bounds.x + 16, bounds.y + inset, width - 38, rowHeight}, menu.title, 13,
            rgb(u.theme.contrast ? 0xbbbbbb : 0x606060));
     auto arrow = [&](int step, float cy) {
       float cx = bounds.x + width * .5f;
@@ -282,41 +313,36 @@ struct Overlay {
       arrow(1, bounds.max().y - 12);
     store->SetInt(scroll, first);
     for (int i = first; i < first + visible; ++i) {
-      const char *label = captions ? i == 0 ? "Auto (Recommended)" : i == 1 ? "Off"
-                                    : single ? "On" : list[i - 2].c_str()
-                                  : count ? list[i].c_str() : "No audio available";
-      ImGui::PushID(i);
-      Rect row{bounds.x + 5, bounds.y + 29 + (i - first) * 24.f, width - 10, 24};
+      const auto &option = menu.options[i];
+      // Use the provider's ID for input ownership, never the translated text
+      // or the current list position. A provider can reorder rows mid-click.
+      ImGui::PushID(option.id.c_str());
+      Rect row{bounds.x + inset, bounds.y + header + (i - first) * rowHeight,
+               width - 2 * inset, rowHeight};
       bool disabled = u.disabled;
-      u.disabled |= !count && (!captions || i == 0);
-      auto h = u.hit("track", row, "menuitem", label);
+      u.disabled |= !option.enabled || option.id.empty();
+      auto h = u.hit("track", row, "menuitem", option.label.c_str());
       bool hover = (h.over && store->GetBool(moved)) ||
                    (h.focus && ImGui::GetIO().NavVisible);
       if (hover)
         u.fill(row, detail::mixColor(rgb(0x111111), u.theme.accent, .73f), 7);
       auto ink = white(hover || u.theme.contrast ? 1.f : .86f);
-      if (i == checked) {
+      if (!option.id.empty() && option.id == menu.selectedId) {
         u.semantics.back().value = "checked";
         u.draw->PathLineTo({row.x + 13, row.y + 12});
         u.draw->PathLineTo({row.x + 16.5f, row.y + 16});
         u.draw->PathLineTo({row.x + 22, row.y + 8});
         u.draw->PathStroke(ink, 1.7f);
       }
-      u.text({row.x + 26, row.y, row.w - 30, 24}, label, 13, ink);
+      u.text({row.x + 26, row.y, row.w - 30, rowHeight}, option.label, 13, ink);
       u.disabled = disabled;
       ImGui::PopID();
-      if (h.clicked) {
-        if (captions) {
-          p.captionsEnabled = i != 1;
-          p.subtitleTrack = i < 2 ? -1 : i - 2;
-        } else
-          p.audioTrack = i;
+      if (h.clicked && provider.select(kind, option.id))
         ImGui::CloseCurrentPopup();
-      }
     }
   }
   void shareMenu(Rect button) {
-    bool opening = control("share", "Share", button).clicked;
+    bool opening = panelButton("share", "Share", button, true, detail::player::share);
     if (opening)
       ImGui::OpenPopup("share");
     if (!ImGui::IsPopupOpen("share"))
@@ -377,33 +403,30 @@ struct Overlay {
     const float y = r.y + 49;
     Rect group{r.x + 40, y - 17, 69, 34};
     panel(group, overPanel);
-    if (control("mini", "Picture in picture", {group.x, group.y, 35, 34}).clicked) {
+    if (panelButton("mini", "Picture in picture", {group.x, group.y, 35, 34}, false,
+                    detail::player::pictureInPicture)) {
       p.mini = true;
       p.expanded = false;
     }
-    auto c = utilityInk();
-    detail::player::pictureInPicture(u.draw, group.x + 17, y, c);
     shareMenu({group.x + 35, group.y, 34, 34});
-    detail::player::share(u.draw, group.x + 52, y, c);
     fullscreen({group.max().x + 8, group.y, 34, 34});
     if (!p.showVolume)
       return;
     Rect volume{r.max().x - 189, y - 17, 149, 34};
     panel(volume, overPanel);
     slider({volume.x + 13, y - 2, 92.5f, 4}, true);
-    float x = volume.max().x - 17;
-    if (control("mute", p.muted ? "Unmute" : "Mute", {x - 17, y - 17, 34, 34}).clicked)
+    if (panelButton("mute", p.muted ? "Unmute" : "Mute", {volume.max().x - 34, y - 17, 34, 34},
+                    true, [&](ImDrawList *draw, float cx, float cy, Color ink) {
+                      detail::player::speaker(draw, cx, cy, p.muted ? 0 : p.volume, ink);
+                    }))
       toggleMute();
-    detail::player::speaker(u.draw, x, y, p.muted ? 0 : p.volume, c);
   }
   void tvFooter(Rect r, bool &overPanel) {
     const float left = r.x + 40, right = r.max().x - 40, y = r.max().y - 40;
     Rect group{right - 81, y - 54, 81, 36};
     panel(group, overPanel);
-    tracks(true, {group.x, group.y, 41, 36});
-    detail::player::subtitles(u.draw, group.x + 18, group.y + 18, utilityInk());
-    tracks(false, {group.x + 41, group.y, 40, 36});
-    detail::player::audio(u.draw, right - 17.5f, group.y + 18.5f, utilityInk());
+    tracks(TrackKind::Subtitles, {group.x, group.y, 41, 36});
+    tracks(TrackKind::Audio, {group.x + 41, group.y, 40, 36});
     float width = group.x - left - 12;
     u.text({left, y - 65, width, 21}, p.subtitle, 15, white(216.f / 255));
     if (p.titleFont)
@@ -710,13 +733,18 @@ void videoControls(Context &u, const char *id, Rect r, Player &p, bool shortcuts
   p.scrubbing = false;
   bool overPanel = false;
   const bool desktop = cinema && !p.mini && r.w >= 384 && r.h >= 300;
-  if ((p.hasCaptions || !p.subtitleTracks.empty()) && p.captionsEnabled &&
-      !p.caption.empty() && r.h >= 160) {
+  std::string providerCue;
+  auto provider = p.trackProvider;
+  if (provider && r.h >= 160)
+    providerCue = provider->captionAt(p.position);
+  const auto &cue = provider ? providerCue : p.caption;
+  bool captions = provider || (p.captionsEnabled && (p.hasCaptions || !p.subtitleTracks.empty()));
+  if (captions && !cue.empty() && r.h >= 160) {
     float y = r.max().y - 52 - (desktop ? 94 : 46) * opacity;
-    float width = std::min(r.w, ImGui::GetFont()->CalcTextSizeA(17, 1e6, 0, p.caption.c_str()).x + 22);
+    float width = std::min(r.w, ImGui::GetFont()->CalcTextSizeA(17, 1e6, 0, cue.c_str()).x + 22);
     Rect box{r.x + (r.w - width) / 2, y, width, 30};
     u.fill(box, rgb(0, 190), 5);
-    u.text(box, p.caption, 17, rgb(0xffffff), true);
+    u.text(box, cue, 17, rgb(0xffffff), true);
   }
   if (opacity > .003f) {
     Overlay hud{u, p, opacity, desktop, r};

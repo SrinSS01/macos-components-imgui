@@ -23,3 +23,16 @@ The active 1× sidebar view spans [8, 8, 218, 748] in window-local top-left poin
 Each measurements.json contains trigger times from CMClockGetHostTimeClock, and pairs of complete sample presentation times relative to the trigger in seconds and the green marker's leading x pixel. Each .bgra file contains uncompressed rows at y=78 then y=440 in the corresponding order, each 1140 pixels of 4 BGRA bytes. The y=440 row independently reveals the outer right rim. [Analysis](analyze.py) finds the rightmost green-channel drop greater than six levels in the first 260 pixels. An absent edge corresponds to zero. The resulting [seconds, rim x, detail x] series agrees exactly between these two independent position observations. The frame interval varies. Neither the first observed movement nor the first observed completion establishes the exact trigger latency or animation duration. Missing samples remain missing.
 
 The corner fits minimize residuals over the upper-right corner in a simple generalized rounded-rectangle model. The dark rim approximation assumes a one-point band, with a peak green value of 59 against a local baseline of 30. The light selection fit uses green levels 77 and 250. The fitted radii and exponents are model parameters for those samples. The probes establish neither AppKit's actual drawing algorithm nor pixel parity with the showcase. All native images are inspection evidence only.
+
+## Measuring light beside and under a sidebar
+
+Pass `--spill` to the same probe to enable the detail item's `automaticallyAdjustsSafeAreaInsets`. This puts a full-window detail view under the native sidebar. The capture checks the geometry and key window. Keep the probe frontmost. Use a fresh folder per run.
+
+```sh
+build/SidebarProbe build/spill-light --spill
+build/SidebarProbe build/spill-dark --spill --dark
+build/SidebarProbe build/iso-light --spill --isolated
+build/SidebarProbe build/iso-dark --spill --isolated --dark
+```
+
+The [archive](spill) includes unmodified sRGB captures at 1× and JSON conditions. Coordinates start at the top left. The RGB series places 144 × 112 pt red, green and blue rectangles at y = 260, 424 and 588 with x = 226 + gap. A negative gap places part or all of the rectangle behind the panel. The isolated series uses only the middle rectangle at y = 424 and cycles through the listed sRGB colors. It separates lateral spill from local transmission. The file suffix `--176` encodes a negative gap. The display waits 400 ms per RGB frame or 630 ms for an isolated sample. There is no motion or timing inference in this experiment.

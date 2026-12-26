@@ -7,7 +7,25 @@ struct ProbeError: Error { let message: String }
 typealias Values = [String: Any]
 
 @MainActor final class Detail: NSView {
+    var isolated: NSColor?
+    var gap: Int? { didSet { needsDisplay = true } }
     override func draw(_ dirtyRect: NSRect) {
+        if CommandLine.arguments.contains("--spill") {
+            NSColor.windowBackgroundColor.setFill()
+            bounds.fill()
+            if let gap {
+                let colors = [NSColor(srgbRed:1, green:0, blue:0, alpha:1),
+                              NSColor(srgbRed:0, green:1, blue:0, alpha:1),
+                              NSColor(srgbRed:0, green:0, blue:1, alpha:1)]
+                for (index, color) in colors.enumerated() {
+                    if isolated != nil && index != 1 { continue }
+                    (isolated ?? color).setFill()
+                    NSRect(x: 226 + gap, y: Int(bounds.height) - 372 - 164 * index,
+                           width: 144, height: 112).fill()
+                }
+            }
+            return
+        }
         NSColor.windowBackgroundColor.setFill()
         bounds.fill()
         NSColor(srgbRed: 0, green: 1, blue: 0, alpha: 1).setFill()
@@ -96,7 +114,9 @@ final class Trace: NSObject, SCStreamOutput, @unchecked Sendable {
         split.splitView.isVertical = true
         let item = NSSplitViewItem(sidebarWithViewController: sidebar)
         split.addSplitViewItem(item)
-        split.addSplitViewItem(NSSplitViewItem(viewController:detail))
+        let content = NSSplitViewItem(viewController:detail)
+        content.automaticallyAdjustsSafeAreaInsets = CommandLine.arguments.contains("--spill")
+        split.addSplitViewItem(content)
         window.contentViewController = split
         window.title = "MacUI"
         window.toolbarStyle = .unified
@@ -143,6 +163,10 @@ final class Trace: NSObject, SCStreamOutput, @unchecked Sendable {
     }
     func run() async throws {
         setup()
+        if CommandLine.arguments.contains("--spill") {
+            NSRunningApplication.current.activate(options:[.activateAllWindows])
+            window.makeKeyAndOrderFront(nil)
+        }
         try await Task.sleep(for:.milliseconds(700))
         let scale = window.backingScaleFactor
         var record:Values = ["scanlines":[78,440],"os":ProcessInfo.processInfo.operatingSystemVersionString,
@@ -170,6 +194,45 @@ final class Trace: NSObject, SCStreamOutput, @unchecked Sendable {
             else { throw ProbeError(message:"PNG destination unavailable") }
             CGImageDestinationAddImage(dest,img,nil)
             guard CGImageDestinationFinalize(dest) else { throw ProbeError(message:"PNG write failed") }
+        }
+        if CommandLine.arguments.contains("--spill") {
+            guard let view = detail.view as? Detail, bounds(view)[0] == 0,
+                  bounds(sidebar.view)[2] == 218, window.isKeyWindow else {
+                throw ProbeError(message: "Unexpected overlay geometry or focus")
+            }
+            let gaps = [96, 48, 28, 12, 0, -16, -72, -176]
+            record.removeValue(forKey:"scanlines")
+            record["gaps"] = gaps
+            record["rectangles"] = ["x":226, "y":[260,424,588], "width":144, "height":112] as Values
+            try await screenshot("neutral")
+            let isolated = CommandLine.arguments.contains("--isolated")
+            if isolated {
+                let colors = [0xff0000, 0x00ff00, 0x0000ff, 0xffffff, 0, 0x808080, 0x7348e2]
+                record["colors"] = colors
+                record["gaps"] = [28, -176]
+                for color in colors {
+                    view.isolated = NSColor(srgbRed:CGFloat(color >> 16)/255,
+                                            green:CGFloat((color >> 8) & 255)/255,
+                                            blue:CGFloat(color & 255)/255, alpha:1)
+                    for gap in [28, -176] {
+                        view.gap = gap
+                        window.displayIfNeeded()
+                        try await Task.sleep(for:.milliseconds(630))
+                        guard window.isKeyWindow else { throw ProbeError(message:"Lost focus") }
+                        try await screenshot("color" + String(color,radix:16) + "-" + String(gap))
+                    }
+                }
+            }
+            for gap in isolated ? [] : gaps {
+                view.gap = gap
+                window.displayIfNeeded()
+                try await Task.sleep(for:.milliseconds(400))
+                guard window.isKeyWindow else { throw ProbeError(message:"Lost focus") }
+                try await screenshot("gap" + String(gap))
+            }
+            let data = try JSONSerialization.data(withJSONObject:record,options:[.prettyPrinted,.sortedKeys])
+            try data.write(to:out.appendingPathComponent("measurements.json"))
+            return
         }
         try await screenshot("expanded")
         for name in ["collapse","expand"] {

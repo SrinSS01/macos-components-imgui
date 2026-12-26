@@ -1,0 +1,21 @@
+{
+  "appearance" : "light",
+  "detailWidth" : 914,
+  "detailX" : 226,
+  "increaseContrast" : false,
+  "key" : true,
+  "offset0" : -80,
+  "offset1" : -79,
+  "offset2" : -78,
+  "offset4" : -76,
+  "offset8" : -72,
+  "offset12" : -68,
+  "offset32" : -48,
+  "offset52" : -28,
+  "offset128" : 48,
+  "origin" : -80,
+  "os" : "Version 26.5.2 (Build 25F84)",
+  "reduceTransparency" : false,
+  "scale" : 1,
+  "toolbarHeight" : 52
+}

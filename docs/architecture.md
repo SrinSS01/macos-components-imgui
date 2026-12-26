@@ -174,7 +174,7 @@ The host accepts `--batch jobs.tsv` for controlled samples. Each row contains a 
 
 [Photo submission](../apps/showcase/photo.cpp) uses the pinned backend's experimental RegisterUserTexture and UnregisterUserTexture functions for the independent CC0 backdrop. Backend shutdown retires the GPU image before CPU pixels are released. This is an additional Dear ImGui upgrade checkpoint.
 
-[Sidebar layout and compositing](sidebar.md) cover the two-phase API. Content is drawn before the sidebar callback. The snapshot includes the reflected source span when background extension is enabled. The existing 128-byte push block carries the axis and material flags.
+[Sidebar layout and compositing](sidebar.md) cover the two-phase API. Content is drawn before the sidebar callback. The sidebar snapshot covers the pane and an adjacent light sampling strip. Its existing push block carries the leading artwork coordinate and material flags. Sidebars use this coordinate to gate ambient sampling and leave the transmitted image in place. Other glass can still opt into mirroring.
 
 ## Pressed controls
 
@@ -200,4 +200,6 @@ ctest --test-dir build -R popup --output-on-failure
 
 ## Video overlays
 
-[Player and videoControls](player.md) separate transport state and presentation from decoding. Submit the current movie frame first, then the in-video glass and its foreground. Material flag 32 selects the media transfer and uses the tint alpha for visibility. Flag 16 selects circular capsule ends. With media enabled, flag 128 selects the fitted TV utility panel cap and neutral lift. Flag 256 selects the darker circular transport glass. The profiles are mutually exclusive and share the backdrop, refraction, reflection and shadow path. Slider tracking uses the existing independent thumb pass. No additional descriptors or push constants are required for this material. The showcase's optional movie texture uses a separate ImGui descriptor and per-acquired-image staging allocations.
+[Player and videoControls](player.md) separate transport state and presentation from decoding. Submit the current movie frame first, then the in-video glass and its foreground. Material flag 32 selects the media transfer and uses the tint alpha for visibility. Flag 16 selects circular capsule ends. With media enabled, flag 128 selects the fitted TV utility panel cap and neutral lift. Flag 256 selects the darker circular transport glass. Together, 384 selects the dark track menu. The profiles are mutually exclusive and share the backdrop, refraction, reflection and shadow path. Slider tracking uses the existing independent thumb pass. No additional descriptors or push constants are required for this material. The showcase's optional movie texture uses a separate ImGui descriptor and per-acquired-image staging allocations.
+
+A [track provider](player.md#track-provider) belongs to the media source. The display thread requests a value snapshot for an open menu. Each row uses its stable ID for input and selection. The selection callback decides whether to dismiss the popup. The next snapshot supplies the checked state. Caption queries use the same source and player clock. The field adapter preserves existing hosts. The [showcase adapters](../apps/showcase/track_providers.hpp) isolate FFmpeg, demo captions and regression data from the SDK.

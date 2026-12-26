@@ -1,5 +1,7 @@
 #pragma once
 #include "ui.hpp"
+#include "player_tracks.hpp"
+#include <memory>
 
 namespace MacUI {
 enum class PlayerStyle { Inline, Cinema };
@@ -25,6 +27,9 @@ struct Player {
   // automatic cues. Otherwise the host supplies the selected track's cue.
   std::vector<std::string> subtitleTracks, audioTracks;
   int subtitleTrack = -1, audioTrack = 0;
+  // When attached, the provider takes precedence over the legacy track
+  // lists, indices and caption fields above. Reset to use those fields again.
+  std::shared_ptr<TrackProvider> trackProvider;
   void seek(double seconds);
   void advance(double elapsed);
   void togglePlayback();

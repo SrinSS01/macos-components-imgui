@@ -1,4 +1,5 @@
 #include "movie.hpp"
+#include "track_providers.hpp"
 #include <algorithm>
 #include <cmath>
 #include <iostream>
@@ -7,7 +8,8 @@
 // Fixture: three seconds of 1920x1080 testsrc2 at 24 fps plus sine audio.
 // Run under SDL_AUDIO_DRIVER=dummy for machines without an audio device.
 int main(int argc, char **argv) {
-  Movie movie;
+  auto source = std::make_shared<Movie>();
+  Movie &movie = *source;
   if ((argc != 2 && argc != 3) || movie.open("https://example.invalid/movie.mp4") || movie.error().empty() ||
       !movie.open(argv[1]) || !movie.hasAudio() || movie.width() != 1280 ||
       movie.height() != 720 || std::abs(movie.duration() - 3.) > .05) {
@@ -56,5 +58,21 @@ int main(int argc, char **argv) {
         movie.subtitleAt(0, .7) != "A whale, at sea." ||
         movie.subtitleAt(1, 2) != "Sonar signal." || !movie.subtitleAt(2, 2).empty())
       return 13;
+    using MacUI::TrackKind;
+    std::string error;
+    Showcase::MovieTracks adapter(source, error);
+    auto audio = adapter.menu(TrackKind::Audio);
+    auto subs = adapter.menu(TrackKind::Subtitles);
+    if (audio.options.size() != 2 || subs.options.size() != 4 ||
+        !adapter.select(TrackKind::Audio, audio.options[1].id) || movie.audioTrack() != 1 ||
+        adapter.menu(TrackKind::Audio).selectedId != audio.options[1].id ||
+        adapter.select(TrackKind::Audio, "gone") || !error.empty())
+      return 14;
+    if (!adapter.select(TrackKind::Subtitles, subs.options[2].id) ||
+        adapter.captionAt(.7) != "A whale, at sea." ||
+        !adapter.select(TrackKind::Subtitles, "off") || !adapter.captionAt(.7).empty() ||
+        !adapter.select(TrackKind::Subtitles, "auto") ||
+        adapter.captionAt(.7) != movie.subtitleAt(movie.defaultSubtitleTrack(), .7))
+      return 15;
   }
 }

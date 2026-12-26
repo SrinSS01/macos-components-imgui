@@ -6,6 +6,7 @@
 #include <fstream>
 #include <filesystem>
 #include <stdexcept>
+void sidebarLab(Context &, Rect, const SidebarLayout &);
 void windowPage(Context &, Rect);
 void catalogue(Context &, Rect);
 void componentPage(Context &, Rect, int, int, float);
@@ -36,7 +37,8 @@ constexpr Page pages[] = {
                 "back forward navigation arrows"},
     {"Catalogue", "individual components samples preview"},
     {"Video Player",
-     "Apple TV media movie playback play pause audio volume seek timeline glass subtitles"}};
+     "Apple TV media movie playback play pause audio volume seek timeline glass subtitles"},
+    {"Sidebar Glass", "scroll glass overlap reflection transmission light gallery navigation"}};
 struct Browser {
   std::string search;
   int page = 0, accent = 0, size = 2, scale = 0;
@@ -145,6 +147,12 @@ void icon(Context &u, int i, float x, float y, Color c) {
     box(-8, -6, 16, 13);
     line(-8, -2, 8, -2);
     break;
+  case 15:
+    box(-8, -7, 16, 14, 3);
+    line(-2, -6, -2, 6);
+    line(-6, -3, -4, -3);
+    line(-6, 0, -4, 0);
+    break;
   case 14:
     box(-9, -7, 18, 14, 4);
     d->AddTriangleFilled({x - 2, y - 3.5f}, {x + 4, y}, {x - 2, y + 3.5f}, c);
@@ -184,7 +192,7 @@ void sidebarContents(Context &u, Browser &b, Rect pane) {
     b.side = {};
   auto filter = lower(b.search);
   std::vector<int> matches;
-  for (int i : {0, 13, 1, 2, 3, 4, 5, 6, 12, 14, 7, 8, 9, 10, 11})
+  for (int i : {0, 13, 1, 2, 3, 4, 5, 6, 12, 14, 7, 8, 15, 9, 10, 11})
     if (lower(std::string(pages[i].name) + " " + pages[i].keywords).find(filter) !=
         std::string::npos)
       matches.push_back(i);
@@ -308,6 +316,19 @@ void App::draw() {
   }
   if (frame == 2 && (sidebarMode == "expand" || sidebarMode == "collapse"))
     b.nav.expanded = sidebarMode == "expand";
+  if (sidebarProbe) {
+    // Paired with reference/measurements/sidebar/Sidebar.swift --spill.
+    auto layout = b.nav.layout(u, "navigation", {0, 0, screen.x, screen.y});
+    u.fill({0, 0, screen.x, screen.y}, rgb(u.theme.dark ? 0x1e1e1e : 0xffffff));
+    if (!sidebarNeutral) {
+      constexpr int primaries[] = {0xff0000, 0x00ff00, 0x0000ff};
+      for (int i = 0; i < 3; ++i)
+        u.fill({layout.detail.x + sidebarGap, 260.f + i * 164, 144, 112}, rgb(primaries[i]));
+    }
+    b.nav.draw(u, "navigation", layout, [](Rect) {}, 28);
+    u.end();
+    return;
+  }
   pollVideo();
   if (!videoPath.empty())
     b.visit(14);
@@ -364,6 +385,8 @@ void App::draw() {
       windowPage(u, content);
     else if (b.page == 14)
       playerPage(u, content);
+    else if (b.page == 15)
+      sidebarLab(u, content, layout);
     else if (b.page == 13)
       catalogue(u, content);
     else
@@ -394,7 +417,8 @@ void App::draw() {
     const auto item =
         std::find_if(u.semantics.rbegin(), u.semantics.rend(), [&](const auto &e) {
           return e.name == name && !e.disabled &&
-                 (click || e.role == "switch" || e.role == "slider" || e.role == "menuitem");
+                 (click || e.role == "button" || e.role == "switch" || e.role == "slider" ||
+                  e.role == "menuitem");
         });
     if (item == u.semantics.rend())
       throw std::runtime_error("No matching enabled control named " + name);

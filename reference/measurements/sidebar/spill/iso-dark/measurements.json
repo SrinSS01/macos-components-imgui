@@ -1,0 +1,117 @@
+{
+  "appearance" : "dark",
+  "colors" : [
+    16711680,
+    65280,
+    255,
+    16777215,
+    0,
+    8421504,
+    7555298
+  ],
+  "expanded" : {
+    "collapsed" : false,
+    "contentLayout" : [
+      0,
+      52,
+      1140,
+      712
+    ],
+    "detail" : [
+      0,
+      0,
+      1140,
+      764
+    ],
+    "dividerThickness" : 1,
+    "key" : true,
+    "maximumThickness" : -1,
+    "minimumThickness" : 140,
+    "preferredThicknessFraction" : 0.14999999999999999,
+    "rows" : [
+      [
+        8,
+        52,
+        218,
+        24
+      ],
+      [
+        8,
+        76,
+        218,
+        24
+      ],
+      [
+        8,
+        100,
+        218,
+        24
+      ],
+      [
+        8,
+        124,
+        218,
+        24
+      ],
+      [
+        8,
+        148,
+        218,
+        24
+      ],
+      [
+        8,
+        172,
+        218,
+        24
+      ]
+    ],
+    "sidebar" : [
+      8,
+      8,
+      218,
+      748
+    ],
+    "sidebarSafeAreaTLBR" : [
+      44,
+      0,
+      0,
+      0
+    ],
+    "toggle" : [
+      97,
+      12,
+      34,
+      28
+    ],
+    "toolbarItems" : [
+      "NSToolbarToggleSidebarItem",
+      "NSToolbarSidebarTrackingSeparatorItemIdentifier",
+      "NSToolbarFlexibleSpaceItem"
+    ],
+    "window" : [
+      1140,
+      764
+    ]
+  },
+  "gaps" : [
+    28,
+    -176
+  ],
+  "increaseContrast" : false,
+  "os" : "Version 26.5.2 (Build 25F84)",
+  "rectangles" : {
+    "height" : 112,
+    "width" : 144,
+    "x" : 226,
+    "y" : [
+      260,
+      424,
+      588
+    ]
+  },
+  "reduceMotion" : false,
+  "reduceTransparency" : false,
+  "scale" : 1,
+  "timestamp" : "2026-12-26T13:15:46Z"
+}

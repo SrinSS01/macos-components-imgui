@@ -1,0 +1,81 @@
+{
+  "width": 213,
+  "height": 198,
+  "changed_pixels": 40029,
+  "absolute_sum": 488673,
+  "mae": 3.86235595390525,
+  "max_abs": 179,
+  "ssim": 0.9714167540882553,
+  "delta_e_2000_median": 0.8487871747539507,
+  "delta_e_2000_mean": 1.6128356475652634,
+  "delta_e_2000_p95": 6.109465158596458,
+  "delta_e_2000_max": 70.09425887269272,
+  "edge_max_px": 12.0,
+  "edge_p95_px": 1.0,
+  "status": "validation pending",
+  "reference": {
+    "file": "audio.png",
+    "sha256": "29af8ceb8e78d40c5feb2857638312f9852b24e214e0c39bfc7356fe3c1012ef",
+    "profile": "R25f-30",
+    "metadata": {}
+  },
+  "candidate": {
+    "file": "audio.png",
+    "sha256": "b1334148569188c1c38f61bf006f49a236a120d58c1c560c6fb92d6cf58aec43",
+    "profile": "sRGB",
+    "metadata": {
+      "width": 213,
+      "height": 198,
+      "changed_pixels": 40029,
+      "absolute_sum": 488673,
+      "mae": 3.86235595390525,
+      "max_abs": 179,
+      "ssim": 0.9714167540882553,
+      "delta_e_2000_median": 0.8487871747539507,
+      "delta_e_2000_mean": 1.6128356475652634,
+      "delta_e_2000_p95": 6.109465158596458,
+      "delta_e_2000_max": 70.09425887269272,
+      "edge_max_px": 12.0,
+      "edge_p95_px": 1.0,
+      "status": "validation pending",
+      "reference": {
+        "file": "audio.png",
+        "sha256": "29af8ceb8e78d40c5feb2857638312f9852b24e214e0c39bfc7356fe3c1012ef",
+        "profile": "R25f-30",
+        "metadata": {}
+      },
+      "candidate": {
+        "file": "audio.png",
+        "sha256": "b1334148569188c1c38f61bf006f49a236a120d58c1c560c6fb92d6cf58aec43",
+        "profile": "sRGB",
+        "metadata": {}
+      },
+      "native_origin": [
+        14,
+        135
+      ],
+      "candidate_origin": [
+        1634,
+        839
+      ],
+      "limitations": [
+        "Native pointer included",
+        "Build and scale unconfirmed",
+        "Panel-only comparison, ignores placement differences"
+      ]
+    }
+  },
+  "native_origin": [
+    14,
+    135
+  ],
+  "candidate_origin": [
+    1634,
+    839
+  ],
+  "limitations": [
+    "Native pointer included",
+    "Build and scale unconfirmed",
+    "Panel-only comparison, ignores placement differences"
+  ]
+}

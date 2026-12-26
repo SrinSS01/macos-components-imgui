@@ -10,6 +10,29 @@ using namespace MacUI;
     }                                                                                          \
   } while (false)
 static void capture(const ImDrawList *, const ImDrawCmd *) {}
+// An independent host can replace both lists and supply its own policies.
+struct HostTracks final : TrackProvider {
+  TrackMenu audio{"Mixes", {{"a", "First"}, {"b", "Second"}, {"c", "Unavailable", false}}, "a", {}};
+  TrackMenu subs{"Transcript", {}, {}, "No transcript"};
+  bool accept = false;
+  int requests = 0;
+  double lastTime = -1;
+
+  TrackMenu menu(TrackKind kind) const override {
+    return kind == TrackKind::Audio ? audio : subs;
+  }
+  bool select(TrackKind kind, std::string_view id) override {
+    ++requests;
+    if (accept)
+      (kind == TrackKind::Audio ? audio : subs).selectedId = id;
+    return accept;
+  }
+  std::string captionAt(double time) override {
+    lastTime = time;
+    return subs.selectedId.empty() ? "" : "Selected cue";
+  }
+};
+
 int main() {
   ImGui::CreateContext();
   auto &io = ImGui::GetIO();
@@ -242,8 +265,38 @@ int main() {
   CHECK(p.muted);
   key(ImGuiKey_M);
   CHECK(!p.muted);
+  // Hover is part of the shared panel, not another displaced glass pass.
+  // The extra space between the two circular caps remains clickable.
+  auto subsButton = find("Subtitles"), audioButton = find("Audio options");
+  CHECK(subsButton.w == 41 && audioButton.w == 40 && subsButton.max().x == audioButton.x);
+  for (const auto &button : {subsButton, audioButton, find("Picture in picture"),
+                             find("Share"), find("Mute")}) {
+    io.AddMousePosEvent(button.x + button.w / 2, button.y + button.h / 2);
+    frame();
+    CHECK(surfaces.size() == 7);
+  }
+  for (int side : {-1, 1}) {
+    io.AddMousePosEvent(audioButton.x + side, audioButton.y + 18);
+    frame();
+    io.AddMouseButtonEvent(0, true);
+    frame();
+    up();
+    CHECK(find(side < 0 ? "Auto (Recommended)" : "Original: English").w > 0);
+    key(ImGuiKey_Escape);
+    frame();
+  }
+  // At 1x, compare the actual glass panel with the last row's hit/highlight
+  // rectangle. Only menus with a scroll indicator need the taller footer.
+  auto menuInsets = [&](const char *last, float footer) {
+    Rect row = find(last);
+    return row.w > 0 && std::any_of(surfaces.begin(), surfaces.end(), [&](const Glass &g) {
+      return g.mediaTone == Glass::MediaTone::Menu && row.x - g.x == 5 &&
+             g.x + g.w - row.max().x == 5 && g.y + g.h - row.max().y == footer;
+    });
+  };
   down("Audio options");
   up();
+  CHECK(menuInsets("French (France) AD", 25));
   CHECK(find("Original: English").h == 24 && !find("Loop").w && !find("German").w);
   CHECK(find("French (France) AD").max().x < video.max().x);
   down("More tracks");
@@ -255,6 +308,7 @@ int main() {
   down("Subtitles");
   up();
   CHECK(find("Auto (Recommended)").w == 182 && find("Danish").h == 24);
+  CHECK(menuInsets("Danish", 25));
   down("English");
   up();
   CHECK(p.captionsEnabled && p.subtitleTrack == 0);
@@ -330,5 +384,61 @@ int main() {
   down("Close");
   up();
   CHECK(p.closed && !p.playing && u.semantics.empty());
+  p = Player{};
+  p.duration = 120;
+  p.position = 42;
+  p.audioTracks = {"Legacy"};
+  auto host = std::make_shared<HostTracks>();
+  p.trackProvider = host;
+  auto checked = [&](const char *name) {
+    return std::any_of(u.semantics.begin(), u.semantics.end(), [&](const Element &e) {
+      return e.name == name && e.value == "checked";
+    });
+  };
+  frame();
+  down("Audio options");
+  up();
+  CHECK(checked("First") && !find("Legacy").w && find("Unavailable").w);
+  CHECK(menuInsets("Unavailable", 5));
+  down("Unavailable");
+  up();
+  CHECK(host->requests == 0);
+  down("Second");
+  std::swap(host->audio.options[0], host->audio.options[1]);
+  up();
+  CHECK(host->requests == 0 && checked("First"));
+  down("Second");
+  up();
+  CHECK(host->requests == 1 && checked("First") && !checked("Second"));
+  host->accept = true;
+  down("Second");
+  up();
+  CHECK(host->requests == 2 && host->audio.selectedId == "b" && !find("Second").w);
+  down("Audio options");
+  up();
+  CHECK(checked("Second"));
+  key(ImGuiKey_Escape);
+  frame();
+  down("Subtitles");
+  up();
+  CHECK(find("No transcript").w && !find("Auto (Recommended)").w);
+  CHECK(menuInsets("No transcript", 5));
+  down("No transcript");
+  up();
+  CHECK(host->requests == 2);
+  host->subs.options = {{"en", "English"}, {"es", "Spanish"}, {"live", "Commentary"}};
+  frame();
+  CHECK(find("Commentary").w && !find("No transcript").w);
+  CHECK(menuInsets("Commentary", 5));
+  down("Commentary");
+  up();
+  CHECK(host->subs.selectedId == "live" && !p.captionsEnabled && p.audioTrack == 0);
+  p.seek(86);
+  frame();
+  CHECK(host->lastTime == 86);
+  p.trackProvider.reset();
+  down("Audio options");
+  up();
+  CHECK(checked("Legacy") && !find("Second").w);
   ImGui::DestroyContext();
 }
