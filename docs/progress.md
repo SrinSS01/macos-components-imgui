@@ -116,3 +116,7 @@ Grouped desktop player buttons now center the hover and icon on a common end cap
 ## Uniform canvas follow-up · 2026-12-27
 
 [N36](evidence.md) adds a regression for a full-width brightness band that was independent of the navigation shadow. The flat test region is uniform in light and dark. All 16 CTests passed. Keeping the document color fixed trades off the native AppKit dark neutral lift, so the resting dark chart now misses the color gate. The current chart metrics and screenshots supersede the previous toolbar results.
+
+## Emscripten and WebGPU · 2026-12-27
+
+The [desktop and web CMake presets](../CMakePresets.json) built on the reference host. All 16 desktop tests passed with GPU tests enabled. The [browser smoke test](../tests/web/smoke.cjs) passed on Chromium with SwiftShader, including search, scrolling and the archived comparison viewer. WKWebView returned no WebGPU adapter. Hardware browser performance, platform coverage and WebGPU pixel comparisons remain open. See [the renderer and test notes](webgpu.md).

@@ -13,7 +13,11 @@
 #include <macui/field.hpp>
 #include <macui/selection.hpp>
 #include <macui/views.hpp>
+#ifdef __EMSCRIPTEN__
+#include "web_images.hpp"
+#else
 #include <png.h>
+#endif
 #include <string_view>
 #include <utility>
 
@@ -78,6 +82,11 @@ struct InspectionImage {
   void load(const fs::path &path) {
     runs.clear();
     pixels.clear();
+#ifdef __EMSCRIPTEN__
+    pixels.resize(width * height * 3);
+    if (!WebImages::read(path, width, height, 3, pixels.data()))
+      pixels.clear();
+#else
     png_image image{};
     image.version = PNG_IMAGE_VERSION;
     if (!png_image_begin_read_from_file(&image, path.string().c_str()))
@@ -89,6 +98,7 @@ struct InspectionImage {
         pixels.clear();
     }
     png_image_free(&image);
+#endif
     if (pixels.empty())
       return;
     for (int y = 0; y < height; y++) {

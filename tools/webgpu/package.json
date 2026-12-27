@@ -1,0 +1,8 @@
+{
+  "name": "macui-shader-tools",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "devDependencies": {
+    "naga-wasi-cli": "0.1.0"
+  }
+}

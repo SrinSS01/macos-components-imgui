@@ -44,3 +44,11 @@ The showcase draws its own geometry. No proprietary icon bundles or Apple design
 The [native samples](../reference/screenshots) and [recordings](../reference/recordings) are local test evidence. The comparison view decodes stills for inspection. Normal widgets and glass shaders do not load Apple screenshots. The showcase also reads report images and metadata from source-tree paths. Keep reference, motion and comparison artifacts separate from a redistributable library package and independently review their use before sharing them. The project does not include a license for Apple's visuals or branding.
 
 [coffee.png](../reference/assets/coffee.png) is the original 600 × 400 photograph credited to Rachel Michetti, courtesy of Pikolo Espresso Bar, distributed as CC0 in scikit-image 0.26.0. The local `skimage.data.coffee` documentation identifies the source and dedication. SHA-256 is `cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7`. It is an independent test backdrop. The Vulkan and AppKit fixtures display the same central area at unit scale.
+
+## Browser build
+
+The web preset was tested with [Emscripten 4.0.23](https://github.com/emscripten-core/emscripten/tree/4.0.23), its FreeType 2.13.3 and zlib 1.3.1 ports, and the public-domain stb_image 2.08 PNG loader supplied in that SDK. The emitted site includes the Emscripten, ImGui and Inter license files and [a notice](../apps/web/NOTICE.txt). Browser typography uses embedded Inter on all platforms.
+
+Node.js and npm install [naga-wasi-cli 0.1.0](https://www.npmjs.com/package/naga-wasi-cli/v/0.1.0) from the [lockfile](../tools/webgpu/package-lock.json) during the build. Its package declares MIT OR Apache-2.0. The optional [Playwright](https://github.com/microsoft/playwright) test runner and its browser are development tools.
+
+The browser archive includes native stills for local inspection alongside Vulkan outputs, reports, motion data and the coffee photograph. The usage considerations under [Fonts, illustrations and captures](#fonts-illustrations-and-captures) apply to the entire site, including the data file.

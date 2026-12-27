@@ -1,6 +1,9 @@
 #pragma once
 #include <memory>
+#include <cstdint>
+#ifndef __EMSCRIPTEN__
 #include <vulkan/vulkan.h>
+#endif
 
 namespace MacUI {
 
@@ -20,7 +23,15 @@ struct Glass {
   // In physical pixels for raw Vulkan, points when submitted via Context.
   float mirrorX{};
   bool sidebar{};  // 25F84 sidebar corner and neutral transfer fit
-  VkRect2D clip{}; // Empty = whole target
+  // Empty = whole target. Web builds do not require any Vulkan headers.
+#ifdef __EMSCRIPTEN__
+  struct {
+    struct { int32_t x, y; } offset;
+    struct { uint32_t width, height; } extent;
+  } clip{};
+#else
+  VkRect2D clip{};
+#endif
   // Single-capsule tracking material. press is the lift fraction, tint.rgb
   // is the opaque resting color, trackCenter is the switch rail midpoint.
   Thumb thumb{};
@@ -43,6 +54,7 @@ struct Glass {
   bool scrollEdge{}; // top toolbar plus 28 pt soft transition
 };
 
+#ifndef __EMSCRIPTEN__
 // Single-queue recorder. Destroy after pending submissions have completed.
 // LOAD render pass, opaque sRGB bytes on UNORM attachment, TRANSFER_SRC usage.
 // Call outside a render pass with target in COLOR_ATTACHMENT_OPTIMAL.
@@ -61,4 +73,5 @@ private:
   struct Impl;
   std::unique_ptr<Impl> impl_;
 };
+#endif
 } // namespace MacUI

@@ -1,0 +1,31 @@
+{
+  "version": 5,
+  "cmakeMinimumRequired": { "major": 3, "minor": 24, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "release",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build-${presetName}",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+    },
+    {
+      "name": "desktop",
+      "displayName": "Desktop · SDL3 and Vulkan",
+      "inherits": "release"
+    },
+    {
+      "name": "web",
+      "displayName": "Browser · Emscripten and WebGPU",
+      "inherits": "release",
+      "toolchainFile": "${sourceDir}/cmake/emscripten.cmake"
+    }
+  ],
+  "buildPresets": [
+    { "name": "desktop", "configurePreset": "desktop", "jobs": 4 },
+    { "name": "web", "configurePreset": "web", "jobs": 4 }
+  ],
+  "testPresets": [
+    { "name": "desktop", "configurePreset": "desktop", "output": { "outputOnFailure": true } }
+  ]
+}

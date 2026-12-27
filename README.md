@@ -1,6 +1,6 @@
 # MacUI
 
-MacUI is an experimental C++20 component library and Vulkan showcase measured against macOS 26.5.2 build 25F84. It draws its own controls, uses Dear ImGui for interaction and submission, and samples the live scene for glass. A separate Swift application supplies AppKit and SwiftUI test images.
+MacUI is an experimental C++20 component library with a Vulkan desktop showcase and a WebGPU browser build measured against macOS 26.5.2 build 25F84. It draws its own controls, uses Dear ImGui for interaction and submission, and samples the live scene for glass. A separate Swift application supplies AppKit and SwiftUI test images.
 
 **Fidelity is incomplete.** See the [full-frame comparisons](docs/visual-fidelity.md), [switch motion](docs/motion.md) and [component coverage](docs/component-coverage.json) before choosing a component. Status applies only to recorded conditions. No widget is certified pixel-perfect.
 
@@ -10,26 +10,61 @@ MacUI is an experimental C++20 component library and Vulkan showcase measured ag
 
 ## Build and run
 
-Use CMake 3.24 or newer, a C++20 toolchain, SDL3, FreeType, libpng, Vulkan headers and loader, a compatible driver and glslangValidator or glslang. Install spirv-val to validate both shaders during generation. A Vulkan surface and a running desktop are required even for hidden captures. macOS uses MoltenVK. See [dependency versions and licensing](docs/dependencies.md) and [platform requirements](docs/platforms.md).
+Choose a [CMake preset](CMakePresets.json) from the repository root. Both use CMake 3.24 or newer, Ninja and C++20. Run `cmake --list-presets` to see them. Each has its own Release build directory, so switching targets preserves the other build.
+
+| Preset | Renderer | Output |
+|---|---|---|
+| `desktop` | SDL3 + Vulkan | `build-desktop/showcase` (`.exe` on Windows) |
+| `web` | WebAssembly + WebGPU | `build-web/site/` |
+
+CMake fetches the pinned Dear ImGui revision on first configure. To use a matching local checkout, append `-DIMGUI_DIR="$PWD/../imgui"` to either configure command.
+
+### Desktop
+
+Install a C++20 compiler, SDL3, FreeType, libpng, Vulkan headers and loader, a compatible driver and glslangValidator or glslang. Install spirv-val to validate both shaders during generation. A Vulkan surface and a running desktop are required even for hidden captures. macOS uses MoltenVK. See [dependency versions and licensing](docs/dependencies.md) and [platform requirements](docs/platforms.md).
 
 ```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --config Release -j 4
-ctest --test-dir build -C Release --output-on-failure
-./build/showcase
+cmake --preset desktop
+cmake --build --preset desktop
+ctest --preset desktop
+./build-desktop/showcase
 ```
 
-CMake fetches Dear ImGui at the pinned revision. For the existing checkout on the reference host, append `-DIMGUI_DIR="$PWD/../imgui"` when configuring. Multi-configuration generators may place the executable in `build/Release`. Keep the source tree available to the showcase for the reference browser and photo. The library does not require a reference archive.
+Keep the source tree available to the desktop showcase for the reference browser and photo. The library does not require a reference archive. For another generator, the original `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release` and `cmake --build build --config Release` workflow still works. Adjust the executable path accordingly.
 
-**No font setup is required.** Windows and Linux load embedded [Inter Regular and Bold](docs/typography-inter.png). macOS uses the installed San Francisco faces through Core Text. The repository does not contain Apple’s font files. If you previously set `MACUI_FONT`, remove it to use these defaults. A nonempty value still overrides the showcase font with your own readable TTF. See [font sources and redistribution notices](docs/dependencies.md#fonts-illustrations-and-captures).
+### Browser
+
+Install Python 3, Node.js 20 or newer with npm, and [emsdk](https://github.com/emscripten-core/emsdk). From the SDK directory, install and activate the tested Emscripten version.
+
+```sh
+./emsdk install 4.0.23
+./emsdk activate 4.0.23
+source ./emsdk_env.sh
+```
+
+Activate the SDK in each new build shell (use `emsdk_env.bat` in Windows Command Prompt). Return to the MacUI repository root in that shell. The first build downloads FreeType and shader tools. No desktop graphics libraries are required.
+
+```sh
+cmake --preset web
+cmake --build --preset web
+python3 -m http.server 8765 --bind 127.0.0.1 --directory build-web/site
+```
+
+Open [the showcase](http://127.0.0.1:8765/) or [Scroll Edge in dark mode](http://127.0.0.1:8765/?page=Scroll%20Edge&appearance=dark) in a WebGPU browser with an available adapter. Serve the entire `build-web/site/` directory over localhost or HTTPS. Opening the HTML file directly won't load the WebAssembly and assets.
+
+The browser uses embedded Inter and the built-in silent player demo. Local movie playback and native capture tools remain desktop features. Comparison displays archived macOS and Vulkan results. See [WebGPU rendering, tests and limitations](docs/webgpu.md).
+
+### Fonts
+
+**No font setup is required.** Windows, Linux and the browser load embedded [Inter Regular and Bold](docs/typography-inter.png). The native macOS build uses the installed San Francisco faces through Core Text. The repository does not contain Apple’s font files. If you previously set `MACUI_FONT`, remove it to use these defaults. A nonempty value still overrides the showcase font with your own readable TTF. See [font sources and redistribution notices](docs/dependencies.md#fonts-illustrations-and-captures).
 
 ## Video player
 
 Open **Video Player** in the sidebar or start directly on the [player page](docs/video-tv.png).
 
 ```sh
-./build/showcase --page "Video Player"
-./build/showcase --video "/path/to/movie.mp4"
+./build-desktop/showcase --page "Video Player"
+./build-desktop/showcase --video "/path/to/movie.mp4"
 ```
 
 The first command runs a built-in silent animation. For local movies, install the FFmpeg development libraries and pkg-config before configuring CMake. With those available, choose **Open Movie…** or drop a file onto the window. Press **Space** to play, drag the timeline to seek, use **M** to mute and click the diagonal arrows beside Share to toggle full screen (**F**). The lower-right buttons select subtitles and audio tracks. Right-click the picture for playback speed and looping. Picture in Picture switches to the mini-player.
@@ -134,9 +169,9 @@ Select a page to enable [**Back**](docs/navigation.png). Returning to a previous
 
 Click the sidebar icon next to **MacUI** or press **Control–Command–S** on macOS (**Ctrl–Alt–S** elsewhere). Drag the pane’s right edge to resize. After collapse the button stays beside the page title. See the [sidebar API and motion measurements](docs/sidebar.md).
 
-Open **Laboratory → Sidebar Glass** or run `./build/showcase --page "Sidebar Glass"`. Drag or scroll the gallery into the actual navigation pane. Play sweeps it back and forth. Switch to Red, Green, Blue or Photo to isolate a single source. [Near the edge](docs/sidebar-lab.png) · [Underneath](docs/sidebar-under.png) · [Native comparison](docs/sidebar.md#material-and-motion)
+Open **Laboratory → Sidebar Glass** or run `./build-desktop/showcase --page "Sidebar Glass"`. Drag or scroll the gallery into the actual navigation pane. Play sweeps it back and forth. Switch to Red, Green, Blue or Photo to isolate a single source. [Near the edge](docs/sidebar-lab.png) · [Underneath](docs/sidebar-under.png) · [Native comparison](docs/sidebar.md#material-and-motion)
 
-Open **Laboratory → Scroll Edge** or run `./build/showcase --page "Scroll Edge"`. Press **Play** to move artwork under the title and history controls. Switch between **Scroll**, **Opaque** and **Blur** without losing your place. See [the SDK example and measurements](docs/scroll-edge.md).
+Open **Laboratory → Scroll Edge** or run `./build-desktop/showcase --page "Scroll Edge"`. Press **Play** to move artwork under the title and history controls. Switch between **Scroll**, **Opaque** and **Blur** without losing your place. See [the SDK example and measurements](docs/scroll-edge.md).
 
 Press or drag a slider or switch to reveal its glass thumb. See the [native observations and Vulkan comparisons](docs/thumbs.md).
 
@@ -151,14 +186,14 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r tools/visual-diff/requirements.txt
 .venv/bin/python -m unittest discover -s tests/visual -v
 .venv/bin/python -m unittest discover -s tests/animation -v
-./build/showcase --page 0 --frames 100 --output build/lab.png
-./build/showcase --sample button --output build/button.png
-.venv/bin/python tools/capture/regress.py
+./build-desktop/showcase --page 0 --frames 100 --output build-desktop/lab.png
+./build-desktop/showcase --sample button --output build-desktop/button.png
+.venv/bin/python tools/capture/regress.py --build build-desktop
 .venv/bin/python tools/visual-diff/coverage.py
-.venv/bin/python tools/capture/switch.py --keep-all
+.venv/bin/python tools/capture/switch.py --build build-desktop --keep-all
 .venv/bin/python tests/animation/verify.py
 ```
 
 For isolated experiments, pass `--output build/trial` to regress.py. Its default updates the archived Vulkan results. Add `--gate` to either capture script to fail on measured discrepancies. Successful capture alone does not indicate a tolerance pass. See the [metric definitions](docs/metrics.md), [native capture instructions](docs/native.md), [evidence ledger](docs/evidence.md) and [progress and open work](docs/progress.md).
 
-Configure with `-DMACUI_GPU_TESTS=ON` to add a Vulkan CTest that reuses one Vulkan host for mixed capture jobs. It checks repeated images, field activation, switch layout and malformed job handling. Use `.venv/bin/python tools/capture/benchmark.py` for timestamp measurements. [Recorded results](docs/platforms.md) include limitations of this method.
+Configure with `-DMACUI_GPU_TESTS=ON` to add a Vulkan CTest that reuses one Vulkan host for mixed capture jobs. It checks repeated images, field activation, switch layout and malformed job handling. Use `.venv/bin/python tools/capture/benchmark.py --build build-desktop` for timestamp measurements. [Recorded results](docs/platforms.md) include limitations of this method.

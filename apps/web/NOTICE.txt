@@ -1,0 +1,16 @@
+MacUI browser showcase
+
+Dear ImGui and Inter notices accompany this build in ImGui-LICENSE.txt and
+Inter-LICENSE.txt.
+
+Portions of this software are copyright © 2024 The FreeType Project
+(https://freetype.org/). All rights reserved.
+This software is based in part on the work of the FreeType Team.
+
+Built with Emscripten 4.0.23, FreeType 2.13.3, zlib 1.3.1 and the public
+domain stb_image 2.08 loader. See the source repository's docs/dependencies.md
+for provenance and license links.
+
+Coffee photograph by Rachel Michetti, courtesy of Pikolo Espresso Bar,
+distributed under CC0 by scikit-image. Native captures and comparison
+artifacts are included for local evaluation. Review rights before sharing.

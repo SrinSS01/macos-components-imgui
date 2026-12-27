@@ -2,8 +2,8 @@
 #include <utility>
 #include <macui/player.hpp>
 #include "track_providers.hpp"
-#include <SDL3/SDL.h>
 #ifdef MACUI_FFMPEG
+#include <SDL3/SDL.h>
 #include <mutex>
 #endif
 

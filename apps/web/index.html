@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MacUI · Component Studio</title>
+  <style>
+    :root { color-scheme: light dark; font: 15px system-ui, sans-serif; }
+    body { margin: 0; overflow: hidden; }
+    canvas { display: block; width: 100vw; height: 100vh; touch-action: none; outline: none; }
+    #status { position: fixed; inset: 0; display: grid; align-content: center; text-align: center;
+      background: Canvas; padding: 2em; white-space: pre-wrap; overflow-wrap: anywhere; }
+    [data-state=ready] #status { display: none; }
+  </style>
+</head>
+<body data-state="loading">
+  <canvas tabindex="0" aria-label="MacUI component showcase"></canvas>
+  <div id="status" role="status">Loading MacUI…</div>
+  <script src="showcase.js"></script>
+  <script type="module">
+    const status = document.getElementById('status');
+    const canvas = document.querySelector('canvas');
+    const state = document.body.dataset;
+    function fail(error) {
+      console.error(error);
+      if (state.state === 'error') return;
+      state.state = 'error';
+      status.textContent = 'Could not start MacUI\n' + (error?.message || String(error));
+    }
+    window.addEventListener('unhandledrejection', e => fail(e.reason));
+    try {
+      const {createRenderer} = await import('./renderer.js');
+      const response = await fetch('material.wgsl');
+      if (!response.ok) throw Error('Missing WebGPU material shader.');
+      const renderer = await createRenderer(canvas, await response.text(), fail);
+      const app = await createMacUI({canvas, macuiRenderer: renderer, onAbort: fail});
+      const limit = renderer.device.limits.maxTextureDimension2D;
+      let last, frames = 0, pending = 0;
+      // Pause the simulation while hidden. Keep real frame intervals on slow GPUs.
+      document.addEventListener('visibilitychange', () => { last = undefined; });
+      function frame(now) {
+        if (state.state === 'error') return;
+        try {
+          // Fit the desktop layout on smaller screens, preserving aspect and device resolution.
+          const cw = canvas.clientWidth, ch = canvas.clientHeight;
+          // Bound input latency on slow adapters without waiting synchronously.
+          if (cw && ch && pending < 2) {
+            const fit = Math.min(1, cw / 1080, ch / 720);
+            const dpr = Math.min(devicePixelRatio, limit / Math.max(cw, ch));
+            const w = Math.max(1, Math.round(cw*dpr)), h = Math.max(1, Math.round(ch*dpr));
+            if (canvas.width !== w || canvas.height !== h) {
+              canvas.width = w;
+              canvas.height = h;
+            }
+            const scale = fit*dpr;
+            const delta = last == null ? 1/60 : Math.max(.001, (now-last)/1000);
+            last = now;
+            app._macuiFrame(w/scale, h/scale, scale, delta, renderer.gpuMs);
+            ++pending;
+            renderer.device.queue.onSubmittedWorkDone().then(() => --pending, fail);
+            if (++frames === 3) {
+              state.state = 'ready';
+              canvas.focus({preventScroll:true});
+            }
+          }
+          requestAnimationFrame(frame);
+        } catch (error) { fail(error); }
+      }
+      requestAnimationFrame(frame);
+    } catch (error) { fail(error); }
+  </script>
+</body>
+</html>
