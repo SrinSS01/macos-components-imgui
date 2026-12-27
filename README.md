@@ -4,7 +4,7 @@ MacUI is an experimental C++20 component library with a Vulkan desktop showcase 
 
 **Fidelity is incomplete.** See the [full-frame comparisons](docs/visual-fidelity.md), [switch motion](docs/motion.md) and [component coverage](docs/component-coverage.json) before choosing a component. Status applies only to recorded conditions. No widget is certified pixel-perfect.
 
-[Build the showcase](#build-and-run) · [Use the SDK](#sdk-quick-start) · [Widget API](docs/architecture.md#widget-contracts)
+**[Open the live demo](https://srinss01.github.io/macos-components-imgui/)** · [Build the showcase](#build-and-run) · [Use the SDK](#sdk-quick-start) · [Widget API](docs/architecture.md#widget-contracts)
 
 ![Vulkan showcase with the live glass editor](docs/showcase.png)
 
