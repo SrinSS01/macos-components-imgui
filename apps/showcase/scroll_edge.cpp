@@ -95,31 +95,42 @@ void saveButton(Context &u, Rect button, int index, bool interactive) {
 }
 } // namespace
 
-void scrollEdgePage(Context &u, Rect detail, bool toolbar) {
+void scrollEdgePage(Context &u, Rect detail, const std::function<void(Rect)> &toolbar) {
+  static int mode = int(HeaderMode::Blur);
+  // Keep these controls reachable even when the toolbar scrolls offscreen.
+  const float controls = detail.max().y - 31;
+  detail.h -= 58;
+  if (detail.h <= 0)
+    return;
   static ScrollState state;
   static bool playing = false;
   constexpr float edge = 80, intro = 76, row = 86;
   constexpr float height = edge + intro + row * std::size(releases) + 16;
   const float limit = std::max(0.f, height - detail.h);
   const float right = detail.max().x;
-  if (toolbar) {
-    if (u.button("play", {right - 371, detail.y + 26, 90, 28}, playing ? "Pause" : "Play",
-                 Style::Prominent)) {
-      playing = !playing;
-      state.velocity = 0;
-      if (playing && state.y >= limit)
-        state.y = 0;
-    }
-    if (u.button("top", {right - 270, detail.y + 26, 72, 28}, "Top")) {
-      playing = false;
-      state = {};
-    }
-    return;
+  const float left = detail.x + 28;
+  separator(u, {left, detail.max().y, detail.w - 56, 1});
+  const float label = detail.w >= 580 ? 64 : 0;
+  if (label)
+    strong(u, {left, controls, label, 28}, "Header", 13);
+  segments(u, "edge-mode", {left + label, controls, std::min(278.f, detail.w - label - 235), 28},
+           {"Scroll", "Opaque", "Blur"}, mode);
+  if (u.button("play", {right - 192, controls, 86, 28}, playing ? "Pause" : "Play",
+               Style::Prominent)) {
+    playing = !playing;
+    state.velocity = 0;
+    if (playing && state.y >= limit)
+      state.y = 0;
   }
-
+  if (u.button("top", {right - 96, controls, 68, 28}, "Top")) {
+    playing = false;
+    state = {};
+  }
+  const auto behavior = HeaderMode(mode);
+  const float fixedHeight = behavior == HeaderMode::ScrollWithContent ? 0 : edge;
   if (ImGui::IsMouseHoveringRect(detail.min(), detail.max()) &&
       (ImGui::GetIO().MouseWheel ||
-       (ImGui::IsMouseClicked(0) && ImGui::GetIO().MousePos.y >= detail.y + edge)))
+       (ImGui::IsMouseClicked(0) && ImGui::GetIO().MousePos.y >= detail.y + fixedHeight)))
     playing = false;
   if (playing) {
     state.y = std::min(limit, state.y + float(72 * u.delta));
@@ -132,7 +143,7 @@ void scrollEdgePage(Context &u, Rect detail, bool toolbar) {
     const float x = detail.x + 28, y = detail.y + edge - offset, width = detail.w - 56;
     strong(u, {x, y, width, 34}, "New Releases", 23);
     u.text({x, y + 34, width, 22},
-           "Scroll or press Play to see the artwork blur beneath the toolbar.", 14,
+           "Scroll or press Play, then switch header modes to compare them.", 14,
            u.theme.muted());
     separator(u, {x, y + intro - 1, width, 1});
     for (int i = 0; i < int(std::size(releases)); ++i) {
@@ -148,11 +159,29 @@ void scrollEdgePage(Context &u, Rect detail, bool toolbar) {
              u.theme.muted());
       u.text({right - 155, top, 60, row}, item.duration, 14, u.theme.muted(), true);
       Rect save{right - 60, top + 27, 32, 32};
-      saveButton(u, save, i, save.y >= detail.y + edge);
+      saveButton(u, save, i, save.y >= detail.y + fixedHeight);
       if (i + 1 < int(std::size(releases)))
         separator(u, {x + 80, top + row - 1, width - 80, 1});
     }
   };
   MacUI::scroll(u, "detail-gallery", detail, height, state, body,
-                MacUI::ScrollEdge{edge, background});
+                ScrollHeader{edge, behavior, background, toolbar});
+}
+
+// Replay the chart from reference/measurements/scroll-edge/Edge.swift.
+void scrollEdgeProbe(Context &u, Rect detail, int offset) {
+  ScrollState position{float(offset)};
+  const auto background = rgb(u.theme.dark ? 0x1e1e1e : 0xffffff);
+  u.fill(detail, background);
+  scroll(u, "probe", detail, 1680, position, [&](float y) {
+    constexpr unsigned colors[] = {0, 0xffffff, 0xff0000, 0x00ff00, 0x0000ff, 0x808080};
+    for (int i = 0; i < 6; ++i)
+      u.fill({detail.x + 144 + 72 * i, 80 - y, 72, 560}, rgb(colors[i]));
+    for (int i = 0; i < 4; ++i) {
+      int step = 2 << i;
+      for (int x = 0; x < 64; x += step)
+        u.fill({detail.x + 608 + i * 64 + x, 80 - y, float(step), 560},
+               rgb((x / step) % 2 ? 0xffffff : 0));
+    }
+  }, ScrollHeader{80, HeaderMode::Blur, background, {}});
 }

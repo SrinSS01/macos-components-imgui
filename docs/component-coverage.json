@@ -3,10 +3,10 @@
   "scope": "Static statuses apply only to the listed pairs. Provisional APIs are not proof of complete native behavior.",
   "results": "tests/visual/current/report/summary.json",
   "summary": {
-    "Implemented, validation pending": 31,
+    "Implemented, validation pending": 32,
     "Validated within tolerance": 9,
     "Implemented, reference unavailable": 60,
-    "Not implemented": 15
+    "Not implemented": 14
   },
   "components": [
     {
@@ -1380,11 +1380,16 @@
     {
       "component": "Scroll edge effects",
       "category": "Materials",
-      "api": null,
-      "status": "Not implemented",
+      "api": "scroll + ScrollHeader",
+      "status": "Implemented, validation pending",
       "static_cases": [],
       "passed": [],
-      "limits": "Requires content-dependent native observations."
+      "limits": "Top detail toolbar only. AppKit soft edge chart at 1× in both appearances. High-frequency edge errors remain.",
+      "reference": "reference/measurements/scroll-edge",
+      "reports": [
+        "tests/visual/scroll-edge/metrics.json"
+      ],
+      "interaction_test": "tests/interaction/scroll_edge.cpp"
     },
     {
       "component": "Spring integration",

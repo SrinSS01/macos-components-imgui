@@ -443,6 +443,12 @@ int main(int argc, char **argv) {
           return 2;
         app.hold = argv[++i];
         hoverOnly = opt == "--hover";
+      } else if (opt == "--scroll-edge-offset") {
+        std::string_view offset = argv[++i];
+        auto [end, ec] = std::from_chars(offset.data(), offset.data() + offset.size(), app.edgeOffset);
+        if (ec != std::errc{} || end != offset.data() + offset.size() || app.edgeOffset < 0 ||
+            app.edgeOffset > 128)
+          return 2;
       } else if (opt == "--sidebar-gap") {
         std::string_view gap = argv[++i];
         app.sidebarProbe = true;
@@ -480,7 +486,10 @@ int main(int argc, char **argv) {
     jobs.push_back(app);
   bool fixture = !app.sample.empty();
   const bool reference = !app.playerReference.empty();
-  if (app.sidebarProbe && (fixture || reference || !app.limit || !app.sidebarMode.empty()))
+  if (app.edgeOffset >= 0 && app.sidebarProbe)
+    return 2;
+  if ((app.sidebarProbe || app.edgeOffset >= 0) &&
+      (fixture || reference || !app.limit || !app.sidebarMode.empty()))
     return 2;
   if (reference && (fixture || !app.limit || !app.videoPath.empty() || app.page != "14"))
     return 2;

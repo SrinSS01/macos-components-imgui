@@ -7,7 +7,7 @@ layout(push_constant) uniform Material {
     vec4 optics;   // scatter, displacement, rim width, shadow
     vec4 state;    // saturation, press, dark, opaque
     vec4 region;   // source origin, snapshot extent
-    vec4 extra;    // debug, max mip, leading reflection axis, flags (inactive=1, sidebar=2, slider=4, switch=8, capsule=16, media=32, arrow=64, TV panel=128, TV transport=256, TV menu=384)
+    vec4 extra;    // debug, max mip, leading reflection axis, flags (inactive=1, sidebar=2, slider=4, switch=8, capsule=16, media=32, arrow=64, TV panel=128, TV transport=256, TV menu=384, scroll edge=512)
 } m;
 vec3 linearize(vec3 c) {
     return mix(c/12.92, pow((c+0.055)/1.055, vec3(2.4)), greaterThan(c,vec3(.04045)));
@@ -348,7 +348,7 @@ vec3 thumbLens(vec2 p, bool toggle) {
 // The active 25F84 overlay has two distinct responses. A covered object
 // transmits locally. A nearby one contributes a much wider color field.
 // See tools/parameter-fitting/sidebar_spill.py for the fitted coefficients.
-vec3 sidebarTap(vec2 p, float lod) {
+vec3 encodedTap(vec2 p, float lod) {
     vec2 halfTexel = vec2(.5 * exp2(lod));
     vec2 extent = floor(m.region.zw / exp2(lod)) * exp2(lod);
     vec2 q = clamp(p - m.region.xy, halfTexel, max(halfTexel, extent - halfTexel));
@@ -370,11 +370,11 @@ vec3 sidebarLight(vec2 p, float s, float edge, bool dark, vec3 background) {
         float dy = float(i) * 48.;
         float w = exp(-.5 * dy * dy / (sigma * sigma));
         float y = clamp(p.y + dy*s, m.primary.y, m.primary.y + m.primary.w);
-        vec3 outer = sidebarTap(vec2(edge + 76.*s, y), lod);
-        vec3 near = sidebarTap(vec2(edge + 22.*s, y), lod);
+        vec3 outer = encodedTap(vec2(edge + 76.*s, y), lod);
+        vec3 near = encodedTap(vec2(edge + 22.*s, y), lod);
         // Broad return from content already underneath the glass.
         vec2 inner = clamp(p.xx + vec2(-55.,55.)*s, m.primary.x, edge - 24.*s);
-        local += .5*w*(sidebarTap(vec2(inner.x,y), lod) + sidebarTap(vec2(inner.y,y), lod));
+        local += .5*w*(encodedTap(vec2(inner.x,y), lod) + encodedTap(vec2(inner.y,y), lod));
         sum += w * (.84 * outer + .36 * near);
         total += w;
     }
@@ -398,10 +398,10 @@ vec3 sidebarMaterial(vec2 p, vec2 delta, float s, float d, bool dark, bool opaqu
     vec2 hi = m.primary.xy + m.primary.zw - 8.*s;
     vec2 lo = min(hi, m.primary.xy + 8.*s);
     vec2 a = clamp(q - o, lo, hi), b = clamp(q + o, lo, hi);
-    transmitted = opaque ? background : .25 * (sidebarTap(a, lod) + sidebarTap(b, lod)
-                  + sidebarTap(vec2(a.x,b.y), lod) + sidebarTap(vec2(b.x,a.y), lod));
+    transmitted = opaque ? background : .25 * (encodedTap(a, lod) + encodedTap(b, lod)
+                  + encodedTap(vec2(a.x,b.y), lod) + encodedTap(vec2(b.x,a.y), lod));
     if (!opaque) {
-        vec3 core = sidebarTap(clamp(q, lo, hi), max(lod - 1., 0.));
+        vec3 core = encodedTap(clamp(q, lo, hi), max(lod - 1., 0.));
         transmitted = mix(transmitted, core, .33);
     }
     vec3 direct = transmitted - background;
@@ -419,9 +419,62 @@ vec3 sidebarMaterial(vec2 p, vec2 delta, float s, float d, bool dark, bool opaqu
     return body + highlight + lip * ((dark ? 3. : .7)*(1.-occupied)*spill +
                                      (dark ? .27 : -.12)*direct);
 }
+vec3 edgeFilter(vec2 p, float distancePt, float level) {
+    float scale=m.geometry.w;
+    float lod=clamp(round(log2(scale))+level,0.,m.extra.y);
+    vec2 pad=vec2(.5*exp2(lod));
+    vec2 lo=m.primary.xy+pad, hi=max(lo,m.primary.xy+m.primary.zw-pad);
+    vec2 a=clamp(p-distancePt*scale,lo,hi), b=clamp(p+distancePt*scale,lo,hi);
+    return .25*(encodedTap(a,lod)+encodedTap(b,lod)
+               +encodedTap(vec2(a.x,b.y),lod)+encodedTap(vec2(b.x,a.y),lod));
+}
+
+// 25F84 top scroll edge. Fit in display code values, using black/white
+// columns for the transfer and four stripe frequencies for the spatial response.
+vec3 scrollEdge(vec2 p) {
+    float s=m.geometry.w;
+    float y=(p.y-m.primary.y-m.primary.w)/s+28.;
+    // Grow the footprint continuously from a single pixel. Couple the
+    // fine kernel's radius and its mip contribution so even at 2x it
+    // converges to the exact source texel at the document end.
+    vec3 src=encodedTap(p,0.);
+    float focus=(1.-smoothstep(12.,28.,y))/(1.+exp((y-9.)/2.));
+    float radius=sqrt(focus);
+    vec3 fine=edgeFilter(p,.5*radius,0.);
+    vec3 wide=mix(edgeFilter(p,3.2,2.),edgeFilter(p,1.,1.),.29);
+    float spread=.70/(1.+exp((y+1.7)/6.8));
+    vec3 filtered=mix(mix(src,fine,radius),wide,spread*focus);
+    bool dark=m.state.z>.5;
+    vec2 full=dark?vec2(28.05,73.50):vec2(221.34,255.);
+    vec2 center=dark?vec2(-4.38,-1.05):vec2(1.57);
+    vec2 width=dark?vec2(14.35,17.85):vec2(18.05);
+    vec2 skew=dark?vec2(.134,-.023):vec2(.097);
+    vec2 tail=dark?vec2(.058,.079):vec2(.150);
+    vec2 t=(y-center)/width;
+    vec2 response=.5-.5*tanh(t+t*t*(skew+t*tail));
+    // The fit is asymptotic. Bring its remaining contrast and tint to zero
+    // with zero slope before the 28 pt backdrop scissor ends.
+    response*=1.-smoothstep(dark?23.:21.,28.,y);
+    // Attenuate detail relative to the actual document paper. A uniform
+    // canvas must survive every row unchanged, including non-white themes.
+    // Normalize each measured endpoint by its distance to the probe paper
+    // (30 in dark, 255 in light) instead of adding a second tinted layer.
+    vec3 delta=filtered-m.tint.rgb;
+    vec3 low=vec3(full.x*response.x/255.);
+    vec3 high=low;
+    if (dark) {
+        low=(vec3(full.x)-vec3(0.,0.,2.))*response.x/30.;
+        high=(vec3(255.-full.y)+vec3(0.,0.,1.))*response.y/(255.-30.);
+    }
+    return m.tint.rgb+min(delta,vec3(0.))*(1.-low)+max(delta,vec3(0.))*(1.-high);
+}
 void main() {
     vec2 p=gl_FragCoord.xy;
     int profile=int(m.extra.w);
+    if((profile&512)!=0) {
+        color=vec4(scrollEdge(p),1.);
+        return;
+    }
     if((profile&12)!=0) {
         color=vec4(encode(thumbLens(p,(profile&8)!=0)),1.);
         return;

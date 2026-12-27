@@ -15,6 +15,7 @@ struct App {
   void pollVideo();
   std::string sample, output, page, sidebarMode, appearance, hold;
   bool sidebarProbe = false;
+  int edgeOffset = -1;
   int sidebarGap = 0;
   bool sidebarNeutral = false;
   ImVec2 holdPoint{};

@@ -104,3 +104,15 @@ Short track menus now have 5 pt on both sides and below the final row. Both meas
 ## 2026-12-26 · Player hover alignment
 
 Grouped desktop player buttons now center the hover and icon on a common end cap while retaining full-width hit cells. [N33](evidence.md) records the calibration. All 15 CTests passed, including clicks on either side of the subtitle/audio boundary. The Vulkan hover test verified both 36 px footprints and unchanged neighboring pixels. Resting tv-wide was byte-identical and volume and menu metrics were unchanged. Glyph rasterization and panel edges remain provisional.
+
+## Detail header modes · 2026-12-27
+
+`scroll` accepts a movable, opaque or blurred [ScrollHeader](scroll-edge.md). Laboratory → Scroll Edge exercises the real history controls, manual and automatic scrolling, switching modes, and return to top. CTest passed 16/16 including the new scroll-edge interaction test and the Vulkan navigation sequence. The 18 paired AppKit and Vulkan chart captures meet SSIM and median color targets. Only the two rest cases pass the edge gate. Continue with native 2× captures, other toolbar heights, inactive windows and fine stripe response.
+
+## Toolbar shadow follow-up · 2026-12-27
+
+[N35](evidence.md) documents a clipped navigation shadow and the material fade fix. The light and dark toolbar captures now show a maximum 1/255 step under the middle of the navigation capsule. All 16 tests passed. The chart-only comparison now has minimum SSIM 0.99448 across the 18 cases. The prior high-frequency edge discrepancy remains open.
+
+## Uniform canvas follow-up · 2026-12-27
+
+[N36](evidence.md) adds a regression for a full-width brightness band that was independent of the navigation shadow. The flat test region is uniform in light and dark. All 16 CTests passed. Keeping the document color fixed trades off the native AppKit dark neutral lift, so the resting dark chart now misses the color gate. The current chart metrics and screenshots supersede the previous toolbar results.

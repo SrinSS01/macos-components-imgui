@@ -136,6 +136,8 @@ Click the sidebar icon next to **MacUI** or press **Control–Command–S** on m
 
 Open **Laboratory → Sidebar Glass** or run `./build/showcase --page "Sidebar Glass"`. Drag or scroll the gallery into the actual navigation pane. Play sweeps it back and forth. Switch to Red, Green, Blue or Photo to isolate a single source. [Near the edge](docs/sidebar-lab.png) · [Underneath](docs/sidebar-under.png) · [Native comparison](docs/sidebar.md#material-and-motion)
 
+Open **Laboratory → Scroll Edge** or run `./build/showcase --page "Scroll Edge"`. Press **Play** to move artwork under the title and history controls. Switch between **Scroll**, **Opaque** and **Blur** without losing your place. See [the SDK example and measurements](docs/scroll-edge.md).
+
 Press or drag a slider or switch to reveal its glass thumb. See the [native observations and Vulkan comparisons](docs/thumbs.md).
 
 Search the sidebar for a control family or open Catalogue to filter 38 live samples. In Liquid Glass, change the backdrop, pause playback, press the material, switch between single, merged and overlapping shapes, and select a render stage. Appearance changes the presentation and accessibility flags. The size menu applies to the button and switch demonstrations. Preview zoom is independent of the detected display scale. Motion plots the native switch samples against a spring. Comparison shows the last archived run. Reload after regenerating the reports.

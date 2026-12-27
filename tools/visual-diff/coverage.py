@@ -86,7 +86,12 @@ group('Materials','Theme + Context::fill','Standard background','Flat surface to
 add('Materials','Context::glass',{'Liquid Glass':'glass swiftGlass'},'Stationary plates at 1×. Overlap and photo probes use inactive windows. Several optical probes used for calibration.')
 group('Materials','Context::glass','Translucency|Glass surface|Tinted glass|Interactive glass|Floating glass container|Glass merging and separation|Shape morphing','Experimental parameters. Dynamic effects lack paired native trajectories.')
 add('Materials','Context::glass',{'Overlapping glass':'overlap'},'Two stationary sibling surfaces in inactive windows.')
-group('Materials',None,'Vibrancy|Scroll edge effects','Requires content-dependent native observations.')
+group('Materials',None,'Vibrancy','Requires content-dependent native observations.')
+group('Materials','scroll + ScrollHeader','Scroll edge effects','Top detail toolbar only. AppKit soft edge chart at 1× in both appearances. High-frequency edge errors remain.')
+items[-1].update(status='Implemented, validation pending',
+                 reference='reference/measurements/scroll-edge',
+                 reports=['tests/visual/scroll-edge/metrics.json'],
+                 interaction_test='tests/interaction/scroll_edge.cpp')
 group('Animation','Spring','Spring integration|Interruptible motion|Reduce Motion','Solver correctness does not establish native equivalence.')
 group('Animation',None,'Elastic overscroll|Sheet transition|Menu expansion and dismissal|Animated popover presentation|Native window resizing dynamics','Awaiting native trajectories.')
 group('Media','videoControls + Player','Video player',

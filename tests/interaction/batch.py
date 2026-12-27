@@ -56,3 +56,14 @@ with tempfile.TemporaryDirectory(prefix='MacUI batch ') as output:
                             check=True, capture_output=True, text=True, timeout=45)
     if 'VUID-' in result.stdout + result.stderr:
         raise RuntimeError('Vulkan validation error during navigation')
+
+    # Enter through the sidebar. Pause only exists during playback, and Top
+    # returns the moving header to the viewport before using Back.
+    route = ['Scroll Edge', 'Play', 'Scroll', 'Opaque', 'Blur', 'Pause',
+             'Scroll', 'Top', 'Back', 'Forward', 'Opaque']
+    clicks = [arg for name in route for arg in ('--click', name)]
+    result = subprocess.run([sys.argv[1], *clicks, '--frames', '58',
+                             '--output', str(root/'scroll-edge.png')],
+                            check=True, capture_output=True, text=True, timeout=45)
+    if 'VUID-' in result.stdout + result.stderr:
+        raise RuntimeError('Vulkan validation error during toolbar transitions')

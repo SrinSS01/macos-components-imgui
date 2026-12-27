@@ -40,6 +40,7 @@ struct Glass {
   } arrow;
   enum class MediaTone { Inline, Panel, Transport, Menu };
   MediaTone mediaTone = MediaTone::Inline;
+  bool scrollEdge{}; // top toolbar plus 28 pt soft transition
 };
 
 // Single-queue recorder. Destroy after pending submissions have completed.

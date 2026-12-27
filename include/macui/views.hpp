@@ -26,8 +26,17 @@ struct ScrollState {
   float y = 0;
   double velocity = 0;
 };
+enum class HeaderMode { ScrollWithContent, Opaque, Blur };
+// Reserve height in the document and include it in contentHeight. The optional
+// foreground receives a positioned screen-space rect after the backdrop pass.
+struct ScrollHeader {
+  float height = 0;
+  HeaderMode mode = HeaderMode::Blur;
+  Color background = 0; // theme canvas by default
+  std::function<void(Rect)> draw;
+};
 void scroll(Context &, const char *, Rect, float contentHeight, ScrollState &,
-            const std::function<void(float)> &);
+            const std::function<void(float)> &, const ScrollHeader &header = {});
 struct Row {
   std::string title, detail;
   int level = 0;

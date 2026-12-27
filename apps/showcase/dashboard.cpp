@@ -8,6 +8,8 @@
 #include <stdexcept>
 void sidebarLab(Context &, Rect, const SidebarLayout &);
 void windowPage(Context &, Rect);
+void scrollEdgePage(Context &, Rect, const std::function<void(Rect)> &);
+void scrollEdgeProbe(Context &, Rect, int);
 void catalogue(Context &, Rect);
 void componentPage(Context &, Rect, int, int, float);
 namespace {
@@ -38,7 +40,8 @@ constexpr Page pages[] = {
     {"Catalogue", "individual components samples preview"},
     {"Video Player",
      "Apple TV media movie playback play pause audio volume seek timeline glass subtitles"},
-    {"Sidebar Glass", "scroll glass overlap reflection transmission light gallery navigation"}};
+    {"Sidebar Glass", "scroll glass overlap reflection transmission light gallery navigation"},
+    {"Scroll Edge", "detail toolbar header scrolling opacity opaque blur fixed navigation"}};
 struct Browser {
   std::string search;
   int page = 0, accent = 0, size = 2, scale = 0;
@@ -147,6 +150,11 @@ void icon(Context &u, int i, float x, float y, Color c) {
     box(-8, -6, 16, 13);
     line(-8, -2, 8, -2);
     break;
+  case 16:
+    box(-8, -7, 16, 14, 3);
+    line(-8, -2, 8, -2);
+    line(-4, 2, 4, 2);
+    break;
   case 15:
     box(-8, -7, 16, 14, 3);
     line(-2, -6, -2, 6);
@@ -192,7 +200,7 @@ void sidebarContents(Context &u, Browser &b, Rect pane) {
     b.side = {};
   auto filter = lower(b.search);
   std::vector<int> matches;
-  for (int i : {0, 13, 1, 2, 3, 4, 5, 6, 12, 14, 7, 8, 15, 9, 10, 11})
+  for (int i : {0, 13, 1, 2, 3, 4, 5, 6, 12, 14, 7, 8, 15, 16, 9, 10, 11})
     if (lower(std::string(pages[i].name) + " " + pages[i].keywords).find(filter) !=
         std::string::npos)
       matches.push_back(i);
@@ -316,6 +324,12 @@ void App::draw() {
   }
   if (frame == 2 && (sidebarMode == "expand" || sidebarMode == "collapse"))
     b.nav.expanded = sidebarMode == "expand";
+  if (edgeOffset >= 0) {
+    auto layout = b.nav.layout(u, "navigation", {0, 0, screen.x, screen.y});
+    scrollEdgeProbe(u, layout.detail, edgeOffset);
+    u.end();
+    return;
+  }
   if (sidebarProbe) {
     // Paired with reference/measurements/sidebar/Sidebar.swift --spill.
     auto layout = b.nav.layout(u, "navigation", {0, 0, screen.x, screen.y});
@@ -346,24 +360,31 @@ void App::draw() {
     u.fill({0, 0, screen.x, screen.y}, rgb(u.theme.dark ? 0x1c1c1e : 0xf6f6f8));
     float x = layout.detail.x + 28, w = screen.x - x - 28;
     const float historyX = std::max(x, layout.toggle.max().x + 16);
-    Rect history{historyX, 22, 73, 36};
-    auto action = navigation(u, "page-history", history, !b.back.empty(), !b.forward.empty());
+    NavigationAction navigationAction{};
+    auto toolbar = [&](Rect bar) {
+      Rect history{historyX, bar.y + 22, 73, 36};
+      navigationAction = navigation(u, "page-history", history, !b.back.empty(),
+                                    !b.forward.empty());
+      const float titleX = history.max().x + 16;
+      strong(u, {titleX, bar.y + 20, x + w - titleX - 230, 41}, pages[b.page].name, 26);
+      int mode = u.theme.dark;
+      if (segments(u, "appearance", {x + w - 156, bar.y + 28, 156, 27}, {"Light", "Dark"}, mode))
+        u.theme.dark = mode;
+    };
+    if (b.page == 16)
+      scrollEdgePage(u, {layout.detail.x, 0, layout.detail.w, screen.y - 52}, toolbar);
+    else
+      toolbar({layout.detail.x, 0, layout.detail.w, 80});
     if (!ImGui::IsPopupOpen(nullptr, ImGuiPopupFlags_AnyPopup) &&
         !ImGui::GetIO().WantTextInput) {
       const bool mac = ImGui::GetIO().ConfigMacOSXBehaviors;
       if (ImGui::IsKeyChordPressed(mac ? ImGuiMod_Ctrl | ImGuiKey_LeftBracket
                                        : ImGuiMod_Alt | ImGuiKey_LeftArrow))
-        action = NavigationAction::Back;
+        navigationAction = NavigationAction::Back;
       if (ImGui::IsKeyChordPressed(mac ? ImGuiMod_Ctrl | ImGuiKey_RightBracket
                                        : ImGuiMod_Alt | ImGuiKey_RightArrow))
-        action = NavigationAction::Forward;
+        navigationAction = NavigationAction::Forward;
     }
-    b.navigate(action);
-    const float titleX = history.max().x + 16;
-    strong(u, {titleX, 20, x + w - titleX - 230, 41}, pages[b.page].name, 26);
-    int mode = u.theme.dark;
-    if (segments(u, "appearance", {x + w - 156, 28, 156, 27}, {"Light", "Dark"}, mode))
-      u.theme.dark = mode;
     if (b.page <= 7) {
       if (u.button("settings", {x + w - 201, 27, 32, 29}, "", Style::Circular))
         b.visit(11);
@@ -389,10 +410,11 @@ void App::draw() {
       sidebarLab(u, content, layout);
     else if (b.page == 13)
       catalogue(u, content);
-    else
+    else if (b.page == 11)
       appearanceSettings(u, b, content);
     u.disabled = false;
     ImGui::PopID();
+    b.navigate(navigationAction);
     separator(u, {x, screen.y - 37, w, 1});
     u.draw->AddCircleFilled({x + 4, screen.y - 18}, 3.5f, rgb(0x30b751), 16);
     u.text({x + 14, screen.y - 35, w * .49f, 34}, "Vulkan   ·   " + device, 11,

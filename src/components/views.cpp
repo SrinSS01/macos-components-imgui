@@ -65,8 +65,49 @@ bool divider(Context &u, const char *id, Rect r, float &width, float min, float 
   separator(u, {r.x + r.w / 2, r.y, 1, r.h});
   return old != width;
 }
+static void drawScrollHeader(Context &u, Rect r, const ScrollHeader &header, float top,
+                             float offset, bool soft) {
+  const bool fixed = header.mode != HeaderMode::ScrollWithContent;
+  Rect bar{r.x, fixed ? r.y : r.y - offset, r.w, top};
+  if (top <= 0 || bar.max().y <= r.y)
+    return;
+  const Color background = header.background ? header.background | IM_COL32_A_MASK
+                                             : rgb(u.theme.dark ? 0x1e1e1e : 0xffffff);
+  if (fixed && (!soft || offset == 0)) {
+    u.fill(bar, background);
+  } else if (soft) {
+    Glass g{bar.x, bar.y, bar.w, bar.h + 28, 0};
+    g.scrollEdge = true;
+    g.lens = g.shadow = g.rim = 0;
+    g.blur = 4;
+    const auto c = ImGui::ColorConvertU32ToFloat4(background);
+    g.tint[0] = c.x;
+    g.tint[1] = c.y;
+    g.tint[2] = c.z;
+    u.draw->PushClipRect(bar.min(), {bar.max().x, bar.y + g.h}, true);
+    u.glass(g);
+    u.draw->PopClipRect();
+  }
+  if (header.draw) {
+    // Keep input inside the toolbar. A soft edge lets the foreground's
+    // shadows decay into the document, still bounded by the parent viewport.
+    const auto lo = u.draw->GetClipRectMin(), hi = u.draw->GetClipRectMax();
+    ImGui::PushClipRect(bar.min(), bar.max(), true);
+    if (soft)
+      u.draw->PushClipRect(lo, hi);
+    ImGui::PushID("header");
+    header.draw(bar);
+    ImGui::PopID();
+    if (soft)
+      u.draw->PopClipRect();
+    ImGui::PopClipRect();
+  }
+}
+
 void scroll(Context &u, const char *id, Rect r, float height, ScrollState &s,
-            const std::function<void(float)> &body) {
+            const std::function<void(float)> &body, const ScrollHeader &header) {
+  if (r.w <= 0 || r.h <= 0)
+    return;
   ImGui::PushID(id);
   float limit = std::max(0.f, height - r.h);
   if (ImGui::IsMouseHoveringRect(r.min(), r.max()) && ImGui::GetIO().MouseWheel) {
@@ -85,20 +126,39 @@ void scroll(Context &u, const char *id, Rect r, float height, ScrollState &s,
     s.y = std::clamp(s.y, 0.f, limit);
     s.velocity = 0;
   }
+  const float top = std::clamp(header.height, 0.f, r.h);
+  const bool fixed = header.mode != HeaderMode::ScrollWithContent;
+  const bool soft = top > 0 && header.mode == HeaderMode::Blur && !u.theme.opaque &&
+                    !u.theme.contrast && u.glassCallback;
+  const float inset = fixed ? top : 0;
   ImGui::PushClipRect(r.min(), r.max(), true);
+  if (inset > 0) {
+    // Occluded rows may contribute pixels, but must not receive toolbar clicks.
+    const auto lo = u.draw->GetClipRectMin(), hi = u.draw->GetClipRectMax();
+    ImGui::PushClipRect({r.x, r.y + inset}, r.max(), true);
+    if (soft)
+      u.draw->PushClipRect(lo, hi);
+  }
   body(s.y);
-  ImGui::PopClipRect();
-  if (limit > 0) {
-    float thumb = std::max(18.f, r.h * r.h / height);
-    Rect knob{r.x + r.w - 9, r.y + s.y * (r.h - thumb) / limit, 7, thumb};
+  if (inset > 0) {
+    if (soft)
+      u.draw->PopClipRect();
+    ImGui::PopClipRect();
+  }
+  drawScrollHeader(u, r, header, top, s.y, soft);
+  const float track = r.h - inset;
+  if (limit > 0 && track > 18) {
+    float thumb = std::max(18.f, track * track / (track + limit));
+    Rect knob{r.x + r.w - 9, r.y + inset + s.y * (track - thumb) / limit, 7, thumb};
     auto h = u.hit("bar", knob, "scrollbar");
     if (h.down) {
-      s.y = std::clamp(s.y + ImGui::GetIO().MouseDelta.y * limit / (r.h - thumb), 0.f, limit);
+      s.y = std::clamp(s.y + ImGui::GetIO().MouseDelta.y * limit / (track - thumb), 0.f, limit);
       s.velocity = 0;
     }
     if (h.down || std::abs(s.velocity) > 1 || ImGui::IsMouseHoveringRect(r.min(), r.max()))
       u.fill(knob, rgb(u.theme.dark ? 0xffffff : 0, h.down ? 130 : 72), 4);
   }
+  ImGui::PopClipRect();
   ImGui::PopID();
 }
 bool table(Context &u, const char *id, Rect r, std::vector<Row> &rows, int &current,

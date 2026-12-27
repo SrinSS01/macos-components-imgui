@@ -92,3 +92,7 @@ Desktop Cinema has a separate [TV calibration report](player.md#tv-measurements)
 ## Sidebar material calibration
 
 The [18 sidebar replays](sidebar.md#material-and-motion) compare the full width below the native list in two active appearances. These are separate from the static AppKit reference catalogue. All 12 neutral or nonoverlapping cases meet the SSIM, median ΔE and maximum edge thresholds in that region. All six overlaps remain outside at least one tolerance. See [before](../tests/visual/sidebar/before/metrics.json) and [current](../tests/visual/sidebar/current/metrics.json).
+
+## Detail scroll edge · 2026-12-27
+
+[Separate 18-case calibration](scroll-edge.md#scope-and-discrepancies) on the 25F84 AppKit split view covers nine offsets per appearance at 1×. SSIM ≥ 0.9920, median ΔE2000 ≤ 1.192. The light resting chart matches. [Preserving the document color](scroll-edge.md#uniform-canvas) eliminates the toolbar band in both appearances and leaves the dark resting chart slightly darker than AppKit. All 16 scrolled charts miss the one-pixel maximum edge gate. The [measured pattern](../tests/visual/scroll-edge/metrics.json) excludes unrelated window chrome. These results are separate from the 244 stills above.
