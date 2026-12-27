@@ -28,7 +28,11 @@ if(EMSCRIPTEN)
   target_link_options(imgui PUBLIC -sUSE_FREETYPE=1 -fwasm-exceptions)
 else()
   target_sources(imgui PRIVATE ${IMGUI_DIR}/backends/imgui_impl_sdl3.cpp ${IMGUI_DIR}/backends/imgui_impl_vulkan.cpp)
-  target_link_libraries(imgui PUBLIC SDL3::SDL3 Vulkan::Vulkan Freetype::Freetype)
+  # Defer the SDL3 alias to the consumer. Otherwise CMake exports the
+  # builder's SDL3-static or SDL3-shared target into the installed package.
+  target_link_libraries(imgui PUBLIC "$<BUILD_INTERFACE:SDL3::SDL3>"
+    "$<INSTALL_INTERFACE:$<TARGET_NAME_IF_EXISTS:SDL3::SDL3>>"
+    Vulkan::Vulkan Freetype::Freetype)
   add_subdirectory(src/materials)
 endif()
 add_library(macui STATIC src/components/player.cpp src/components/sidebar.cpp src/components/window.cpp src/components/pickers.cpp src/components/views.cpp src/components/controls.cpp src/components/field.cpp src/components/selection.cpp src/core/context.cpp)
