@@ -4,7 +4,7 @@ MacUI is an experimental C++20 component library with a Vulkan desktop showcase 
 
 **Fidelity is incomplete.** See the [full-frame comparisons](docs/visual-fidelity.md), [switch motion](docs/motion.md) and [component coverage](docs/component-coverage.json) before choosing a component. Status applies only to recorded conditions. No widget is certified pixel-perfect.
 
-**[Open the live demo](https://srinss01.github.io/macos-components-imgui/)** · [Build the showcase](#build-and-run) · [Use the SDK](#sdk-quick-start) · [Widget API](docs/architecture.md#widget-contracts)
+**[Open the live demo](https://srinss01.github.io/macos-components-imgui/)** · [SDK releases](https://github.com/SrinSS01/macos-components-imgui/releases) · [Build the showcase](#build-and-run) · [Use the SDK](#sdk-quick-start) · [Widget API](docs/architecture.md#widget-contracts)
 
 ![Vulkan showcase with the live glass editor](docs/showcase.png)
 
@@ -89,7 +89,16 @@ This example draws a sound settings panel. Turn off **Play sounds** to disable t
 
 ### 1. Link MacUI
 
-Place `macos-imgui/` beside your app’s `CMakeLists.txt`. After defining your executable, replace `my_app` with its target name. MacUI already includes Dear ImGui and its SDL3 and Vulkan backends, so build only one copy of ImGui.
+Choose one of the following setups after defining your executable. Replace `my_app` with your target name. MacUI includes Dear ImGui and its SDL3 and Vulkan backends, so build only one copy of ImGui.
+
+**Prebuilt desktop SDK** — Download the matching [release ZIP](https://github.com/SrinSS01/macos-components-imgui/releases) for Windows x64 (MSVC), Linux x64, macOS arm64 or macOS x64. Install SDL3, Vulkan and FreeType development packages. Extract the archive and configure your project with `-DMacUI_DIR=/path/to/extracted-sdk/lib/cmake/MacUI`. Each SDK contains the static libraries, headers, compiled shaders, notices and a [small test application](tests/package/main.cpp).
+
+```cmake
+find_package(MacUI CONFIG REQUIRED)
+target_link_libraries(my_app PRIVATE MacUI::macui)
+```
+
+**From source** — Place `macos-imgui/` beside your app’s `CMakeLists.txt`.
 
 ```cmake
 add_subdirectory(macos-imgui EXCLUDE_FROM_ALL)
@@ -201,3 +210,18 @@ python3 -m venv .venv
 For isolated experiments, pass `--output build/trial` to regress.py. Its default updates the archived Vulkan results. Add `--gate` to either capture script to fail on measured discrepancies. Successful capture alone does not indicate a tolerance pass. See the [metric definitions](docs/metrics.md), [native capture instructions](docs/native.md), [evidence ledger](docs/evidence.md) and [progress and open work](docs/progress.md).
 
 Configure with `-DMACUI_GPU_TESTS=ON` to add a Vulkan CTest that reuses one Vulkan host for mixed capture jobs. It checks repeated images, field activation, switch layout and malformed job handling. Use `.venv/bin/python tools/capture/benchmark.py --build build-desktop` for timestamp measurements. [Recorded results](docs/platforms.md) include limitations of this method.
+
+## Publishing
+
+[Live demo](https://github.com/SrinSS01/macos-components-imgui/actions/workflows/pages.yml) rebuilds the Emscripten site on changes to `main` that affect the build. Only `build-web/site/` is uploaded to [GitHub Pages](https://srinss01.github.io/macos-components-imgui/).
+
+[Desktop SDK](https://github.com/SrinSS01/macos-components-imgui/actions/workflows/release.yml) builds all four desktop packages and tests a separate CMake application against each installation. Use **Run workflow** on `main` to download preview artifacts without publishing a release.
+
+To publish, push a new version tag on the intended commit. Replace the example version with the one you intend to release.
+
+```sh
+git tag -a v1.2.3 -m "MacUI v1.2.3"
+git push origin v1.2.3
+```
+
+A tag such as `v1.2.3-rc.1` creates a prerelease. The workflow waits for every platform to pass before creating the GitHub Release with four SDK ZIPs, generated notes and `SHA256SUMS.txt`. Let the workflow create the release for the tag.
