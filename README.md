@@ -15,7 +15,7 @@ Choose a [CMake preset](CMakePresets.json) from the repository root. Both use CM
 | Preset | Renderer | Output |
 |---|---|---|
 | `desktop` | SDL3 + Vulkan | `build-desktop/showcase` (`.exe` on Windows) |
-| `web` | WebAssembly + WebGPU | `build-web/site/` |
+| `web` | WebAssembly + WebGPU, WebGL 2 or software | `build-web/site/` |
 
 CMake fetches the pinned Dear ImGui revision on first configure. To use a matching local checkout, append `-DIMGUI_DIR="$PWD/../imgui"` to either configure command.
 
@@ -50,7 +50,11 @@ cmake --build --preset web
 python3 -m http.server 8765 --bind 127.0.0.1 --directory build-web/site
 ```
 
-Open [the showcase](http://127.0.0.1:8765/) or [Scroll Edge in dark mode](http://127.0.0.1:8765/?page=Scroll%20Edge&appearance=dark) in a WebGPU browser with an available adapter. Serve the entire `build-web/site/` directory over localhost or HTTPS. Opening the HTML file directly won't load the WebAssembly and assets.
+Open [the showcase](http://127.0.0.1:8765/) or [Scroll Edge in dark mode](http://127.0.0.1:8765/?page=Scroll%20Edge&appearance=dark). Serve the entire `build-web/site/` directory together. Opening the HTML file directly won't load the WebAssembly and assets.
+
+The footer identifies the active renderer. The showcase tries WebGPU first, then WebGL 2, then software rendering on the CPU. The last option is slow. To test a specific renderer, append `?renderer=webgpu`, `?renderer=webgl2` or `?renderer=software` to the URL. Omit the parameter for automatic selection.
+
+**Testing from another device.** The command above listens on this computer only. On a trusted private network, you can instead bind the server to your computer’s LAN address and open that address on the other device. An HTTP address like `http://192.168.1.9:8000/` normally triggers a fallback. For WebGPU, use trusted HTTPS or serve the build on the viewing device’s own localhost. See [secure contexts](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Secure_Contexts).
 
 The browser uses embedded Inter and the built-in silent player demo. Local movie playback and native capture tools remain desktop features. Comparison displays archived macOS and Vulkan results. See [WebGPU rendering, tests and limitations](docs/webgpu.md).
 

@@ -35,3 +35,19 @@ configure_file(src/typography/inter/LICENSE.txt "${site}/Inter-LICENSE.txt" COPY
 configure_file(LICENSE.imgui "${site}/ImGui-LICENSE.txt" COPYONLY)
 configure_file(apps/web/NOTICE.txt "${site}/NOTICE.txt" COPYONLY)
 configure_file("${EMSCRIPTEN_ROOT_PATH}/LICENSE" "${site}/Emscripten-LICENSE.txt" COPYONLY)
+configure_file(src/rendering/webgpu/webgl.js "${site}/webgl.js" COPYONLY)
+# Keep the WebGL fallback on the shared material, including the same uniform layout.
+set(materialSource "${CMAKE_CURRENT_SOURCE_DIR}/shaders/glass/material.frag")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${materialSource}")
+file(READ "${materialSource}" glsl)
+string(REPLACE "#version 450" "#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp sampler2D;" glsl "${glsl}")
+string(REPLACE "layout(binding=0) uniform sampler2D" "uniform sampler2D" glsl "${glsl}")
+string(REPLACE "layout(push_constant)" "layout(std140)" glsl "${glsl}")
+file(GENERATE OUTPUT "${site}/material.frag" CONTENT "${glsl}")
+set(cpuShader "${CMAKE_CURRENT_BINARY_DIR}/software_material.inc")
+add_custom_command(OUTPUT "${cpuShader}"
+  COMMAND "${MACUI_PYTHON}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/webgpu/software.py"
+          "${materialSource}" "${cpuShader}"
+  DEPENDS tools/webgpu/software.py "${materialSource}" VERBATIM)
+target_sources(macui_webgpu PRIVATE src/rendering/webgpu/software.cpp "${cpuShader}")
+target_include_directories(macui_webgpu PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")

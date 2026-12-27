@@ -1,5 +1,5 @@
 #include <macui/webgpu.hpp>
-#include "../../materials/material_pass.hpp"
+#include "software.hpp"
 #include <emscripten/em_js.h>
 
 namespace MacUI::WebGPU {
@@ -24,9 +24,13 @@ EM_JS(void, composite, (int x, int y, int w, int h, const float *uniforms), {
 });
 EM_JS(void, endFrame, (), { Module.macuiRenderer.end(); });
 
+EM_JS(int, useCPU, (), { return Module.macuiRenderer.software ? 1 : 0; });
+bool software;
+
 void update(ImTextureData &texture) {
   if (texture.Status == ImTextureStatus_WantDestroy && texture.UnusedFrames > 0) {
-    release(int(texture.TexID));
+    if (!software)
+      release(int(texture.TexID));
     texture.SetTexID(ImTextureID_Invalid);
     texture.SetStatus(ImTextureStatus_Destroyed);
     return;
@@ -35,15 +39,16 @@ void update(ImTextureData &texture) {
   if (!create && texture.Status != ImTextureStatus_WantUpdates)
     return;
   if (texture.Format != ImTextureFormat_RGBA32)
-    throw std::invalid_argument("WebGPU requires RGBA32 textures");
+    throw std::invalid_argument("Browser renderer requires RGBA32 textures");
   static unsigned nextTexture = 1;
   if (create)
     texture.SetTexID(nextTexture++);
   const auto &rect = texture.UpdateRect;
   const int x = create ? 0 : rect.x, y = create ? 0 : rect.y;
-  upload(int(texture.TexID), texture.Width, texture.Height, x, y,
-         create ? texture.Width : rect.w, create ? texture.Height : rect.h,
-         texture.GetPixelsAt(x, y));
+  if (!software)
+    upload(int(texture.TexID), texture.Width, texture.Height, x, y,
+           create ? texture.Width : rect.w, create ? texture.Height : rect.h,
+           texture.GetPixelsAt(x, y));
   texture.SetStatus(ImTextureStatus_OK);
 }
 
@@ -52,7 +57,8 @@ int width, height;
 
 void init() {
   auto &io = ImGui::GetIO();
-  io.BackendRendererName = "macui_webgpu";
+  software = useCPU();
+  io.BackendRendererName = software ? "macui_software" : "macui_browser";
   io.BackendFlags |= ImGuiBackendFlags_RendererHasTextures | ImGuiBackendFlags_RendererHasVtxOffset;
   io.Fonts->TexDesiredFormat = ImTextureFormat_RGBA32;
   // A material draw always resumes with the mesh pipeline already bound.
@@ -65,7 +71,11 @@ void glass(const ImDrawList *, const ImDrawCmd *cmd) {
     ++levels;
   const auto &g = *static_cast<const Glass *>(cmd->UserCallbackData);
   const auto pass = detail::prepareMaterial(g, width, height, levels);
-  if (pass.width)
+  if (!pass.width)
+    return;
+  if (software)
+    Software::glass(pass);
+  else
     composite(pass.x, pass.y, pass.width, pass.height, pass.uniform[0]);
 }
 
@@ -79,13 +89,17 @@ void render(ImDrawData &data) {
   if (data.Textures)
     for (auto *texture : *data.Textures)
       update(*texture);
-  beginFrame(width, height, data.DisplaySize.x, data.DisplaySize.y,
-             data.TotalVtxCount * sizeof(ImDrawVert),
-             (data.TotalIdxCount + data.CmdListsCount) * sizeof(ImDrawIdx));
+  if (software)
+    Software::begin(width, height, scale);
+  else
+    beginFrame(width, height, data.DisplaySize.x, data.DisplaySize.y,
+               data.TotalVtxCount * sizeof(ImDrawVert),
+               (data.TotalIdxCount + data.CmdListsCount) * sizeof(ImDrawIdx));
   int vertex = 0, index = 0;
   for (auto *list : data.CmdLists) {
-    mesh(vertex * 20, list->VtxBuffer.Data, list->VtxBuffer.Size * 20,
-         index * 2, list->IdxBuffer.Data, list->IdxBuffer.Size * 2);
+    if (!software)
+      mesh(vertex * 20, list->VtxBuffer.Data, list->VtxBuffer.Size * 20,
+           index * 2, list->IdxBuffer.Data, list->IdxBuffer.Size * 2);
     for (const auto &cmd : list->CmdBuffer) {
       if (cmd.UserCallback) {
         cmd.UserCallback(list, &cmd);
@@ -95,13 +109,20 @@ void render(ImDrawData &data) {
       const int x = std::max(0, int(r.x * scale.x)), y = std::max(0, int(r.y * scale.y));
       const int right = std::min(width, int(r.z * scale.x));
       const int bottom = std::min(height, int(r.w * scale.y));
-      if (right > x && bottom > y && cmd.ElemCount)
+      if (right <= x || bottom <= y || !cmd.ElemCount)
+        continue;
+      if (software)
+        Software::draw(*list, cmd, x, y, right, bottom);
+      else
         draw(int(cmd.GetTexID()), x, y, right - x, bottom - y, cmd.ElemCount,
              index + cmd.IdxOffset, vertex + cmd.VtxOffset);
     }
     vertex += list->VtxBuffer.Size;
     index += (list->IdxBuffer.Size + 1) & ~1; // WebGPU buffer writes are word-aligned.
   }
-  endFrame();
+  if (software)
+    Software::end();
+  else
+    endFrame();
 }
 } // namespace MacUI::WebGPU

@@ -13,11 +13,6 @@ void scrollEdgeProbe(Context &, Rect, int);
 void catalogue(Context &, Rect);
 void componentPage(Context &, Rect, int, int, float);
 namespace {
-#ifdef __EMSCRIPTEN__
-constexpr auto graphicsAPI = "WebGPU";
-#else
-constexpr auto graphicsAPI = "Vulkan";
-#endif
 struct Page {
   const char *name, *keywords;
 };
@@ -37,7 +32,7 @@ constexpr Page pages[] = {
     {"Type & Color", "typography labels tokens accents"},
     {"Motion", "animation spring damping velocity trajectory"},
     {"Comparison", "validation diff native reference heatmap overlay error metrics"},
-    {"Diagnostics", "GPU benchmark Vulkan performance"},
+    {"Diagnostics", "GPU benchmark Vulkan WebGPU WebGL performance"},
     {"Appearance",
      "settings light dark contrast transparency accessibility reduce motion scale accent size"},
     {"Windows", "chrome traffic lights file chooser selection title toolbar resize menu bar "
@@ -299,7 +294,7 @@ void diagnostics(Context &u, Rect r, App &app) {
     u.text({row.x + r.w * .48f, row.y, r.w * .5f, h}, value, 13, u.theme.muted());
     i++;
   };
-  item(std::string(graphicsAPI) + " device", app.device);
+  item(app.graphicsAPI + " device", app.device);
   item("Frame rate", number(ImGui::GetIO().Framerate, 1) + " fps");
   item("Draw vertices", std::to_string(ImGui::GetIO().MetricsRenderVertices));
   item("Rendering", "UNORM scene   /   sRGB backdrop");
@@ -422,7 +417,7 @@ void App::draw() {
     b.navigate(navigationAction);
     separator(u, {x, screen.y - 37, w, 1});
     u.draw->AddCircleFilled({x + 4, screen.y - 18}, 3.5f, rgb(0x30b751), 16);
-    u.text({x + 14, screen.y - 35, w * .49f, 34}, std::string(graphicsAPI) + "   ·   " + device, 11,
+    u.text({x + 14, screen.y - 35, w * .49f, 34}, graphicsAPI + "   ·   " + device, 11,
            u.theme.muted());
     std::string timing = "GPU  " + (gpu < 0 ? std::string("—") : number(gpu, 2) + " ms") +
                          "       " + number(ImGui::GetIO().Framerate, 0) + " fps";

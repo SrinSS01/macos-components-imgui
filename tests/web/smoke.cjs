@@ -2,7 +2,8 @@
 const {chromium} = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const output = 'build-web/smoke';
+const expected = process.env.MACUI_EXPECT_RENDERER;
+const output = 'build-web/smoke/' + (expected || 'auto');
 const url = 'http://127.0.0.1:8765/';
 
 async function test(browser) {
@@ -10,6 +11,19 @@ async function test(browser) {
   const page = await browser.newPage({viewport: {width:1140, height:764}, deviceScaleFactor:1});
   page.setDefaultTimeout(60000);
   const errors = [];
+  if (process.env.MACUI_NO_ADAPTER) {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'gpu', {value: {requestAdapter: async () => null}});
+    });
+  }
+  if (process.env.MACUI_NO_WEBGL) {
+    await page.addInitScript(() => {
+      const getContext = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function(type, ...options) {
+        return type === 'webgl2' ? null : getContext.call(this, type, ...options);
+      };
+    });
+  }
   page.on('pageerror', e => errors.push(String(e)));
   page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
   const capture = name => page.screenshot({path: output + '/' + name + '.png'});
@@ -17,11 +31,15 @@ async function test(browser) {
     await page.waitForFunction(name => document.body.dataset.state === 'error' ||
       (document.body.dataset.state === 'ready' && document.title.startsWith(name)), name);
     assert.equal(await page.getAttribute('body','data-state'), 'ready', await page.innerText('body'));
-    console.log(await page.title());
+    const renderer = await page.getAttribute('body', 'data-renderer');
+    if (expected) assert.equal(renderer, expected);
+    console.log(await page.title(), renderer);
   }
   try {
     await page.goto(url);
     await expectPage('Liquid Glass');
+    if (process.env.MACUI_NO_ADAPTER)
+      assert.match(await page.getAttribute('body', 'data-fallback'), /adapter/);
     await capture('lab');
     await page.mouse.click(85,265);
     await expectPage('Controls');

@@ -19,7 +19,7 @@
   <script src="showcase.js"></script>
   <script type="module">
     const status = document.getElementById('status');
-    const canvas = document.querySelector('canvas');
+    let canvas = document.querySelector('canvas');
     const state = document.body.dataset;
     function fail(error) {
       console.error(error);
@@ -28,16 +28,69 @@
       status.textContent = 'Could not start MacUI\n' + (error?.message || String(error));
     }
     window.addEventListener('unhandledrejection', e => fail(e.reason));
+    async function loadRenderer() {
+      const mode = new URLSearchParams(location.search).get('renderer') || 'auto';
+      const options = [
+        ['webgpu', './renderer.js', './material.wgsl'],
+        ['webgl2', './webgl.js', './material.frag']
+      ];
+      const errors = [];
+      for (const [name, file, shader] of options) {
+        if (mode !== 'auto' && mode !== name) continue;
+        try {
+          const {createRenderer} = await import(file);
+          const response = await fetch(shader);
+          if (!response.ok) throw Error('Missing ' + shader);
+          const renderer = await createRenderer(canvas, await response.text(), fail);
+          state.renderer = name;
+          if (errors.length) state.fallback = errors.join('\n');
+          return renderer;
+        } catch (error) {
+          errors.push(name + ' — ' + (error?.message || String(error)));
+          console.warn(errors.at(-1));
+          // A canvas cannot switch context types after a failed pipeline setup.
+          const next = canvas.cloneNode(false);
+          canvas.replaceWith(next);
+          canvas = next;
+        }
+      }
+      if (mode === 'auto' || mode === 'software') {
+        const context = canvas.getContext('2d', {alpha:false});
+        if (context) {
+          state.renderer = 'software';
+          state.fallback = errors.join('\n');
+          return {software:true, context, api:'Software', deviceName:'WebAssembly CPU',
+                  gpuMs:-1, maxDimension:4096};
+        }
+        errors.push('Canvas 2D is unavailable.');
+      }
+      throw Error(errors.join('\n') || 'Use renderer=auto, webgpu, webgl2 or software.');
+    }
     try {
-      const {createRenderer} = await import('./renderer.js');
-      const response = await fetch('material.wgsl');
-      if (!response.ok) throw Error('Missing WebGPU material shader.');
-      const renderer = await createRenderer(canvas, await response.text(), fail);
+      const renderer = await loadRenderer();
       const app = await createMacUI({canvas, macuiRenderer: renderer, onAbort: fail});
-      const limit = renderer.device.limits.maxTextureDimension2D;
+      const limit = renderer.maxDimension;
       let last, frames = 0, pending = 0;
       // Pause the simulation while hidden. Keep real frame intervals on slow GPUs.
-      document.addEventListener('visibilitychange', () => { last = undefined; });
+      document.addEventListener('visibilitychange', () => {
+        last = undefined;
+        if (renderer.software && !document.hidden) wake();
+      });
+      // Some WebKit windows can accept input while display callbacks are suspended.
+      // Drain queued press/release events, then stop CPU work when occluded.
+      let timer, remaining = 3;
+      function schedule() {
+        if (!timer && state.state !== 'error')
+          timer = setTimeout(() => { timer = null; frame(performance.now()); }, 16);
+      }
+      function wake() {
+        remaining = 3;
+        schedule();
+      }
+      if (renderer.software) {
+        for (const type of ['pointerdown','pointerup','pointermove','wheel','input','keydown','keyup','resize'])
+          window.addEventListener(type, wake, {passive:true});
+      }
       function frame(now) {
         if (state.state === 'error') return;
         try {
@@ -56,17 +109,23 @@
             const delta = last == null ? 1/60 : Math.max(.001, (now-last)/1000);
             last = now;
             app._macuiFrame(w/scale, h/scale, scale, delta, renderer.gpuMs);
-            ++pending;
-            renderer.device.queue.onSubmittedWorkDone().then(() => --pending, fail);
-            if (++frames === 3) {
+            if (renderer.submitted) {
+              ++pending;
+              renderer.submitted().then(() => --pending, fail);
+            }
+            if (++frames === (renderer.software ? 1 : 3)) {
               state.state = 'ready';
               canvas.focus({preventScroll:true});
             }
           }
-          requestAnimationFrame(frame);
+          if (renderer.software) {
+            if (!document.hidden || --remaining > 0) schedule();
+          } else {
+            requestAnimationFrame(frame);
+          }
         } catch (error) { fail(error); }
       }
-      requestAnimationFrame(frame);
+      frame(performance.now());
     } catch (error) { fail(error); }
   </script>
 </body>

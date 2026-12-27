@@ -120,3 +120,7 @@ Grouped desktop player buttons now center the hover and icon on a common end cap
 ## Emscripten and WebGPU · 2026-12-27
 
 The [desktop and web CMake presets](../CMakePresets.json) built on the reference host. All 16 desktop tests passed with GPU tests enabled. The [browser smoke test](../tests/web/smoke.cjs) passed on Chromium with SwiftShader, including search, scrolling and the archived comparison viewer. WKWebView returned no WebGPU adapter. Hardware browser performance, platform coverage and WebGPU pixel comparisons remain open. See [the renderer and test notes](webgpu.md).
+
+## Browser compatibility · 2026-12-27
+
+Compared the pinned upstream ImGui WebGPU example against the showcase with and without an adapter. Added automatic WebGL 2 and software fallback and explicit renderer selection. [Renderer notes and test matrix](webgpu.md) include the local Safari check, simulated mobile view, software cost and outstanding hardware tests. The 16 desktop tests passed again.

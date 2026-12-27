@@ -23,7 +23,7 @@ struct App {
   static constexpr int clickFrames = 5;
   int limit = 0, frame = 0;
   double gpu = -1;
-  std::string device;
+  std::string graphicsAPI = "Vulkan", device;
   // Input and bound values for reproducible thumb capture jobs.
   bool switchProbe() const { return sample == "tracking/dark/green4x/toggle"; }
   bool tracking() const {

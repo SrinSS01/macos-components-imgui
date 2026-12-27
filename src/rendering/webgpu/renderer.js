@@ -35,48 +35,57 @@ const downsample = `
 }`;
 
 export async function createRenderer(canvas, material, fail) {
-  if (!navigator.gpu)
-    throw Error("WebGPU requires a supported browser on localhost or HTTPS.");
+  if (!window.isSecureContext)
+    throw Error("WebGPU requires HTTPS or a server on this device's localhost.");
+  if (!navigator.gpu) throw Error("WebGPU is unavailable in this browser.");
   const adapter = await navigator.gpu.requestAdapter() ??
     await navigator.gpu.requestAdapter({featureLevel: "compatibility"});
   if (!adapter) throw Error("The browser could not find a WebGPU adapter.");
   const timing = adapter.features.has("timestamp-query");
   const device = await adapter.requestDevice({requiredFeatures: timing ? ["timestamp-query"] : []});
-  device.lost.then(info => fail("WebGPU device lost. Reload the page. " + info.message));
-  device.addEventListener("uncapturederror", e => fail(e.error.message));
-  const context = canvas.getContext("webgpu");
-  if (!context) throw Error("WebGPU canvas unavailable.");
-  const format = navigator.gpu.getPreferredCanvasFormat();
-  context.configure({device, format, alphaMode: "opaque",
-    usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC});
+  try {
+    const context = canvas.getContext("webgpu");
+    if (!context) throw Error("WebGPU canvas unavailable.");
+    const format = navigator.gpu.getPreferredCanvasFormat();
+    context.configure({device, format, alphaMode: "opaque",
+      usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC});
 
-  const module = code => device.createShaderModule({code});
-  const mesh = module(meshShader);
-  const fullscreen = module(triangle);
-  const pipeline = (label, vertex, fragment, target = {format}) =>
-    device.createRenderPipelineAsync({label, layout: "auto", vertex,
-      fragment: {...fragment, targets: [target]}, primitive: {topology: "triangle-list"}});
-  const layout = {arrayStride: 20, attributes: [
-    {shaderLocation: 0, offset: 0, format: "float32x2"},
-    {shaderLocation: 1, offset: 8, format: "float32x2"},
-    {shaderLocation: 2, offset: 16, format: "unorm8x4"}]};
-  const blend = {color: {srcFactor: "src-alpha", dstFactor: "one-minus-src-alpha"},
-                 alpha: {srcFactor: "one", dstFactor: "one-minus-src-alpha"}};
-  const [ui, mip, glass] = await Promise.all([
-    pipeline("ImGui", {module: mesh, entryPoint: "vs", buffers: [layout]},
-      {module: mesh, entryPoint: "fs"}, {format, blend}),
-    pipeline("Backdrop filter", {module: fullscreen, entryPoint: "vs"},
-      {module: module(downsample), entryPoint: "fs"}),
-    pipeline("MacUI glass", {module: fullscreen, entryPoint: "vs"},
-      {module: module(material), entryPoint: "main"})]);
-  const info = adapter.info;
-  const name = info?.description || info?.architecture || info?.vendor || "Browser adapter";
-  return new Renderer(device, context, format, ui, mip, glass, name, timing);
+    const module = code => device.createShaderModule({code});
+    const mesh = module(meshShader);
+    const fullscreen = module(triangle);
+    const pipeline = (label, vertex, fragment, target = {format}) =>
+      device.createRenderPipelineAsync({label, layout: "auto", vertex,
+        fragment: {...fragment, targets: [target]}, primitive: {topology: "triangle-list"}});
+    const layout = {arrayStride: 20, attributes: [
+      {shaderLocation: 0, offset: 0, format: "float32x2"},
+      {shaderLocation: 1, offset: 8, format: "float32x2"},
+      {shaderLocation: 2, offset: 16, format: "unorm8x4"}]};
+    const blend = {color: {srcFactor: "src-alpha", dstFactor: "one-minus-src-alpha"},
+                   alpha: {srcFactor: "one", dstFactor: "one-minus-src-alpha"}};
+    const [ui, mip, glass] = await Promise.all([
+      pipeline("ImGui", {module: mesh, entryPoint: "vs", buffers: [layout]},
+        {module: mesh, entryPoint: "fs"}, {format, blend}),
+      pipeline("Backdrop filter", {module: fullscreen, entryPoint: "vs"},
+        {module: module(downsample), entryPoint: "fs"}),
+      pipeline("MacUI glass", {module: fullscreen, entryPoint: "vs"},
+        {module: module(material), entryPoint: "main"})]);
+    const info = adapter.info;
+    const name = info?.description || info?.architecture || info?.vendor || "Browser adapter";
+    const renderer = new Renderer(device, context, format, ui, mip, glass, name, timing);
+    device.lost.then(info => fail("WebGPU device lost. Reload the page. " + info.message));
+    device.addEventListener("uncapturederror", e => fail(e.error.message));
+    return renderer;
+  } catch (error) {
+    device.destroy();
+    throw error;
+  }
 }
 
 class Renderer {
   constructor(device, context, format, ui, mip, glass, deviceName, timing) {
     Object.assign(this, {device, context, format, ui, mip, glassPipeline: glass, deviceName});
+    this.api = "WebGPU";
+    this.maxDimension = device.limits.maxTextureDimension2D;
     this.textures = new Map();
     this.sampler = device.createSampler({magFilter: "linear", minFilter: "linear",
                                          mipmapFilter: "linear"});
@@ -91,6 +100,8 @@ class Renderer {
         usage: GPUBufferUsage.MAP_READ | GPUBufferUsage.COPY_DST});
     }
   }
+
+  submitted() { return this.device.queue.onSubmittedWorkDone(); }
 
   buffer(size, usage) {
     return this.device.createBuffer({size, usage: usage | GPUBufferUsage.COPY_DST});

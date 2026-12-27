@@ -22,6 +22,7 @@ EM_JS(void, configure, (), {
   };
   const params = new URLSearchParams(location.search);
   set(params.get('page') || "", _macuiPage);
+  set(Module.macuiRenderer.api, _macuiAPI);
   set(Module.macuiRenderer.deviceName, _macuiDevice);
   if (params.get('appearance') === 'dark') _macuiDark();
 });
@@ -33,6 +34,7 @@ EM_JS(void, setPageTitle, (const char *page), {
 
 extern "C" {
 EMSCRIPTEN_KEEPALIVE void macuiPage(const char *page) { app.page = page; }
+EMSCRIPTEN_KEEPALIVE void macuiAPI(const char *api) { app.graphicsAPI = api; }
 EMSCRIPTEN_KEEPALIVE void macuiDevice(const char *name) { app.device = name; }
 EMSCRIPTEN_KEEPALIVE void macuiDark() { app.appearance = "dark"; }
 
