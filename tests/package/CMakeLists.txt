@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.24)
+project(MacUIConsumer LANGUAGES CXX)
+find_package(MacUI CONFIG REQUIRED)
+add_executable(consumer main.cpp)
+target_link_libraries(consumer PRIVATE MacUI::macui)
+enable_testing()
+add_test(NAME use_installed_sdk COMMAND consumer)

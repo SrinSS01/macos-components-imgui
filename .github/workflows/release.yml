@@ -1,0 +1,129 @@
+name: Desktop SDK
+
+on:
+  push:
+    tags: ['v[0-9]*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sdk-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  version:
+    runs-on: ubuntu-24.04
+    outputs:
+      label: ${{ steps.version.outputs.label }}
+      numeric: ${{ steps.version.outputs.numeric }}
+    steps:
+      - id: version
+        shell: bash
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            echo "label=preview-${GITHUB_SHA:0:8}" >> "$GITHUB_OUTPUT"
+            echo "numeric=0.0.0" >> "$GITHUB_OUTPUT"
+          else
+            [[ "$GITHUB_REF_NAME" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)(-[a-zA-Z0-9]+([.-][a-zA-Z0-9]+)*)?$ ]] ||
+              { echo 'Use vX.Y.Z or vX.Y.Z-rc.1'; exit 1; }
+            echo "numeric=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
+            echo "label=$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: version
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2025
+            platform: windows-x64-msvc
+          - os: ubuntu-24.04
+            platform: linux-x64
+          - os: macos-26
+            platform: macos-arm64
+          - os: macos-26-intel
+            platform: macos-x64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      PACKAGE: macui-imgui-${{ needs.version.outputs.label }}-${{ matrix.platform }}
+      SDK_VERSION: ${{ needs.version.outputs.numeric }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Windows prerequisites
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          vcpkg install --triplet x64-windows freetype sdl3 vulkan libpng "glslang[tools]"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $root = $env:VCPKG_INSTALLATION_ROOT
+          "CMAKE_TOOLCHAIN_FILE=$root/scripts/buildsystems/vcpkg.cmake" >> $env:GITHUB_ENV
+          "$root/installed/x64-windows/tools/glslang" >> $env:GITHUB_PATH
+          "$root/installed/x64-windows/bin" >> $env:GITHUB_PATH
+          "CL=/utf-8" >> $env:GITHUB_ENV
+      - name: Install Linux prerequisites
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libvulkan-dev glslang-tools libfreetype-dev libpng-dev libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxfixes-dev libxss-dev libxtst-dev
+      - name: Install SDL3 on Linux
+        if: runner.os == 'Linux'
+        uses: libsdl-org/setup-sdl@30cb786f3595c27d05018cd374b679f2313c59d3 # v1
+        with:
+          version: '3.4.16'
+          build-type: Release
+          add-to-environment: true
+      - name: Install macOS prerequisites
+        if: runner.os == 'macOS'
+        run: brew install sdl3 vulkan-headers vulkan-loader glslang freetype libpng
+      - name: Build and install the static SDK
+        shell: bash
+        run: |
+          cmake -S . -B build-sdk -DCMAKE_BUILD_TYPE=Release -DMACUI_FFMPEG=OFF -DMACUI_SDK_VERSION="$SDK_VERSION"
+          cmake --build build-sdk --config Release --target macui --parallel 4
+          cmake --install build-sdk --config Release --prefix "$GITHUB_WORKSPACE/$PACKAGE"
+      - name: Build and run a separate consumer against the installed SDK
+        shell: bash
+        run: |
+          cmake -S "$PACKAGE/example" -B build-consumer -DCMAKE_BUILD_TYPE=Release -DMacUI_DIR="$GITHUB_WORKSPACE/$PACKAGE/lib/cmake/MacUI"
+          cmake --build build-consumer --config Release
+          ctest --test-dir build-consumer -C Release --output-on-failure --no-tests=error
+          cmake -E tar cf "$PACKAGE.zip" --format=zip "$PACKAGE"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sdk-${{ matrix.platform }}
+          path: ${{ env.PACKAGE }}.zip
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [version, build]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: sdk-*
+          merge-multiple: true
+          path: dist
+      - name: Publish one release with all platforms and checksums
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.version.outputs.label }}
+        run: |
+          for platform in windows-x64-msvc linux-x64 macos-arm64 macos-x64; do
+            unzip -tq "macui-imgui-$TAG-$platform.zip"
+          done
+          sha256sum *.zip > SHA256SUMS.txt
+          options=()
+          if [[ "$TAG" == *-* ]]; then options+=(--prerelease); fi
+          gh release create "$TAG" --verify-tag --title "MacUI $TAG" \
+            --generate-notes "${options[@]}" *.zip SHA256SUMS.txt

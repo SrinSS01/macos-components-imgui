@@ -19,7 +19,9 @@ add_library(imgui STATIC
   ${IMGUI_DIR}/imgui.cpp ${IMGUI_DIR}/imgui_draw.cpp
   ${IMGUI_DIR}/imgui_tables.cpp ${IMGUI_DIR}/imgui_widgets.cpp
   src/typography/optical.cpp)
-target_include_directories(imgui PUBLIC "${IMGUI_DIR}" "${IMGUI_DIR}/backends")
+target_include_directories(imgui PUBLIC
+  "$<BUILD_INTERFACE:${IMGUI_DIR}>" "$<BUILD_INTERFACE:${IMGUI_DIR}/backends>"
+  "$<INSTALL_INTERFACE:include/imgui>" "$<INSTALL_INTERFACE:include/imgui/backends>")
 target_compile_definitions(imgui PUBLIC IMGUI_ENABLE_FREETYPE)
 if(EMSCRIPTEN)
   target_compile_options(imgui PUBLIC -sUSE_FREETYPE=1 -fwasm-exceptions)
@@ -36,7 +38,9 @@ add_custom_command(OUTPUT "${inter_header}"
   DEPENDS src/typography/embed.cmake src/typography/inter/Inter-Regular.ttf src/typography/inter/Inter-Bold.ttf
   VERBATIM)
 target_sources(macui PRIVATE src/typography/defaults.cpp "${inter_header}")
-target_include_directories(macui PUBLIC include PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
+target_compile_features(macui PUBLIC cxx_std_20)
+target_include_directories(macui PUBLIC "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
+  "$<INSTALL_INTERFACE:include>" PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
 target_link_libraries(macui PUBLIC imgui)
 if(NOT EMSCRIPTEN)
   target_link_libraries(macui PUBLIC macui_glass)
@@ -54,6 +58,9 @@ target_link_libraries(showcase PRIVATE macui)
 if(EMSCRIPTEN)
   include(apps/web/showcase.cmake)
   return()
+endif()
+if(PROJECT_IS_TOP_LEVEL)
+  include(cmake/package/install.cmake)
 endif()
 target_sources(showcase PRIVATE apps/showcase/main.cpp)
 target_link_libraries(showcase PRIVATE PNG::PNG)

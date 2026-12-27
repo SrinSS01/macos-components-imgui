@@ -16,6 +16,8 @@ foreach(stage vert frag)
     list(APPEND glass_headers "${out}.hpp")
 endforeach()
 add_library(macui_glass STATIC glass.cpp ${glass_headers})
-target_include_directories(macui_glass PUBLIC ../../include PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
+target_include_directories(macui_glass PUBLIC
+    "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../../include>"
+    "$<INSTALL_INTERFACE:include>" PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
 target_compile_features(macui_glass PUBLIC cxx_std_17)
 target_link_libraries(macui_glass PUBLIC Vulkan::Vulkan)
