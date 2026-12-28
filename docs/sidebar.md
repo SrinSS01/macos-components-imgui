@@ -1,8 +1,48 @@
 # Collapsible glass sidebar
 
-Use the sidebar button next to MacUI or press **Control–Command–S** on macOS and **Ctrl–Alt–S** on Windows or Linux. When the sidebar is hidden the button stays beside the page title. Drag the trailing edge to resize. The selected page, filter, scroll position and preferred width persist when the pane closes. Reduce Motion snaps to the endpoint. Reduce Transparency suppresses content extension. The showcase uses a 200–300 pt range with 730 pt reserved for the detail page.
+Use the sidebar button opposite the window controls or press **Control–Command–S** on macOS and **Ctrl–Alt–S** on Windows or Linux. When the sidebar is hidden the button stays beside the page title. Drag the trailing edge to resize. The selected page, filter, scroll position and preferred width persist when the pane closes. Reduce Motion snaps to the endpoint. Reduce Transparency suppresses content extension. The showcase uses a 200–300 pt range with 730 pt reserved for the detail page.
 
 [Expanded](showcase.png) · [Mid-collapse](sidebar-mid.png) · [Collapsed](sidebar-closed.png) · [Dark](sidebar-dark.png)
+
+The search field starts 46 pt from the top of the window. The 14 pt traffic lights have 12 pt of space above and below them inside the pane. The [macOS host](../apps/showcase/window_macos.mm) applies a continuous 26 pt mask, a subtle rim and a native shadow in both restored and maximized windows. Only fullscreen removes the mask radius and rim. The screenshots here show the rectangular Vulkan framebuffer before macOS composites the window.
+
+## Scrolling under the window controls
+
+![Rows passing behind the pinned search field and footer](sidebar-scroll.png)
+
+Run `./build-desktop/showcase --page Controls --appearance dark --sidebar-scroll 14` at the initial window size. The list scrolls behind the pinned search field. The lights, toggle, search text and MacUI build information stay sharp. Each end softens only while more content exists beyond it. Reduce Transparency and Increase Contrast clip the rows instead. At full height the entire list may fit.
+
+To reuse this layout, pass a `ScrollHeader` and `ScrollFooter` to `scroll` inside the sidebar callback. Include both heights in the document. The final header flag selects sidebar sampling. Keep the outer 4 pt of each side free of row ink so the shader can estimate the live background. The foreground callbacks run after filtering. Input is clipped to the exposed middle of the list.
+
+```cpp
+// 'state' is a persistent MacUI::ScrollState. 'pane' comes from Sidebar::draw.
+auto view = pane.inset(6);
+// Include <macui/field.hpp> and keep a persistent std::string query.
+MacUI::ScrollHeader header{68, MacUI::HeaderMode::Blur, 0, [&](MacUI::Rect bar) {
+    auto search = bar.relative({4, 32, bar.w - 8, 28});
+    if (MacUI::field(ui, "filter", search, query, MacUI::Field::SearchOnGlass, "Search"))
+        state = {};
+}, true};
+MacUI::ScrollFooter footer{48, [&](MacUI::Rect bar) {
+    ui.text(bar.inset(8), "My library", 13);
+}};
+std::vector<std::string> matches;
+for (int i = 1; i <= 40; ++i) {
+    auto title = "Playlist " + std::to_string(i);
+    if (title.find(query) != std::string::npos)
+        matches.push_back(title);
+}
+const float height = header.height + 32 * matches.size() + footer.height;
+MacUI::scroll(ui, "library", view, height, state, [&](float offset) {
+    float y = header.height - offset;
+    for (const auto& title : matches) {
+        ui.text(view.relative({8, y, view.w - 16, 32}), title, 13);
+        y += 32;
+    }
+}, header, footer);
+```
+
+Set `sidebar.toggleOrigin = {102, 13}` before layout to make room for the lights when collapsed. After drawing the sidebar, call `MacUI::trafficLights(ui, "host", {27, 27}, maximized, interactive)` from `<macui/window.hpp>`. Dispatch its `WindowAction` in the host. Passing `false` for `interactive` draws the lights without registering input. See the [dashboard](../apps/showcase/dashboard.cpp) and [SDL window integration](../apps/showcase/main.cpp).
 
 ## Integration
 

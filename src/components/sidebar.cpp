@@ -53,7 +53,7 @@ SidebarLayout Sidebar::layout(Context &u, const char *id, Rect b) {
     Rect pane{edge - full + inset, b.y + inset, std::max(0.f, full - inset),
               std::max(0.f, b.h - inset * 2)};
     Rect detail{edge, b.y, b.w - visible, b.h};
-    Rect toggle{std::max(b.x + 14, edge - 46), b.y + 25, 34, 28};
+    Rect toggle{std::max(b.x + toggleOrigin.x, edge - 46), b.y + toggleOrigin.y, 34, 28};
     return SidebarLayout{pane, detail, toggle, float(position)};
   };
   if (shortcut && !u.disabled && !ImGui::IsPopupOpen(nullptr, ImGuiPopupFlags_AnyPopup) &&
@@ -116,7 +116,8 @@ void Sidebar::draw(Context &u, const char *id, const SidebarLayout &r,
     ImGui::PopClipRect();
   }
   auto button = r.toggle;
-  if (r.fraction == 0) {
+  // Float the toggle as soon as the receding rim reaches its hit area.
+  if (r.fraction == 0 || button.max().x + 7 > p.max().x) {
     Glass plate{button.x - 3, button.y - 4, 40, 36, 18};
     plate.capsule = true;
     plate.lens = plate.radius;

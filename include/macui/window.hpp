@@ -9,6 +9,9 @@ struct Window {
   bool visible = true, minimized = false, zoomed = false;
 };
 enum class WindowAction { None, Close, Minimize, Zoom, Restore, Move, Resize };
+// First red button center, in screen points. Decorative lights register no input.
+WindowAction trafficLights(Context &, const char *id, ImVec2 first, bool zoomed = false,
+                           bool interactive = true);
 struct WindowLayout {
   WindowAction action = WindowAction::None;
   Rect toolbar{}, content{};

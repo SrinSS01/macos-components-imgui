@@ -41,9 +41,9 @@ async function test(browser) {
     if (process.env.MACUI_NO_ADAPTER)
       assert.match(await page.getAttribute('body', 'data-fallback'), /adapter/);
     await capture('lab');
-    await page.mouse.click(85,265);
+    await page.mouse.click(85,256);
     await expectPage('Controls');
-    await page.mouse.click(75,78);
+    await page.mouse.click(75,60);
     await page.waitForFunction(() => document.activeElement.tagName === 'TEXTAREA');
     await page.keyboard.insertText('Scroll Edge');
     await page.keyboard.press('Enter');
@@ -62,6 +62,39 @@ async function test(browser) {
     await page.goto(url + '?page=Comparison&appearance=dark');
     await expectPage('Comparison');
     await capture('comparison');
+    // Comparison holds the glass backdrop still for a byte-for-byte check.
+    // The host window buttons are decorative in the browser, even while
+    // sidebar rows pass beneath them. The sidebar toggle is still live.
+    const lights = () => page.screenshot({clip:{x:16,y:16,width:68,height:22}});
+    const idle = await lights();
+    for (const x of [27,50,73]) {
+      await page.mouse.click(x,27);
+      assert.ok(idle.equals(await lights()), 'Web lights changed on click');
+    }
+    await page.mouse.click(197,27);
+    await page.waitForTimeout(650);
+    await capture('closed');
+    await page.mouse.click(119,27);
+    await page.waitForTimeout(650);
+    const sidebar = () => page.screenshot({clip:{x:20,y:100,width:165,height:540}});
+    const atTop = await sidebar();
+    await page.mouse.move(108,330);
+    await page.mouse.wheel(0,112);
+    await page.waitForTimeout(850);
+    assert.ok(!atTop.equals(await sidebar()), 'Sidebar did not scroll');
+    await capture('sidebar');
+    await page.mouse.click(92,719);
+    await expectPage('Comparison');
+    await page.mouse.wheel(0,500);
+    await page.waitForTimeout(850);
+    await page.mouse.click(95,686);
+    await expectPage('Appearance');
+    // The search box must accept text at the same position after scrolling.
+    await page.mouse.click(75,60);
+    await page.waitForFunction(() => document.activeElement.tagName === 'TEXTAREA');
+    await page.keyboard.insertText('Buttons');
+    await page.keyboard.press('Enter');
+    await expectPage('Buttons');
     assert.deepEqual(errors, []);
   } catch (error) {
     console.error('At', await page.title(), errors);

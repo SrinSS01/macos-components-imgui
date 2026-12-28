@@ -1,8 +1,10 @@
 #include <macui/ui.hpp>
 #include <imgui_internal.h> // ItemAdd and ButtonBehavior for preallocated layout slots
 #include <algorithm>
+#include <cmath>
 #include <stdexcept>
 namespace MacUI {
+bool isEmbeddedFont(const ImFont *);
 #ifdef MACUI_CORETEXT
 bool drawSystemText(const Context &, ImFont *, float, float, ImU32, const char *,
                     const ImVec4 &);
@@ -124,6 +126,30 @@ void Context::text(Rect r, const std::string &s, float size, Color c, bool cente
   if (drawSystemText(*this, font, size, x, c, s.c_str(), clip))
     return;
 #endif
+  if (isEmbeddedFont(font)) {
+    // A filtered atlas lookup between texels blurs an already antialiased
+    // mask. Snap the mask, never the accumulating pen, in physical pixels.
+    auto *baked = font->GetFontBaked(size);
+    const float d = baked->RasterizerDensity, scale = size / baked->Size;
+    const auto flags = draw->Flags;
+    draw->Flags |= ImDrawListFlags_TextNoPixelSnap;
+    float pen = x, line = baseline;
+    const char *text = s.c_str();
+    while (*text) {
+      unsigned cp;
+      text += ImTextCharFromUtf8(&cp, text, nullptr);
+      if (cp == '\n') {
+        line += size;
+        pen = x;
+      } else if (cp != '\r') {
+        const float y = std::round(line * d) / d - baked->Ascent * scale;
+        font->RenderChar(draw, size, {std::round(pen * d) / d, y}, c, cp, &clip);
+        pen += baked->GetCharAdvance(cp) * scale;
+      }
+    }
+    draw->Flags = flags;
+    return;
+  }
   draw->AddText(font, size, {std::round(x), baseline - font->GetFontBaked(size)->Ascent}, c,
                 s.c_str(), nullptr, 0, &clip);
 }

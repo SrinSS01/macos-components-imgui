@@ -103,7 +103,8 @@ bool field(Context &ui, const char *id, Rect r, std::string &value, Field kind,
            const char *placeholder) {
   if (!placeholder)
     placeholder = "";
-  const bool secure = kind == Field::Secure, search = kind == Field::Search,
+  const bool secure = kind == Field::Secure,
+             search = kind == Field::Search || kind == Field::SearchOnGlass,
              multi = kind == Field::Multiline;
   const auto &theme = ui.theme;
   const float scale = theme.size, fs = 13 * scale, line = 16 * scale,
@@ -272,15 +273,22 @@ bool field(Context &ui, const char *id, Rect r, std::string &value, Field kind,
     return (theme.accent & ~IM_COL32_A_MASK) | (alpha << IM_COL32_A_SHIFT);
   };
   // See docs/native.md for the field colors and measured offsets.
-  if (active)
-    ui.fill(r.inset(-3 * scale), tint(155), radius + 3 * scale);
-  else if (!multi || theme.contrast)
-    ui.fill(r.inset(-1), theme.contrast ? theme.ink() : rgb(theme.dark ? 0x2c2c2c : 0xe3e3e3),
-            radius + 1);
-  ui.fill(r,
-          ui.disabled ? (theme.dark ? theme.face() : rgb(0xf7f7f7))
-                      : rgb(theme.dark ? (multi ? 0x1e1e1e : 0x251e1e) : 0xffffff),
-          radius);
+  const auto border = theme.contrast ? theme.ink() : rgb(theme.dark ? 0x2c2c2c : 0xe3e3e3);
+  if (kind == Field::SearchOnGlass && !theme.opaque && !theme.contrast && !ui.disabled) {
+    // A filled focus plate would hide the filtered rows behind the field.
+    const float stroke = active ? 3 * scale : 1;
+    ui.outline(r.inset(-stroke / 2), active ? tint(155) : border, radius + stroke / 2, stroke);
+    ui.fill(r, rgb(theme.dark ? 0x251e1e : 0xffffff, 160), radius);
+  } else {
+    if (active)
+      ui.fill(r.inset(-3 * scale), tint(155), radius + 3 * scale);
+    else if (!multi || theme.contrast)
+      ui.fill(r.inset(-1), border, radius + 1);
+    ui.fill(r,
+            ui.disabled ? (theme.dark ? theme.face() : rgb(0xf7f7f7))
+                        : rgb(theme.dark ? (multi ? 0x1e1e1e : 0x251e1e) : 0xffffff),
+            radius);
+  }
   if (search) {
     float x = r.x + 12 * scale, y = r.y + r.h * .5f - 1;
     ui.draw->AddCircle({x, y}, 4.5f * scale, theme.muted(), 20, 1.2f);

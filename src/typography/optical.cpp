@@ -38,6 +38,14 @@ static bool trackedGlyph(ImFontAtlas *atlas, ImFontConfig *src, ImFontBaked *bak
   if (!ImGui_ImplFreeType_FontBakedLoadGlyph(atlas, src, baked, data, cp, glyph, advance))
     return false;
   const auto face = static_cast<ImGui_ImplFreeType_FontSrcData *>(src->FontLoaderData)->FtFace;
+  // Light hinting grid-fits vertical stems and heights, but FreeType also
+  // rounds advance.x to whole pixels. Keep linear metrics so long runs,
+  // caret positions and centered labels do not accumulate spacing errors.
+  if ((src->FontLoaderFlags & ImGuiFreeTypeLoaderFlags_LightHinting) && FT_IS_SCALABLE(face)) {
+    const float density = src->RasterizerDensity * baked->RasterizerDensity;
+    float &width = advance ? *advance : glyph->AdvanceX;
+    width = face->glyph->linearHoriAdvance / (65536.f * density);
+  }
   const auto name = FT_Get_Postscript_Name(face);
   if (name && (strcmp(name, ".SFNS-Regular") == 0 || strncmp(name, "SFNS_", 5) == 0) &&
       baked->Size >= 9 && baked->Size <= 17) {

@@ -34,9 +34,19 @@ struct ScrollHeader {
   HeaderMode mode = HeaderMode::Blur;
   Color background = 0; // theme canvas by default
   std::function<void(Rect)> draw;
+  // Preserve a glass panel's live color. Leave 4 pt clear at both sides
+  // of the document for sampling. Applies to the footer as well.
+  bool sidebar = false;
+};
+// Pinned bottom overlay, using the header's background and blur policy.
+// Include its height once at the end of the document.
+struct ScrollFooter {
+  float height = 0;
+  std::function<void(Rect)> draw;
 };
 void scroll(Context &, const char *, Rect, float contentHeight, ScrollState &,
-            const std::function<void(float)> &, const ScrollHeader &header = {});
+            const std::function<void(float)> &, const ScrollHeader &header = {},
+            const ScrollFooter &footer = {});
 struct Row {
   std::string title, detail;
   int level = 0;

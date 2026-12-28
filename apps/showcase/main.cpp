@@ -370,6 +370,39 @@ static void FramePresent(ImGui_ImplVulkanH_Window *wd) {
                        wd->SemaphoreCount; // Now we can use the next set of semaphores
 }
 
+#ifdef SDL_PLATFORM_MACOS
+void styleMacWindow(SDL_Window *, bool rounded, bool dark);
+#endif
+
+// SDL reports hit-test positions in the same logical units as the dashboard.
+static SDL_HitTestResult SDLCALL hitTest(SDL_Window *window, const SDL_Point *point, void *) {
+  const auto flags = SDL_GetWindowFlags(window);
+  if (app.expanded || (flags & SDL_WINDOW_FULLSCREEN))
+    return SDL_HITTEST_NORMAL;
+  const int x = point->x, y = point->y;
+  if (!(flags & SDL_WINDOW_MAXIMIZED)) {
+    int w, h;
+    if (!SDL_GetWindowSize(window, &w, &h))
+      return SDL_HITTEST_NORMAL;
+    constexpr int border = 6;
+    const bool left = x < border, right = x >= w - border;
+    if (y < border)
+      return left ? SDL_HITTEST_RESIZE_TOPLEFT : right ? SDL_HITTEST_RESIZE_TOPRIGHT
+                                                       : SDL_HITTEST_RESIZE_TOP;
+    if (y >= h - border)
+      return left ? SDL_HITTEST_RESIZE_BOTTOMLEFT : right ? SDL_HITTEST_RESIZE_BOTTOMRIGHT
+                                                          : SDL_HITTEST_RESIZE_BOTTOM;
+    if (left || right)
+      return left ? SDL_HITTEST_RESIZE_LEFT : SDL_HITTEST_RESIZE_RIGHT;
+  }
+  if (y >= App::dragHeight)
+    return SDL_HITTEST_NORMAL;
+  for (const auto &r : app.dragExclusions)
+    if (x >= r.x && x < r.max().x && y >= r.y && y < r.max().y)
+      return SDL_HITTEST_NORMAL;
+  return SDL_HITTEST_DRAGGABLE;
+}
+
 static void configureFonts(ImFontAtlas *atlas) {
   const char *font = getenv("MACUI_FONT");
   if (!font || !*font) {
@@ -449,6 +482,11 @@ int main(int argc, char **argv) {
         if (ec != std::errc{} || end != offset.data() + offset.size() || app.edgeOffset < 0 ||
             app.edgeOffset > 128)
           return 2;
+      } else if (opt == "--sidebar-scroll") {
+        std::string_view offset = argv[++i];
+        auto [end, ec] = std::from_chars(offset.data(), offset.data() + offset.size(), app.sidebarScroll);
+        if (ec != std::errc{} || end != offset.data() + offset.size() || app.sidebarScroll < 0)
+          return 2;
       } else if (opt == "--sidebar-gap") {
         std::string_view gap = argv[++i];
         app.sidebarProbe = true;
@@ -486,6 +524,8 @@ int main(int argc, char **argv) {
     jobs.push_back(app);
   bool fixture = !app.sample.empty();
   const bool reference = !app.playerReference.empty();
+  if (app.sidebarScroll && (fixture || reference || app.sidebarProbe || app.edgeOffset >= 0))
+    return 2;
   if (app.edgeOffset >= 0 && app.sidebarProbe)
     return 2;
   if ((app.sidebarProbe || app.edgeOffset >= 0) &&
@@ -503,9 +543,9 @@ int main(int argc, char **argv) {
   }
 
   // Create window with Vulkan graphics context
-  SDL_WindowFlags flags =
-      SDL_WINDOW_VULKAN | SDL_WINDOW_HIDDEN |
-      (fixture || reference ? SDL_WINDOW_BORDERLESS : SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY);
+  SDL_WindowFlags flags = SDL_WINDOW_VULKAN | SDL_WINDOW_HIDDEN | SDL_WINDOW_BORDERLESS;
+  if (!fixture && !reference)
+    flags |= SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY;
   const bool wide = app.playerReference == "tv-wide";
   SDL_Window *window = SDL_CreateWindow("MacUI   /   Component Studio",
                                         fixture ? 320 : wide ? 1851 : reference ? 856 : 1140,
@@ -546,14 +586,23 @@ int main(int argc, char **argv) {
     SDL_SetWindowMinimumSize(window, 960, 660);
   initPasses(wd);
   SDL_SetWindowPosition(window, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
+#ifdef SDL_PLATFORM_MACOS
+  bool rounded = true, dark = app.appearance == "dark";
   if (!app.limit)
+    styleMacWindow(window, rounded, dark);
+#endif
+  if (!app.limit) {
+    if (!SDL_SetWindowHitTest(window, hitTest, nullptr))
+      SDL_Log("Window drag and resize unavailable: %s", SDL_GetError());
     SDL_ShowWindow(window);
+  }
 
   // Retain device, swapchain and scene allocations across captures, while
   // isolating keyboard focus, widget IDs, input and atlas state between jobs.
   for (auto &job : jobs) {
     job.device = app.device;
     app = job;
+    app.nativeWindow = true;
     std::fill_n(written, 8, false);
     samples.clear();
     capturing = false;
@@ -674,7 +723,18 @@ int main(int argc, char **argv) {
       }
       ++app.frame;
       const bool wasExpanded=app.expanded;
+      const auto windowFlags = SDL_GetWindowFlags(window);
+      app.maximized = (windowFlags & SDL_WINDOW_MAXIMIZED) != 0;
       app.draw();
+#ifdef SDL_PLATFORM_MACOS
+      // Zoom preserves the window mask. Only true fullscreen fills the display.
+      const bool windowed = !(windowFlags & SDL_WINDOW_FULLSCREEN);
+      if (!app.limit && (windowed != rounded || app.windowDark != dark)) {
+        rounded = windowed;
+        dark = app.windowDark;
+        styleMacWindow(window, rounded, dark);
+      }
+#endif
       if (!app.limit && app.expanded != wasExpanded &&
           !SDL_SetWindowFullscreen(window, app.expanded))
         SDL_Log("Could not change full-screen mode: %s",SDL_GetError());
@@ -688,6 +748,16 @@ int main(int argc, char **argv) {
         wd->ClearValue.color.float32[3] = 1;
         FrameRender(wd, draw_data);
         FramePresent(wd);
+      }
+      if (!app.limit) {
+        using MacUI::WindowAction;
+        switch (app.windowAction) {
+        case WindowAction::Close: done = true; break;
+        case WindowAction::Minimize: SDL_MinimizeWindow(window); break;
+        case WindowAction::Zoom: SDL_MaximizeWindow(window); break;
+        case WindowAction::Restore: SDL_RestoreWindow(window); break;
+        default: break;
+        }
       }
     }
 

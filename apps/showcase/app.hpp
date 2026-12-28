@@ -1,5 +1,5 @@
 #pragma once
-#include "macui/glass.hpp"
+#include "macui/window.hpp"
 #include <imgui.h>
 #include <string>
 #include <vector>
@@ -10,13 +10,17 @@ struct Rect;
 struct App {
   std::string videoPath, playerReference;
   bool expanded = false;
+  bool nativeWindow = false, maximized = false, windowDark = false;
+  MacUI::WindowAction windowAction{};
+  static constexpr float dragHeight = 46;
+  std::vector<MacUI::Rect> dragExclusions;
   void playerPage(MacUI::Context &, MacUI::Rect);
   void suspendPlayer();
   void pollVideo();
   std::string sample, output, page, sidebarMode, appearance, hold;
   bool sidebarProbe = false;
   int edgeOffset = -1;
-  int sidebarGap = 0;
+  int sidebarGap = 0, sidebarScroll = 0;
   bool sidebarNeutral = false;
   ImVec2 holdPoint{};
   std::vector<std::string> clicks;

@@ -67,6 +67,7 @@ struct Browser {
     }
   }
   Browser() {
+    nav.toggleOrigin = {102, 13};
     nav.minimum = 200;
     nav.maximum = 300;
     nav.minimumDetail = 730;
@@ -193,52 +194,70 @@ std::string lower(std::string s) {
 }
 void sidebarContents(Context &u, Browser &b, Rect pane) {
   const float x = pane.x, y0 = pane.y, w = pane.w;
-  emblem(u, {x + 12, y0 + 14, 36, 36});
-  strong(u, {x + 56, y0 + 12, w - 104, 38}, "MacUI", 21);
-  if (field(u, "Find component", {x + 10, y0 + 57, w - 20, 28}, b.search, Field::Search,
-            "Search components"))
-    b.side = {};
+  // Match the 12 pt spaces above and below the 14 pt window buttons.
+  constexpr float inset = 6, bottom = 48, step = 32;
+  constexpr float searchY = 12 + 14 + 12, searchHeight = 28;
+  constexpr float sectionStart = searchY + searchHeight + 8, top = sectionStart - inset;
+  const Rect viewport = pane.inset(inset);
   auto filter = lower(b.search);
   std::vector<int> matches;
   for (int i : {0, 13, 1, 2, 3, 4, 5, 6, 12, 14, 7, 8, 15, 16, 9, 10, 11})
     if (lower(std::string(pages[i].name) + " " + pages[i].keywords).find(filter) !=
         std::string::npos)
       matches.push_back(i);
-  if (!u.disabled && ImGui::IsItemFocused() && !filter.empty() &&
-      ImGui::IsKeyPressed(ImGuiKey_Enter) && !matches.empty())
-    b.visit(matches[0]);
-  float height = pane.h - 154;
-  float step = std::clamp(std::floor((height - 96) / std::size(pages)), 28.f, 36.f);
-  scroll(u, "catalogue", {x + 4, y0 + 94, w - 5, height},
-         matches.size() * step + (filter.empty() ? 96 : 28), b.side, [&](float scroll) {
-           float y = y0 + 94 - scroll;
-           if (matches.empty())
-             u.text({x + 16, y, w - 20, 32}, "No components found", 13, u.theme.muted());
-           for (int i : matches) {
-             if ((filter.empty() && (i == 0 || i == 1 || i == 8)) ||
-                 (!filter.empty() && i == matches.front())) {
-               if (i && filter.empty())
-                 y += 6;
-               strong(u, {x + 16, y, w - 24, 28},
-                      !filter.empty() ? "Results"
-                      : i == 0        ? "Explore"
-                      : i == 1        ? "Components"
-                                      : "Laboratory",
-                      11, u.theme.muted());
-               y += 28;
-             }
-             Rect box{x + 10, y + (step - 24) * .5f, w - 20, 24};
-             if (sidebarItem(
-                     u, pages[i].name, box, pages[i].name, b.page == i,
-                     [&](ImVec2 center, Color ink) { icon(u, i, center.x, center.y, ink); }))
-               b.visit(i);
-             y += step;
-           }
-         });
-  float bottom = pane.max().y;
-  separator(u, {x + 14, bottom - 55, w - 28, 1});
-  u.text({x + 16, bottom - 49, w - 24, 20}, "macOS 26.5.2", 12);
-  u.text({x + 16, bottom - 30, w - 24, 18}, "Reference build 25F84", 11, u.theme.muted());
+  const float height = top + matches.size() * step + (filter.empty() ? 96 : 28) + bottom;
+  // Draw search after the list's blur pass, outside the rows' input clip.
+  ScrollHeader header{top, HeaderMode::Blur, 0, [&](Rect bar) {
+    Rect search{bar.x + 4, bar.y + searchY - inset, bar.w - 8, searchHeight};
+    if (field(u, "Find component", search, b.search, Field::SearchOnGlass, "Search components"))
+      b.side = {};
+    else if (!u.disabled && ImGui::IsItemFocused() && !filter.empty() &&
+             ImGui::IsKeyPressed(ImGuiKey_Enter) && !matches.empty())
+      b.visit(matches.front());
+  }, true};
+  ScrollFooter footer{bottom, [&](Rect bar) {
+    emblem(u, {x + 14, bar.y + 6, 36, 36});
+    strong(u, {x + 60, bar.y + 5, w - 68, 20}, "MacUI", 14);
+    u.text({x + 60, bar.y + 23, w - 68, 18}, "macOS 26.5.2 · 25F84", 11, u.theme.muted());
+  }};
+  // Keep keyboard focus clear of the overlaid chrome. Wait until the
+  // current pass is complete before changing the scroll coordinate.
+  float reveal = 0;
+  auto revealFocus = [&](Rect row) {
+    if (!ImGui::IsItemFocused() || !ImGui::GetIO().NavVisible)
+      return;
+    reveal = std::min(0.f, row.y - viewport.y - top) +
+             std::max(0.f, row.max().y - (viewport.max().y - bottom));
+  };
+  auto body = [&](float scroll) {
+    float y = y0 + sectionStart - scroll;
+    if (matches.empty())
+      u.text({x + 16, y, w - 20, 32}, "No components found", 13, u.theme.muted());
+    for (int i : matches) {
+      if ((filter.empty() && (i == 0 || i == 1 || i == 8)) ||
+          (!filter.empty() && i == matches.front())) {
+        if (i && filter.empty())
+          y += 6;
+        strong(u, {x + 16, y, w - 24, 28},
+               !filter.empty() ? "Results"
+               : i == 0        ? "Explore"
+               : i == 1        ? "Components"
+                               : "Laboratory",
+               11, u.theme.muted());
+        y += 28;
+      }
+      Rect box{x + 10, y + (step - 24) * .5f, w - 20, 24};
+      if (sidebarItem(
+              u, pages[i].name, box, pages[i].name, b.page == i,
+              [&](ImVec2 center, Color ink) { icon(u, i, center.x, center.y, ink); }))
+        b.visit(i);
+      revealFocus(box);
+      y += step;
+    }
+  };
+  scroll(u, "catalogue", viewport, height, b.side, body, header, footer);
+  if (reveal != 0)
+    b.side = {std::clamp(b.side.y + reveal, 0.f, std::max(0.f, height - viewport.h)), 0};
 }
 void appearanceSettings(Context &u, Browser &b, Rect r) {
   float h = std::min(69.f, r.h / 9);
@@ -303,6 +322,8 @@ void diagnostics(Context &u, Rect r, App &app) {
 }
 } // namespace
 void App::draw() {
+  windowAction = WindowAction::None;
+  dragExclusions.clear();
   static Context u;
   if (frame == 1 && !sample.empty())
     u = Context{};
@@ -319,6 +340,7 @@ void App::draw() {
         b.page = i;
   auto screen = ImGui::GetIO().DisplaySize;
   if (frame == 1) {
+    b.side.y = float(sidebarScroll);
     b.nav.expanded = sidebarMode != "closed" && sidebarMode != "expand";
     u.theme.dark = appearance == "dark";
   }
@@ -360,8 +382,10 @@ void App::draw() {
     u.fill({0, 0, screen.x, screen.y}, rgb(u.theme.dark ? 0x1c1c1e : 0xf6f6f8));
     float x = layout.detail.x + 28, w = screen.x - x - 28;
     const float historyX = std::max(x, layout.toggle.max().x + 16);
+    const float lift = std::round(13 * (1 - layout.fraction));
     NavigationAction navigationAction{};
     auto toolbar = [&](Rect bar) {
+      bar.y -= lift;
       Rect history{historyX, bar.y + 22, 73, 36};
       navigationAction = navigation(u, "page-history", history, !b.back.empty(),
                                     !b.forward.empty());
@@ -386,10 +410,11 @@ void App::draw() {
         navigationAction = NavigationAction::Forward;
     }
     if (b.page <= 7) {
-      if (u.button("settings", {x + w - 201, 27, 32, 29}, "", Style::Circular))
+      Rect settings{x + w - 201, 27 - lift, 32, 29};
+      if (u.button("settings", settings, "", Style::Circular))
         b.visit(11);
-      icon(u, 11, x + w - 185, 41, u.theme.ink());
-      tooltip(u, {x + w - 201, 27, 32, 29}, "Appearance settings");
+      icon(u, 11, settings.x + 16, settings.y + 14, u.theme.ink());
+      tooltip(u, settings, "Appearance settings");
     }
     Rect content{x, 79, w, screen.y - 131};
     ImGui::PushID(b.page);
@@ -426,7 +451,28 @@ void App::draw() {
     // comparison browser remains an isolated inspector for native images.
     b.nav.extendBackground = b.page != 9;
     b.nav.draw(u, "navigation", layout, [&](Rect pane) { sidebarContents(u, b, pane); }, 28);
+    if (layout.detail.x < 95) {
+      Glass plate{9, 9, 82, 36, 18};
+      plate.capsule = true;
+      plate.lens = plate.radius;
+      u.glass(plate);
+    }
+    windowAction = trafficLights(u, "host", {27, 27}, maximized, nativeWindow);
+    if (nativeWindow) {
+      // The scroller registers even its clipped rows. Only exposed controls
+      // should prevent dragging from the empty part of the window header.
+      for (const auto &item : u.semantics) {
+        if (item.bounds.y >= dragHeight || item.bounds.max().y <= 0)
+          continue;
+        if (item.role == "navigation")
+          continue;
+        dragExclusions.push_back(item.bounds.inset(-3));
+      }
+      if (ImGui::IsPopupOpen(nullptr, ImGuiPopupFlags_AnyPopup))
+        dragExclusions.push_back({0, 0, screen.x, dragHeight});
+    }
   }
+  windowDark = u.theme.dark;
   if (b.page != 14)
     suspendPlayer();
 #ifdef __EMSCRIPTEN__

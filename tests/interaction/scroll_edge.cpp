@@ -25,6 +25,9 @@ int main() {
   Glass effect{}, toolbar{};
   int overflowClicks = 0;
   bool drawPlate = false;
+  ScrollFooter footer;
+  int footerClicks = 0;
+  float clipBottom = 0;
   float clipTop = 0;
   auto frame = [&] {
     ImGui::NewFrame();
@@ -41,10 +44,13 @@ int main() {
     };
     scroll(ui, "page", viewport, 600, state, [&](float offset) {
       clipTop = ui.draw->GetClipRectMin().y;
+      clipBottom = ui.draw->GetClipRectMax().y;
       auto row = viewport.relative({20, 48 - offset, 66, 24});
       coveredClicks += ui.hit("row", row, "button").clicked;
       ui.fill(row, rgb(0x123456));
-    }, ScrollHeader{40, mode, rgb(0x334455), foreground});
+      if (footer.height)
+        coveredClicks += ui.hit("under", {140, 250, 66, 24}, "button").clicked;
+    }, ScrollHeader{40, mode, rgb(0x334455), foreground, footer.height > 0}, footer);
     ui.end();
     ImGui::Render();
     toolbar = {};
@@ -125,5 +131,28 @@ int main() {
   viewport.h = 700;
   frame();
   CHECK(state.y == 0 && !passes);
+  viewport.h = 250;
+  footer = {48, [&](Rect bar) {
+    footerClicks += ui.hit("pinned", bar.relative({20, 8, 66, 24}), "button").clicked;
+  }};
+  io.AddMousePosEvent(155, 260);
+  frame();
+  CHECK(passes == 1 && effect.sidebar && effect.bottomEdge && clipBottom == 290);
+  CHECK(effect.y == 428 && effect.h == 152 && effect.clip.extent.height == 152);
+  click();
+  CHECK(footerClicks == 1 && coveredClicks == 1);
+  state.y = 60;
+  frame();
+  CHECK(passes == 2 && effect.bottomEdge);
+  ui.theme.opaque = true;
+  frame();
+  CHECK(!passes && clipTop == 80 && clipBottom == 242);
+  ui.theme.opaque = false;
+  state.y = 350;
+  frame();
+  CHECK(passes == 1 && !effect.bottomEdge && effect.sidebar);
+  viewport.h = 700;
+  frame();
+  CHECK(!passes && state.y == 0);
   ImGui::DestroyContext();
 }

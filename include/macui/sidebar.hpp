@@ -13,6 +13,8 @@ public:
   bool expanded = true;
   float width = 226, minimum = 140, maximum = 360, minimumDetail = 320;
   bool extendBackground = true;
+  // Leftmost toggle origin relative to bounds, including while collapsed.
+  ImVec2 toggleOrigin{14, 25};
   // Zero leaves application-level shortcut handling to the caller.
   ImGuiKeyChord shortcut = 0;
   // Call once before the detail view. Set expanded or bind a host shortcut

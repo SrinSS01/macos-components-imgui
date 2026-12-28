@@ -1,4 +1,6 @@
 #include <macui/typography.hpp>
+#include <macui/ui.hpp>
+#include <cmath>
 #include <imgui.h>
 #include <misc/freetype/imgui_freetype.h>
 #include <cstdio>
@@ -31,9 +33,11 @@ static int exercise(void (*load)(ImFontAtlas *)) {
     CHECK(io.Fonts->Fonts.Size == 2);
   }
 
-  for (float scale : {1.f, 2.f}) {
+  MacUI::Context ui;
+  for (float scale : {1.f, 1.25f, 1.5f, 2.f}) {
     io.DisplayFramebufferScale = {scale, scale};
     ImGui::NewFrame();
+    ui.begin(ImGui::GetTime());
     for (auto *font : {regular, bold}) {
       ImGui::PushFont(font, 13);
       auto *baked = font->GetFontBaked(13);
@@ -43,10 +47,23 @@ static int exercise(void (*load)(ImFontAtlas *)) {
         auto *glyph = baked->FindGlyphNoFallback(cp);
         CHECK(glyph && glyph->Visible && glyph->AdvanceX > 0);
       }
+      // Every unclipped mask should sample 1:1 even for a centered label
+      // with a fractional left edge. Keep the measured run width fractional.
+      const int first = ui.draw->VtxBuffer.Size;
+      ui.text({7.25f, 12.5f, 290, 42}, "Continue", 13, 0, true);
+      CHECK(ui.draw->VtxBuffer.Size - first == 8 * 4);
+      for (int i = first; i < ui.draw->VtxBuffer.Size; ++i) {
+        auto point = ui.draw->VtxBuffer[i].pos;
+        for (float pixel : {point.x * scale, point.y * scale})
+          CHECK(std::abs(pixel - std::round(pixel)) < .001f);
+      }
+      if (scale == 1 && font == regular)
+        CHECK(std::abs(regular->CalcTextSizeA(13, 1000, 0, "Continue").x - 55.3438f) < .1f);
       ImGui::PopFont();
     }
     CHECK(regular->CalcTextSizeA(13, 1000, 0, "Continue").x !=
           bold->CalcTextSizeA(13, 1000, 0, "Continue").x);
+    ui.end();
     ImGui::Render();
   }
   return 0;

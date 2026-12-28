@@ -433,7 +433,9 @@ vec3 edgeFilter(vec2 p, float distancePt, float level) {
 // columns for the transfer and four stripe frequencies for the spatial response.
 vec3 scrollEdge(vec2 p) {
     float s=m.geometry.w;
-    float y=(p.y-m.primary.y-m.primary.w)/s+28.;
+    // Mirror the depth coordinate only. The source image stays upright.
+    float depth=(int(m.extra.w)&1024)!=0 ? m.primary.y-p.y : p.y-m.primary.y-m.primary.w;
+    float y=depth/s+28.;
     // Grow the footprint continuously from a single pixel. Couple the
     // fine kernel's radius and its mip contribution so even at 2x it
     // converges to the exact source texel at the document end.
@@ -459,14 +461,29 @@ vec3 scrollEdge(vec2 p) {
     // canvas must survive every row unchanged, including non-white themes.
     // Normalize each measured endpoint by its distance to the probe paper
     // (30 in dark, 255 in light) instead of adding a second tinted layer.
-    vec3 delta=filtered-m.tint.rgb;
+    vec3 paper=m.tint.rgb;
+    if (sidebar()) {
+        // A translucent sidebar has no single paper color. Estimate its
+        // local tint from the unobstructed gutters on this scanline.
+        float left=m.primary.x+2.*s, right=m.primary.x+m.primary.z-2.*s;
+        vec3 a=encodedTap(vec2(left,p.y),0.);
+        vec3 b=encodedTap(vec2(right,p.y),0.);
+        // A sliding pane can carry a gutter off the framebuffer. Clamping
+        // that tap to the first visible column would streak ink across a row.
+        float tX=clamp((p.x-left)/max(right-left,1.),0.,1.);
+        if (left<m.region.x+.5) tX=1.;
+        if (right>m.region.x+m.region.z-.5) tX=0.;
+        paper=mix(a,b,tX);
+    }
+    vec3 delta=filtered-paper;
     vec3 low=vec3(full.x*response.x/255.);
     vec3 high=low;
     if (dark) {
         low=(vec3(full.x)-vec3(0.,0.,2.))*response.x/30.;
         high=(vec3(255.-full.y)+vec3(0.,0.,1.))*response.y/(255.-30.);
     }
-    return m.tint.rgb+min(delta,vec3(0.))*(1.-low)+max(delta,vec3(0.))*(1.-high);
+    vec3 result=paper+min(delta,vec3(0.))*(1.-low)+max(delta,vec3(0.))*(1.-high);
+    return sidebar()?mix(src,result,smoothstep(0.,1.,m.tint.a)):result;
 }
 void main() {
     vec2 p=gl_FragCoord.xy;

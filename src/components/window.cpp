@@ -31,14 +31,23 @@ void capsule(ImDrawList *d, ImVec2 a, ImVec2 b, float r, Color c) {
 } // namespace
 // AppKit 25F84, 1× standardWindowButton frames converted to window coordinates.
 // Color-managed sRGB circle, rim and hover glyph samples.
-WindowAction detail::traffic(Context &u, ImVec2 first, bool zoomed, float opacity, bool allowZoom) {
+WindowAction trafficLights(Context &u, const char *id, ImVec2 first, bool zoomed,
+                           bool interactive) {
+  ImGui::PushID(id);
+  auto action = detail::traffic(u, first, zoomed, 1, true, interactive);
+  ImGui::PopID();
+  return action;
+}
+
+WindowAction detail::traffic(Context &u, ImVec2 first, bool zoomed, float opacity, bool allowZoom,
+                             bool interactive) {
   auto fade = [opacity](Color c) {
     return (c & ~IM_COL32_A_MASK) | (unsigned((c >> IM_COL32_A_SHIFT) * opacity) << IM_COL32_A_SHIFT);
   };
   static constexpr unsigned center[] = {0xff5c5f, 0xfac800, 0x34c759},
                             rim[] = {0xf90f15, 0xf2ae00, 0x00ad0b},
                             symbol[] = {0x8b2e30, 0x886c00, 0x186c2d};
-  bool hover =
+  bool hover = interactive &&
       ImGui::IsMouseHoveringRect({first.x - 8, first.y - 8}, {first.x + 54, first.y + 8}) &&
       !u.disabled;
   WindowAction action = WindowAction::None;
@@ -46,11 +55,11 @@ WindowAction detail::traffic(Context &u, ImVec2 first, bool zoomed, float opacit
     float x = first.x + 23 * i, y = first.y;
     bool disabled = u.disabled;
     u.disabled |= i == 2 && !allowZoom;
-    auto h = u.hit(i == 0   ? "Close"
-                   : i == 1 ? "Minimize"
-                   : zoomed ? "Restore"
-                            : "Zoom",
-                   {x - 7, y - 7, 14, 14});
+    Hit h{};
+    if (interactive) {
+      const char *name = i == 0 ? "Close" : i == 1 ? "Minimize" : zoomed ? "Restore" : "Zoom";
+      h = u.hit(name, {x - 7, y - 7, 14, 14});
+    }
     bool active = (u.theme.active || hover) && !u.disabled;
     float press = h.down ? .825f : 1.f;
     u.draw->AddCircleFilled(

@@ -124,3 +124,13 @@ The [desktop and web CMake presets](../CMakePresets.json) built on the reference
 ## Browser compatibility · 2026-12-27
 
 Compared the pinned upstream ImGui WebGPU example against the showcase with and without an adapter. Added automatic WebGL 2 and software fallback and explicit renderer selection. [Renderer notes and test matrix](webgpu.md) include the local Safari check, simulated mobile view, software cost and outstanding hardware tests. The 16 desktop tests passed again.
+
+## Borderless showcase and sidebar overflow · 2026-12-28
+
+The [sidebar](sidebar.md) now holds the window controls, a fixed search field and a pinned MacUI footer. The optional ScrollFooter shares the scroll header's blur policy. The portable text path uses light hinting, fractional advances and pixel-aligned masks. See N37 and N38 in [the evidence ledger](evidence.md).
+
+All 16 desktop tests passed, including GPU capture with the Vulkan validation layer. A local SDL host replay exercised zoom from 1140 × 764 to 1859 × 1050, restore, minimize and close. The 18 existing detail-edge chart metrics matched the archived report byte for byte. Only one chart meets every threshold. The separate light-spill fixture ranged from 0.9781 to 0.9999 SSIM. Neither fixture measures the new sidebar overflow treatment. Chromium smoke tests exercised inert lights, collapse, scrolling and last-row selection on WebGPU, WebGL 2 and software.
+
+The sidebar search field now draws in the pinned header after the blur pass. The search icon and placeholder retained the same visible bounds at 0, 30 and 40 pt scroll offsets in the 1140 × 764 dark Controls capture. The 16 desktop tests passed again. In Chromium WebGPU, the smoke test scrolled to Appearance, clicked the original search position and navigated to Buttons by typing and pressing Enter.
+
+Search now starts 46 pt below the window top, with a 12 pt gap after the traffic lights. List content starts at y 82. The macOS showcase alone links AppKit and QuartzCore for the window mask and shadow. The desktop test suite passed after the layout change. See N39 in [the evidence ledger](evidence.md).

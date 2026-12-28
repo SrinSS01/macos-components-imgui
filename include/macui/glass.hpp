@@ -51,7 +51,8 @@ struct Glass {
   } arrow;
   enum class MediaTone { Inline, Panel, Transport, Menu };
   MediaTone mediaTone = MediaTone::Inline;
-  bool scrollEdge{}; // top toolbar plus 28 pt soft transition
+  bool scrollEdge{}; // toolbar plus 28 pt soft transition
+  bool bottomEdge{}; // mirror the scroll edge for a pinned footer
 };
 
 #ifndef __EMSCRIPTEN__

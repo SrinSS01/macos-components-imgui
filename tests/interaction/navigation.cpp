@@ -160,6 +160,27 @@ int run() {
   CHECK(winClick(59, 38).action == WindowAction::Minimize && win.minimized);
   win.minimized = false;
   CHECK(winClick(36, 38).action == WindowAction::Close && !win.visible);
+  auto lights = [&](bool interactive, bool zoomed) {
+    ImGui::NewFrame();
+    u.begin(ImGui::GetTime(), capture);
+    auto action = trafficLights(u, "host", {27, 27}, zoomed, interactive);
+    u.end();
+    ImGui::Render();
+    return action;
+  };
+  for (int i = 0; i < 4; ++i) {
+    constexpr WindowAction expected[] = {WindowAction::Close, WindowAction::Minimize,
+                                         WindowAction::Zoom, WindowAction::Restore};
+    io.AddMousePosEvent(27.f + 23 * (i == 3 ? 2 : i), 27);
+    for (bool interactive : {false, true}) {
+      lights(interactive, i == 3);
+      CHECK(u.semantics.size() == (interactive ? 3 : 0));
+      io.AddMouseButtonEvent(0, true);
+      CHECK(lights(interactive, i == 3) == WindowAction::None);
+      io.AddMouseButtonEvent(0, false);
+      CHECK(lights(interactive, i == 3) == (interactive ? expected[i] : WindowAction::None));
+    }
+  }
   return 0;
 }
 } // namespace

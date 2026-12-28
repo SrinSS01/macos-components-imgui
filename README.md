@@ -180,7 +180,9 @@ Pass two booleans to enable each direction. Handle `MacUI::NavigationAction::Bac
 
 Select a page to enable [**Back**](docs/navigation.png). Returning to a previous page enables **Forward**. Choosing a new destination clears the forward history. Use **⌘[** and **⌘]** on macOS or **Alt+Left** and **Alt+Right** elsewhere. The [file chooser](docs/navigation-files.png) on the Windows page keeps its own folder history.
 
-Click the sidebar icon next to **MacUI** or press **Control–Command–S** on macOS (**Ctrl–Alt–S** elsewhere). Drag the pane’s right edge to resize. After collapse the button stays beside the page title. See the [sidebar API and motion measurements](docs/sidebar.md).
+The desktop showcase opens borderless. On macOS the window has continuous rounded corners and a native shadow. The 26 pt corners stay rounded when maximized. Only fullscreen squares them. The traffic lights close, minimize and zoom or restore the window. Drag an empty part of the header to move it, or drag an edge or corner to resize. In the browser the three lights are decorative.
+
+Click the sidebar icon opposite the traffic lights or press **Control–Command–S** on macOS (**Ctrl–Alt–S** elsewhere). Drag the pane’s right edge to resize. After collapse the button stays beside the page title. On shorter windows the list progressively blurs behind the pinned search field and MacUI footer. See the [sidebar example and motion measurements](docs/sidebar.md).
 
 Open **Laboratory → Sidebar Glass** or run `./build-desktop/showcase --page "Sidebar Glass"`. Drag or scroll the gallery into the actual navigation pane. Play sweeps it back and forth. Switch to Red, Green, Blue or Photo to isolate a single source. [Near the edge](docs/sidebar-lab.png) · [Underneath](docs/sidebar-under.png) · [Native comparison](docs/sidebar.md#material-and-motion)
 
