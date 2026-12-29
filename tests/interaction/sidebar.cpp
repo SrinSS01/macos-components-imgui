@@ -149,5 +149,17 @@ int main(int argc, char **argv) {
   io.DisplayFramebufferScale = {2, 2};
   draw();
   CHECK(captured.mirrorX == 608 && captured.x == 16 && captured.w == 536);
+  // Compact showcase header. The hover target should be equally inset
+  // from both rims, without the floating plate until collapse.
+  nav.toggleOrigin = {102, 13};
+  for (float width : {200.f, 226.f, 300.f}) {
+    nav.width = width;
+    draw();
+    CHECK(layout.toggle.y - layout.pane.y == 5);
+    CHECK(layout.pane.max().x - layout.toggle.max().x == 5);
+    CHECK(captured.sidebar);
+  }
+  click(layout.toggle.max().x - 2, 27);
+  CHECK(!nav.expanded && layout.toggle.x == 102 && captured.capsule);
   ImGui::DestroyContext();
 }

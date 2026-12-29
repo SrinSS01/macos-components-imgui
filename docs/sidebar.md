@@ -42,7 +42,7 @@ MacUI::scroll(ui, "library", view, height, state, [&](float offset) {
 }, header, footer);
 ```
 
-Set `sidebar.toggleOrigin = {102, 13}` before layout to make room for the lights when collapsed. After drawing the sidebar, call `MacUI::trafficLights(ui, "host", {27, 27}, maximized, interactive)` from `<macui/window.hpp>`. Dispatch its `WindowAction` in the host. Passing `false` for `interactive` draws the lights without registering input. See the [dashboard](../apps/showcase/dashboard.cpp) and [SDL window integration](../apps/showcase/main.cpp).
+Set `sidebar.toggleOrigin = {102, 13}` before layout to make room for the lights when collapsed. With this placement the expanded toggle has 5 pt of clearance above and to the right. After drawing the sidebar, call `MacUI::trafficLights(ui, "host", {27, 27}, maximized, interactive)` from `<macui/window.hpp>`. Dispatch its `WindowAction` in the host. Passing `false` for `interactive` draws the lights without registering input. See the [dashboard](../apps/showcase/dashboard.cpp) and [SDL window integration](../apps/showcase/main.cpp).
 
 ## Integration
 

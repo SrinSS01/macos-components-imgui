@@ -4,6 +4,10 @@
 #include <cmath>
 
 namespace MacUI {
+namespace {
+// Leave room for the 3 pt splitter overlap and 2 pt focus outline.
+constexpr float minToggleInset = 5;
+}
 void Sidebar::advance(double now, bool snap) {
   if (!started || snap) {
     started = true;
@@ -53,7 +57,11 @@ SidebarLayout Sidebar::layout(Context &u, const char *id, Rect b) {
     Rect pane{edge - full + inset, b.y + inset, std::max(0.f, full - inset),
               std::max(0.f, b.h - inset * 2)};
     Rect detail{edge, b.y, b.w - visible, b.h};
-    Rect toggle{std::max(b.x + toggleOrigin.x, edge - 46), b.y + toggleOrigin.y, 34, 28};
+    // Match the top gap in compact headers. Lower placements retain the
+    // standard 12 pt trailing inset.
+    const float trailing = std::clamp(toggleOrigin.y - inset, minToggleInset, 12.f);
+    Rect toggle{b.x + toggleOrigin.x, b.y + toggleOrigin.y, 34, 28};
+    toggle.x = std::max(toggle.x, edge - trailing - toggle.w);
     return SidebarLayout{pane, detail, toggle, float(position)};
   };
   if (shortcut && !u.disabled && !ImGui::IsPopupOpen(nullptr, ImGuiPopupFlags_AnyPopup) &&
@@ -117,7 +125,7 @@ void Sidebar::draw(Context &u, const char *id, const SidebarLayout &r,
   }
   auto button = r.toggle;
   // Float the toggle as soon as the receding rim reaches its hit area.
-  if (r.fraction == 0 || button.max().x + 7 > p.max().x) {
+  if (r.fraction == 0 || button.max().x + minToggleInset > p.max().x) {
     Glass plate{button.x - 3, button.y - 4, 40, 36, 18};
     plate.capsule = true;
     plate.lens = plate.radius;
