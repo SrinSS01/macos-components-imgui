@@ -324,6 +324,9 @@ static void FrameRender(ImGui_ImplVulkanH_Window *wd, ImDrawData *draw_data) {
 
   // Record dear imgui primitives into command buffer
   ImGui_ImplVulkan_RenderDrawData(draw_data, fd->CommandBuffer);
+#ifdef SDL_PLATFORM_LINUX
+  waylandMask.apply(fd->CommandBuffer, scene[wd->FrameIndex].extent);
+#endif
 
   // Submit command buffer
   vkCmdEndRenderPass(fd->CommandBuffer);
@@ -372,6 +375,11 @@ static void FramePresent(ImGui_ImplVulkanH_Window *wd) {
 
 #ifdef SDL_PLATFORM_MACOS
 void styleMacWindow(SDL_Window *, bool rounded, bool dark);
+#elif defined(SDL_PLATFORM_WINDOWS)
+void styleWindowsWindow(SDL_Window *, bool fullscreen);
+#elif defined(SDL_PLATFORM_LINUX)
+float updateLinuxWindow(SDL_Window *, int framebufferWidth);
+void releaseLinuxWindow();
 #endif
 
 // SDL reports hit-test positions in the same logical units as the dashboard.
@@ -384,7 +392,14 @@ static SDL_HitTestResult SDLCALL hitTest(SDL_Window *window, const SDL_Point *po
     int w, h;
     if (!SDL_GetWindowSize(window, &w, &h))
       return SDL_HITTEST_NORMAL;
-    constexpr int border = 6;
+    int border = 6;
+#ifdef SDL_PLATFORM_LINUX
+    // X11 can express a high-DPI window in physical pixels. Keep the
+    // diagonal resize grips reachable inside the rounded bounding region.
+    const float density = SDL_GetWindowPixelDensity(window);
+    if (density > 0)
+      border = std::max(border, int(std::lround(border * SDL_GetWindowDisplayScale(window) / density)));
+#endif
     const bool left = x < border, right = x >= w - border;
     if (y < border)
       return left ? SDL_HITTEST_RESIZE_TOPLEFT : right ? SDL_HITTEST_RESIZE_TOPRIGHT
@@ -547,6 +562,12 @@ int main(int argc, char **argv) {
   SDL_WindowFlags flags = SDL_WINDOW_VULKAN | SDL_WINDOW_HIDDEN | SDL_WINDOW_BORDERLESS;
   if (!fixture && !reference)
     flags |= SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY;
+#ifdef SDL_PLATFORM_LINUX
+  const auto *driver = SDL_GetCurrentVideoDriver();
+  const bool wayland = !app.limit && driver && SDL_strcmp(driver, "wayland") == 0;
+  if (wayland)
+    flags |= SDL_WINDOW_TRANSPARENT;
+#endif
   const bool wide = app.playerReference == "tv-wide";
   SDL_Window *window = SDL_CreateWindow("MacUI   /   Component Studio",
                                         fixture ? 320 : wide ? 1851 : reference ? 856 : 1140,
@@ -581,6 +602,16 @@ int main(int argc, char **argv) {
   check_vk_result(vkGetPhysicalDeviceSurfaceCapabilitiesKHR(g_PhysicalDevice, surface, &cap));
   if (!(cap.supportedUsageFlags & VK_IMAGE_USAGE_TRANSFER_DST_BIT))
     throw std::runtime_error("Swapchain must support transfer destination");
+#ifdef SDL_PLATFORM_LINUX
+  if (wayland) {
+    if (cap.supportedCompositeAlpha & VK_COMPOSITE_ALPHA_PRE_MULTIPLIED_BIT_KHR)
+      waylandAlpha = VK_COMPOSITE_ALPHA_PRE_MULTIPLIED_BIT_KHR;
+    else if (cap.supportedCompositeAlpha & VK_COMPOSITE_ALPHA_POST_MULTIPLIED_BIT_KHR)
+      waylandAlpha = VK_COMPOSITE_ALPHA_POST_MULTIPLIED_BIT_KHR;
+    else
+      SDL_Log("Wayland surface lacks compositor alpha. Keeping square corners.");
+  }
+#endif
   wd->AttachmentDesc.finalLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
   SetupVulkanWindow(wd, surface, w, h);
   if (!fixture && !reference)
@@ -591,6 +622,13 @@ int main(int argc, char **argv) {
   bool rounded = true, dark = app.appearance == "dark";
   if (!app.limit)
     styleMacWindow(window, rounded, dark);
+#elif defined(SDL_PLATFORM_WINDOWS)
+  bool fullscreen = false;
+  if (!app.limit)
+    styleWindowsWindow(window, fullscreen);
+#elif defined(SDL_PLATFORM_LINUX)
+  if (waylandAlpha)
+    waylandMask.init(wd->RenderPass, waylandAlpha == VK_COMPOSITE_ALPHA_PRE_MULTIPLIED_BIT_KHR);
 #endif
   if (!app.limit) {
     if (!SDL_SetWindowHitTest(window, hitTest, nullptr))
@@ -735,6 +773,15 @@ int main(int argc, char **argv) {
         dark = app.windowDark;
         styleMacWindow(window, rounded, dark);
       }
+#elif defined(SDL_PLATFORM_WINDOWS)
+      // SDL resets DWM preferences when leaving fullscreen.
+      if (!app.limit && fullscreen != bool(windowFlags & SDL_WINDOW_FULLSCREEN)) {
+        fullscreen = (windowFlags & SDL_WINDOW_FULLSCREEN) != 0;
+        styleWindowsWindow(window, fullscreen);
+      }
+#elif defined(SDL_PLATFORM_LINUX)
+      if (!app.limit && (!wayland || waylandAlpha))
+        waylandMask.radius = updateLinuxWindow(window, wd->Width);
 #endif
       if (!app.limit && app.expanded != wasExpanded &&
           !SDL_SetWindowFullscreen(window, app.expanded))
@@ -780,6 +827,10 @@ int main(int argc, char **argv) {
     if (app.limit && app.frame != app.limit)
       break;
   }
+#ifdef SDL_PLATFORM_LINUX
+  waylandMask.release();
+  releaseLinuxWindow();
+#endif
   shutdownPasses();
 
   CleanupVulkanWindow(&g_MainWindowData);

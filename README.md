@@ -21,7 +21,7 @@ CMake fetches the pinned Dear ImGui revision on first configure. To use a matchi
 
 ### Desktop
 
-Install a C++20 compiler, SDL3, FreeType, libpng, Vulkan headers and loader, a compatible driver and glslangValidator or glslang. Install spirv-val to validate both shaders during generation. A Vulkan surface and a running desktop are required even for hidden captures. macOS uses MoltenVK. See [dependency versions and licensing](docs/dependencies.md) and [platform requirements](docs/platforms.md).
+Install a C++20 compiler, SDL3, FreeType, libpng, Vulkan headers and loader, a compatible driver and glslangValidator or glslang. Install spirv-val to validate both shaders during generation. A Vulkan surface and a running desktop are required even for hidden captures. macOS uses MoltenVK. For rounded Linux windows install the X11, Xext and Wayland client development packages before configuring (on Debian or Ubuntu, `libx11-dev libxext-dev libwayland-dev pkg-config`). See [dependency versions and licensing](docs/dependencies.md) and [platform requirements](docs/platforms.md).
 
 ```sh
 cmake --preset desktop
@@ -180,7 +180,9 @@ Pass two booleans to enable each direction. Handle `MacUI::NavigationAction::Bac
 
 Select a page to enable [**Back**](docs/navigation.png). Returning to a previous page enables **Forward**. Choosing a new destination clears the forward history. Use **⌘[** and **⌘]** on macOS or **Alt+Left** and **Alt+Right** elsewhere. The [file chooser](docs/navigation-files.png) on the Windows page keeps its own folder history.
 
-The desktop showcase opens borderless. On macOS the window has continuous rounded corners and a native shadow. The 26 pt corners stay rounded when maximized. Only fullscreen squares them. The traffic lights close, minimize and zoom or restore the window. Drag an empty part of the header to move it, or drag an edge or corner to resize. In the browser the three lights are decorative.
+The desktop showcase hides the system title bar and caption buttons. Windows 11 uses native DWM rounding when available. Linux uses desktop-specific corner masks on X11 and Wayland. Maximized Windows and Linux windows have square corners. macOS retains its 26 pt corners and native shadow when zoomed. Fullscreen is square. See [corner behavior and fallbacks](docs/platforms.md#borderless-showcase).
+
+When the showcase is windowed, the traffic lights close, minimize and zoom or restore the window. Drag an empty part of the header to move it, or drag an edge or corner to resize. In the browser the three lights are decorative.
 
 Click the sidebar icon opposite the traffic lights or press **Control–Command–S** on macOS (**Ctrl–Alt–S** elsewhere). Drag the pane’s right edge to resize. After collapse the button stays beside the page title. On shorter windows the list progressively blurs behind the pinned search field and MacUI footer. See the [sidebar example and motion measurements](docs/sidebar.md).
 

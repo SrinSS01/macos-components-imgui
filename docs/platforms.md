@@ -7,10 +7,22 @@ The showcase asks for Vulkan 1.1, a graphics queue with presentation support, th
 | Environment | Evidence and open work |
 |---|---|
 | macOS 26.5.2 25F84 on x86_64 | Tested with MoltenVK 1.4.2. The archived native comparison used AMD Radeon RX Renoir Graphics at 1×. The latest performance run used NVIDIA GeForce GTX 1650 through NVMTL and NVK. Portability enumeration and the portability subset extension are enabled when advertised. The Swift reference app is a separate executable. Apple Silicon and Retina require their own tests. |
-| Linux | Native Vulkan, SDL3, libpng and FreeType build path. Provide a working X11 or Wayland session. No Linux build or presentation measurements on this host. |
+| Linux | Native Vulkan, SDL3, libpng and FreeType build path. Provide a working X11 or Wayland session. The window integration was cross-compiled to x86-64 objects. Native presentation remains unverified. |
 | Windows | Native Vulkan path. Use the Vulkan SDK, CMake packages for SDL3, libpng and FreeType and a C++20 compiler. Use the chosen configuration's executable directory for Python `--build`. Windows runtime, font selection, DPI and IME remain unverified. |
 
 The showcase needs its source-tree comparison files at runtime. The library and embedded shaders do not depend on the Swift app or metal2vulkan. The optional macOS font adapter uses Core Text, Core Graphics and Core Foundation. Windows, Linux and macOS builds configured with `-DMACUI_CORETEXT=OFF` use FreeType with embedded Inter Regular and Bold. They require no installed TTF, font path or environment variable. The portable configuration can be tested on macOS separately from the system-font reference run. See [dependencies](dependencies.md). A different font changes both glyph shapes and metrics.
+
+## Borderless showcase
+
+Only the desktop showcase manages the outer window. The SDK leaves the host in control. The SDL window stays borderless with the existing traffic lights, header drag area and edge resizing. Fullscreen and deterministic captures use the entire rectangular area.
+
+- macOS retains the existing 26 pt continuous mask when zoomed.
+- Windows 11 uses [DWM corner preferences](https://learn.microsoft.com/en-us/windows/apps/desktop/modernize/ui/apply-rounded-corners) and suppresses the DWM border color. Use a Windows 11 SDK to build the showcase. DWM chooses the radius and can suppress rounding when snapped, maximized or virtualized. Older Windows versions keep the borderless rectangle.
+- Linux uses the [Breeze GTK window radius](https://github.com/KDE/breeze-gtk/blob/master/src/_functions.scss) of 5 logical pixels when `XDG_CURRENT_DESKTOP` contains KDE. Other desktops default to the [Adwaita radius](https://blogs.gnome.org/alicem/2024/) of 12. These are client-side defaults, independent of local theme overrides. The showcase removes the mask on maximize and restores it on unmaximize. A compositor can apply its own tiling policy.
+- X11 uses the [Shape extension](https://www.x.org/releases/X11R7.7/doc/xextproto/shape.html) for both visibility and input. Its mask has whole-pixel edges. Without X11 and Xext development packages at build time or Shape on the server, corners stay square.
+- Wayland uses a transparent SDL surface. A final Vulkan draw multiplies alpha at the four corners and also scales RGB on [premultiplied surfaces](https://docs.vulkan.org/refpages/latest/refpages/source/VkCompositeAlphaFlagBitsKHR.html). It runs after the widgets and glass. The showcase creates an alpha-capable swapchain because the pinned ImGui helper selects opaque or inherited alpha. Without either explicit alpha mode the showcase logs a warning and retains square corners. Install `pkg-config` and `libwayland-dev` for a matching pointer region. Without them, transparent corners still receive input.
+
+To check a native desktop, launch the showcase on a contrasting background, drag a corner to resize, maximize and restore, then enter and leave player fullscreen. On Linux repeat with `SDL_VIDEO_DRIVER=x11` and `SDL_VIDEO_DRIVER=wayland` where available. Check the restored corners and verify that clicks outside the silhouette reach the desktop.
 
 ## Measurement procedure
 

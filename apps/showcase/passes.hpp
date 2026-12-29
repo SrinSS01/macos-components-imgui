@@ -41,25 +41,7 @@ static void initPasses(ImGui_ImplVulkanH_Window *w) {
   a.format = w->SurfaceFormat.format;
   a.loadOp = VK_ATTACHMENT_LOAD_OP_LOAD;
   a.initialLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
-  VkAttachmentReference ref{0, a.initialLayout};
-  VkSubpassDescription sub{};
-  sub.colorAttachmentCount = 1;
-  sub.pColorAttachments = &ref;
-  VkSubpassDependency dep{VK_SUBPASS_EXTERNAL,
-                          0,
-                          VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
-                          VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT,
-                          0,
-                          VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT,
-                          0};
-  VkRenderPassCreateInfo rp{VK_STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO};
-  rp.attachmentCount = 1;
-  rp.pAttachments = &a;
-  rp.subpassCount = 1;
-  rp.pSubpasses = &sub;
-  rp.dependencyCount = 1;
-  rp.pDependencies = &dep;
-  check_vk_result(vkCreateRenderPass(g_Device, &rp, nullptr, &resumePass));
+  resumePass = createScenePass(a);
   optics =
       std::make_unique<MacUI::GlassRenderer>(g_PhysicalDevice, g_Device, resumePass, a.format);
 }
