@@ -138,3 +138,9 @@ Search now starts 46 pt below the window top, with a 12 pt gap after the traffic
 ## Dialogs, 2026-12-29
 
 Replaced the fixed dialog box with wrapped, content-sized presentations and a shared embedded preview. The Dialogs page now includes five presentations, four backdrops and the global accent palette. Regular primary actions track that palette, destructive actions retain red and Cancel remains neutral. See [the comparison and replay instructions](dialogs.md). The desktop suite passed 16/16 with validation enabled. Chromium WebGPU exercised an accent change, opening a popup and Escape. All four 1× confirmation panels exceeded 0.99 SSIM. Maximum edge errors remain above tolerance, with additional color error on dark stripes. Cross-platform typography, other sizes and presentation transitions need independent validation.
+
+## Dialog motion, 2026-12-29
+
+The shared dialog and inline preview use the measured confirmation entrance, overshoot, contraction and fade. Button responses release input immediately. Submit the same ID on subsequent frames to complete the fade. The [native and Vulkan replay](../tests/visual/dialog/motion.webp) shows both transitions. The desktop suite passed 16/16 including 30, 60, 120 Hz, variable time steps, interruption and Reduce Motion. Static scores were unchanged at rest. Chromium exercised the WebGPU, WebGL2 and software paths. See [N41](evidence.md) for scope.
+
+The input-frame retest found a one-frame delay in both directions. The popup and preview now start moving on the event frame. The 35-frame Vulkan comparison includes the release frames and reports both submission and estimated display timing. All 16 desktop tests passed again and the static comparisons were unchanged. See [N42](evidence.md).

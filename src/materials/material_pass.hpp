@@ -77,6 +77,10 @@ inline MaterialPass prepareMaterial(const Glass &g, int width, int height, uint3
            128.f * float(g.mediaTone) + 512.f * float(g.scrollEdge) +
            1024.f * float(g.bottomEdge) + 2048.f * float(g.dialog)}}};
   auto &push = pass.uniform;
+  if (g.dialog && g.dialogFade > 0) {
+    push[7][3] += 4096;
+    push[2][3] = std::min(g.dialogFade, 1.f);
+  }
   // Tracking thumbs are single capsules. Reuse the unused second shape, merge
   // parameters and tint strength to stay within Vulkan's 128 byte minimum.
   if (arrow) {

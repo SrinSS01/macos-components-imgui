@@ -516,9 +516,10 @@ int main(int argc, char **argv) {
     app.limit = 6;
   if (!app.hold.empty() && (!app.sample.empty() || app.limit < 3))
     return 2;
+  // The release is rendered on frame four. Allow captures on that very frame.
   if (!app.clicks.empty() && (!app.sample.empty() ||
                               app.limit < int(app.clicks.size()) * App::clickFrames +
-                                              (app.hold.empty() ? 0 : 3)))
+                                              (app.hold.empty() ? -1 : 3)))
     return 2;
   if (jobs.empty())
     jobs.push_back(app);

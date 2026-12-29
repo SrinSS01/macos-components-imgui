@@ -554,6 +554,11 @@ vec3 dialogSurface(vec2 p) {
 void main() {
     vec2 p=gl_FragCoord.xy;
     int profile=int(m.extra.w);
+    if((profile&4096)!=0) {
+        // Restore the pre-dialog pixels once over the whole composited group.
+        color=vec4(encodedTap(p,0.),m.tint.a);
+        return;
+    }
     if((profile&2048)!=0) {
         color=vec4(dialogSurface(p),1.);
         return;

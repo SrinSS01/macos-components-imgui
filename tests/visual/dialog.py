@@ -36,7 +36,7 @@ def run(exe):
             path = work / f'{appearance}-{button}.png'
             if exe:
                 subprocess.run([exe, '--page', 'Dialogs', '--appearance', appearance,
-                                '--click', button, '--frames', '10', '--output', path], check=True)
+                                '--click', button, '--frames', '30', '--output', path], check=True)
             a, _, _ = load(native / f'{case}-scene.png')
             b, _, _ = load(path)
             assert a.shape == (360, 480, 3) and b.shape == (764, 1140, 3)

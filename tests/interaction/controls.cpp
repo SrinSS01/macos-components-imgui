@@ -22,7 +22,8 @@ namespace {
 void discardGlass(const ImDrawList *, const ImDrawCmd *) {}
 struct Harness {
   Context ui;
-  Glass thumb;
+  Glass thumb, dialogGlass;
+  int dialogPasses = 0;
   int changes = 0;
   void settle() {
     for (int i = 0; i < 48; ++i)
@@ -94,12 +95,18 @@ struct Harness {
     ui.end();
     ImGui::Render();
     thumb = {};
+    dialogGlass = {};
+    dialogPasses = 0;
     for (auto *list : ImGui::GetDrawData()->CmdLists)
       for (const auto &cmd : list->CmdBuffer)
         if (cmd.UserCallback == discardGlass) {
           auto &g = *static_cast<const Glass *>(cmd.UserCallbackData);
           if (g.thumb != Thumb::None)
             thumb = g;
+          if (g.dialog) {
+            dialogGlass = g;
+            ++dialogPasses;
+          }
         }
   }
   void move(float x, float y) {
@@ -334,7 +341,7 @@ int test() {
   h.open = true;
   h.message = "First line\nSecond line\nThird line";
   h.frame();
-  h.frame();
+  h.settle();
   auto *panel = h.find("dialog", "Keep changes?");
   auto *cancel = h.find("button", "Cancel");
   auto *save = h.find("button", "Save");
@@ -354,7 +361,7 @@ int test() {
   h.actionLabel = "Turn Off";
   h.open = true;
   h.frame();
-  h.frame();
+  h.settle();
   VERIFY(!h.paintedAction(h.ui.theme.accent));
   VERIFY(h.paintedAction(rgb(0xff383c, 59)));
   h.key(ImGuiKey_Enter);
@@ -370,11 +377,83 @@ int test() {
   h.actionLabel = "OK";
   h.open = true;
   h.frame();
-  h.frame();
+  h.settle();
   VERIFY(!h.find("button", "Cancel") && h.find("scrollbar", "bar"));
   auto *ok = h.find("button", "OK");
   VERIFY(ok && ok->bounds.w == 228 && ok->bounds.max().y <= h.io.DisplaySize.y);
   VERIFY(h.activate("button", "OK") && !h.open);
+  h.settle();
+
+  h.presentation = Presentation::Confirmation;
+  h.message = "Confirm changes.";
+  h.actionLabel = "Save";
+  for (int hz : {30, 60, 120}) {
+    h.io.DeltaTime = 1.f / hz;
+    h.open = true;
+    // Include the event frame. A transparent first draw adds one refresh.
+    float peak = 0;
+    for (int i = 1; i <= hz / 3; ++i) {
+      h.frame();
+      auto *box = h.find("dialog", "Keep changes?");
+      VERIFY(box && box->bounds.w == h.dialogGlass.w);
+      auto *button = h.find("button", "Save");
+      VERIFY(button && std::abs(button->bounds.w - box->bounds.w * (110.f / 260)) < .01f);
+      peak = std::max(peak, box->bounds.w);
+      if (i == 1)
+        VERIFY(h.dialogPasses == 2 && h.dialogGlass.dialogFade > 0);
+    }
+    VERIFY(peak >= 262 && peak <= 264.01f);
+    VERIFY(h.dialogGlass.w == 260 && h.dialogPasses == 1);
+    h.open = false;
+    float previous = 0;
+    for (int i = 1; i < hz * .295; ++i) {
+      h.frame();
+      VERIFY(!h.find("button", "Save") && !h.find("dialog", "Keep changes?"));
+      VERIFY(h.dialogPasses == 2 && h.dialogGlass.dialogFade > previous);
+      previous = h.dialogGlass.dialogFade;
+    }
+    h.frame();
+    VERIFY(h.dialogPasses == 0);
+  }
+
+  h.open = true;
+  for (float dt : {.012f, .038f, .06f, .04f}) {
+    h.io.DeltaTime = dt;
+    h.frame();
+  }
+  VERIFY(std::abs(h.dialogGlass.w - 264) < .01f);
+  h.io.AddKeyEvent(ImGuiKey_Escape, true);
+  h.frame();
+  VERIFY(!h.open && h.dialogResponse == -1 && h.dialogPasses == 2);
+  VERIFY(h.dialogGlass.dialogFade > 0);
+  h.io.AddKeyEvent(ImGuiKey_Escape, false);
+  h.io.DeltaTime = .001f;
+  float prior = h.dialogGlass.dialogFade;
+  h.open = true;
+  h.frame();
+  VERIFY(std::abs(h.dialogGlass.dialogFade - prior) < .01f);
+  h.ui.theme.reduceMotion = true;
+  h.frame();
+  VERIFY(h.dialogGlass.w == 260 && h.dialogPasses == 1);
+  h.key(ImGuiKey_Escape);
+  VERIFY(!h.open && h.dialogPasses == 0);
+  h.ui.theme.reduceMotion = false;
+  h.io.DeltaTime = .8f; // Returning from a stall should still show the entrance.
+  h.open = true;
+  h.frame();
+  VERIFY(h.dialogPasses == 2 && h.dialogGlass.w > 234 && h.dialogGlass.w < 237);
+  h.io.DeltaTime = 1.f / 60;
+  h.settle();
+  auto bounds = h.find("button", "Cancel")->bounds;
+  h.move(bounds.x + 20, bounds.y + 14);
+  h.mouse(true);
+  VERIFY(h.dialogPasses == 1);
+  h.mouse(false);
+  VERIFY(!h.open && h.dialogPasses == 2 && h.dialogGlass.dialogFade > 0);
+  h.ui.theme.reduceMotion = true;
+  h.open = true;
+  h.frame();
+  VERIFY(h.dialogGlass.w == 260 && h.dialogPasses == 1);
   return 0;
 }
 } // namespace

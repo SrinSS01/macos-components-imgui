@@ -112,6 +112,16 @@ void glass(const detail::MaterialPass &pass) {
   std::memcpy(&m, pass.uniform, sizeof(m));
   int left = int(m.region.x), top = int(m.region.y);
   auto &base = backdrop[0];
+  if ((int(m.extra.w) & 4096) != 0) {
+    if (base.w != int(m.region.z) || base.h != int(m.region.w))
+      return;
+    for (int y = pass.y; y < pass.y + pass.height; ++y)
+      for (int x = pass.x; x < pass.x + pass.width; ++x) {
+        auto &pixel = frame.pixels[y*frame.w+x];
+        pixel = pack(mix(unpack(pixel), unpack(base.pixels[(y-top)*base.w+x-left]), m.tint.w));
+      }
+    return;
+  }
   base.resize(int(m.region.z),int(m.region.w));
   for (int y = 0; y < base.h; ++y)
     std::copy_n(frame.pixels.data() + (top+y)*frame.w + left, base.w,

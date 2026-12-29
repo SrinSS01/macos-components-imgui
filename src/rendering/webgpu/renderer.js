@@ -68,7 +68,7 @@ export async function createRenderer(canvas, material, fail) {
       pipeline("Backdrop filter", {module: fullscreen, entryPoint: "vs"},
         {module: module(downsample), entryPoint: "fs"}),
       pipeline("MacUI glass", {module: fullscreen, entryPoint: "vs"},
-        {module: module(material), entryPoint: "main"})]);
+        {module: module(material), entryPoint: "main"}, {format, blend})]);
     const info = adapter.info;
     const name = info?.description || info?.architecture || info?.vendor || "Browser adapter";
     const renderer = new Renderer(device, context, format, ui, mip, glass, name, timing);
@@ -202,22 +202,24 @@ class Renderer {
 
   glass(x, y, width, height, data) {
     this.pass.end();
-    const left = data[24], top = data[25], w = data[26], h = data[27];
-    this.encoder.copyTextureToTexture({texture: this.target, origin: [left,top]},
-                                      {texture: this.snapshot}, [w,h]);
-    let sw = w, sh = h;
-    for (let i = 1; i <= data[29]; ++i) {
-      const dw = Math.max(1, sw >> 1), dh = Math.max(1, sh >> 1);
-      const pass = this.encoder.beginRenderPass({colorAttachments: [
-        {view: this.levels[i], loadOp: "clear", clearValue: [0,0,0,1], storeOp: "store"}]});
-      const step = new Float32Array([sw / dw / Math.max(1, this.width >> (i - 1)),
-                                     sh / dh / Math.max(1, this.height >> (i - 1))]);
-      this.bind(pass, this.mip, this.levels[i - 1], step);
-      pass.setScissorRect(0, 0, dw, dh);
-      pass.draw(3);
-      pass.end();
-      sw = dw;
-      sh = dh;
+    if (!(data[31] & 4096)) {
+      const left = data[24], top = data[25], w = data[26], h = data[27];
+      this.encoder.copyTextureToTexture({texture: this.target, origin: [left,top]},
+                                        {texture: this.snapshot}, [w,h]);
+      let sw = w, sh = h;
+      for (let i = 1; i <= data[29]; ++i) {
+        const dw = Math.max(1, sw >> 1), dh = Math.max(1, sh >> 1);
+        const pass = this.encoder.beginRenderPass({colorAttachments: [
+          {view: this.levels[i], loadOp: "clear", clearValue: [0,0,0,1], storeOp: "store"}]});
+        const step = new Float32Array([sw / dw / Math.max(1, this.width >> (i - 1)),
+                                       sh / dh / Math.max(1, this.height >> (i - 1))]);
+        this.bind(pass, this.mip, this.levels[i - 1], step);
+        pass.setScissorRect(0, 0, dw, dh);
+        pass.draw(3);
+        pass.end();
+        sw = dw;
+        sh = dh;
+      }
     }
     this.resume(false);
     this.bind(this.pass, this.glassPipeline, this.view, data);

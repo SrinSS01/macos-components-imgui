@@ -13,6 +13,7 @@ int commands(Context &, const char *, Rect, const std::vector<Command> &,
              bool contextMenu = false);
 enum class Presentation { Alert, Sheet, Panel, Confirmation, Information };
 enum class DialogAction { Default, Destructive };
+// Submit every frame, including while open is false, to finish the exit fade.
 // Returns -1 for cancel, +1 for the action, 0 while idle. Default actions use
 // theme.accent. Destructive actions require an explicit activation.
 int dialog(Context &, const char *, bool &open, Presentation, const std::string &title,
@@ -22,7 +23,7 @@ int dialog(Context &, const char *, bool &open, Presentation, const std::string 
 // visibility. Only a popup consumes global Return and Escape.
 int dialogPreview(Context &, const char *, Rect host, Presentation, const std::string &title,
                   const std::string &message, const std::string &confirm,
-                  DialogAction = DialogAction::Default);
+                  DialogAction = DialogAction::Default, bool visible = true);
 bool disclosure(Context &, const char *, Rect, bool &);
 void separator(Context &, Rect);
 void badge(Context &, Rect, const std::string &);

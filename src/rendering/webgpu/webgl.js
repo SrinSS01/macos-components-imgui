@@ -178,7 +178,8 @@ class Renderer {
     gl.disable(gl.SCISSOR_TEST);
     gl.disable(gl.BLEND);
     let left = data[24], top = data[25], w = data[26], h = data[27];
-    for (let i = 0; i <= data[29]; ++i) {
+    const restore = (data[31] & 4096) !== 0;
+    for (let i = 0; !restore && i <= data[29]; ++i) {
       const dw = i ? Math.max(1, w >> 1) : w;
       const dh = i ? Math.max(1, h >> 1) : h;
       gl.bindFramebuffer(gl.READ_FRAMEBUFFER, i ? this.mips[i - 1] : this.scene);
@@ -195,6 +196,7 @@ class Renderer {
     gl.bindTexture(gl.TEXTURE_2D, this.snapshot);
     gl.enable(gl.SCISSOR_TEST);
     gl.scissor(x, y, width, height);
+    if (restore) gl.enable(gl.BLEND);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.enable(gl.BLEND);
     gl.useProgram(this.ui);

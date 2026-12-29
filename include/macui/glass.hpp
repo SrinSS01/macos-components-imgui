@@ -54,6 +54,9 @@ struct Glass {
   bool scrollEdge{}; // toolbar plus 28 pt soft transition
   bool bottomEdge{}; // mirror the scroll edge for a pinned footer
   bool dialog{}; // 25F84 alert material, sampled after host dimming
+  // Second draw only, following the identical dialog pass and its foreground
+  // mesh. Blend its saved backdrop back over the group without a second copy.
+  float dialogFade{};
 };
 
 #ifndef __EMSCRIPTEN__

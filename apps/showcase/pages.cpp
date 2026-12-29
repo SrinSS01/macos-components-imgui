@@ -141,7 +141,7 @@ void accentPicker(Context &u, Rect a, int &accent) {
 namespace {
 void dialogs(Context &u, Rect r, int &accent) {
   static int mode = int(Presentation::Confirmation), background = 0, reply = 0;
-  static bool open = false, playing = true;
+  static bool open = false, playing = true, preview = true;
   static double time = 0;
   struct Sample {
     const char *title, *body, *action;
@@ -156,10 +156,15 @@ void dialogs(Context &u, Rect r, int &accent) {
       {"Export complete", "Your photos are ready in the Pictures folder.", "OK"}};
   auto scene = r.relative({0, 42, r.w, r.h - 134});
   if (segments(u, "presentation", {r.x, r.y, std::min(r.w - 140, 500.f), 27},
-               {"Alert", "Sheet", "Panel", "Confirmation", "Information"}, mode))
+               {"Alert", "Sheet", "Panel", "Confirmation", "Information"}, mode)) {
     reply = 0;
-  if (u.button("open", {r.max().x - 114, r.y, 114, 27}, "Open dialog", Style::Prominent))
+    preview = true;
+  }
+  if (u.button("open", {r.max().x - 114, r.y, 114, 27}, "Open dialog", Style::Prominent)) {
     open = true;
+    preview = false;
+    reply = 0;
+  }
   const float y = scene.max().y + 15;
   segments(u, "background", {r.x, y, 280, 26}, {"Waves", "Photo", "Stripes", "Solid"}, background);
   if (background == 0 && !u.theme.reduceMotion &&
@@ -194,8 +199,13 @@ void dialogs(Context &u, Rect r, int &accent) {
   auto presentation = Presentation(mode);
   auto role = presentation == Presentation::Confirmation ? DialogAction::Destructive
                                                          : DialogAction::Default;
-  if (!open && !reply)
-    reply = dialogPreview(u, "preview", scene, presentation, s.title, s.body, s.action, role);
+  if (preview) {
+    ImGui::PushID(mode);
+    if (int answer = dialogPreview(u, "preview", scene, presentation, s.title, s.body, s.action,
+                                   role, reply == 0))
+      reply = answer;
+    ImGui::PopID();
+  }
   ImGui::PopClipRect();
   if (int answer = dialog(u, "present", open, presentation, s.title, s.body, s.action, role))
     reply = answer;
@@ -204,8 +214,10 @@ void dialogs(Context &u, Rect r, int &accent) {
                              : "Interactive preview";
   u.text({r.x, y + 46, r.w - 145, 28}, status + "   ·   No system settings are changed.",
          13, u.theme.muted());
-  if (reply && u.button("reset", {r.max().x - 119, y + 47, 119, 26}, "Reset preview"))
+  if (reply && u.button("reset", {r.max().x - 119, y + 47, 119, 26}, "Reset preview")) {
     reply = 0;
+    preview = true;
+  }
 }
 void data(Context &u, Rect r) {
   static std::vector<Row> list, tree{{"Library", "2 folders", 0, true},

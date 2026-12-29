@@ -5,8 +5,8 @@
   "summary": {
     "Implemented, validation pending": 36,
     "Validated within tolerance": 9,
-    "Implemented, reference unavailable": 56,
-    "Not implemented": 14
+    "Implemented, reference unavailable": 57,
+    "Not implemented": 13
   },
   "components": [
     {
@@ -826,10 +826,11 @@
       "status": "Implemented, validation pending",
       "static_cases": [],
       "passed": [],
-      "limits": "Shared 25F84 confirmation layout at 1×. Edge errors remain. Focus and transitions unvalidated.",
+      "limits": "25F84 confirmation layout and motion at 1×. Light motion calibrated on one chart. Edge and focus validation pending.",
       "reference": "reference/measurements/dialog",
       "reports": [
-        "tests/visual/dialog/metrics.json"
+        "tests/visual/dialog/metrics.json",
+        "tests/visual/dialog/motion.json"
       ],
       "interaction_test": "tests/interaction/controls.cpp"
     },
@@ -840,10 +841,11 @@
       "status": "Implemented, validation pending",
       "static_cases": [],
       "passed": [],
-      "limits": "Shared 25F84 confirmation layout at 1×. Edge errors remain. Focus and transitions unvalidated.",
+      "limits": "25F84 confirmation layout and motion at 1×. Light motion calibrated on one chart. Edge and focus validation pending.",
       "reference": "reference/measurements/dialog",
       "reports": [
-        "tests/visual/dialog/metrics.json"
+        "tests/visual/dialog/metrics.json",
+        "tests/visual/dialog/motion.json"
       ],
       "interaction_test": "tests/interaction/controls.cpp"
     },
@@ -863,10 +865,11 @@
       "status": "Implemented, validation pending",
       "static_cases": [],
       "passed": [],
-      "limits": "Shared 25F84 confirmation layout at 1×. Edge errors remain. Focus and transitions unvalidated.",
+      "limits": "25F84 confirmation layout and motion at 1×. Light motion calibrated on one chart. Edge and focus validation pending.",
       "reference": "reference/measurements/dialog",
       "reports": [
-        "tests/visual/dialog/metrics.json"
+        "tests/visual/dialog/metrics.json",
+        "tests/visual/dialog/motion.json"
       ],
       "interaction_test": "tests/interaction/controls.cpp"
     },
@@ -895,10 +898,11 @@
       "status": "Implemented, validation pending",
       "static_cases": [],
       "passed": [],
-      "limits": "Shared 25F84 confirmation layout at 1×. Edge errors remain. Focus and transitions unvalidated.",
+      "limits": "25F84 confirmation layout and motion at 1×. Light motion calibrated on one chart. Edge and focus validation pending.",
       "reference": "reference/measurements/dialog",
       "reports": [
-        "tests/visual/dialog/metrics.json"
+        "tests/visual/dialog/metrics.json",
+        "tests/visual/dialog/motion.json"
       ],
       "interaction_test": "tests/interaction/controls.cpp"
     },
@@ -1450,11 +1454,11 @@
     {
       "component": "Sheet transition",
       "category": "Animation",
-      "api": null,
-      "status": "Not implemented",
+      "api": "dialog",
+      "status": "Implemented, reference unavailable",
       "static_cases": [],
       "passed": [],
-      "limits": "Awaiting native trajectories."
+      "limits": "Uses the confirmation curve. No dedicated sheet trajectory."
     },
     {
       "component": "Menu expansion and dismissal",

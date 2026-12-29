@@ -66,9 +66,9 @@ for name in ('Alert', 'Modal dialog', 'Sheet', 'Confirmation', 'Information dial
     if name in ('Alert', 'Modal dialog', 'Confirmation', 'Modal backdrop'):
         items[-1].update(status='Implemented, validation pending',
                          reference='reference/measurements/dialog',
-                         reports=['tests/visual/dialog/metrics.json'],
+                         reports=['tests/visual/dialog/metrics.json', 'tests/visual/dialog/motion.json'],
                          interaction_test='tests/interaction/controls.cpp',
-                         limits='Shared 25F84 confirmation layout at 1×. Edge errors remain. Focus and transitions unvalidated.')
+                         limits='25F84 confirmation layout and motion at 1×. Light motion calibrated on one chart. Edge and focus validation pending.')
 group('Surfaces',None,'Command palette','No native reference identified for the selected release.')
 group('Windows','window.hpp','Window chrome|Traffic lights|Title bar|Toolbar|Toolbar button|Menu bar|Navigation controls|Resize handle|File selection','In-canvas window and file model. OS integration and open menu behavior unvalidated.')
 for item in items:
@@ -100,7 +100,9 @@ items[-1].update(status='Implemented, validation pending',
                  reports=['tests/visual/scroll-edge/metrics.json'],
                  interaction_test='tests/interaction/scroll_edge.cpp')
 group('Animation','Spring','Spring integration|Interruptible motion|Reduce Motion','Solver correctness does not establish native equivalence.')
-group('Animation',None,'Elastic overscroll|Sheet transition|Menu expansion and dismissal|Animated popover presentation|Native window resizing dynamics','Awaiting native trajectories.')
+group('Animation',None,'Elastic overscroll','Awaiting native trajectories.')
+group('Animation','dialog','Sheet transition','Uses the confirmation curve. No dedicated sheet trajectory.')
+group('Animation',None,'Menu expansion and dismissal|Animated popover presentation|Native window resizing dynamics','Awaiting native trajectories.')
 group('Media','videoControls + Player','Video player',
       'WebKit calibration only. Transfer, press responses, playback menu and timing remain provisional.')
 items[-1].update(status='Implemented, validation pending',

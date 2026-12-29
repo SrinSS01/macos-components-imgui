@@ -144,6 +144,11 @@ struct GlassRenderer::Impl {
     ms.rasterizationSamples = VK_SAMPLE_COUNT_1_BIT;
     VkPipelineColorBlendAttachmentState target{};
     target.colorWriteMask = 0xf;
+    target.blendEnable = VK_TRUE;
+    target.srcColorBlendFactor = VK_BLEND_FACTOR_SRC_ALPHA;
+    target.dstColorBlendFactor = VK_BLEND_FACTOR_ONE_MINUS_SRC_ALPHA;
+    target.srcAlphaBlendFactor = VK_BLEND_FACTOR_ONE;
+    target.dstAlphaBlendFactor = VK_BLEND_FACTOR_ONE_MINUS_SRC_ALPHA;
     VkPipelineColorBlendStateCreateInfo blend{
         VK_STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO};
     blend.pAttachments = &target;
@@ -248,35 +253,36 @@ void GlassRenderer::draw(VkCommandBuffer cmd, VkImage target, VkExtent2D extent,
   const int w = int(push[6][2]), h = int(push[6][3]);
   const uint32_t top = uint32_t(push[7][1]);
 
-  // A snapshot is overwritten on each ordered draw. Synchronize both its
-  // prior sampling and any levels written without ever being sampled.
-  barrier(cmd, target, 0, 1, attachment, src, VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT, read,
-          output, transfer);
-  barrier(cmd, f.image, 0, count, VK_IMAGE_LAYOUT_UNDEFINED, dst,
-          VK_ACCESS_SHADER_READ_BIT | read | write, write, frag | transfer, transfer);
-  VkImageCopy copy{};
-  copy.srcOffset = {left, upper, 0};
-  copy.srcSubresource = copy.dstSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
-  copy.extent = {uint32_t(w), uint32_t(h), 1};
-  vkCmdCopyImage(cmd, target, src, f.image, dst, 1, &copy);
-  for (uint32_t i = 1; i <= top; ++i) {
-    barrier(cmd, f.image, i - 1, 1, dst, src, write, read, transfer, transfer);
-    VkImageBlit b{};
-    b.srcSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, i - 1, 0, 1};
-    b.dstSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, i, 0, 1};
-    b.srcOffsets[1] = {std::max(1, w >> (i - 1)), std::max(1, h >> (i - 1)), 1};
-    b.dstOffsets[1] = {std::max(1, w >> i), std::max(1, h >> i), 1};
-    vkCmdBlitImage(cmd, f.image, src, f.image, dst, 1, &b, VK_FILTER_LINEAR);
-  }
-  if (top)
-    barrier(cmd, f.image, 0, top, src, sampled, read | write, VK_ACCESS_SHADER_READ_BIT,
+  if (!(g.dialog && g.dialogFade > 0)) {
+    // A snapshot is overwritten on each ordered draw. Synchronize both its
+    // prior sampling and any levels written without ever being sampled.
+    barrier(cmd, target, 0, 1, attachment, src, VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT, read,
+            output, transfer);
+    barrier(cmd, f.image, 0, count, VK_IMAGE_LAYOUT_UNDEFINED, dst,
+            VK_ACCESS_SHADER_READ_BIT | read | write, write, frag | transfer, transfer);
+    VkImageCopy copy{};
+    copy.srcOffset = {left, upper, 0};
+    copy.srcSubresource = copy.dstSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
+    copy.extent = {uint32_t(w), uint32_t(h), 1};
+    vkCmdCopyImage(cmd, target, src, f.image, dst, 1, &copy);
+    for (uint32_t i = 1; i <= top; ++i) {
+      barrier(cmd, f.image, i - 1, 1, dst, src, write, read, transfer, transfer);
+      VkImageBlit b{};
+      b.srcSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, i - 1, 0, 1};
+      b.dstSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, i, 0, 1};
+      b.srcOffsets[1] = {std::max(1, w >> (i - 1)), std::max(1, h >> (i - 1)), 1};
+      b.dstOffsets[1] = {std::max(1, w >> i), std::max(1, h >> i), 1};
+      vkCmdBlitImage(cmd, f.image, src, f.image, dst, 1, &b, VK_FILTER_LINEAR);
+    }
+    if (top)
+      barrier(cmd, f.image, 0, top, src, sampled, read | write, VK_ACCESS_SHADER_READ_BIT,
+              transfer, frag);
+    barrier(cmd, f.image, top, count - top, dst, sampled, write, VK_ACCESS_SHADER_READ_BIT,
             transfer, frag);
-  barrier(cmd, f.image, top, count - top, dst, sampled, write, VK_ACCESS_SHADER_READ_BIT,
-          transfer, frag);
-  barrier(cmd, target, 0, 1, src, attachment, read,
-          VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT, transfer,
-          output);
-
+    barrier(cmd, target, 0, 1, src, attachment, read,
+            VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT, transfer,
+            output);
+  }
   VkRenderPassBeginInfo begin{VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO};
   begin.renderPass = impl_->pass;
   begin.framebuffer = framebuffer;

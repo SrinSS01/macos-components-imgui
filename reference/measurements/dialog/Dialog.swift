@@ -1,9 +1,85 @@
 import SwiftUI
 import AppKit
+import ScreenCaptureKit
+
+@MainActor final class PresentationState: ObservableObject {
+    @Published var showing = false
+}
+
+// Only the probe's own content area, including the compositor's sheet animation.
+final class MotionCapture: NSObject, SCStreamOutput, @unchecked Sendable {
+    let queue = DispatchQueue(label: "macui.dialog")
+    var frames = Data()
+    var times: [Double] = []
+
+    func stream(_ stream: SCStream, didOutputSampleBuffer sample: CMSampleBuffer,
+                of type: SCStreamOutputType) {
+        guard sample.isValid, let image = sample.imageBuffer,
+              let info = (CMSampleBufferGetSampleAttachmentsArray(sample, createIfNecessary: false)
+                          as? [[SCStreamFrameInfo: Any]])?.first,
+              info[.status] as? Int == SCFrameStatus.complete.rawValue else { return }
+        CVPixelBufferLockBaseAddress(image, .readOnly)
+        defer { CVPixelBufferUnlockBaseAddress(image, .readOnly) }
+        guard let base = CVPixelBufferGetBaseAddress(image) else { return }
+        times.append(sample.presentationTimeStamp.seconds)
+        for y in 0..<CVPixelBufferGetHeight(image) {
+            let row = base.advanced(by: y * CVPixelBufferGetBytesPerRow(image))
+            frames.append(row.assumingMemoryBound(to: UInt8.self),
+                          count: 4 * CVPixelBufferGetWidth(image))
+        }
+    }
+
+    @MainActor func record(_ window: NSWindow, _ state: PresentationState) async throws {
+        let args = CommandLine.arguments
+        let content = try await SCShareableContent.currentProcess
+        guard let screen = NSScreen.screens.first, screen.frame.contains(window.frame),
+              let display = content.displays.first(where: { $0.displayID == CGMainDisplayID() }),
+              let app = content.applications.first(where: { $0.processID == getpid() }) else { exit(3) }
+        let filter = SCContentFilter(display: display, including: [app], exceptingWindows: [])
+        let chart = window.contentRect(forFrameRect: window.frame)
+        let config = SCStreamConfiguration()
+        config.sourceRect = CGRect(x: chart.minX, y: screen.frame.maxY-chart.maxY, width: 480, height: 360)
+        config.showsCursor = false
+        config.width = Int(480 * window.backingScaleFactor)
+        config.height = Int(360 * window.backingScaleFactor)
+        config.colorSpaceName = CGColorSpace.sRGB
+        config.minimumFrameInterval = CMTime(value: 1, timescale: 120)
+        config.pixelFormat = kCVPixelFormatType_32BGRA
+        let stream = SCStream(filter: filter, configuration: config, delegate: nil)
+        try stream.addStreamOutput(self, type: .screen, sampleHandlerQueue: queue)
+        try await stream.startCapture()
+        try await Task.sleep(for: .milliseconds(450))
+        let clock = CMClockGetHostTimeClock()
+        let start = CMClockGetTime(clock).seconds
+        state.showing = true
+        try await Task.sleep(for: .milliseconds(900))
+        guard let sheet = window.attachedSheet, sheet.isKeyWindow else { exit(4) }
+        let close = CMClockGetTime(clock).seconds
+        if args.contains("--cancel") {
+            sheet.cancelOperation(nil)
+        } else {
+            state.showing = false
+        }
+        try await Task.sleep(for: .milliseconds(750))
+        try await stream.stopCapture()
+        guard window.attachedSheet == nil else { exit(5) }
+        let meta: [String: Any] = [
+            "os": ProcessInfo.processInfo.operatingSystemVersionString,
+            "arguments": Array(args.dropFirst(2)), "width": config.width, "height": config.height,
+            "scale": window.backingScaleFactor, "close": close - start,
+            "reduceMotion": NSWorkspace.shared.accessibilityDisplayShouldReduceMotion,
+            "seconds": queue.sync { times.map { $0 - start } }
+        ]
+        try queue.sync { try frames.write(to: URL(fileURLWithPath: args[1]+".bgra")) }
+        try JSONSerialization.data(withJSONObject: meta, options: [.prettyPrinted, .sortedKeys])
+            .write(to: URL(fileURLWithPath: args[1]+".json"))
+        print("Captured", times.count, "frames")
+    }
+}
 
 // A local visual probe only. Neither action touches Bluetooth.
 struct Probe: View {
-    @State private var showing = false
+    @ObservedObject var state: PresentationState
     let pattern: Bool
     let confirm: Bool
     let title = "Are you sure you want to turn Bluetooth off?"
@@ -35,14 +111,16 @@ struct Probe: View {
                 colors[i].frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }.frame(width: 480, height: 360).onAppear {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { showing = true }
+            if !CommandLine.arguments.contains("--motion") {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { state.showing = true }
+            }
         }
         if confirm {
-            chart.confirmationDialog(title, isPresented: $showing, titleVisibility: .visible) {
+            chart.confirmationDialog(title, isPresented: $state.showing, titleVisibility: .visible) {
                 actions
             } message: { Text(message) }
         } else {
-            chart.alert(title, isPresented: $showing) { actions } message: { Text(message) }
+            chart.alert(title, isPresented: $state.showing) { actions } message: { Text(message) }
         }
     }
 }
@@ -55,13 +133,24 @@ struct Probe: View {
         app.setActivationPolicy(.regular)
         let dark = !args.contains("--light")
         app.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
-        let view = Probe(pattern: args.contains("--pattern"), confirm: args.contains("--confirm"))
+        let state = PresentationState()
+        let view = Probe(state: state, pattern: args.contains("--pattern"), confirm: args.contains("--confirm"))
         let window = NSWindow(contentViewController: NSHostingController(rootView: view))
         window.title = "Dialog reference"
         window.colorSpace = .sRGB
         window.center()
         window.makeKeyAndOrderFront(nil)
         app.activate(ignoringOtherApps: true)
+        if args.contains("--motion") {
+            Task { @MainActor in
+                do {
+                    try await MotionCapture().record(window, state)
+                    exit(0)
+                } catch { print(error); exit(1) }
+            }
+            app.run()
+            return
+        }
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.8) {
             print(ProcessInfo.processInfo.operatingSystemVersionString, args, window.backingScaleFactor)
             // A window-only capture drops the compositor's shadow and outer rim.
