@@ -11,7 +11,6 @@ void windowPage(Context &, Rect);
 void scrollEdgePage(Context &, Rect, const std::function<void(Rect)> &);
 void scrollEdgeProbe(Context &, Rect, int);
 void catalogue(Context &, Rect);
-void componentPage(Context &, Rect, int, int, float);
 namespace {
 struct Page {
   const char *name, *keywords;
@@ -266,17 +265,7 @@ void appearanceSettings(Context &u, Browser &b, Rect r) {
     setting(u, {r.x, r.y + i * h, r.w, h}, name, i == 8);
     return r.relative({r.w - w - 19, (i + .5f) * h - 12, w, 24});
   };
-  auto a = row(0, "Accent color", 256);
-  for (int i = 0; i < 8; i++) {
-    float x = a.x + i * 32;
-    ImGui::PushID(i);
-    if (u.hit("accent", {x, a.y, 26, 24}, "radio", accents[i].name.data()).clicked)
-      b.accent = i;
-    ImGui::PopID();
-    u.draw->AddCircleFilled({x + 13, a.y + 12}, 10, rgb(accents[i].srgb), 28);
-    if (i == b.accent)
-      u.draw->AddCircle({x + 13, a.y + 12}, 12, u.theme.ink(), 28, 1.5f);
-  }
+  accentPicker(u, row(0, "Accent color", 256), b.accent);
   u.menu("size", row(1, "Button and switch size", 155),
          {"Mini", "Small", "Regular", "Large", "Extra Large"}, b.size);
   segments(u, "scale", row(2, "Button preview zoom", 155), {"1×", "1.5×", "2×"}, b.scale);
@@ -422,7 +411,7 @@ void App::draw() {
     if (!b.page)
       opticsLab(u, content);
     else if (b.page <= 7)
-      componentPage(u, content, b.page, b.size, 1 + .5f * b.scale);
+      componentPage(u, content, b.page, b.size, 1 + .5f * b.scale, b.accent);
     else if (b.page <= 9)
       comparison(u, content, b.page == 8);
     else if (b.page == 10)

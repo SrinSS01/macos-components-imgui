@@ -1,5 +1,4 @@
 #include "studio.hpp"
-namespace {
 // Procedural moving test scene. Each band is tessellated between two
 // independently moving contours. The bands are content behind the glass.
 void landscape(Context &u, Rect r, double t) {
@@ -40,6 +39,7 @@ void landscape(Context &u, Rect r, double t) {
     }
   }
 }
+namespace {
 void transport(Context &u, Rect bar, bool &playing, int &track) {
   for (int k = -1; k < 2; k++) {
     float x = bar.x + bar.w / 2 + k * bar.w * .307f, y = bar.y + bar.h / 2;

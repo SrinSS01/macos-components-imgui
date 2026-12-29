@@ -134,3 +134,7 @@ All 16 desktop tests passed, including GPU capture with the Vulkan validation la
 The sidebar search field now draws in the pinned header after the blur pass. The search icon and placeholder retained the same visible bounds at 0, 30 and 40 pt scroll offsets in the 1140 × 764 dark Controls capture. The 16 desktop tests passed again. In Chromium WebGPU, the smoke test scrolled to Appearance, clicked the original search position and navigated to Buttons by typing and pressing Enter.
 
 Search now starts 46 pt below the window top, with a 12 pt gap after the traffic lights. List content starts at y 82. The macOS showcase alone links AppKit and QuartzCore for the window mask and shadow. The desktop test suite passed after the layout change. See N39 in [the evidence ledger](evidence.md).
+
+## Dialogs, 2026-12-29
+
+Replaced the fixed dialog box with wrapped, content-sized presentations and a shared embedded preview. The Dialogs page now includes five presentations, four backdrops and the global accent palette. Regular primary actions track that palette, destructive actions retain red and Cancel remains neutral. See [the comparison and replay instructions](dialogs.md). The desktop suite passed 16/16 with validation enabled. Chromium WebGPU exercised an accent change, opening a popup and Escape. All four 1× confirmation panels exceeded 0.99 SSIM. Maximum edge errors remain above tolerance, with additional color error on dark stripes. Cross-platform typography, other sizes and presentation transitions need independent validation.

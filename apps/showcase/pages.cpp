@@ -123,26 +123,89 @@ void menus(Context &u, Rect r) {
            action ? "Selected command " + std::to_string(action)
                   : "Choose an action or use the context menu.");
 }
-void dialogs(Context &u, Rect r) {
-  static bool open = false;
-  static int index = 0, reply = 0;
-  const char *names[] = {"Alert", "Sheet", "Floating panel", "Confirmation", "Information"};
-  Rows a(u, r, 6);
-  for (int i = 0; i < 5; i++)
-    if (u.button(names[i], a(i, names[i], 122), "Show")) {
-      open = true;
-      index = i;
+} // namespace
+
+void accentPicker(Context &u, Rect a, int &accent) {
+  for (int i = 0; i < 8; i++) {
+    float x = a.x + i * 32;
+    ImGui::PushID(i);
+    if (u.hit("accent", {x, a.y, 26, 24}, "radio", accents[i].name.data()).clicked)
+      accent = i;
+    ImGui::PopID();
+    u.draw->AddCircleFilled({x + 13, a.y + 12}, 10, rgb(accents[i].srgb), 28);
+    if (i == accent)
+      u.draw->AddCircle({x + 13, a.y + 12}, 12, u.theme.ink(), 28, 1.5f);
+  }
+  u.theme.accent = rgb(accents[accent].srgb);
+}
+namespace {
+void dialogs(Context &u, Rect r, int &accent) {
+  static int mode = int(Presentation::Confirmation), background = 0, reply = 0;
+  static bool open = false, playing = true;
+  static double time = 0;
+  struct Sample {
+    const char *title, *body, *action;
+  };
+  static const Sample samples[] = {
+      {"Connection lost", "Check your network settings and try connecting again.", "Try Again"},
+      {"Save changes to “Coast”?", "Your edits will be added to the original document.", "Save"},
+      {"Join the session?", "Other participants will see your display name.", "Join"},
+      {"Are you sure you want to turn Bluetooth off?",
+       "You won’t be able to control this computer with a Bluetooth keyboard, mouse, or trackpad.",
+       "Turn Off"},
+      {"Export complete", "Your photos are ready in the Pictures folder.", "OK"}};
+  auto scene = r.relative({0, 42, r.w, r.h - 134});
+  if (segments(u, "presentation", {r.x, r.y, std::min(r.w - 140, 500.f), 27},
+               {"Alert", "Sheet", "Panel", "Confirmation", "Information"}, mode))
+    reply = 0;
+  if (u.button("open", {r.max().x - 114, r.y, 114, 27}, "Open dialog", Style::Prominent))
+    open = true;
+  const float y = scene.max().y + 15;
+  segments(u, "background", {r.x, y, 280, 26}, {"Waves", "Photo", "Stripes", "Solid"}, background);
+  if (background == 0 && !u.theme.reduceMotion &&
+      u.button("motion", {r.x + 292, y, 65, 26}, playing ? "Pause" : "Play"))
+    playing = !playing;
+  accentPicker(u, {r.max().x - 256, y + 1, 256, 24}, accent);
+  ImGui::PushClipRect(scene.min(), scene.max(), true);
+  switch (background) {
+  case 0:
+    if (playing && !u.theme.reduceMotion)
+      time += u.delta;
+    landscape(u, scene, time);
+    break;
+  case 1:
+    photograph(u.draw, scene.min(), scene.max(), false);
+    break;
+  case 2: {
+    // Match the native probe's six 80 pt bands around the dialog center.
+    constexpr unsigned colors[] = {0xff383c, 0x0091ff, 0x34c759, 0xffcc00, 0xcb30e0, 0xff8d28};
+    float cx = std::round(scene.x + scene.w / 2);
+    for (int i = 0; i < 6; ++i) {
+      float left = i ? cx + (i - 3) * 80 : scene.x;
+      float right = i < 5 ? cx + (i - 2) * 80 : scene.max().x;
+      u.fill({left, scene.y, right - left, scene.h}, rgb(colors[i]));
     }
-  u.text(a(5, "Last response", 200),
-         !reply      ? "None"
-         : reply > 0 ? "Confirmed"
-                     : "Cancelled",
-         13, u.theme.muted(), true);
-  if (int answer = dialog(u, "present", open, (Presentation)index, names[index],
-                          index == 3 ? "Save the current settings?"
-                                     : "Preview of the selected presentation.",
-                          index == 3 ? "Save" : "OK"))
+    break;
+  }
+  default:
+    u.fill(scene, rgb(0x1f2121));
+  }
+  const auto &s = samples[mode];
+  auto presentation = Presentation(mode);
+  auto role = presentation == Presentation::Confirmation ? DialogAction::Destructive
+                                                         : DialogAction::Default;
+  if (!open && !reply)
+    reply = dialogPreview(u, "preview", scene, presentation, s.title, s.body, s.action, role);
+  ImGui::PopClipRect();
+  if (int answer = dialog(u, "present", open, presentation, s.title, s.body, s.action, role))
     reply = answer;
+  separator(u, {r.x, y + 39, r.w, 1});
+  std::string status = reply ? std::string("Selected “") + (reply > 0 ? s.action : "Cancel") + "”"
+                             : "Interactive preview";
+  u.text({r.x, y + 46, r.w - 145, 28}, status + "   ·   No system settings are changed.",
+         13, u.theme.muted());
+  if (reply && u.button("reset", {r.max().x - 119, y + 47, 119, 26}, "Reset preview"))
+    reply = 0;
 }
 void data(Context &u, Rect r) {
   static std::vector<Row> list, tree{{"Library", "2 folders", 0, true},
@@ -208,7 +271,7 @@ void type(Context &u, Rect r) {
     u.fill({b.x + 80 * i++, b.y, 74, 24}, c, 6);
 }
 } // namespace
-void componentPage(Context &u, Rect r, int page, int size, float zoom) {
+void componentPage(Context &u, Rect r, int page, int size, float zoom, int &accent) {
   switch (page) {
   case 1:
     buttons(u, r, size, zoom);
@@ -223,7 +286,7 @@ void componentPage(Context &u, Rect r, int page, int size, float zoom) {
     menus(u, r);
     break;
   case 5:
-    dialogs(u, r);
+    dialogs(u, r, accent);
     break;
   case 6:
     data(u, r);

@@ -3,9 +3,9 @@
   "scope": "Static statuses apply only to the listed pairs. Provisional APIs are not proof of complete native behavior.",
   "results": "tests/visual/current/report/summary.json",
   "summary": {
-    "Implemented, validation pending": 32,
+    "Implemented, validation pending": 36,
     "Validated within tolerance": 9,
-    "Implemented, reference unavailable": 60,
+    "Implemented, reference unavailable": 56,
     "Not implemented": 14
   },
   "components": [
@@ -823,19 +823,29 @@
       "component": "Alert",
       "category": "Surfaces",
       "api": "dialog",
-      "status": "Implemented, reference unavailable",
+      "status": "Implemented, validation pending",
       "static_cases": [],
       "passed": [],
-      "limits": "In-canvas presentations. No native focus or transition validation."
+      "limits": "Shared 25F84 confirmation layout at 1×. Edge errors remain. Focus and transitions unvalidated.",
+      "reference": "reference/measurements/dialog",
+      "reports": [
+        "tests/visual/dialog/metrics.json"
+      ],
+      "interaction_test": "tests/interaction/controls.cpp"
     },
     {
       "component": "Modal dialog",
       "category": "Surfaces",
       "api": "dialog",
-      "status": "Implemented, reference unavailable",
+      "status": "Implemented, validation pending",
       "static_cases": [],
       "passed": [],
-      "limits": "In-canvas presentations. No native focus or transition validation."
+      "limits": "Shared 25F84 confirmation layout at 1×. Edge errors remain. Focus and transitions unvalidated.",
+      "reference": "reference/measurements/dialog",
+      "reports": [
+        "tests/visual/dialog/metrics.json"
+      ],
+      "interaction_test": "tests/interaction/controls.cpp"
     },
     {
       "component": "Sheet",
@@ -850,10 +860,15 @@
       "component": "Confirmation",
       "category": "Surfaces",
       "api": "dialog",
-      "status": "Implemented, reference unavailable",
+      "status": "Implemented, validation pending",
       "static_cases": [],
       "passed": [],
-      "limits": "In-canvas presentations. No native focus or transition validation."
+      "limits": "Shared 25F84 confirmation layout at 1×. Edge errors remain. Focus and transitions unvalidated.",
+      "reference": "reference/measurements/dialog",
+      "reports": [
+        "tests/visual/dialog/metrics.json"
+      ],
+      "interaction_test": "tests/interaction/controls.cpp"
     },
     {
       "component": "Information dialog",
@@ -877,10 +892,15 @@
       "component": "Modal backdrop",
       "category": "Surfaces",
       "api": "dialog",
-      "status": "Implemented, reference unavailable",
+      "status": "Implemented, validation pending",
       "static_cases": [],
       "passed": [],
-      "limits": "In-canvas presentations. No native focus or transition validation."
+      "limits": "Shared 25F84 confirmation layout at 1×. Edge errors remain. Focus and transitions unvalidated.",
+      "reference": "reference/measurements/dialog",
+      "reports": [
+        "tests/visual/dialog/metrics.json"
+      ],
+      "interaction_test": "tests/interaction/controls.cpp"
     },
     {
       "component": "Command palette",

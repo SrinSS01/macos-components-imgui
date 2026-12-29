@@ -61,7 +61,14 @@ group('Menus','commands','Dropdown menu|Context menu|Nested submenu|Menu separat
 add('Surfaces','Context::popover',{'Popover':'popover'},'Content plate and arrow. No automatic anchor placement.')
 group('Surfaces','tooltip','Tooltip')
 group('Surfaces','notice','Notification')
-group('Surfaces','dialog','Alert|Modal dialog|Sheet|Confirmation|Information dialog|Floating panel|Modal backdrop','In-canvas presentations. No native focus or transition validation.')
+for name in ('Alert', 'Modal dialog', 'Sheet', 'Confirmation', 'Information dialog', 'Floating panel', 'Modal backdrop'):
+    group('Surfaces','dialog',name,'In-canvas presentations. No native focus or transition validation.')
+    if name in ('Alert', 'Modal dialog', 'Confirmation', 'Modal backdrop'):
+        items[-1].update(status='Implemented, validation pending',
+                         reference='reference/measurements/dialog',
+                         reports=['tests/visual/dialog/metrics.json'],
+                         interaction_test='tests/interaction/controls.cpp',
+                         limits='Shared 25F84 confirmation layout at 1×. Edge errors remain. Focus and transitions unvalidated.')
 group('Surfaces',None,'Command palette','No native reference identified for the selected release.')
 group('Windows','window.hpp','Window chrome|Traffic lights|Title bar|Toolbar|Toolbar button|Menu bar|Navigation controls|Resize handle|File selection','In-canvas window and file model. OS integration and open menu behavior unvalidated.')
 for item in items:

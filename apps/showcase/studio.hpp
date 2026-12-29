@@ -28,6 +28,9 @@ inline void setting(Context &u, Rect r, const std::string &title, bool last = fa
   if (!last)
     separator(u, {r.x + 16, r.y + r.h - 1, r.w - 32, 1});
 }
+void componentPage(Context &, Rect, int, int, float, int &);
+void accentPicker(Context &, Rect, int &);
+void landscape(Context &, Rect, double);
 void opticsLab(Context &, Rect);
 void comparison(Context &, Rect, bool);
 void fixture(Context &, App &);

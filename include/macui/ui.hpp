@@ -62,7 +62,7 @@ struct Context {
   void fill(Rect, Color, float radius = 0);
   void outline(Rect, Color, float radius = 0, float weight = 1);
   void text(Rect, const std::string &, float size = 13, Color col = 0, bool center = false,
-            float offset = 0);
+            float offset = 0, bool systemKerning = false);
   void glass(Glass);
   bool button(const char *, Rect, const std::string &, Style = Style::Standard);
   bool toggle(const char *, Rect, bool &, ControlSize = ControlSize::Regular);

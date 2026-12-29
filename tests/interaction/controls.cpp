@@ -4,6 +4,7 @@
 #include <cstdio>
 #include <limits>
 #include <macui/selection.hpp>
+#include <macui/tokens.hpp>
 #include "../../src/components/thumb.hpp"
 #include <macui/views.hpp>
 #include <string_view>
@@ -32,6 +33,21 @@ struct Harness {
   int clicks = 0, state = 2, radio = 0, steps = 0, segment = 0, menu = 0, tab = 0, selected = 0,
       folder = -1;
   int command = 0, dialogResponse = 0;
+  DialogAction role = DialogAction::Default;
+  Presentation presentation = Presentation::Confirmation;
+  std::string message = "Confirm changes.", actionLabel = "Save";
+  bool paintedAction(Color expected) {
+    auto *item = find("button", actionLabel);
+    if (!item)
+      return false;
+    auto box = item->bounds;
+    for (auto *list : ImGui::GetDrawData()->CmdLists)
+      for (const auto &v : list->VtxBuffer)
+        if (v.pos.x >= box.x && v.pos.x <= box.max().x && v.pos.y >= box.y &&
+            v.pos.y <= box.max().y && v.col == expected)
+          return true;
+    return false;
+  }
   float volume = .5f, width = 80;
   int row = 0;
   ScrollState listScroll;
@@ -72,8 +88,8 @@ struct Harness {
     table(ui, "plain", {620, 220, 204, 110}, list, row, listScroll, true);
     if (auto action = commands(ui, "Actions", {300, 360, 132, 26}, actions))
       command = action;
-    if (auto response = dialog(ui, "confirm", open, Presentation::Confirmation, "Keep changes?",
-                               "Confirm changes.", "Save"))
+    if (auto response = dialog(ui, "confirm", open, presentation, "Keep changes?",
+                               message, actionLabel, role))
       dialogResponse = response;
     ui.end();
     ImGui::Render();
@@ -315,6 +331,50 @@ int test() {
   h.frame();
   h.key(ImGuiKey_Enter);
   VERIFY(!h.open && h.dialogResponse == 1);
+  h.open = true;
+  h.message = "First line\nSecond line\nThird line";
+  h.frame();
+  h.frame();
+  auto *panel = h.find("dialog", "Keep changes?");
+  auto *cancel = h.find("button", "Cancel");
+  auto *save = h.find("button", "Save");
+  VERIFY(panel && cancel && save);
+  VERIFY(panel->bounds.w == 260 && panel->bounds.h == 154);
+  VERIFY(cancel->bounds.x == panel->bounds.x + 16 && cancel->bounds.w == 110);
+  VERIFY(save->bounds.x == cancel->bounds.max().x + 8 && save->bounds.h == 28);
+  VERIFY(save->bounds.max().y == panel->bounds.max().y - 16);
+  for (auto accent : accents) {
+    h.ui.theme.accent = rgb(accent.srgb);
+    h.frame();
+    VERIFY(h.paintedAction(h.ui.theme.accent));
+  }
+  h.key(ImGuiKey_Escape);
+  VERIFY(!h.open && h.dialogResponse == -1);
+  h.role = DialogAction::Destructive;
+  h.actionLabel = "Turn Off";
+  h.open = true;
+  h.frame();
+  h.frame();
+  VERIFY(!h.paintedAction(h.ui.theme.accent));
+  VERIFY(h.paintedAction(rgb(0xff383c, 59)));
+  h.key(ImGuiKey_Enter);
+  VERIFY(h.dialogResponse != 1);
+  h.open = true;
+  h.frame();
+  h.frame();
+  VERIFY(h.activate("button", "Turn Off"));
+  VERIFY(!h.open && h.dialogResponse == 1);
+  h.role = DialogAction::Default;
+  h.presentation = Presentation::Information;
+  h.message = std::string(2400, 'a');
+  h.actionLabel = "OK";
+  h.open = true;
+  h.frame();
+  h.frame();
+  VERIFY(!h.find("button", "Cancel") && h.find("scrollbar", "bar"));
+  auto *ok = h.find("button", "OK");
+  VERIFY(ok && ok->bounds.w == 228 && ok->bounds.max().y <= h.io.DisplaySize.y);
+  VERIFY(h.activate("button", "OK") && !h.open);
   return 0;
 }
 } // namespace

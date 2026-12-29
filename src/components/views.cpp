@@ -395,48 +395,4 @@ int commands(Context &u, const char *id, Rect r, const std::vector<Command> &ite
   ImGui::PopID();
   return result;
 }
-int dialog(Context &u, const char *id, bool &open, Presentation mode, const std::string &title,
-           const std::string &message, const std::string &confirm) {
-  if (!open)
-    return 0;
-  if (!ImGui::IsPopupOpen(id))
-    ImGui::OpenPopup(id);
-  auto screen = ImGui::GetIO().DisplaySize;
-  bool sheet = mode == Presentation::Sheet;
-  float w = sheet ? 460 : 340, h = 184;
-  ImVec2 pos{(screen.x - w) / 2, sheet ? 40 : (screen.y - h) / 2};
-  ImGui::SetNextWindowPos(pos);
-  ImGui::SetNextWindowSize({w, h});
-  int response = 0;
-  if (ImGui::BeginPopup(id, ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoBackground |
-                                ImGuiWindowFlags_NoMove)) {
-    auto old = u.draw;
-    u.draw = ImGui::GetWindowDrawList();
-    u.draw->PushClipRectFullScreen();
-    if (mode != Presentation::Panel)
-      u.fill({0, 0, screen.x, screen.y}, rgb(0, 50));
-    u.glass({pos.x, pos.y, w, h, 22});
-    u.text({pos.x + 15, pos.y + 28, w - 30, 26}, title, 17, 0, true);
-    u.text({pos.x + 15, pos.y + 64, w - 30, 36}, message, 13, 0, true);
-    if (mode != Presentation::Information &&
-        u.button("cancel", {pos.x + 20, pos.y + 126, (w - 50) / 2, 31}, "Cancel"))
-      response = -1;
-    if (u.button("confirm",
-                 {pos.x + (mode == Presentation::Information ? w / 4 + 13 : w / 2 + 5),
-                  pos.y + 126, (w - 50) / 2, 31},
-                 confirm, Style::Prominent) ||
-        ImGui::IsKeyPressed(ImGuiKey_Enter))
-      response = 1;
-    if (ImGui::IsKeyPressed(ImGuiKey_Escape))
-      response = -1;
-    if (response) {
-      open = false;
-      ImGui::CloseCurrentPopup();
-    }
-    u.draw->PopClipRect();
-    u.draw = old;
-    ImGui::EndPopup();
-  }
-  return response;
-}
 } // namespace MacUI

@@ -7,7 +7,7 @@ namespace MacUI {
 bool isEmbeddedFont(const ImFont *);
 #ifdef MACUI_CORETEXT
 bool drawSystemText(const Context &, ImFont *, float, float, ImU32, const char *,
-                    const ImVec4 &);
+                    const ImVec4 &, bool, bool);
 #endif
 void Context::startFrame(double seconds, ImDrawCallback glass) {
   glassCallback = glass;
@@ -113,7 +113,7 @@ void Context::outline(Rect r, Color c, float radius, float weight) {
   draw->AddRect(r.min(), r.max(), c, radius, weight, 0);
 }
 void Context::text(Rect r, const std::string &s, float size, Color c, bool center,
-                   float offset) {
+                   float offset, [[maybe_unused]] bool systemKerning) {
   if (!c)
     c = theme.ink();
 
@@ -123,7 +123,7 @@ void Context::text(Rect r, const std::string &s, float size, Color c, bool cente
   const float x = r.x + (center ? (r.w - width) * .5f : 0);
   ImVec4 clip(r.x, r.y, r.x + r.w, r.y + r.h);
 #ifdef MACUI_CORETEXT
-  if (drawSystemText(*this, font, size, x, c, s.c_str(), clip))
+  if (drawSystemText(*this, font, size, x, c, s.c_str(), clip, systemKerning, center))
     return;
 #endif
   if (isEmbeddedFont(font)) {

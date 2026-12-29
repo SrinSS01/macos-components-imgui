@@ -145,8 +145,40 @@ void addSystemFonts(ImFontAtlas *atlas) {
   }
 }
 
+// Opt into pair positions while retaining the cached glyph masks. Apply
+// only to simple one-to-one runs. Ligatures need a glyph-index atlas.
+static std::vector<CGPoint> positions(ImFont *font, float size, const char *text,
+                                      float &startX, bool center) {
+  std::vector<CGPoint> result;
+  auto string = CFStringCreateWithCString(nullptr, text, kCFStringEncodingUTF8);
+  if (!string)
+    return result;
+  auto f = face(font->Sources[0], size);
+  auto attributes = CFAttributedStringCreateMutable(nullptr, 0);
+  CFAttributedStringReplaceString(attributes, CFRangeMake(0, 0), string);
+  CFIndex length = CFStringGetLength(string);
+  CFAttributedStringSetAttribute(attributes, CFRangeMake(0, length), kCTFontAttributeName, f);
+  auto line = CTLineCreateWithAttributedString(attributes);
+  auto runs = CTLineGetGlyphRuns(line);
+  if (CFArrayGetCount(runs) == 1 && CTLineGetGlyphCount(line) == length) {
+    auto run = static_cast<CTRunRef>(CFArrayGetValueAtIndex(runs, 0));
+    if (CTRunGetStatus(run) == kCTRunStatusNoStatus) {
+      result.resize(length);
+      CTRunGetPositions(run, CFRangeMake(0, 0), result.data());
+      if (center)
+        startX += .5f * (font->CalcTextSizeA(size, 1e6f, 0, text).x -
+                         CTLineGetTypographicBounds(line, nullptr, nullptr, nullptr));
+    }
+  }
+  CFRelease(line);
+  CFRelease(attributes);
+  CFRelease(f);
+  CFRelease(string);
+  return result;
+}
+
 bool drawSystemText(const Context &ui, ImFont *font, float size, float startX, ImU32 color,
-                    const char *text, const ImVec4 &clip) {
+                    const char *text, const ImVec4 &clip, bool kern, bool center) {
   if (font->Sources.empty() || font->Sources[0]->FontLoader != &loader)
     return false;
   const int weight = font->Sources[0]->FontNo & 1;
@@ -164,6 +196,8 @@ bool drawSystemText(const Context &ui, ImFont *font, float size, float startX, I
   const int count = phaseCount(baked->Size * d);
   auto flags = draw->Flags;
   draw->Flags |= ImDrawListFlags_TextNoPixelSnap;
+  const auto pen = kern ? positions(font, size, text, startX, center) : std::vector<CGPoint>{};
+  size_t glyph = 0;
   float x = startX, baseline = ui.baseline;
   while (*text) {
     unsigned cp;
@@ -175,6 +209,8 @@ bool drawSystemText(const Context &ui, ImFont *font, float size, float startX, I
     }
     if (cp == '\r')
       continue;
+    if (glyph < pen.size())
+      x = startX + pen[glyph++].x;
     // Keep exact advances, quantize only the origin of the mask. Use floor
     // for negative coordinates when a label scrolls past the left edge.
     const float pixel = std::floor(x * d);

@@ -35,7 +35,7 @@ else()
     Vulkan::Vulkan Freetype::Freetype)
   add_subdirectory(src/materials)
 endif()
-add_library(macui STATIC src/components/player.cpp src/components/sidebar.cpp src/components/window.cpp src/components/pickers.cpp src/components/views.cpp src/components/controls.cpp src/components/field.cpp src/components/selection.cpp src/core/context.cpp)
+add_library(macui STATIC src/components/player.cpp src/components/sidebar.cpp src/components/window.cpp src/components/pickers.cpp src/components/views.cpp src/components/dialog.cpp src/components/controls.cpp src/components/field.cpp src/components/selection.cpp src/core/context.cpp)
 set(inter_header "${CMAKE_CURRENT_BINARY_DIR}/macui_inter.hpp")
 add_custom_command(OUTPUT "${inter_header}"
   COMMAND "${CMAKE_COMMAND}" "-DOUTPUT=${inter_header}" -P "${CMAKE_CURRENT_SOURCE_DIR}/src/typography/embed.cmake"

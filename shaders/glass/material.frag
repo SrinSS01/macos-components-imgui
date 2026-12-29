@@ -7,7 +7,7 @@ layout(push_constant) uniform Material {
     vec4 optics;   // scatter, displacement, rim width, shadow
     vec4 state;    // saturation, press, dark, opaque
     vec4 region;   // source origin, snapshot extent
-    vec4 extra;    // debug, max mip, leading reflection axis, flags (inactive=1, sidebar=2, slider=4, switch=8, capsule=16, media=32, arrow=64, TV panel=128, TV transport=256, TV menu=384, scroll edge=512)
+    vec4 extra;    // debug, max mip, leading reflection axis, flags (inactive=1, sidebar=2, slider=4, switch=8, capsule=16, media=32, arrow=64, TV panel=128, TV transport=256, TV menu=384, scroll edge=512, bottom=1024, dialog=2048)
 } m;
 vec3 linearize(vec3 c) {
     return mix(c/12.92, pow((c+0.055)/1.055, vec3(2.4)), greaterThan(c,vec3(.04045)));
@@ -29,8 +29,9 @@ float rect(vec2 p, vec4 r, float radius) {
         float cap = min(halfSize.x, halfSize.y);
         return length(max(abs(p-r.xy-halfSize)-halfSize+cap,vec2(0)))-cap;
     }
-    float rad=clamp(sidebar()?radius:1.2464*radius,0.,min(halfSize.x,halfSize.y));
-    float n=sidebar()?2.1785:2.645;
+    bool dialog=(int(m.extra.w)&2048)!=0;
+    float rad=clamp((sidebar()||dialog)?radius:1.2464*radius,0.,min(halfSize.x,halfSize.y));
+    float n=dialog?(m.state.z>.5?2.94154:3.32357):(sidebar()?2.1785:2.645);
     vec2 d=abs(p-r.xy-halfSize)-halfSize+rad;
     vec2 q=max(d,vec2(0));
     return pow(dot(pow(q,vec2(n)),vec2(1)),1./n)+min(max(d.x,d.y),0.)-rad;
@@ -485,9 +486,78 @@ vec3 scrollEdge(vec2 p) {
     vec3 result=paper+min(delta,vec3(0.))*(1.-low)+max(delta,vec3(0.))*(1.-high);
     return sidebar()?mix(src,result,smoothstep(0.,1.,m.tint.a)):result;
 }
+// SwiftUI alert / confirmationDialog, 25F84. The scene has already
+// received the host veil. Fit encoded neutral and chromatic response
+// separately. The reference bands retain a narrow core and a soft tail.
+vec3 dialogGather(vec2 p, float radius, float lod) {
+    vec3 result=vec3(0.);
+    for(int i=-1;i<=1;i++) {
+        vec2 q=p+vec2(0.,radius*float(i));
+        vec2 v=vec2(radius,0.);
+        result+=(i==0?.125:.0625)*(encodedTap(q-v,lod)
+                  +2.*encodedTap(q,lod)+encodedTap(q+v,lod));
+    }
+    return result;
+}
+vec3 dialogSurface(vec2 p) {
+    float s=m.geometry.w;
+    float d=rect(p,m.primary,m.geometry.x);
+    bool dark=m.state.z>.5;
+    vec3 src=encodedTap(p,0.);
+    float cover=clamp(.5-d,0.,1.);
+    if (cover<1.) {
+        float shadowDist=rect(p-vec2(0.,14.*s),m.primary,m.geometry.x)/s;
+        float shade=m.optics.w*(1.-smoothstep(-32.,35.,shadowDist));
+        float keyline=clamp(.5-d+s,0.,1.)*(dark?1.:.15);
+        src*=(1.-shade)*(1.-keyline);
+        if(cover==0.) return src;
+    }
+    vec3 body=dark?vec3(26./255.):vec3(220./255.);
+    if(m.state.w<.5) {
+        // At ±80 pt from center, the stripe boundaries shift ~8 pt
+        // outward 2.5 pt inside the rim. The central boundary stays fixed.
+        vec2 local=p-m.primary.xy-.5*m.primary.zw;
+        float bend=.145*pow(clamp(1.+d/(18.*s),0.,1.),2.5);
+        vec2 ray=p-local*bend;
+        // A 5 pt core and a wide 1:2:1 gather on the coarse mip.
+        float lod=clamp(log2(8.*s)-.5*(1.-smoothstep(0.,18.*s,-d)),0.,m.extra.y);
+        vec2 stepUV=vec2(3.4*s,0.);
+        vec3 core=.25*(encodedTap(ray+stepUV.xy+stepUV.yx,lod)
+                      +encodedTap(ray+stepUV.xy-stepUV.yx,lod)
+                      +encodedTap(ray-stepUV.xy+stepUV.yx,lod)
+                      +encodedTap(ray-stepUV.xy-stepUV.yx,lod));
+        vec3 wide=dialogGather(ray,52.*s,m.extra.y);
+        vec3 c=mix(core,wide,.26);
+        float sat=saturationOf(c);
+        if(dark) {
+            body=vec3(17.89,18.98,18.98)/255.
+                +c.r*vec3(.47622,-.02639,-.06020)
+                +c.g*vec3(-.16688,.36026,-.10525)
+                +c.b*vec3(.04336,.00930,.50576)
+                +sat*vec3(.07495,-.00234,-.05300);
+        } else {
+            body=vec3(189.32,189.49,189.75)/255.
+                +c.r*vec3(.41825,-.05223,-.05316)
+                +c.g*vec3(-.17684,.31838,-.13174)
+                +c.b*vec3(.00340,-.02304,.42507)
+                +sat*vec3(.05858,-.00963,-.03493);
+        }
+    }
+    // Outer keyline and the single bright inside pixel have distinct silhouettes.
+    float rim=clamp(.5+d+m.optics.z*s,0.,1.);
+    if (!dark)
+        body=mix(body,vec3(1.),.10*clamp(.5+d+2.*s,0.,1.));
+    body=mix(body,vec3(1.),rim*(dark?.32:.52));
+    return mix(src,body,cover);
+}
+
 void main() {
     vec2 p=gl_FragCoord.xy;
     int profile=int(m.extra.w);
+    if((profile&2048)!=0) {
+        color=vec4(dialogSurface(p),1.);
+        return;
+    }
     if((profile&512)!=0) {
         color=vec4(scrollEdge(p),1.);
         return;
