@@ -163,18 +163,22 @@ void Context::popover(Rect anchor, ImVec2 size, const std::string &title) {
     return;
   const float y = b.above ? r.max().y : r.y, sign = b.above ? -1.f : 1.f;
   draw->PushClipRectFullScreen();
+  Glass panel{r.x, r.y, r.w, r.h, 20};
+  panel.arrow = {b.base, b.tip, b.halfWidth, sign * b.depth};
   if (glassCallback && !theme.opaque) {
-    Glass panel{r.x, r.y, r.w, r.h, 20};
-    panel.arrow = {b.base, b.tip, b.halfWidth, sign * b.depth};
     panel.shadow = 0; // No exterior shadow in the 25F84 popover captures.
     glass(panel);
-  } else for (int i = 0; i < 2; i++) {
-    auto c = i ? rgb(theme.dark ? 0x252525 : 0xf7f7f7) : rgb(theme.dark ? 0x3d3d3d : 0xffffff);
-    fill(r.inset(i), c, 20 - i);
-    const float base = y + sign * std::min(r.h, 2.f + i);
-    const float half = sign * b.halfWidth;
-    draw->AddTriangleFilled({b.base - half, base}, {b.tip, y - sign * (b.depth - i)},
-                            {b.base + half, base}, c);
+  } else {
+    glassBarrier(panel);
+    for (int i = 0; i < 2; i++) {
+      auto c =
+          i ? rgb(theme.dark ? 0x252525 : 0xf7f7f7) : rgb(theme.dark ? 0x3d3d3d : 0xffffff);
+      fill(r.inset(i), c, 20 - i);
+      const float base = y + sign * std::min(r.h, 2.f + i);
+      const float half = sign * b.halfWidth;
+      draw->AddTriangleFilled({b.base - half, base}, {b.tip, y - sign * (b.depth - i)},
+                              {b.base + half, base}, c);
+    }
   }
   text(r, title, 13, rgb(theme.dark ? 0xe9e9e9 : 0x454545), true);
   draw->PopClipRect();

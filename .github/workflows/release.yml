@@ -120,7 +120,8 @@ jobs:
         shell: bash
         run: |
           cmake -S . -B build-sdk -DCMAKE_BUILD_TYPE=Release -DMACUI_FFMPEG=OFF -DMACUI_SDK_VERSION="$SDK_VERSION"
-          cmake --build build-sdk --config Release --target macui --parallel 4
+          cmake --build build-sdk --config Release --target macui icon_index_test icon_render_test --parallel 4
+          ctest --test-dir build-sdk -C Release --output-on-failure --no-tests=error -R '^(icon_index|icons)$'
           cmake --install build-sdk --config Release --prefix "$GITHUB_WORKSPACE/$PACKAGE"
       - name: Build and run a separate consumer against the installed SDK
         shell: bash

@@ -1,0 +1,4 @@
+# Preserve the exact import bytes verified by tools/icons/embed.py on Windows.
+src/icons/forma/*.inc text eol=lf
+src/icons/forma/SHA256SUMS text eol=lf
+src/icons/forma/*.ttf binary

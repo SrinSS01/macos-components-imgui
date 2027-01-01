@@ -1,4 +1,5 @@
 #include "studio.hpp"
+#include <macui/icons.hpp>
 // Procedural moving test scene. Each band is tessellated between two
 // independently moving contours. The bands are content behind the glass.
 void landscape(Context &u, Rect r, double t) {
@@ -59,16 +60,12 @@ void transport(Context &u, Rect bar, bool &playing, int &track) {
     auto ink = u.theme.dark ? rgb(0xffffff) : rgb(0x171322);
     if (h.over)
       u.draw->AddCircleFilled({x, y}, 21, rgb(0xffffff, h.down ? 130 : 65));
-    if (k == 0 && playing)
-      for (int s : {-1, 1})
-        u.fill({x + 5 * s - 3, y - 11, 6, 22}, ink, 2);
-    else if (k == 0)
-      u.draw->AddTriangleFilled({x - 7, y - 12}, {x - 7, y + 12}, {x + 12, y}, ink);
-    else
-      for (int i : {-1, 0}) {
-        float a = x + k * i * 11;
-        u.draw->AddTriangleFilled({a, y - 8}, {a, y + 8}, {a + k * 12, y}, ink);
-      }
+    const char *name = k < 0     ? "backward.fill"
+                       : k > 0   ? "forward.fill"
+                       : playing ? "pause.fill"
+                                 : "play.fill";
+    float side = k ? 30.f : 36.f;
+    icons().draw(u, name, {x - side / 2, y - side / 2, side, side}, ink);
   }
 }
 struct Optics {
@@ -143,11 +140,12 @@ void opticsLab(Context &u, Rect r) {
     g.radius2 = g.w2 * .5f;
     g.merge = 46;
   }
-  auto mouse = ImGui::GetIO().MousePos;
-  g.press =
-      u.animate(ImGui::GetID("deform"),
-                ImGui::IsMouseDown(0) && ImGui::IsMouseHoveringRect({x, y}, {x + 224, y + 72}));
+  const bool canPress = u.pointerAvailable("deform");
+  g.press = u.animate(ImGui::GetID("deform"),
+                      canPress && ImGui::IsMouseDown(0) &&
+                          ImGui::IsMouseHoveringRect({x, y}, {x + 224, y + 72}));
   u.glass(g);
+  u.onGlass(ImGui::GetID("deform"));
   if (!opt.stage)
     transport(u, {x, y, 224, 72}, opt.playing, opt.track);
   if (opt.shape == 2) {

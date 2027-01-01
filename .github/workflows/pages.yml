@@ -38,7 +38,7 @@ jobs:
         run: |
           cmake --preset web
           cmake --build --preset web
-          for file in index.html showcase.{js,data,wasm} renderer.js webgl.js material.{frag,wgsl}; do
+          for file in index.html FormaSymbols-NOTICE.txt showcase.{js,data,wasm} renderer.js webgl.js material.{frag,wgsl}; do
             test -s "build-web/site/$file"
           done
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1

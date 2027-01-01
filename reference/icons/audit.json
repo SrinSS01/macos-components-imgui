@@ -1,0 +1,20 @@
+{
+  "macos": "26.5.2",
+  "build": "25F84",
+  "sdk": "26.5",
+  "counts": {
+    "sf": 8302,
+    "appkit": 139,
+    "type": 259,
+    "app": 194,
+    "char": 13
+  },
+  "aliases": 970,
+  "music_craft": 36,
+  "probed": 9877,
+  "sizes": [
+    32,
+    94
+  ],
+  "unavailable": []
+}

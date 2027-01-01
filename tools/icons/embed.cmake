@@ -1,0 +1,10 @@
+# Attach project usage metadata to bundled icons in desktop and web showcases.
+set(header "")
+foreach(input IN ITEMS reference/icons/music.tsv tools/icons/showcase.tsv tools/icons/music_custom.tsv)
+  get_filename_component(name "${input}" NAME_WE)
+  file(READ "${CMAKE_CURRENT_LIST_DIR}/../../${input}" data HEX)
+  string(REGEX REPLACE "(................................)" "\\1\n" data "${data}")
+  string(REGEX REPLACE "([0-9a-f][0-9a-f])" "0x\\1," data "${data}")
+  string(APPEND header "static constexpr unsigned char ${name}[] = {\n${data}0};\n")
+endforeach()
+file(WRITE "${OUTPUT}" "${header}")

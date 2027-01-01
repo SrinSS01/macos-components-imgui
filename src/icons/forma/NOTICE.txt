@@ -1,0 +1,6 @@
+Forma Symbols 2.0.0
+Forma Symbols Project. System builds contain artwork rendered from Apple SF Symbols.
+
+Source: SF Recreate, five TrueType faces and catalogue metadata.
+This notice does not itself grant rights to extract, sublicense or
+redistribute the fonts or artwork.

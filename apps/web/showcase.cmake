@@ -26,12 +26,13 @@ add_custom_target(web_assets DEPENDS "${stamp}")
 add_dependencies(showcase web_assets)
 set_property(TARGET showcase APPEND PROPERTY LINK_DEPENDS "${stamp}")
 target_link_options(showcase PRIVATE
-  -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=67108864 -sSTACK_SIZE=2097152
+  -sALLOW_MEMORY_GROWTH=1 -sINITIAL_HEAP=33554432 -sSTACK_SIZE=2097152
   -sEXPORTED_FUNCTIONS=_main,_malloc,_free -sMODULARIZE=1 -sEXPORT_NAME=createMacUI -sENVIRONMENT=web
   --preload-file "${assets}@/macui")
 configure_file(apps/web/index.html "${site}/index.html" COPYONLY)
 configure_file(src/rendering/webgpu/renderer.js "${site}/renderer.js" COPYONLY)
 configure_file(src/typography/inter/LICENSE.txt "${site}/Inter-LICENSE.txt" COPYONLY)
+configure_file("src/icons/forma/NOTICE.txt" "${site}/FormaSymbols-NOTICE.txt" COPYONLY)
 configure_file(LICENSE.imgui "${site}/ImGui-LICENSE.txt" COPYONLY)
 configure_file(apps/web/NOTICE.txt "${site}/NOTICE.txt" COPYONLY)
 configure_file("${EMSCRIPTEN_ROOT_PATH}/LICENSE" "${site}/Emscripten-LICENSE.txt" COPYONLY)

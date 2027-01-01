@@ -15,6 +15,12 @@ The desktop positions, icons, fade timing, glass response over moving content an
 
 ## TV measurements
 
+**Forma update.** The player now draws [Forma Symbols](icons.md) for transport and utility controls. The original full-window and hover comparisons below describe the earlier custom glyphs. The latest [hover measurement](../tests/visual/player/forma-hover/metrics.json) gives **0.86207 SSIM** and **5.26 RGB MAE** for the entire 81 × 36 px control group. The two 36 px hover targets still align. The full-window measurement needs the original private desktop capture to be repeated.
+
+![Native subtitle hover, Forma rendering and absolute difference](../tests/visual/player/forma-hover/comparison.png)
+
+### Earlier measurements
+
 | Reference | Vulkan | Absolute difference | Heatmap |
 |---|---|---|---|
 | ![Original](../reference/measurements/player/tv/volume.png) | ![Rendered](../tests/visual/player/tv/volume-vulkan.png) | ![Absolute](../tests/visual/player/tv/absolute.png) | ![Heatmap](../tests/visual/player/tv/heatmap.png) |
@@ -23,7 +29,7 @@ The [report](../tests/visual/player/tv/metrics.json) covers the complete **106 �
 
 The separate 1920 × 1080 desktop PNG gives an 1851 × 1041 window at (65, 30). The [previous render](../tests/visual/player/tv-window/before/before.png) and [current render](video-tv-wide.png) use this window size. The [whole-window difference](../tests/visual/player/tv-window/current/absolute.png) includes the extra full-screen button. The large black background raises whole-window SSIM. Maximum edge deviation remains 42 px and 9,220 pixels differ.
 
-| SSIM | [Previous](../tests/visual/player/tv-window/before/metrics.json) | [Current](../tests/visual/player/tv-window/current/metrics.json) |
+| SSIM | [Previous](../tests/visual/player/tv-window/before/metrics.json) | [Pre-Forma](../tests/visual/player/tv-window/current/metrics.json) |
 |---|---:|---:|
 | Whole window | 0.98289 | 0.99792 |
 | Play | 0.91337 | 0.99396 |

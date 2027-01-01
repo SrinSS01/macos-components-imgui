@@ -1,3 +1,4 @@
+#include <macui/icons.hpp>
 #include "studio.hpp"
 #include <macui/sidebar.hpp>
 #include <macui/window.hpp>
@@ -11,6 +12,9 @@ void windowPage(Context &, Rect);
 void scrollEdgePage(Context &, Rect, const std::function<void(Rect)> &);
 void scrollEdgeProbe(Context &, Rect, int);
 void catalogue(Context &, Rect);
+float iconLayout(Context &, Rect);
+void iconCatalogue(Context &, Rect);
+void iconInspector(Context &);
 namespace {
 struct Page {
   const char *name, *keywords;
@@ -40,7 +44,8 @@ constexpr Page pages[] = {
     {"Video Player",
      "Apple TV media movie playback play pause audio volume seek timeline glass subtitles"},
     {"Sidebar Glass", "scroll glass overlap reflection transmission light gallery navigation"},
-    {"Scroll Edge", "detail toolbar header scrolling opacity opaque blur fixed navigation"}};
+    {"Scroll Edge", "detail toolbar header scrolling opacity opaque blur fixed navigation"},
+    {"Icons", "Forma Symbols glyphs music craft search copy"}};
 struct Browser {
   std::string search;
   int page = 0, accent = 0, size = 2, scale = 0;
@@ -74,117 +79,29 @@ struct Browser {
   ScrollState side;
 };
 void emblem(Context &u, Rect r) {
-  for (int i = 2; i >= 0; i--) {
-    float x = r.x + r.w / 2, y = r.y + 10 + i * 7;
-    auto c = rgb(i == 2 ? 0x4444d1 : i == 1 ? 0x4285ff : 0x60c9ff);
-    u.draw->AddQuadFilled({x - 17, y}, {x, y - 8}, {x + 17, y}, {x, y + 8}, c);
-    u.draw->AddQuad({x - 17, y}, {x, y - 8}, {x + 17, y}, {x, y + 8}, rgb(0xffffff, 200), 1);
-  }
+  icons().draw(u, "square.3.layers.3d", r, u.theme.accent, IconWeight::Medium);
 }
 void icon(Context &u, int i, float x, float y, Color c) {
-  auto d = u.draw;
-  auto line = [&](float a, float b, float f, float g) {
-    d->AddLine({x + a, y + b}, {x + f, y + g}, c, 1.55f);
-  };
-  auto box = [&](float a, float b, float w, float h, float radius = 2) {
-    u.outline({x + a, y + b, w, h}, c, radius, 1.5f);
-  };
-  auto circle = [&](float a, float b, float radius) {
-    d->AddCircle({x + a, y + b}, radius, c, 24, 1.5);
-  };
-  switch (i) {
-  case 0:
-    circle(-2, -2, 6);
-    circle(3, 3, 5);
-    break;
-  case 1:
-    box(-8, -5, 16, 10, 5);
-    d->AddCircleFilled({x, y}, 2, c);
-    break;
-  case 2:
-    for (int j : {-5, 0, 5}) {
-      line(-7, j, 7, j);
-      int k = j == 0 ? 3 : -3;
-      d->AddCircleFilled({x + k, y + j}, 2.25f, c);
-    }
-    break;
-  case 3:
-    box(-8, -6, 16, 12);
-    line(-5, 0, -2, 0);
-    line(1, -3, 1, 3);
-    break;
-  case 4:
-    box(-8, -7, 16, 14);
-    line(-5, -3, 4, -3);
-    line(-5, 0, 2, 0);
-    line(-5, 3, 3, 3);
-    break;
-  case 5:
-    box(-8, -7, 16, 14, 4);
-    line(-2, -2, 2, -2);
-    line(-4, 3, 4, 3);
-    break;
-  case 6:
-    box(-8, -7, 16, 14);
-    line(-3, -6, -3, 6);
-    line(-7, -2, 7, -2);
-    line(-7, 2, 7, 2);
-    break;
-  case 7:
-    line(-7, 6, -2, -6);
-    line(-2, -6, 3, 6);
-    line(-5, 1, 1, 1);
-    line(6, 0, 6, 6);
-    break;
-  case 8:
-    for (int j = 0; j < 3; j++)
-      circle(j * 5 - 5, 0, 3 + j);
-    break;
-  case 9:
-    box(-8, -7, 16, 14);
-    line(0, -8, 0, 8);
-    line(-5, -3, -3, -3);
-    line(3, 3, 5, 3);
-    break;
-  case 12:
-    box(-8, -6, 16, 13);
-    line(-8, -2, 8, -2);
-    break;
-  case 16:
-    box(-8, -7, 16, 14, 3);
-    line(-8, -2, 8, -2);
-    line(-4, 2, 4, 2);
-    break;
-  case 15:
-    box(-8, -7, 16, 14, 3);
-    line(-2, -6, -2, 6);
-    line(-6, -3, -4, -3);
-    line(-6, 0, -4, 0);
-    break;
-  case 14:
-    box(-9, -7, 18, 14, 4);
-    d->AddTriangleFilled({x - 2, y - 3.5f}, {x + 4, y}, {x - 2, y + 3.5f}, c);
-    break;
-  case 13:
-    for (int j : {-7, 1})
-      for (int k : {-7, 1})
-        box(j, k, 6, 6, 1);
-    break;
-  case 10:
-    line(-8, 1, -4, 1);
-    line(-4, 1, -1, -6);
-    line(-1, -6, 2, 6);
-    line(2, 6, 4, 0);
-    line(4, 0, 8, 0);
-    break;
-  default:
-    circle(0, 0, 7);
-    circle(0, 0, 3);
-    for (int k = 0; k < 8; k++) {
-      float a = k * .785398f;
-      line(6 * std::cos(a), 6 * std::sin(a), 8 * std::cos(a), 8 * std::sin(a));
-    }
-  }
+  static constexpr const char *keys[] = {"circle.dotted.and.circle",
+                                         "capsule",
+                                         "slider.horizontal.3",
+                                         "character.cursor.ibeam",
+                                         "text.rectangle",
+                                         "ellipsis.rectangle",
+                                         "tablecells",
+                                         "textformat",
+                                         "circle.overlapping.circles",
+                                         "rectangle.split.2x1",
+                                         "waveform.path.ecg",
+                                         "gearshape",
+                                         "macwindow",
+                                         "square.grid.2x2",
+                                         "play.rectangle",
+                                         "sidebar.left",
+                                         "macwindow",
+                                         "square.grid.3x3"};
+  static_assert(std::size(keys) == std::size(pages));
+  icons().draw(u, keys[i], {x - 10, y - 10, 20, 20}, c);
 }
 std::string lower(std::string s) {
   for (auto &c : s)
@@ -200,7 +117,7 @@ void sidebarContents(Context &u, Browser &b, Rect pane) {
   const Rect viewport = pane.inset(inset);
   auto filter = lower(b.search);
   std::vector<int> matches;
-  for (int i : {0, 13, 1, 2, 3, 4, 5, 6, 12, 14, 7, 8, 15, 16, 9, 10, 11})
+  for (int i : {0, 13, 1, 2, 3, 4, 5, 6, 12, 14, 7, 17, 8, 15, 16, 9, 10, 11})
     if (lower(std::string(pages[i].name) + " " + pages[i].keywords).find(filter) !=
         std::string::npos)
       matches.push_back(i);
@@ -310,6 +227,7 @@ void diagnostics(Context &u, Rect r, App &app) {
   item("Validation", "See Comparison for individual results");
 }
 } // namespace
+
 void App::draw() {
   windowAction = WindowAction::None;
   dragExclusions.clear();
@@ -372,6 +290,7 @@ void App::draw() {
     float x = layout.detail.x + 28, w = screen.x - x - 28;
     const float historyX = std::max(x, layout.toggle.max().x + 16);
     const float lift = std::round(13 * (1 - layout.fraction));
+    const float overlay = b.page == 17 ? iconLayout(u, layout.detail) : 0;
     NavigationAction navigationAction{};
     auto toolbar = [&](Rect bar) {
       bar.y -= lift;
@@ -381,7 +300,7 @@ void App::draw() {
       const float titleX = history.max().x + 16;
       strong(u, {titleX, bar.y + 20, x + w - titleX - 230, 41}, pages[b.page].name, 26);
       int mode = u.theme.dark;
-      if (segments(u, "appearance", {x + w - 156, bar.y + 28, 156, 27}, {"Light", "Dark"}, mode))
+      if (segments(u, "appearance", {x + w - overlay - 156, bar.y + 28, 156, 27}, {"Light", "Dark"}, mode))
         u.theme.dark = mode;
     };
     if (b.page == 16)
@@ -422,6 +341,8 @@ void App::draw() {
       playerPage(u, content);
     else if (b.page == 15)
       sidebarLab(u, content, layout);
+    else if (b.page == 17)
+      iconCatalogue(u, content);
     else if (b.page == 13)
       catalogue(u, content);
     else if (b.page == 11)
@@ -431,11 +352,13 @@ void App::draw() {
     b.navigate(navigationAction);
     separator(u, {x, screen.y - 37, w, 1});
     u.draw->AddCircleFilled({x + 4, screen.y - 18}, 3.5f, rgb(0x30b751), 16);
-    u.text({x + 14, screen.y - 35, w * .49f, 34}, graphicsAPI + "   ·   " + device, 11,
-           u.theme.muted());
+    u.text({x + 14, screen.y - 35, (w - overlay) * .49f, 34},
+           overlay > 0 ? graphicsAPI : graphicsAPI + "   ·   " + device, 11, u.theme.muted());
     std::string timing = "GPU  " + (gpu < 0 ? std::string("—") : number(gpu, 2) + " ms") +
                          "       " + number(ImGui::GetIO().Framerate, 0) + " fps";
-    u.text({x + w - 170, screen.y - 35, 175, 34}, timing, 11, u.theme.muted(), true);
+    u.text({x + w - 170 - overlay, screen.y - 35, 175, 34}, timing, 11, u.theme.muted(), true);
+    if (b.page == 17)
+      iconInspector(u);
     // The live detail scene is complete before the renderer samples it. The
     // comparison browser remains an isolated inspector for native images.
     b.nav.extendBackground = b.page != 9;

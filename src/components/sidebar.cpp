@@ -1,3 +1,4 @@
+#include <macui/icons.hpp>
 #include <macui/sidebar.hpp>
 #include <macui/geometry.hpp>
 #include <algorithm>
@@ -68,7 +69,14 @@ SidebarLayout Sidebar::layout(Context &u, const char *id, Rect b) {
       ImGui::IsKeyChordPressed(shortcut))
     expanded = !expanded;
   advance(u.time, u.theme.reduceMotion);
+  if (trailingOverlay) {
+    const float full = split();
+    const float left = b.max().x - std::round(full * float(position));
+    ImGui::PopID();
+    return {{left, b.y, full, b.h}, b, {}, float(position)};
+  }
   auto r = measure();
+  splitter = 0;
   toggleHit = u.hit("toggle", r.toggle, "button", expanded ? "Hide sidebar" : "Show sidebar");
   if (toggleHit.clicked) {
     expanded = !expanded;
@@ -79,6 +87,7 @@ SidebarLayout Sidebar::layout(Context &u, const char *id, Rect b) {
   if (expanded && position == 1 && r.pane.w > 0 && r.pane.h > 0) {
     Rect handle{r.detail.x - 3, r.pane.y, 7, r.pane.h};
     auto hit = u.hit("resize", handle, "splitter", "Sidebar width");
+    splitter = hit.id;
     if (hit.down || hit.over)
       ImGui::SetMouseCursor(ImGuiMouseCursor_ResizeEW);
     if (hit.down) {
@@ -105,23 +114,35 @@ void Sidebar::draw(Context &u, const char *id, const SidebarLayout &r,
                    const std::function<void(Rect)> &navigation, float detailInset) {
   ImGui::PushID(id);
   auto p = r.pane;
+  if (trailingOverlay)
+    ImGui::PushClipRect(r.detail.min(), r.detail.max(), true);
   if (r.fraction > 0 && p.w > 0 && p.h > 0) {
-    Glass material{p.x, p.y, p.w, p.h, 18.442f};
+    Glass material{p.x, p.y, p.w, p.h, trailingOverlay ? 26.f : 18.442f};
+    material.trailingSidebar = trailingOverlay;
     material.sidebar = true;
     if (extendBackground && !u.theme.opaque) {
-      material.mirrorX = r.detail.x + detailInset;
+      material.mirrorX = trailingOverlay ? p.x : r.detail.x + detailInset;
       material.blur = 32;
       material.saturation = 1;
     }
     u.glass(material);
-    if (u.theme.contrast)
-      u.outline(p, u.theme.ink(), 17);
+    if (u.theme.contrast) {
+      if (trailingOverlay)
+        u.draw->AddLine(p.min(), {p.x, p.max().y}, u.theme.ink(), 2);
+      else
+        u.outline(p, u.theme.ink(), 17);
+    }
     ImGui::PushClipRect(p.min(), p.max(), true);
     bool disabled = u.disabled;
     u.disabled |= !expanded;
     navigation(p);
     u.disabled = disabled;
     ImGui::PopClipRect();
+  }
+  if (trailingOverlay) {
+    ImGui::PopClipRect();
+    ImGui::PopID();
+    return;
   }
   auto button = r.toggle;
   // Float the toggle as soon as the receding rim reaches its hit area.
@@ -132,17 +153,14 @@ void Sidebar::draw(Context &u, const char *id, const SidebarLayout &r,
     plate.press = u.animate(ImGui::GetID("plate"), toggleHit.down);
     u.glass(plate);
   }
+  u.onGlass(toggleHit.id);
+  u.onGlass(splitter);
   if (toggleHit.over || toggleHit.down)
     u.fill(button, rgb(u.theme.dark ? 0xffffff : 0, toggleHit.down ? 44 : 20), 8);
   if (toggleHit.focus && ImGui::GetIO().NavVisible)
     u.outline(button.inset(-2), u.theme.accent, 9, 2);
-  // Independent vector drawing of the sidebar glyph.
-  float x = button.x + 8, y = button.y + 7;
-  auto ink = u.disabled ? u.theme.muted() : u.theme.ink();
-  u.outline({x, y, 18, 14}, ink, 3, 1.35f);
-  u.fill({x + 6, y + 1, 1, 12}, ink);
-  for (int i = 0; i < 3; i++)
-    u.fill({x + 2, y + 3 + i * 3, 2, 1}, ink);
+  icons().draw(u, "sidebar.squares.left", {button.x + 6, button.y + 3, 22, 22},
+               u.disabled ? u.theme.muted() : u.theme.ink());
   if (toggleHit.over)
     tooltip(u, button, expanded ? "Hide sidebar" : "Show sidebar");
   ImGui::PopID();

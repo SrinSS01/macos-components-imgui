@@ -1,0 +1,37 @@
+{
+  "reference": {
+    "file": "subtitles-hover.png",
+    "sha256": "ec7a6d43551a571379a297e910a9c03059fa5d334852b0b4c966a3c8d2a254b9",
+    "profile": "untagged assumed sRGB",
+    "metadata": {}
+  },
+  "native_origin": [
+    106,
+    116
+  ],
+  "candidate_origin": [
+    1730,
+    947
+  ],
+  "status": "validation pending",
+  "subtitles": {
+    "width": 81,
+    "height": 36,
+    "changed_pixels": 679,
+    "absolute_sum": 46057,
+    "mae": 5.264860539551898,
+    "max_abs": 123,
+    "ssim": 0.8620675511053095,
+    "delta_e_2000_median": 0.0,
+    "delta_e_2000_mean": 1.77791707739765,
+    "delta_e_2000_p95": 13.308423099711705,
+    "delta_e_2000_max": 38.38372125338879,
+    "edge_max_px": 2.0,
+    "edge_p95_px": 1.0
+  },
+  "limitations": [
+    "Native build and scale unconfirmed",
+    "Panel-only comparison",
+    "Only the subtitle hover has a native reference"
+  ]
+}

@@ -197,8 +197,12 @@ EM_JS(void, setCursor, (const char *name), {
   Module.canvas.style.cursor = UTF8ToString(name);
 });
 EM_JS(void, writeClipboard, (const char *text), {
-  if (navigator.clipboard)
-    navigator.clipboard.writeText(UTF8ToString(text)).catch(() => {});
+  const value = UTF8ToString(text);
+  const manual = () => window.prompt("Copy this text", value);
+  if (navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard.writeText(value).catch(manual);
+  else
+    manual();
 });
 
 void initInput() {

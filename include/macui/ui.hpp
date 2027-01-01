@@ -64,6 +64,13 @@ struct Context {
   void text(Rect, const std::string &, float size = 13, Color col = 0, bool center = false,
             float offset = 0, bool systemKerning = false);
   void glass(Glass);
+  // Register raw pointer regions in paint order. Call every frame, even
+  // without an event. hit() already does this for standard controls.
+  bool pointerAvailable(const char *id);
+  // Associate a hit registered before its own glass with the foreground.
+  void onGlass(ImGuiID id);
+  // For custom opaque fallbacks. glass() registers its own barrier.
+  void glassBarrier(Glass, bool fallback = true);
   bool button(const char *, Rect, const std::string &, Style = Style::Standard);
   bool toggle(const char *, Rect, bool &, ControlSize = ControlSize::Regular);
   bool menu(const char *, Rect, const std::vector<std::string> &, int &);
@@ -74,6 +81,20 @@ struct Context {
 
 private:
   void startFrame(double seconds, ImDrawCallback glass);
+  void advanceInput(bool consecutive);
+  struct Target {
+    ImGuiID window;
+    std::size_t layer;
+  };
+  struct Surface {
+    ImGuiID window;
+    ImVec2 lo, hi;
+    Glass shape;
+    bool fallback;
+  };
+  std::vector<Surface> surfaces;
+  std::unordered_map<ImGuiID, Target> targets, previous;
+  std::unordered_map<ImGuiID, std::size_t> front;
   int frame = -1;
   bool attached = false;
   ImVec2 origin{};

@@ -206,19 +206,22 @@ int render(Context &u, Rect host, const Layout &layout, const Transition &motion
     u.fill(host, rgb(dark ? 0x131414 : 0xb6b6b6, std::lround((dark ? 142 : 158) * pose.veil)));
   const int firstVertex = u.draw->VtxBuffer.Size;
   Glass g{surface.x, surface.y, surface.w, surface.h, corner};
+  g.dialog = true;
   if (u.glassCallback) {
     g.scale = pose.scale;
-    g.dialog = true;
     g.lens = 0;
     g.blur = 40;
     g.shadow = dark ? .50f : .22f;
     g.opaque = u.theme.contrast;
     u.glass(g);
   } else {
+    u.glassBarrier(g);
     superellipse(u.draw, surface.inset(-1), rgb(0, dark ? 255 : 40), corner + 1, exponent);
     superellipse(u.draw, surface, rgb(dark ? 0x646565 : 0xf0f0f0), corner, exponent);
     superellipse(u.draw, surface.inset(1), rgb(dark ? 0x1a1a1a : 0xdcdcdc), corner - 1, exponent);
   }
+  u.onGlass(cancel.id);
+  u.onGlass(action.id);
   Color ink = u.theme.contrast ? rgb(dark ? 0xffffff : 0) : rgb(dark ? 0xe0e0e0 : 0x252525);
   const float top = r.y + 20;
   Rect viewport{r.x + 16, top, r.w - 22, layout.action.y - 16 - top};

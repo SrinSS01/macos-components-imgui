@@ -109,3 +109,24 @@ ctest --test-dir build -R sidebar --output-on-failure
 ```
 
 The dashboard accepts `--sidebar open`, `closed`, `expand` and `collapse`. The last two start a transition on frame two. With a frame limit the host uses a 60 Hz simulation clock. Add `--gate` to the replay command for a failing exit status on measured differences.
+
+## Flush trailing inspector
+
+Use the same sidebar for a full-height overlay like the Icons inspector. Keep the instance between frames. Set `expanded` from a host button or a selection. The pane slides across the detail without shifting its layout.
+
+```cpp
+inspector.trailingOverlay = true;
+inspector.width = 292;
+auto layout = inspector.layout(ui, "details", host);
+drawDocument(ui, layout.detail);
+inspector.draw(ui, "details", layout, [&](MacUI::Rect pane) {
+  if (ui.button("close", {pane.max().x - 80, pane.y + 20, 60, 28}, "Done"))
+    inspector.expanded = false;
+});
+```
+
+### Glass and input
+
+MacUI resolves pointer input against the previous displayed frame's clipped glass silhouettes. Draw content first, then submit its overlay, then place controls on that overlay. Stable IDs keep controls in the right layer. A covered MacUI target in the same window and context cannot begin a click through the glass. Empty corners, shadows and the soft tail beyond a fixed scroll header remain interactive. Active drags retain their capture. ImGui handles separate popup windows.
+
+For custom pointer handling, call `ui.pointerAvailable("region")` every frame at the region's layer and gate raw mouse events on its result. If registering a hit before drawing its own glass, call `ui.onGlass(hit.id)` immediately after the surface. An opaque replacement drawn outside `ui.glass` can register its footprint with `ui.glassBarrier(shape)`. Host event handlers and ordinary ImGui widgets that bypass MacUI need their own routing.

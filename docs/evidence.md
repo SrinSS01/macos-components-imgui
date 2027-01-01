@@ -140,3 +140,60 @@ The [60 Hz Vulkan replay](../tests/visual/dialog/motion.json) peaked at 264 px a
 **N42 · Dialog response latency, 2026-12-29.** On the same Mac an instrumented live Vulkan showcase logged the glass commands submitted on Open dialog release and Escape. Both repetitions previously emitted no popup on release and a fully opaque panel on Escape. A ScreenCaptureKit run also showed a clear frame before the first moving panel. Recording caused stalls over 100 ms, so the capture cannot establish a repeatable display latency. With the input handled before painting, both repetitions submitted the opening panel on release (opacity 0.156 and 0.159) and began fading on Escape (0.957 and 0.952). This measures renderer output, excluding the display queue.
 
 The deterministic replay includes both release frames. It submits the first sample one frame earlier, keeping N41's curves. The presentation estimate uses one interval at 60 Hz. Against the native trace, maximum width differences at submission time are 6.99 px entering and 2.66 px leaving. At the modeled presentation times they are 1.00 and 0.97 px. The model is a scheduling choice. Actual presentation time and end-to-end parity remain unverified.
+
+## Icon catalogue, 25F84
+
+**Observed** on macOS 26.5.2 with SDK 26.5. The [index generator](../tools/icons/index.py) gathered 8,907 system entries. The [AppKit probe](../tools/icons/probe.mm) produced nonempty pixels for those entries and 970 aliases at 32 and 94 px, using a reference-only AppKit rasterizer. See the [audit](../reference/icons/audit.json) and [scope](icons.md). The application lookup uses installed paths because bundle-ID lookup missed News and Image Playground on this host.
+
+**Verified source mappings** include all 36 Music Craft IconGlyph specifications and literal shortcut characters. **Inferred** system equivalents for custom paths are labelled in the inspector. Motion and the resize grip use Forma drawings indexed under project labels. No binary extraction, asset export or claim of comprehensive private app coverage is involved.
+
+**Portable rendering.** The supplied Apple Music lyrics image informs the flush right edge and straight inner divider. The trailing material reuses the measured leading sidebar model with reversed incident-light direction and dispersion on the local refracted ray. Those adaptations are inferred. Repeating the 18 leading-sidebar cases produced the same metrics as the [existing report](../tests/visual/sidebar/current/metrics.json). There is no matched native capture for the trailing pane. A 600 × 400 CC0 image imported as an icon preserved its 3:2 aspect in both desktop grid and inspector. A synthetic RGBA unit test covers placement, mask tint and alpha.
+
+### Forma Symbols 1.0.0
+
+**Supplied sources.** SF Recreate provided five TrueType fonts and a JSON catalogue. [The importer](../tools/icons/forma.py) verifies the private-use sequence U+E000 through U+E31E and unique identifiers. It reads neither the system SVGs nor any Apple font. The [checksums](../src/icons/forma/SHA256SUMS) identify the exact inputs embedded in this build. The supplied documentation describes the designs as independent. Their provenance and distribution rights have not been independently verified.
+
+**Verified here.** The desktop [render test](../tests/unit/icons.cpp) requires nonempty, unclipped FreeType output at 18, 36 and 104 px for every combination of 799 names and five weights. It checks that the minus glyph accumulates more ink at each heavier weight. The [catalogue test](../tests/unit/icon_index.cpp) covers 568 resolved SF identifiers, including 19 [renamed entries](../src/icons/forma/redirects.inc) matched through the existing alias snapshot. All 110 showcase and 44 Music Craft uses have a Forma preview. Matching names do not imply matching artwork.
+
+**Measured differences.** The [TV hover test](../tests/visual/tv_hover.py) uses the original 81 × 36 px panel. Regular at 18 px for both icons gave SSIM 0.81909 and MAE 6.53. Light at 18 px for captions and 16 px for audio gave SSIM 0.86207 and MAE 5.26. Both end-cap hover tests passed. The prior custom glyphs achieved 0.94499 SSIM and remain the closer visual match in this comparison. The [volume crop](../tests/visual/tv_volume.py) measured 0.99858 SSIM, and subtitle and audio [menu panels](../tests/visual/tv_menus.py) measured 0.95562 and 0.97136 respectively. Repeating the 18 sidebar cases produced byte-identical metrics to the previous report. No equivalence to Apple's symbol rendering is claimed.
+
+### Local SVG edition
+
+**Input.** The supplied SF Recreate match report lists macOS 26.5.2, 24 pt, medium scale and monochrome rendering. Its direct, alias, solid, composed, rotated and Forma labels are source metadata. The former local build step required all five directories to have the same 799 names as the embedded font. There are 3,995 files and 3,991 distinct SVG strings. Identical strings across weights account for the difference.
+
+**Implementation.** The former local SVG renderer used the supplied view boxes and line, quadratic and cubic paths. The build stores coordinates in 1/16 viewBox units for rendering and preserves the unmodified XML separately for copying. The common 32 pt cell for the 24 pt exports is an application layout choice. Wider or taller view boxes scale down uniformly. The source switch leaves weights, aliases and visible selection intact.
+
+**Verified.** All 3,995 supplied SVG files round-tripped through the generated table unchanged. The [raster test](../tests/unit/icons.cpp) rendered each at 18, 36 and 104 px and checked separate SVG and Forma cache entries. In Chromium WebGPU the [clipboard test](../tests/web/icons.cjs) selected Bold, searched for U+E0CA, switched to SVG, copied the exact original XML for `square.and.arrow.up` and returned to the Bold C++ example. The desktop and WebAssembly reference builds contained every unique SVG string. The installed SDK archive contained none. This verifies coverage and source selection. Native pixel equivalence remains untested for the SVG renderer.
+
+
+### Forma Symbols 2.0.0 and paired SVGs
+
+**Input.** The supplied system catalogue contains 8,533 canonical names and 208 aliases. Its final 7,734 names matched the entire [former SF Symbols gap list](../reference/icons/name-only-sf-symbols.txt) in order. The original 799 assignments were unchanged. Each supplied TrueType face maps the 8,533 code points to distinct glyphs. The source reports macOS 26.5.2 for the SVG export. The developer's local reference files are required to rebuild this edition.
+
+**Verified locally.** The desktop and web generated data and metadata were byte-identical. The five source TTF files matched their embedded payload. Decompressing each of the 42,665 SVG sources returned its original bytes. [Index tests](../tests/unit/icon_index.cpp) cover the U+F8FF to U+F0000 transition and the last code point U+F0854. [Raster tests](../tests/unit/icons.cpp) passed at 18, 36 and 104 pixels for both sources in every weight.
+
+**Comparison.** A local measurement compared the two atlas masks at 36 px. For each of 42,665 pairs, the sum of absolute alpha differences divided by the sum of SVG alpha averaged 1.043%. The maximum was 8.667% for Medium `squareshape.split.2x2.dotted.inside.and.outside`. These measurements compare the two supplied representations. They do not establish native pixel equivalence. The [TV panel replay](../tests/visual/tv_hover.py) passed the hover footprint checks. Compared with the earlier Forma 1.0 panel, SSIM against the native crop went from 0.86207 to 0.84831 and MAE went from 5.265 to 5.177. This panel remains below the fidelity target.
+
+### Embedded Forma catalogue
+
+The paired test above established the same name coverage and similar rasterization. The font path already drew every icon. Removing the second renderer also removed the SVG source switch, XML copy action, and build-time dependency on the SVG directory. The adjacent SF Recreate sources were left intact.
+
+The [measured height table](../reference/icons/forma2-tall.tsv) records 748 names with a tall frame in at least one weight. For each 24 pt source, use the original canvas height if it exceeds both the horizontal advance and 32 pt. Otherwise use 32 pt as the minimum. These measurements preserve the previous fit for all 42,665 combinations. The font advance supplies the width. Recheck this table if the source metrics change.
+
+**Regression check.** A local replay concatenated the 8-bit alpha planes of the Forma atlas in catalogue order, then Light through Bold, then 18, 36 and 104 px, row-major without texture padding. All 127,995 renders produced the same combined SHA-256 before and after the change, `f9dbbdbcdb2f00d6078c3aa5889645083bcd65957416f7790539416bb5a31f8b`. The resting, audio-hover and subtitles-hover TV captures were also byte-identical to the previous Forma 2.0 captures. This comparison checks the retained font renderer against itself across builds. Small raster differences from the former SVG mode remain.
+
+**Size.** Measured local Release outputs in bytes, with the same five fonts. Sizes exclude separate web assets, HTTP compression and build intermediates.
+
+| Output | Both formats | Fonts only | Reduction |
+| --- | ---: | ---: | ---: |
+| Desktop showcase | 91,059,344 | 29,547,792 | 67.55% |
+| WebAssembly module | 90,350,415 | 28,904,869 | 68.01% |
+| Local reference archive | 90,334,720 | 28,484,624 | 68.47% |
+
+### Full catalogue in the SDK
+
+**Verified locally.** The Forma 2.0 importer matched all five source TTFs, 8,533 names and 208 aliases. Desktop, web and a clean Release build with binary embedding disabled each produced the same concatenated font bytes. The portable C++20 path embeds the bytes in chunks. An independent CMake consumer linked against the installed SDK, checked the catalogue size and drew the final Bold symbol, `zzz` (U+F0854).
+
+With CI mode enabled, all 20 desktop CTest cases passed, including the Vulkan fixture. The clean portable build passed both icon tests and the installed example. The SDK's rasterized alpha masks for 8,533 symbols × 5 weights × 3 sizes (18, 36 and 104 px) matched the earlier local Forma 2.0 build. The SHA-256 of the concatenated 127,995 masks was `f9dbbdbcdb2f00d6078c3aa5889645083bcd65957416f7790539416bb5a31f8b`. The three video control fixtures (rest, audio hover and subtitle hover) were byte-identical to that build. These comparisons measure regression against the previous renderer. They do not establish fidelity to native macOS glyphs.
+
+Chromium with SwiftShader WebGPU passed the [browser test](../tests/web/icons.cjs), including U+F0854 search, name and Bold C++ copy, and project usage lookup. The desktop, web and installed SDK font notices matched the source.

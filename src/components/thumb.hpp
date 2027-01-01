@@ -68,6 +68,7 @@ inline void drawThumb(Context &ui, Thumb kind, Rect r, Color rest, float a, floa
     g.tint[1] = c.y;
     g.tint[2] = c.z;
     ui.glass(g);
+    ui.onGlass(ImGui::GetItemID());
   } else {
     ui.fill(r, rest, r.h / 2);
   }

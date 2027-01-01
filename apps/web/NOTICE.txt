@@ -1,7 +1,7 @@
 MacUI browser showcase
 
-Dear ImGui and Inter notices accompany this build in ImGui-LICENSE.txt and
-Inter-LICENSE.txt.
+Dear ImGui, Inter and Forma Symbols notices accompany this build in
+ImGui-LICENSE.txt, Inter-LICENSE.txt and FormaSymbols-NOTICE.txt.
 
 Portions of this software are copyright © 2024 The FreeType Project
 (https://freetype.org/). All rights reserved.

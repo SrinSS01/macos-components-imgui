@@ -118,7 +118,8 @@ void scroll(Context &u, const char *id, Rect r, float height, ScrollState &s,
     return;
   ImGui::PushID(id);
   float limit = std::max(0.f, height - r.h);
-  if (ImGui::IsMouseHoveringRect(r.min(), r.max()) && ImGui::GetIO().MouseWheel) {
+  if (u.pointerAvailable("##wheel") && ImGui::IsMouseHoveringRect(r.min(), r.max()) &&
+      ImGui::GetIO().MouseWheel) {
     float wheel = ImGui::GetIO().MouseWheel;
     if (u.theme.reduceMotion)
       s.y -= wheel * 32;
@@ -364,8 +365,8 @@ int commands(Context &u, const char *id, Rect r, const std::vector<Command> &ite
   ImGui::PushID(id);
   bool show = false;
   if (contextMenu)
-    show =
-        !u.disabled && ImGui::IsMouseHoveringRect(r.min(), r.max()) && ImGui::IsMouseClicked(1);
+    show = u.pointerAvailable("##context") && !u.disabled && ImGui::IsWindowHovered() &&
+           ImGui::IsMouseHoveringRect(r.min(), r.max()) && ImGui::IsMouseClicked(1);
   else {
     auto hit = u.hit("pull", r, "menu button", id);
     show = hit.clicked;

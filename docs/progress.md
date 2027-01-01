@@ -148,3 +148,38 @@ The input-frame retest found a one-frame delay in both directions. The popup and
 ## Borderless desktop corners, 2026-12-29
 
 The showcase requests DWM corners on Windows 11 and uses X Shape or an antialiased Wayland mask on Linux. See [platform behavior](platforms.md#borderless-showcase). Zig 0.14.1 cross-compiled the SDL host and platform adapters to x86-64 Windows and Linux object files. Both new shaders passed spirv-val. A temporary Vulkan test host on macOS exercised swapchain recreation with postmultiplied alpha and tested both shader blend modes by framebuffer readback. Maximum alpha error against analytic coverage was under one 8-bit step at radii 5, 12 and 24 px. The unit test checks region coverage, symmetry and reset. Native Windows and Linux linking, composition, display scaling and input passthrough still need on-device checks.
+
+## Icons
+
+The [Icons showcase page](icons.md) links Forma drawings to project uses, with filtering, copy actions and a flush glass inspector. The supplied Forma family carries a copyright notice. Distribution rights still require confirmation. Native lookup is confined to the inventory probe. Use `python3 tools/icons/index.py --check` on 25F84 to check for drift.
+
+The [sidebar](sidebar.md) supports a trailing overlay with the detail layout preserved. Pointer occlusion runs across MacUI glass surfaces and opaque fallback paths. Tests cover overlapping and clipped surfaces, the merged neck, arrows, foreground interaction and dismissal. Exact right-pane material fidelity remains unverified.
+
+### Forma Symbols
+
+The [icon library](icons.md) embeds the five supplied TrueType faces, 799 canonical names and 208 aliases. The sidebar, window grip, glass transport and player use the same renderer as the catalogue. The desktop suite passed 20/20, including all 11,985 weight and size rasterizations. A separately installed SDK consumer drew a Medium speaker. The Chromium WebGPU test switched from Regular to Bold, checked the copied C++ calls, and searched by code point and project use. [Measurement notes](evidence.md#forma-symbols-100) record the difference from the old player glyphs. Windows, Linux and other browsers still need native checks.
+
+### SVG comparison (historical)
+
+The earlier local showcase could switch between Forma and the supplied SF Recreate SVG tree at all five weights. The public image pack API, icon file picker, drop import and command-line loading have been removed. The desktop icon test checks both editions when the local reference tree is available. See [setup and scope](icons.md#build-and-installation).
+
+### Artwork-only catalogue
+
+Forma 1.0 used one set of 799 icons across both editions. The [index test](../tests/unit/icon_index.cpp) checks unique names, resolvable artwork, category membership and all 154 project uses. The macOS research snapshot is no longer embedded in the showcase.
+
+
+### Paired Forma 2.0 system edition (historical)
+
+The [local reference target](icons.md#build-and-installation) previously embedded the updated five TTFs and 42,665 SVGs from the adjacent SF Recreate system build. Both views used the same 8,533 names and preserved weight and selection when switching. All previously missing SF Symbols now have paired artwork. CI and the installed SDK initially kept the parametric 799-icon family because the updated fonts and SVGs contain system artwork. Desktop CTest passed 20/20. The portable icon tests and the installed SDK consumer passed independently. See [measurement details](evidence.md#forma-symbols-200-and-paired-svgs).
+
+The Chromium WebGPU [clipboard test](../tests/web/icons.cjs) found `zzz` by U+F0854, copied the original Bold SVG, and returned to its Bold C++ call without losing the selection. Project use searches also passed. Native Windows and Linux builds remain untested for this edition.
+
+### Embedded Forma catalogue (historical)
+
+The local catalogue now uses the five Forma 2.0 TrueType faces for all 8,533 names. The source switch and XML copy action have been retired. Name and C++ copying remain available. An import with only the TTFs and catalogue JSON from SF Recreate reproduced the full build inputs. The [regression check and size comparison](evidence.md#embedded-forma-catalogue) cover the unchanged glyph output and the smaller desktop and WebAssembly binaries. See [build options](icons.md#build-and-installation) for the local and portable targets.
+
+### Full catalogue in the SDK and both showcases
+
+The standard `macui` target now contains 8,533 Forma Symbols in five weights. Desktop, web and installed SDK consumers all use the same catalogue. The original 799 assignments are preserved. A separate reference build and an external SF Recreate directory are no longer required. See the [SDK example and catalogue](icons.md).
+
+Local verification covered the macOS desktop tests, an independent consumer of the installed Release SDK and Chromium WebGPU. The [render comparison](evidence.md#full-catalogue-in-the-sdk) covers all five weights. Native Windows, Linux and hosted build jobs remain unverified. No deployment was performed.

@@ -13,6 +13,9 @@ public:
   bool expanded = true;
   float width = 226, minimum = 140, maximum = 360, minimumDetail = 320;
   bool extendBackground = true;
+  // Flush trailing inspector. The host owns the open/close affordances.
+  // detail remains the full host. Glass blocks covered MacUI targets.
+  bool trailingOverlay = false;
   // Leftmost toggle origin relative to bounds, including while collapsed.
   ImVec2 toggleOrigin{14, 25};
   // Zero leaves application-level shortcut handling to the caller.
@@ -31,6 +34,7 @@ private:
   double origin = 0, start = 1, startVelocity = 0, position = 1, velocity = 0;
   float grab = 0;
   Hit toggleHit{};
+  ImGuiID splitter{};
 };
 
 // Draw one selectable row. The icon callback receives its center and ink.

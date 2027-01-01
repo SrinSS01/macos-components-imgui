@@ -57,6 +57,8 @@ struct Glass {
   // Second draw only, following the identical dialog pass and its foreground
   // mesh. Blend its saved backdrop back over the group without a second copy.
   float dialogFade{};
+  // A flush trailing sidebar samples nearby light on its left.
+  bool trailingSidebar{};
 };
 
 #ifndef __EMSCRIPTEN__

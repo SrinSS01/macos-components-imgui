@@ -2,7 +2,7 @@
 #include "popup.hpp"
 #include "thumb.hpp"
 #include "traffic.hpp"
-#include "player_icons.hpp"
+#include <macui/icons.hpp>
 #include "field_tracks.hpp"
 #include <cmath>
 #include <cstdio>
@@ -73,6 +73,7 @@ struct Overlay {
       g.lens = r.h / 2;
       u.glass(g);
     } else {
+      u.glassBarrier({r.x, r.y, r.w, r.h, r.h / 2});
       u.fill(r, rgb(press > 0 ? 0x656569 : 0x303035, unsigned(opacity * 255)), r.h / 2);
     }
     if (u.theme.contrast)
@@ -90,12 +91,12 @@ struct Overlay {
     float press = feedback(h);
     if (group || press > .004f)
       surface(r, press, group && !utility);
+    u.onGlass(h.id);
     return h;
   }
   // The hit cells tile the entire pill. The circular hover and glyph share
   // the center of the corresponding end cap, independent of the cell width.
-  template <class Icon>
-  bool panelButton(const char *key, const char *label, Rect cell, bool trailing, Icon icon) {
+  bool panelButton(const char *key, const char *label, Rect cell, bool trailing, const char *icon) {
     auto h = u.hit(key, cell, "button", label);
     float press = feedback(h);
     float radius = cell.h * .5f;
@@ -107,114 +108,59 @@ struct Overlay {
     if (hover > .004f)
       u.draw->AddCircleFilled({x, y}, radius, white(hover * (18.f / 175.f)), 48);
     float ink = u.theme.contrast ? 1.f : std::lerp(.60f, .95f, std::min(1.f, hover));
-    icon(u.draw, x, y, white(ink));
+    // The two footer controls have different optical widths at a common em.
+    const bool audio = std::string_view(icon) == "waveform.circle";
+    const bool footer = audio || std::string_view(icon) == "captions.bubble";
+    float em = audio ? 16.f : 18.f;
+    icons().draw(u, icon, {x - em / 2, y - em / 2, em, em}, white(ink),
+                 footer && !u.theme.contrast ? IconWeight::Light : IconWeight::Regular);
     return h.clicked;
   }
   void play(float x, float y, float size, bool poster) {
     Rect r{x - size / 2, y - size / 2, size, size};
     if (control("play", p.playing ? "Pause" : "Play", r, poster).clicked)
       p.togglePlayback();
-    if (p.playing) {
-      float k = cinema() ? size / (desktop ? 36.f : 32.f) : 1.f;
-      for (float a : {-5.f, 1.f})
-        u.fill({x + k * a, y - 6 * k, 4 * k, 13 * k}, transportInk(), k);
-    } else {
-      if (cinema()) {
-        // Rounded triangle with the optical center shifted toward the tip.
-        auto d = u.draw;
-        if (desktop) {
-          d->PathArcTo({x - 11.5f, y - 16.3f}, 3.5f, 3.14159f, 5.236f, 10);
-          d->PathArcTo({x + 17, y}, 3.1f, -1.0472f, 1.0472f, 10);
-          d->PathArcTo({x - 11.5f, y + 16.3f}, 3.5f, 1.0472f, 3.14159f, 10);
-          d->PathFillConvex(transportInk());
-          return;
-        }
-        const float k = size / 64.f;
-        d->PathArcTo({x - 9 * k, y - 12 * k}, 3 * k, 3.14159f, 5.236f, 10);
-        d->PathArcTo({x + 12 * k, y}, 3 * k, -1.0472f, 1.0472f, 10);
-        d->PathArcTo({x - 9 * k, y + 12 * k}, 3 * k, 1.0472f, 3.14159f, 10);
-        d->PathFillConvex(white());
-        return;
-      }
-      float k = poster ? size / 60.f : .56f;
-      if (poster)
-        x += k;
-      else {
-        x -= .5f;
-        y += .5f;
-      }
-      auto d = u.draw;
-      d->PathLineTo({x - 7 * k, y - 11 * k});
-      d->PathLineTo({x + 12 * k, y - k});
-      d->PathLineTo({x + 12 * k, y + k});
-      d->PathLineTo({x - 7 * k, y + 11 * k});
-      d->PathLineTo({x - 8 * k, y + 10 * k});
-      d->PathLineTo({x - 8 * k, y - 10 * k});
-      d->PathFillConvex(white());
-    }
+    // Size the Forma em from the measured 40 pt desktop play glyph
+    // (632 units high). A whole, even em avoids half-pixel texture sampling.
+    float em = cinema() ? (desktop ? 64.f : size * .75f) : poster ? size * .58f : 20.f;
+    icons().draw(u, p.playing ? "pause.fill" : "play.fill", {x - em / 2, y - em / 2, em, em},
+                 transportInk());
   }
   void skip(float x, float y, int dir) {
     if (control(dir < 0 ? "back" : "forward",
                 dir < 0 ? "Back 15 seconds" : "Forward 15 seconds", {x - 14, y - 14, 28, 28})
             .clicked)
       p.seek(p.position + 15 * dir);
-    auto d = u.draw;
-    d->PathArcTo({x + .5f, y + 1}, 5.9f, dir < 0 ? -1.45f : -1.03f, dir < 0 ? 4.15f : 4.58f,
-                 26);
-    d->PathStroke(white(), 1.3f);
-    d->AddTriangleFilled({x + dir * 3, y - 5}, {x - dir * 1, y - 7.6f}, {x - dir * 1, y - 2.4f},
-                         white());
-    u.text({x - 7, y - 5, 15, 12}, "15", 7, white(), true);
+    icons().draw(u,
+                 dir < 0 ? "15.arrow.trianglehead.counterclockwise"
+                         : "15.arrow.trianglehead.clockwise",
+                 {x - 10, y - 10, 20, 20}, white());
   }
   void skipTen(float x, float y, int dir, float size = 48) {
     if (control(dir < 0 ? "back" : "forward",
-                dir < 0 ? "Back 10 seconds" : "Forward 10 seconds", {x - size / 2, y - size / 2, size, size},
-                true)
+                dir < 0 ? "Back 10 seconds" : "Forward 10 seconds",
+                {x - size / 2, y - size / 2, size, size}, true)
             .clicked)
       p.seek(p.position + 10 * dir);
-    auto d = u.draw;
-    if (desktop) {
-      const auto c = transportInk();
-      x += .3f;
-      d->PathArcTo({x, y}, 13.05f, dir < 0 ? -1.46f : -1.02f,
-                   dir < 0 ? 4.16f : 4.60f, 56);
-      d->PathStroke(c, 2.35f);
-      // Rounded arrowhead, with the point tangent to the top of the ring.
-      float left = dir < 0 ? 1.f : -1.f;
-      auto pt = [&](float dx, float dy) { return ImVec2{x + left * dx, y - 13 + left * dy}; };
-      d->PathLineTo(pt(1.6f, -4));
-      d->PathLineTo(pt(2.5f, -3.8f));
-      d->PathLineTo(pt(2.5f, 3.7f));
-      d->PathLineTo(pt(1.6f, 4));
-      d->PathLineTo(pt(-3.4f, .6f));
-      d->PathLineTo(pt(-3.4f, -.6f));
-      d->PathFillConvex(c);
-      // Draw the numerals as centerlines to avoid font-dependent alignment.
-      d->PathLineTo({x - 6.9f, y - 3});
-      d->PathLineTo({x - 4.3f, y - 5});
-      d->PathLineTo({x - 4.3f, y + 5.4f});
-      d->PathStroke(c, 1.9f);
-      d->PathEllipticalArcTo({x + 3.1f, y}, {3.15f, 4.65f}, 0, 0, 6.283185f * 31 / 32, 31);
-      d->PathStroke(c, 1.9f, ImDrawFlags_Closed);
-      return;
-    }
-    d->PathArcTo({x, y + 1}, 12, dir < 0 ? -1.5f : -1.08f, dir < 0 ? 4.22f : 4.64f, 40);
-    d->PathStroke(white(), 2.3f);
-    d->AddTriangleFilled({x + dir * 5, y - 11}, {x - dir * 2, y - 16}, {x - dir * 2, y - 6},
-                         white());
-    u.text({x - 10, y - 8, 20, 18}, "10", 12, white(), true);
+    float em = desktop ? 38.f : 34.f;
+    icons().draw(u,
+                 dir < 0 ? "10.arrow.trianglehead.counterclockwise"
+                         : "10.arrow.trianglehead.clockwise",
+                 {x - em / 2, y - em / 2, em, em}, transportInk());
   }
   void fullscreen(Rect bounds) {
     if (!p.allowExpand)
       return;
-    auto action = control("expand", p.expanded ? "Exit full screen" : "Full screen",
-                          bounds, true, true);
+    auto action =
+        control("expand", p.expanded ? "Exit full screen" : "Full screen", bounds, true, true);
     if (action.clicked) {
       p.mini = false;
       p.expanded = !p.expanded;
     }
-    detail::player::fullscreen(u.draw, bounds.x + bounds.w / 2, bounds.y + bounds.h / 2,
-                               p.expanded, utilityInk());
+    icons().draw(u,
+                 p.expanded ? "arrow.down.right.and.arrow.up.left"
+                            : "arrow.up.left.and.arrow.down.right",
+                 bounds.inset(8), utilityInk());
   }
   void panel(Rect r, bool &overPanel) {
     if (ImGui::IsMouseHoveringRect(r.min(), r.max())) {
@@ -227,7 +173,7 @@ struct Overlay {
     const bool captions = kind == TrackKind::Subtitles;
     const char *key = captions ? "captions" : "audio";
     bool opening = panelButton(key, captions ? "Subtitles" : "Audio options", button,
-                               !captions, captions ? detail::player::subtitles : detail::player::audio);
+                               !captions, captions ? "captions.bubble" : "waveform.circle");
     if (opening)
       ImGui::OpenPopup(key);
     if (!ImGui::IsPopupOpen(key))
@@ -342,7 +288,7 @@ struct Overlay {
     }
   }
   void shareMenu(Rect button) {
-    bool opening = panelButton("share", "Share", button, true, detail::player::share);
+    bool opening = panelButton("share", "Share", button, true, "square.and.arrow.up");
     if (opening)
       ImGui::OpenPopup("share");
     if (!ImGui::IsPopupOpen("share"))
@@ -358,7 +304,8 @@ struct Overlay {
       ImGui::SetClipboardText(timestamp(p.position, p.duration >= 3600).c_str());
   }
   void playbackMenu() {
-    bool opening = !u.disabled && ImGui::IsWindowHovered() && ImGui::IsMouseClicked(1) &&
+    bool opening = u.pointerAvailable("picture") && !u.disabled && ImGui::IsWindowHovered() &&
+                   ImGui::IsMouseClicked(1) &&
                    ImGui::IsMouseHoveringRect(video.min(), video.max());
     if (opening)
       ImGui::OpenPopup("playback");
@@ -404,7 +351,7 @@ struct Overlay {
     Rect group{r.x + 40, y - 17, 69, 34};
     panel(group, overPanel);
     if (panelButton("mini", "Picture in picture", {group.x, group.y, 35, 34}, false,
-                    detail::player::pictureInPicture)) {
+                    "pip.enter")) {
       p.mini = true;
       p.expanded = false;
     }
@@ -416,9 +363,7 @@ struct Overlay {
     panel(volume, overPanel);
     slider({volume.x + 13, y - 2, 92.5f, 4}, true);
     if (panelButton("mute", p.muted ? "Unmute" : "Mute", {volume.max().x - 34, y - 17, 34, 34},
-                    true, [&](ImDrawList *draw, float cx, float cy, Color ink) {
-                      detail::player::speaker(draw, cx, cy, p.muted ? 0 : p.volume, ink);
-                    }))
+                    true, volumeIcon()))
       toggleMute();
   }
   void tvFooter(Rect r, bool &overPanel) {
@@ -466,8 +411,7 @@ struct Overlay {
         p.playing = p.expanded = p.mini = false;
         p.closed = true;
       }
-      for (float sign : {-1.f, 1.f})
-        u.draw->AddLine({r.x + 19, top + 6 * sign}, {r.x + 31, top - 6 * sign}, white(), 1.7f);
+      icons().draw(u, "xmark", {r.x + 15, top - 10, 20, 20}, white());
       float pip = r.max().x - 25;
       fullscreen({pip - 59, top - 17, 34, 34});
       if (control("mini", p.mini ? "Restore player" : "Picture in picture",
@@ -476,8 +420,7 @@ struct Overlay {
         p.mini = !p.mini;
         p.expanded = false;
       }
-      u.outline({pip - 10, top - 8, 16, 12}, white(), 2, 1.4f);
-      u.fill({pip - 3, top - 2, 14, 11}, white(), 2);
+      icons().draw(u, "pip", {pip - 13, top - 13, 26, 26}, white());
     } else {
       y -= 19;
     }
@@ -596,6 +539,12 @@ struct Overlay {
     if (!p.muted && p.volume == 0)
       p.volume = 1;
   }
+  const char *volumeIcon() const {
+    return p.muted || p.volume <= 0 ? "speaker.slash.fill"
+           : p.volume < .333f       ? "speaker.wave.1.fill"
+           : p.volume < .667f       ? "speaker.wave.2.fill"
+                                    : "speaker.wave.3.fill";
+  }
   void speaker(Rect r) {
     surface(r);
     const float x = r.max().x - 18, y = r.y + 23;
@@ -603,40 +552,20 @@ struct Overlay {
       slider({r.x + 8, y - 4, r.w - 40, 8}, true);
     if (control("mute", p.muted ? "Unmute" : "Mute", {x - 14, y - 14, 28, 28}).clicked)
       toggleMute();
-    auto d = u.draw;
-    u.fill({x - 8, y - 2.5f, 5, 6}, white(), 1);
-    d->AddQuadFilled({x - 5, y - 2}, {x, y - 5.5f}, {x, y + 6}, {x - 5, y + 3}, white());
-    if (p.muted || !p.volume)
-      d->AddLine({x - 7, y - 7}, {x + 6, y + 6}, white(), 1.7f);
-    else
-      for (int i = 0; i < 2; ++i) {
-        d->PathArcTo({x, y + .5f}, 3.9f + 3 * i, -.64f, .64f, 12);
-        d->PathStroke(white(p.volume > (i + 1) / 3.f ? 1 : .55f), 1.4f);
-      }
+    icons().draw(u, volumeIcon(), {x - 10, y - 10, 20, 20}, white());
   }
   void expand(Rect r) {
     if (control("expand", p.expanded ? "Exit full screen" : "Full screen", r, true).clicked)
       p.expanded = !p.expanded;
-    for (float s : {-1.f, 1.f}) {
-      float x = r.x + r.w / 2, y = r.y + r.h / 2;
-      float outer = p.expanded ? 1 : 7, inner = p.expanded ? 6 : 2;
-      auto point = [&](float a, float b) { return ImVec2{x + s * a, y + s * b}; };
-      u.draw->AddLine(point(1, 1), point(7, 7), white(), 1.6f);
-      u.draw->PathLineTo(point(inner, outer));
-      u.draw->PathLineTo(point(outer, outer));
-      u.draw->PathLineTo(point(outer, inner));
-      u.draw->PathStroke(white(), 1.6f);
-    }
+    icons().draw(u,
+                 p.expanded ? "arrow.down.right.and.arrow.up.left"
+                            : "arrow.up.left.and.arrow.down.right",
+                 {r.x + r.w / 2 - 10, r.y + r.h / 2 - 10, 20, 20}, white());
   }
   void more(float x, float y) {
     Rect r{x - 14, y - 14, 28, 28};
     bool opening = control("more", "Playback options", r).clicked;
-    for (int a : {-7, 0}) {
-      u.draw->PathLineTo({x + a + .5f, y - 6});
-      u.draw->PathLineTo({x + a + 6, y + .5f});
-      u.draw->PathLineTo({x + a + .5f, y + 7});
-      u.draw->PathStroke(white(), 1.7f);
-    }
+    icons().draw(u, "chevron.right.2", {x - 10, y - 10, 20, 20}, white());
     if (opening)
       ImGui::OpenPopup("options");
     if (!ImGui::IsPopupOpen("options"))
@@ -698,7 +627,9 @@ void videoControls(Context &u, const char *id, Rect r, Player &p, bool shortcuts
   const int step = cinema ? 10 : 15;
   u.theme.dark = true;
   auto &io = ImGui::GetIO();
-  bool inside = ImGui::IsMouseHoveringRect(r.min(), r.max()) && ImGui::IsWindowHovered();
+  // Reserve the video below its HUD even though its hit test runs last.
+  bool inside = u.pointerAvailable("picture") && ImGui::IsMouseHoveringRect(r.min(), r.max()) &&
+                ImGui::IsWindowHovered();
   bool popup = ImGui::IsPopupOpen(nullptr, ImGuiPopupFlags_AnyPopup);
   if (shortcuts && !u.disabled && !popup && !io.WantTextInput && !io.KeyMods) {
     if (ImGui::IsKeyPressed(ImGuiKey_Escape))

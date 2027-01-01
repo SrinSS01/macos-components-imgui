@@ -7,7 +7,7 @@ layout(push_constant) uniform Material {
     vec4 optics;   // scatter, displacement, rim width, shadow
     vec4 state;    // saturation, press, dark, opaque
     vec4 region;   // source origin, snapshot extent
-    vec4 extra;    // debug, max mip, leading reflection axis, flags (inactive=1, sidebar=2, slider=4, switch=8, capsule=16, media=32, arrow=64, TV panel=128, TV transport=256, TV menu=384, scroll edge=512, bottom=1024, dialog=2048)
+    vec4 extra;    // debug, max mip, leading reflection axis, flags (inactive=1, sidebar=2, slider=4, switch=8, capsule=16, media=32, arrow=64, TV panel=128, TV transport=256, TV menu=384, scroll edge=512, bottom=1024, dialog=2048, fade=4096, trailing sidebar=8192)
 } m;
 vec3 linearize(vec3 c) {
     return mix(c/12.92, pow((c+0.055)/1.055, vec3(2.4)), greaterThan(c,vec3(.04045)));
@@ -17,6 +17,7 @@ vec3 encode(vec3 v) {
     return mix(c*12.92, 1.055*pow(c, vec3(1./2.4))-.055, greaterThan(c,vec3(.0031308)));
 }
 bool sidebar() {return (int(m.extra.w) & 2) != 0;}
+bool trailingSidebar() { return (int(m.extra.w) & 8192) != 0; }
 float rect(vec2 p, vec4 r, float radius) {
     vec2 halfSize=r.zw*.5;
     if ((int(m.extra.w) & 384) == 128 && halfSize.x>halfSize.y) {
@@ -32,6 +33,8 @@ float rect(vec2 p, vec4 r, float radius) {
     bool dialog=(int(m.extra.w)&2048)!=0;
     float rad=clamp((sidebar()||dialog)?radius:1.2464*radius,0.,min(halfSize.x,halfSize.y));
     float n=dialog?(m.state.z>.5?2.94154:3.32357):(sidebar()?2.1785:2.645);
+    // The divider is straight all the way to the top and bottom edges.
+    if(trailingSidebar() && p.x<r.x+halfSize.x) rad=0.;
     vec2 d=abs(p-r.xy-halfSize)-halfSize+rad;
     vec2 q=max(d,vec2(0));
     return pow(dot(pow(q,vec2(n)),vec2(1)),1./n)+min(max(d.x,d.y),0.)-rad;
@@ -365,21 +368,25 @@ vec3 sidebarLight(vec2 p, float s, float edge, bool dark, vec3 background) {
     // The outer probe falls out of range between 72 and 96 pt on 25F84.
     float lod = min(m.extra.y, round(log2(32.*s)));
     float sigma = dark ? 142.76 : 143.22;
+    float outward = trailingSidebar() ? -1. : 1.;
     float total = 0.;
     vec3 sum = vec3(0.), local = vec3(0.);
     for(int i = -7; i <= 7; ++i) {
         float dy = float(i) * 48.;
         float w = exp(-.5 * dy * dy / (sigma * sigma));
         float y = clamp(p.y + dy*s, m.primary.y, m.primary.y + m.primary.w);
-        vec3 outer = encodedTap(vec2(edge + 76.*s, y), lod);
-        vec3 near = encodedTap(vec2(edge + 22.*s, y), lod);
+        vec3 outer = encodedTap(vec2(edge + outward*76.*s, y), lod);
+        vec3 near = encodedTap(vec2(edge + outward*22.*s, y), lod);
         // Broad return from content already underneath the glass.
-        vec2 inner = clamp(p.xx + vec2(-55.,55.)*s, m.primary.x, edge - 24.*s);
+        float inset = min(24.*s, m.primary.z);
+        float left = m.primary.x + (trailingSidebar() ? inset : 0.);
+        float right = m.primary.x + m.primary.z - (trailingSidebar() ? 0. : inset);
+        vec2 inner = clamp(p.xx + vec2(-55.,55.)*s, left, right);
         local += .5*w*(encodedTap(vec2(inner.x,y), lod) + encodedTap(vec2(inner.y,y), lod));
         sum += w * (.84 * outer + .36 * near);
         total += w;
     }
-    float distance = max(0., (edge - p.x)/s);
+    float distance = max(0., outward*(edge - p.x)/s);
     float decay = exp(-pow(distance / (dark ? 103.28 : 110.57), dark ? .948 : 1.071));
     vec3 incident = sum / total - 1.20 * background;
     vec3 ambient = local / total - background;
@@ -390,7 +397,7 @@ vec3 sidebarMaterial(vec2 p, vec2 delta, float s, float d, bool dark, bool opaqu
                      out vec3 transmitted, out float highlight) {
     vec3 background = vec3(dark ? 30./255. : 1.);
     vec3 neutral = vec3((dark ? 27. : 250.)/255.);
-    float edge = m.primary.x + m.primary.z;
+    float edge = trailingSidebar() ? m.primary.x : m.primary.x + m.primary.z;
     // Covered edges have a steep central transition with softer shoulders.
     // Keep the local transmission footprint inside the actual pane.
     float lod = clamp(round(log2(8.*s)), 0., m.extra.y);
@@ -402,7 +409,15 @@ vec3 sidebarMaterial(vec2 p, vec2 delta, float s, float d, bool dark, bool opaqu
     transmitted = opaque ? background : .25 * (encodedTap(a, lod) + encodedTap(b, lod)
                   + encodedTap(vec2(a.x,b.y), lod) + encodedTap(vec2(b.x,a.y), lod));
     if (!opaque) {
-        vec3 core = encodedTap(clamp(q, lo, hi), max(lod - 1., 0.));
+        float coreLod = max(lod - 1., 0.);
+        vec3 core = encodedTap(clamp(q, lo, hi), coreLod);
+        // Apply the existing glass dispersion to the local ray alone.
+        // The broad reflected field and the flat interior remain unsplit.
+        if (trailingSidebar() && dot(delta,delta) > .000008) {
+            vec2 split = delta * (.14 / max(.01,abs(m.optics.y)));
+            core.r = encodedTap(clamp(q + split,lo,hi), coreLod).r;
+            core.b = encodedTap(clamp(q - split,lo,hi), coreLod).b;
+        }
         transmitted = mix(transmitted, core, .33);
     }
     vec3 direct = transmitted - background;
@@ -582,6 +597,10 @@ void main() {
         // At a straight edge the refracted ray is perpendicular to the rim.
         vec2 offset = p - m.primary.xy - .5*m.primary.zw;
         vec2 normal = sign(offset)*max(abs(offset)-.5*m.primary.zw+m.geometry.x, vec2(0.));
+        if (trailingSidebar() && offset.x < 0.) {
+            vec2 face = abs(offset) - .5*m.primary.zw;
+            normal = face.x > face.y ? vec2(-1.,0.) : vec2(0.,sign(offset.y));
+        }
         if (length(normal)>0.) direction = -normalize(normal);
     }
     if(popover() && abs(d)<2.*s) {

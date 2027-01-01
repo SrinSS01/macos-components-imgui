@@ -15,6 +15,7 @@ void Context::startFrame(double seconds, ImDrawCallback glass) {
   // Multiple windows can share a context. Advance and clear semantics once.
   if (frame == ImGui::GetFrameCount())
     return;
+  advanceInput(frame + 1 == ImGui::GetFrameCount());
   frame = ImGui::GetFrameCount();
   delta = generation ? std::max(0., seconds - time) : 0;
   time = seconds;
@@ -72,6 +73,11 @@ bool Context::button(const char *id, const std::string &label, Style style) {
                 label, style);
 }
 Hit Context::hit(const char *id, Rect r, const char *role, const char *label) {
+  const bool available = pointerAvailable(id);
+  // Clip mouse picking only. Preserve keyboard navigation and an existing
+  // drag capture without letting a button release activate through glass.
+  if (!available)
+    ImGui::PushClipRect({0, 0}, {0, 0}, false);
   ImGui::BeginDisabled(disabled);
   bool c = false;
   if (draw == layoutDraw) {
@@ -88,6 +94,10 @@ Hit Context::hit(const char *id, Rect r, const char *role, const char *label) {
   Hit h{c, ImGui::IsItemHovered(), ImGui::IsItemActive(), ImGui::IsItemFocused(),
         ImGui::GetItemID()};
   ImGui::EndDisabled();
+  if (!available) {
+    h.over = false;
+    ImGui::PopClipRect();
+  }
   semantics.push_back({role, label ? label : id, "", r, h.focus, disabled});
   if (h.focus && ImGui::GetIO().NavVisible)
     outline(r.inset(-3), theme.accent, 9, 2);
@@ -154,6 +164,7 @@ void Context::text(Rect r, const std::string &s, float size, Color c, bool cente
                 s.c_str(), nullptr, 0, &clip);
 }
 void Context::glass(Glass g) {
+  glassBarrier(g, !glassCallback);
   if (!glassCallback) {
     const auto surface = rgb(theme.dark ? 0x252525 : 0xf7f7f7);
     fill({g.x, g.y, g.w, g.h}, surface, g.radius);

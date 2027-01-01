@@ -193,7 +193,7 @@ static void SetupVulkan(ImVector<const char *> instance_extensions) {
   // If you wish to load e.g. additional textures you may need to alter pools sizes and maxSets.
   {
     VkDescriptorPoolSize pool_sizes[] = {
-        {VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE, IMGUI_IMPL_VULKAN_MINIMUM_SAMPLED_IMAGE_POOL_SIZE + 1},
+        {VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE, IMGUI_IMPL_VULKAN_MINIMUM_SAMPLED_IMAGE_POOL_SIZE + 2},
         {VK_DESCRIPTOR_TYPE_SAMPLER, IMGUI_IMPL_VULKAN_MINIMUM_SAMPLER_POOL_SIZE},
     };
     VkDescriptorPoolCreateInfo pool_info = {};

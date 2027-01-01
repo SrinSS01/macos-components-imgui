@@ -12,6 +12,7 @@ install(FILES "${IMGUI_DIR}/imgui.h" "${IMGUI_DIR}/imconfig.h" "${IMGUI_DIR}/img
 install(FILES "${IMGUI_DIR}/backends/imgui_impl_sdl3.h"
               "${IMGUI_DIR}/backends/imgui_impl_vulkan.h" DESTINATION include/imgui/backends)
 install(FILES "${IMGUI_DIR}/misc/freetype/imgui_freetype.h" DESTINATION include/imgui/misc/freetype)
+install(FILES src/icons/forma/NOTICE.txt DESTINATION share/MacUI RENAME FormaSymbols-NOTICE.txt)
 install(FILES LICENSE.imgui DESTINATION share/MacUI)
 install(FILES src/typography/inter/LICENSE.txt DESTINATION share/MacUI RENAME Inter-LICENSE.txt)
 install(FILES cmake/package/README.md DESTINATION .)

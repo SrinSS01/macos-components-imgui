@@ -161,5 +161,24 @@ int main(int argc, char **argv) {
   }
   click(layout.toggle.max().x - 2, 27);
   CHECK(!nav.expanded && layout.toggle.x == 102 && captured.capsule);
+  // Overlay spans the host. It must never reserve space in the detail.
+  nav.trailingOverlay = true;
+  nav.expanded = true;
+  nav.width = 280;
+  draw();
+  CHECK(layout.detail.x == 0 && layout.detail.w == 1140 && layout.pane.x == 860);
+  CHECK(layout.pane.y == 0 && layout.pane.h == 764 && layout.toggle.w == 0);
+  CHECK(captured.trailingSidebar && captured.sidebar && captured.mirrorX == 1720);
+  CHECK(captured.w == 560 && captured.h == 1528);
+  u.theme.opaque = true;
+  draw();
+  CHECK(captured.opaque && !captured.mirrorX);
+  u.theme.reduceMotion = false;
+  nav.expanded = false;
+  draw();
+  draw(.12);
+  CHECK(layout.pane.x > 860 && layout.pane.x < 1140 && layout.detail.w == 1140);
+  draw(.3);
+  CHECK(layout.pane.x == 1140 && !captured.sidebar);
   ImGui::DestroyContext();
 }

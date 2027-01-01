@@ -1,0 +1,9 @@
+file	label	symbol
+src/ui/components/window_chrome.cpp	Traffic lights inactive	circle.fill
+src/ui/components/window_chrome.cpp	Traffic lights close	xmark.circle.fill
+src/ui/components/window_chrome.cpp	Traffic lights minimize	minus.circle.fill
+src/ui/components/window_chrome.cpp	Traffic lights zoom	arrow.up.left.and.arrow.down.right.circle
+src/ui/components/window_chrome.cpp	Traffic lights restore	arrow.down.right.and.arrow.up.left.circle
+src/ui/components/music_icons.cpp	Animated equalizer bars	waveform
+src/ui/components/now_playing_bar.cpp	Open Audio File shortcut	kCommandUnicode
+src/ui/components/now_playing_bar.cpp	Open Audio File ellipsis	Horizontal Ellipsis

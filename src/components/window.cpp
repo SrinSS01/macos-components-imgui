@@ -1,5 +1,6 @@
 #include "popup.hpp"
 #include "traffic.hpp"
+#include <macui/icons.hpp>
 #include <algorithm>
 #include <cctype>
 #include <cmath>
@@ -47,7 +48,7 @@ WindowAction detail::traffic(Context &u, ImVec2 first, bool zoomed, float opacit
   static constexpr unsigned center[] = {0xff5c5f, 0xfac800, 0x34c759},
                             rim[] = {0xf90f15, 0xf2ae00, 0x00ad0b},
                             symbol[] = {0x8b2e30, 0x886c00, 0x186c2d};
-  bool hover = interactive &&
+  bool hover = interactive && u.pointerAvailable("##lights") &&
       ImGui::IsMouseHoveringRect({first.x - 8, first.y - 8}, {first.x + 54, first.y + 8}) &&
       !u.disabled;
   WindowAction action = WindowAction::None;
@@ -168,8 +169,7 @@ WindowLayout window(Context &u, const char *id, Rect desktop, Window &state,
       a.h = std::max(1.f, std::min(desktop.h - a.y, a.h + ImGui::GetIO().MouseDelta.y));
       action = WindowAction::Resize;
     }
-    for (float d : {5.f, 9.f})
-      line(u, grip.x + 13 - d, grip.y + 13, d, -d, u.theme.muted(), 1);
+    icons().draw(u, "window.resize.grip", grip, u.theme.muted());
   }
   if (action == WindowAction::Close)
     state.visible = false;
@@ -243,9 +243,12 @@ NavigationAction navigation(Context &u, const char *id, Rect r, bool canBack, bo
     plate.press = u.animate(ImGui::GetID("plate"), hits[0].down || hits[1].down);
     u.glass(plate);
   } else {
+    u.glassBarrier({r.x,r.y,r.w,r.h,radius});
     u.fill(r, light(u, 0xf4f4f7, 0x262724), radius);
     u.outline(r, light(u, 0xdcdcdc, 0x3e403b), radius);
   }
+  for (const Hit &hit : hits)
+    u.onGlass(hit.id);
   if (u.theme.contrast)
     u.outline(r, u.theme.ink(), radius);
 

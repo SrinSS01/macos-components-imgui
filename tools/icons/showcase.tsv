@@ -1,0 +1,111 @@
+file	label	symbol
+apps/showcase/dashboard.cpp	MacUI emblem layers	square.3.layers.3d
+apps/showcase/dashboard.cpp	Sidebar Liquid Glass	circle.dotted.and.circle
+apps/showcase/dashboard.cpp	Sidebar Buttons	capsule
+apps/showcase/dashboard.cpp	Sidebar Controls	slider.horizontal.3
+apps/showcase/dashboard.cpp	Sidebar Text & Pickers	character.cursor.ibeam
+apps/showcase/dashboard.cpp	Sidebar Menus & Popovers	text.rectangle
+apps/showcase/dashboard.cpp	Sidebar Dialogs	ellipsis.rectangle
+apps/showcase/dashboard.cpp	Sidebar Lists & Tables	tablecells
+apps/showcase/dashboard.cpp	Sidebar Type & Color	textformat
+apps/showcase/dashboard.cpp	Sidebar Motion overlapping circles
+apps/showcase/dashboard.cpp	Sidebar Comparison	rectangle.split.2x1
+apps/showcase/dashboard.cpp	Sidebar Diagnostics	waveform.path.ecg
+apps/showcase/dashboard.cpp	Appearance settings	gearshape
+apps/showcase/dashboard.cpp	Sidebar Windows	macwindow
+apps/showcase/dashboard.cpp	Sidebar Catalogue	square.grid.2x2
+apps/showcase/dashboard.cpp	Sidebar Video Player	play.rectangle
+apps/showcase/dashboard.cpp	Sidebar Sidebar Glass	sidebar.left
+apps/showcase/dashboard.cpp	Sidebar Scroll Edge	macwindow
+apps/showcase/dashboard.cpp	Sidebar Icons	square.grid.3x3
+apps/showcase/dashboard.cpp	GPU status dot	circle.fill
+apps/showcase/comparison.cpp	Previous capture	chevron.left
+apps/showcase/comparison.cpp	Next capture	chevron.right
+apps/showcase/comparison.cpp	RGB sample comparison arrow	Rightwards Arrow
+apps/showcase/player.cpp	Skip backward keyboard hint	Leftwards Arrow
+apps/showcase/player.cpp	Skip forward keyboard hint	Rightwards Arrow
+apps/showcase/pages.cpp	Icon button add	plus
+apps/showcase/pages.cpp	Help button	questionmark.circle
+apps/showcase/pages.cpp	New item shortcut	kCommandUnicode
+apps/showcase/pages.cpp	Duplicate shortcut	kCommandUnicode
+apps/showcase/pages.cpp	Selected accent swatch	circle.circle
+apps/showcase/fixtures.cpp	Circular button add	plus.circle
+apps/showcase/fixtures.cpp	Icon button add	plus
+apps/showcase/fixtures.cpp	Help button	questionmark.circle
+apps/showcase/catalogue.cpp	Circular button add	plus.circle
+apps/showcase/catalogue.cpp	Icon button add	plus
+apps/showcase/catalogue.cpp	Help button	questionmark.circle
+apps/showcase/optics.cpp	Glass previous	backward.fill
+apps/showcase/optics.cpp	Glass next	forward.fill
+apps/showcase/optics.cpp	Glass play	play.fill
+apps/showcase/optics.cpp	Glass pause	pause.fill
+apps/showcase/scroll_edge.cpp	New Releases save	plus.circle
+apps/showcase/scroll_edge.cpp	New Releases saved	checkmark.circle
+src/components/window.cpp	Traffic lights inactive	circle.fill
+src/components/window.cpp	Traffic lights close	xmark.circle.fill
+src/components/window.cpp	Traffic lights minimize	minus.circle.fill
+src/components/window.cpp	Traffic lights zoom	arrow.up.left.and.arrow.down.right.circle
+src/components/window.cpp	Traffic lights restore	arrow.down.right.and.arrow.up.left.circle
+src/components/window.cpp	File chooser document	document
+src/components/window.cpp	File chooser folder	folder.fill
+src/components/window.cpp	Window resize grip
+src/components/window.cpp	Toolbar back	chevron.left
+src/components/window.cpp	Toolbar forward	chevron.right
+src/components/window.cpp	Toolbar parent folder	arrow.up
+src/components/window.cpp	Toolbar grid view	square.grid.2x2
+src/components/window.cpp	Toolbar list view	list.bullet
+src/components/window.cpp	Toolbar sidebar	sidebar.left
+src/components/window.cpp	Navigation back	chevron.left
+src/components/window.cpp	Navigation forward	chevron.right
+src/components/window.cpp	Menu bar checked item	checkmark
+src/components/sidebar.cpp	Show or hide sidebar	sidebar.squares.left
+src/components/views.cpp	Outline tree disclosure collapsed	chevron.right
+src/components/views.cpp	Outline tree disclosure expanded	chevron.down
+src/components/views.cpp	Breadcrumb path separator	chevron.right
+src/components/views.cpp	Command menu checked item	checkmark
+src/components/views.cpp	Nested submenu left	chevron.left
+src/components/views.cpp	Nested submenu right	chevron.right
+src/components/views.cpp	Pull-down menu button	chevron.down
+src/components/controls.cpp	Pop-up button	chevron.up.chevron.down
+src/components/controls.cpp	Pop-up selected choice	checkmark
+src/components/field.cpp	Search field	magnifyingglass
+src/components/field.cpp	Clear search	xmark.circle.fill
+src/components/field.cpp	Secure text bullet	circle.fill
+src/components/pickers.cpp	Date and time increment	chevron.up
+src/components/pickers.cpp	Date and time decrement	chevron.down
+src/components/pickers.cpp	Combo box trigger	chevron.down
+src/components/pickers.cpp	Combo box selected choice	circle.fill
+src/components/selection.cpp	Checkbox checked	checkmark
+src/components/selection.cpp	Checkbox mixed	minus
+src/components/selection.cpp	Radio selected	smallcircle.filled.circle
+src/components/selection.cpp	Stepper increase	chevron.up
+src/components/selection.cpp	Stepper decrease	chevron.down
+src/components/selection.cpp	Activity spinner	progress.indicator
+src/components/player.cpp	Picture in Picture	pip.enter
+src/components/player.cpp	Share video	square.and.arrow.up
+src/components/player.cpp	Speaker muted	speaker.slash.fill
+src/components/player.cpp	Speaker low volume	speaker.wave.1.fill
+src/components/player.cpp	Speaker medium volume	speaker.wave.2.fill
+src/components/player.cpp	Speaker high volume	speaker.wave.3.fill
+src/components/player.cpp	Subtitles	captions.bubble
+src/components/player.cpp	Audio options	waveform.circle
+src/components/player.cpp	Enter full screen	arrow.up.left.and.arrow.down.right
+src/components/player.cpp	Exit full screen	arrow.down.right.and.arrow.up.left
+src/components/player.cpp	Play video	play.fill
+src/components/player.cpp	Pause video	pause.fill
+src/components/player.cpp	Browser rewind 15 seconds	15.arrow.trianglehead.counterclockwise
+src/components/player.cpp	Browser skip forward 15 seconds	15.arrow.trianglehead.clockwise
+src/components/player.cpp	Cinema and mini rewind 10 seconds	10.arrow.trianglehead.counterclockwise
+src/components/player.cpp	Cinema and mini skip forward 10 seconds	10.arrow.trianglehead.clockwise
+src/components/player.cpp	Subtitles and audio menu scroll up	chevron.up
+src/components/player.cpp	Subtitles and audio menu scroll down	chevron.down
+src/components/player.cpp	Subtitles and audio selected track	checkmark
+src/components/player.cpp	Mini player close	xmark
+src/components/player.cpp	Mini player restore	pip
+src/components/player.cpp	Browser speaker muted	speaker.slash.fill
+src/components/player.cpp	Browser speaker volume	speaker.wave.2.fill
+src/components/player.cpp	Browser enter full screen	arrow.up.left.and.arrow.down.right
+src/components/player.cpp	Browser exit full screen	arrow.down.right.and.arrow.up.left
+src/components/player.cpp	Playback options	chevron.right.2
+src/components/player.cpp	Selected playback speed	checkmark
+apps/showcase/player.cpp	Open Movie ellipsis	Horizontal Ellipsis

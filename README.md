@@ -10,7 +10,7 @@ MacUI is an experimental C++20 component library with a Vulkan desktop showcase 
 
 ## Build and run
 
-Choose a [CMake preset](CMakePresets.json) from the repository root. Both use CMake 3.24 or newer, Ninja and C++20. Run `cmake --list-presets` to see them. Each has its own Release build directory, so switching targets preserves the other build.
+Choose a [CMake preset](CMakePresets.json) from the repository root. Both use CMake 3.24 or newer, Ninja, Python 3.9 or newer for asset embedding, and C++20. Run `cmake --list-presets` to see them. Each has its own Release build directory, so switching targets preserves the other build.
 
 | Preset | Renderer | Output |
 |---|---|---|
@@ -177,6 +177,18 @@ auto action = MacUI::navigation(ui, "history", ui.next(73, 36), canBack, canForw
 Pass two booleans to enable each direction. Handle `MacUI::NavigationAction::Back`, `Forward` or `None`. See [the showcase implementation](apps/showcase/dashboard.cpp) for an example with history stacks.
 
 ## Explore the showcase
+
+Open **Components → Icons** to browse the 8,533 icons in **Forma Symbols 2.0**. The desktop showcase, web build and installed C++ SDK include Light, Regular, Medium, Semibold and Bold. Choose a weight, click a tile and use **Copy C++** to draw it in your own app.
+
+```cpp
+#include <macui/icons.hpp>
+
+// Inside a MacUI frame
+MacUI::icons().draw(ui, "square.and.arrow.up", ui.next(24, 24),
+                    ui.theme.ink(), MacUI::IconWeight::Medium);
+```
+
+Use `MacUI::bundledIcons()` to enumerate the catalogue. Try searching for `U+F0854` to find `zzz`. The five TrueType faces are built into the library. You can build and run without a separate SF Recreate checkout or installed icon fonts. See the [icon guide](docs/icons.md) and the [font notice](src/icons/forma/NOTICE.txt).
 
 Select a page to enable [**Back**](docs/navigation.png). Returning to a previous page enables **Forward**. Choosing a new destination clears the forward history. Use **⌘[** and **⌘]** on macOS or **Alt+Left** and **Alt+Right** elsewhere. The [file chooser](docs/navigation-files.png) on the Windows page keeps its own folder history.
 
